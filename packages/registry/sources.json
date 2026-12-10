@@ -1,0 +1,252 @@
+{
+  "sources": [
+    {
+      "id": "awesome-claude-skills",
+      "type": "awesome-list",
+      "repo": "travisvn/awesome-claude-skills",
+      "branch": "main",
+      "priority": "primary",
+      "readme": "README.md",
+      "sectionBlocklist": [
+        "Getting Started",
+        "Official Documentation & Resources",
+        "Tutorials & Guides",
+        "Articles & Blog Posts",
+        "Creating Your First Skill",
+        "Recent Updates",
+        "Skills vs Other Approaches"
+      ]
+    },
+    {
+      "id": "awesome-claude-code",
+      "type": "awesome-list",
+      "repo": "hesreallyhim/awesome-claude-code",
+      "branch": "main",
+      "priority": "primary",
+      "readme": "README.md",
+      "sectionBlocklist": [
+        "The Claude Code Ticker",
+        "Recently Added",
+        "Start Here",
+        "From Anthropic",
+        "Documentation, Knowledge & Learning",
+        "Providers, Runtime & Integration Infrastructure",
+        "Remote Control, Notifications & Voice I/O",
+        "Alternative Clients",
+        "Status Lines",
+        "Mods",
+        "Configuration",
+        "Observability & Monitoring"
+      ]
+    },
+    {
+      "id": "awesome-agent-skills",
+      "type": "awesome-list",
+      "repo": "VoltAgent/awesome-agent-skills",
+      "branch": "main",
+      "priority": "primary",
+      "readme": "README.md",
+      "sectionBlocklist": [
+        "Sponsors",
+        "Table of Contents"
+      ]
+    },
+    {
+      "id": "awesome-claude-skills-composio",
+      "type": "awesome-list",
+      "repo": "ComposioHQ/awesome-claude-skills",
+      "branch": "master",
+      "priority": "primary",
+      "readme": "README.md",
+      "sectionBlocklist": [
+        "Getting Started",
+        "Creating Skills",
+        "Contributing",
+        "What Are Claude Skills"
+      ]
+    },
+    {
+      "id": "anthropics-skills",
+      "type": "github-repo",
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "official"
+    },
+    {
+      "id": "claude-plugins-official",
+      "type": "github-repo",
+      "repo": "anthropics/claude-plugins-official",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "official"
+    },
+    {
+      "id": "scientific-agent-skills",
+      "type": "github-repo",
+      "repo": "K-Dense-AI/scientific-agent-skills",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "science"
+    },
+    {
+      "id": "addyosmani-agent-skills",
+      "type": "github-repo",
+      "repo": "addyosmani/agent-skills",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "engineering"
+    },
+    {
+      "id": "obsidian-skills",
+      "type": "github-repo",
+      "repo": "obsidianmd/obsidian-skills",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "obsidian"
+    },
+    {
+      "id": "wshobson-agents",
+      "type": "github-repo",
+      "repo": "wshobson/agents",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "agents"
+    },
+    {
+      "id": "claude-mem",
+      "type": "github-repo",
+      "repo": "thedotmack/claude-mem",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "memory"
+    },
+    {
+      "id": "taste-skill",
+      "type": "github-repo",
+      "repo": "Leonxlnx/taste-skill",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "design"
+    },
+    {
+      "id": "impeccable",
+      "type": "github-repo",
+      "repo": "pbakaus/impeccable",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "design"
+    },
+    {
+      "id": "diagram-design",
+      "type": "github-repo",
+      "repo": "cathrynlavery/diagram-design",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "design"
+    },
+    {
+      "id": "last30days-skill",
+      "type": "github-repo",
+      "repo": "mvanhorn/last30days-skill",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "research"
+    },
+    {
+      "id": "bug-hunter",
+      "type": "github-repo",
+      "repo": "elementalsouls/Claude-BugHunter",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "debugging"
+    },
+    {
+      "id": "marketingskills",
+      "type": "github-repo",
+      "repo": "coreyhaines31/marketingskills",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "marketing"
+    },
+    {
+      "id": "nuwa-skill",
+      "type": "github-repo",
+      "repo": "alchaincyf/nuwa-skill",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "mental-models"
+    },
+    {
+      "id": "huashu-design",
+      "type": "github-repo",
+      "repo": "alchaincyf/huashu-design",
+      "branch": "master",
+      "priority": "backup",
+      "tag": "design"
+    },
+    {
+      "id": "guizang-ppt-skill",
+      "type": "github-repo",
+      "repo": "op7418/guizang-ppt-skill",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "presentation"
+    },
+    {
+      "id": "i-have-adhd",
+      "type": "github-repo",
+      "repo": "ayghri/i-have-adhd",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "workflow"
+    },
+    {
+      "id": "ponytail",
+      "type": "github-repo",
+      "repo": "DietrichGebert/ponytail",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "workflow"
+    },
+    {
+      "id": "gstack",
+      "type": "github-repo",
+      "repo": "garrytan/gstack",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "workflow"
+    },
+    {
+      "id": "archify",
+      "type": "github-repo",
+      "repo": "tt-a1i/archify",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "diagram"
+    },
+    {
+      "id": "understand-anything",
+      "type": "github-repo",
+      "repo": "Egonex-AI/Understand-Anything",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "learning"
+    },
+    {
+      "id": "superpowers",
+      "type": "github-repo",
+      "repo": "obra/superpowers",
+      "branch": "main",
+      "priority": "backup",
+      "tag": "community"
+    }
+  ],
+  "defaults": {
+    "maxPerRun": 2000,
+    "maxFilesPerSkill": 20,
+    "maxFileKB": 100,
+    "maxExpandPerCollection": 300,
+    "defaultTargets": ["claude", "cursor"]
+  }
+}

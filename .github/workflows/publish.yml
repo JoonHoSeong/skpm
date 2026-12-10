@@ -1,0 +1,52 @@
+name: Publish CLI to npm
+
+on:
+  # cli-v0.1.0 형태의 태그를 push 하면 해당 버전으로 npm 배포
+  push:
+    tags:
+      - "cli-v*"
+  workflow_dispatch: {}
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          registry-url: "https://registry.npmjs.org/"
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Validate + build
+        run: |
+          pnpm --filter @skpm/registry test
+          pnpm --filter @skpm/cli typecheck
+          pnpm --filter @skpm/cli build
+
+      - name: Smoke test before publish
+        run: |
+          node packages/cli/dist/index.js --version
+          node packages/cli/dist/index.js search commit
+
+      - name: Check tag matches package version
+        if: startsWith(github.ref, 'refs/tags/cli-v')
+        run: |
+          PKG_VERSION=$(node -p "require('./packages/cli/package.json').version")
+          TAG_VERSION="${GITHUB_REF_NAME#cli-v}"
+          if [ "$PKG_VERSION" != "$TAG_VERSION" ]; then
+            echo "✗ 태그(cli-v$TAG_VERSION)와 package.json 버전($PKG_VERSION)이 일치하지 않습니다."
+            exit 1
+          fi
+
+      - name: Publish @skpm/cli
+        run: pnpm --filter @skpm/cli publish --access public --no-git-checks
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

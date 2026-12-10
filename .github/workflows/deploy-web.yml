@@ -1,0 +1,39 @@
+name: Deploy Web Registry
+
+# apps/web (4단계에서 구현) 이 존재하면 자동으로 활성화되는 웹 배포 파이프라인.
+# Vercel 기준 — Cloudflare Pages 로 바꾸려면 deploy 스텝만 교체하면 된다.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  deploy:
+    # apps/web 가 없으면 (아직 미구현) 이 워크플로우는 자동 스킵된다
+    if: ${{ hashFiles('apps/web/package.json') != '' }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Build (SSG — registry.json 포함)
+        run: pnpm --filter @skpm/registry test && pnpm --filter @skpm/web build
+
+      - name: Deploy to Vercel
+        run: |
+          npx vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+          npx vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+          npx vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}

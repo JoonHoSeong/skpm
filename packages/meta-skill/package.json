@@ -1,0 +1,6 @@
+{
+  "name": "@skpm/meta-skill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI 에이전트가 skpm CLI를 스스로 실행하도록 안내하는 메타 스킬"
+}

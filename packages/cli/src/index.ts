@@ -1,0 +1,52 @@
+import { Command } from "commander";
+import chalk from "chalk";
+import { runSearch } from "./commands/search.js";
+import { runInfo } from "./commands/info.js";
+import { runAdd } from "./commands/add.js";
+import { runList } from "./commands/list.js";
+
+const program = new Command();
+
+program
+  .name("skpm")
+  .description("AI Agent Skill Package Manager — 검색, 조회, 설치, 목록")
+  .version("0.1.0");
+
+program
+  .command("search")
+  .description("이름·설명·태그로 스킬 검색")
+  .argument("<keyword>", "검색 키워드")
+  .action(runSearch);
+
+program
+  .command("info")
+  .description("스킬 상세 정보 및 설치될 파일 미리보기")
+  .argument("<skill-id>", "스킬 ID")
+  .action(runInfo);
+
+program
+  .command("add")
+  .description("스킬 설치 (다중 ID 가능, --global 로 전역 설치)")
+  .argument("<skill-ids...>", "스킬 ID (공백으로 여러 개)")
+  .option("-t, --target <target>", "설치 타깃 (claude|cursor|windsurf|codex|kiro|pi|harness|custom)", "claude")
+  .option("-g, --global", "전역(사용자 홈) 설치 — 모든 프로젝트에서 사용", false)
+  .option("--dir <path>", "custom 타깃의 설치 기준 디렉터리")
+  .option("-f, --force", "미지원 타깃/기존 파일 덮어쓰기 허용", false)
+  .action(runAdd);
+
+program
+  .command("list")
+  .description("현재 프로젝트에 설치된 스킬 목록")
+  .action(runList);
+
+// 알 수 없는 명령어 → 친절한 에러
+program.on("command:*", (args: string[]) => {
+  console.error(chalk.red(`✗ 알 수 없는 명령어: ${args[0]}`));
+  console.error(chalk.dim("사용 가능: search, info, add, list"));
+  process.exitCode = 1;
+});
+
+program.parseAsync(process.argv).catch((err: Error) => {
+  console.error(chalk.red(`✗ ${err.message}`));
+  process.exit(1);
+});

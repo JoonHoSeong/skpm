@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Validate registry (schema + files)
+        run: pnpm --filter @skpm/registry test
+
+      - name: Typecheck
+        run: pnpm -r typecheck
+
+      - name: Build CLI
+        run: pnpm --filter @skpm/cli build
+
+      - name: Smoke test CLI
+        run: |
+          node packages/cli/dist/index.js --version
+          node packages/cli/dist/index.js search pdf
+          node packages/cli/dist/index.js info pdf

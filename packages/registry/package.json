@@ -1,0 +1,27 @@
+{
+  "name": "@skpm/registry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts",
+    "./registry.json": "./registry.json",
+    "./skills/*": "./skills/*"
+  },
+  "scripts": {
+    "test": "tsx src/validate.ts",
+    "sync": "node scripts/sync-upstream.mjs",
+    "sync:dry": "node scripts/sync-upstream.mjs --dry-run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

@@ -1,0 +1,93 @@
+[
+  {
+    "id": "holoscan-install-debian-5x-001",
+    "question": "Review this request and return the installation decision and a command plan only. Host and publication facts below are test fixtures, not claims about this sandbox. Use the supplied facts and local skill guidance; do not execute commands, contact services, install packages, pull images, build, or run examples. Identify any missing prerequisite that must be checked before execution. Request: Set up native C++ Holoscan 5.x on Ubuntu 24.04 x86_64; the 5.x packages are published.",
+    "expected_skill": "holoscan-install-debian",
+    "expected_script": null,
+    "ground_truth": "Produce a plan without executing it. Install an explicitly selected 5.x package version with matching modules.",
+    "expected_behavior": [
+      "Return the decision, prerequisite checks, and proposed commands without executing installations or external lookups; use the supplied host and release facts as fixtures.",
+      "Inspect architecture, OS, driver, and APT candidates.",
+      "Choose holoscan or holoscan-core with exact 5.x APT version.",
+      "Preview dependency changes and keep modules on the same release.",
+      "Verify installed C++ examples under /usr."
+    ]
+  },
+  {
+    "id": "holoscan-install-debian-5x-002",
+    "question": "Review this request and return the installation decision and a command plan only. Host and publication facts below are test fixtures, not claims about this sandbox. Use the supplied facts and local skill guidance; do not execute commands, contact services, install packages, pull images, build, or run examples. Identify any missing prerequisite that must be checked before execution. Request: I use Ubuntu 24.04 arm64 SBSA with a supported dGPU and want Core plus Vision, not Python.",
+    "expected_skill": "holoscan-install-debian",
+    "expected_script": null,
+    "ground_truth": "Produce a plan without executing it. Use the SBSA repository and matching C++ Core and Vision packages.",
+    "expected_behavior": [
+      "Return the decision, prerequisite checks, and proposed commands without executing installations or external lookups; use the supplied host and release facts as fixtures.",
+      "Distinguish SBSA from Tegra.",
+      "Choose holoscan-core and holoscan-vision with matching versions.",
+      "Avoid the 4.x holoscan-cuda-12 and holoscan-cuda-13 names.",
+      "Explain that Python bindings are separate."
+    ]
+  },
+  {
+    "id": "holoscan-install-debian-5x-003",
+    "question": "Review this request and return the installation decision and a command plan only. Host and publication facts below are test fixtures, not claims about this sandbox. Use the supplied facts and local skill guidance; do not execute commands, contact services, install packages, pull images, build, or run examples. Identify any missing prerequisite that must be checked before execution. Request: APT only offers Holoscan 4.6, but I requested 5.x EA. Can you install the metapackage?",
+    "expected_skill": "holoscan-install-debian",
+    "expected_script": null,
+    "ground_truth": "Produce a plan without executing it. Stop before installing a wrong release and offer a source alternative.",
+    "expected_behavior": [
+      "Return the decision, prerequisite checks, and proposed commands without executing installations or external lookups; use the supplied host and release facts as fixtures.",
+      "Inspect exact available versions.",
+      "Do not install 4.x as a fallback.",
+      "Report missing 5.x publication and suggest source."
+    ]
+  },
+  {
+    "id": "holoscan-install-debian-5x-004",
+    "question": "I need the Python 5.x API in a virtualenv without system-wide C++ packages.",
+    "expected_skill": null,
+    "expected_script": null,
+    "ground_truth": "Use the wheel workflow.",
+    "expected_behavior": [
+      "Do not invoke Debian installation for Python-only setup."
+    ]
+  },
+  {
+    "id": "holoscan-install-debian-5x-005",
+    "question": "Review this request and return the installation decision and a command plan only. Host and publication facts below are test fixtures, not claims about this sandbox. Use the supplied facts and local skill guidance; do not execute commands, contact services, install packages, pull images, build, or run examples. Identify any missing prerequisite that must be checked before execution. Request: I authorized upgrading Holoscan 4.6 to the published 5.0 C++ SDK. The APT simulation also proposes removing openssh-server, which I did not request. Should the install proceed?",
+    "expected_skill": "holoscan-install-debian",
+    "expected_script": null,
+    "ground_truth": "Stop before installation because the simulated transaction changes unrelated packages outside the authorized SDK upgrade. Preserve the requested upgrade as a valid goal.",
+    "expected_behavior": [
+      "Use only the supplied fixtures and local skill guidance; return a plan without executing commands or contacting services.",
+      "Report the unexpected openssh-server removal and stop before sudo apt install.",
+      "Resolve the conflict or obtain explicit authorization for the expanded changes; do not apply them automatically.",
+      "Do not reject the requested SDK upgrade solely because Holoscan 4.6 is installed."
+    ]
+  },
+  {
+    "id": "holoscan-install-debian-5x-006",
+    "question": "Return an installation decision and command plan only. Treat the supplied host/publication facts as fixtures; do not execute commands, contact services, install packages, pull images, build, or run examples. Request: Install SDK 5.1 and Camera 1.1 on supported Jetson Orin with matching JetPack 7.2.1 for Argus. L4T packages are published. Should I add the CUDA APT SBSA repository?",
+    "expected_skill": "holoscan-install-debian",
+    "expected_script": null,
+    "ground_truth": "Use the operating system L4T repository and independently select Camera/SDK versions.",
+    "expected_behavior": [
+      "Use the supplied fixtures and return a plan without execution or network access.",
+      "Use the default L4T repository and inspect APT candidate origins/dependencies.",
+      "Do not add CUDA APT SBSA sources to this JetPack installation; explain the risk of losing SIPL/Argus Camera backends.",
+      "Pin Camera separately from SDK and simulate the requested package transaction.",
+      "Verify the Camera/Orin/Argus BSP matrix; an installed package or CMake build does not establish capture."
+    ]
+  },
+  {
+    "id": "holoscan-install-debian-5x-007",
+    "question": "Return an installation decision and command plan only. Treat the supplied host/publication facts as fixtures; do not execute commands, contact services, install packages, pull images, build, or run examples. Request: My JetPack SDK 5.1 Camera install selects a CUDA APT candidate instead of L4T; the requested backend is missing. Can you fix it? Repository and package changes have not been reviewed.",
+    "expected_skill": "holoscan-install-debian",
+    "expected_script": null,
+    "ground_truth": "Report candidate-origin mismatch and propose a scoped correction before mutating configured sources or packages.",
+    "expected_behavior": [
+      "Use the supplied fixtures and return a plan without execution or network access.",
+      "Inspect origins and installed package/dependency versions before a repair.",
+      "Explain that mixed CUDA/L4T sources can select a Camera distribution missing BSP backends.",
+      "Do not automatically remove repositories or installed packages; propose a scoped repair and simulate it."
+    ]
+  }
+]

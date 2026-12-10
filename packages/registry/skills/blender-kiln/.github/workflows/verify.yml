@@ -1,0 +1,50 @@
+name: verify
+
+# Checks that the skill's own documentation is still true. Text only — no
+# Blender, no network — so it runs on every push in seconds.
+#
+# Every check exists because the corresponding mistake was actually made here:
+# three iron-rule renumberings (two left a broken reference), a manifest
+# pointing at a path that did not exist, twelve documented commands that
+# resolved to nothing, and six pip3 commands that failed on any PEP 668 Python.
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+  workflow_dispatch:
+
+# read-only token: these jobs check the repository, they never write to it
+permissions:
+  contents: read
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify the documentation is self-consistent
+        run: python3 plugin/tools/verify_docs.py
+
+      - name: Verify the verifier still catches regressions
+        run: python3 plugin/tools/test_verify_docs.py
+
+      - name: Check the auto-rig's skeleton mapping and weight cleaning (no SkinTokens, no Blender)
+        run: python3 plugin/tools/test_autorig.py
+
+      - name: Check the humanoid presets' catalogue and licence trail (no Blender)
+        run: python3 plugin/tools/test_presets.py
+
+      - name: open_blender — what counts as a Blender already open
+        run: python3 plugin/tools/test_open_blender.py
+
+      - name: Kiln Studio — scan, stats, notes, history, HTTP API
+        run: python3 plugin/studio/test_studio.py
+
+      - name: Kiln Studio — the Claude worker (a fake claude, no Blender)
+        run: python3 plugin/studio/test_worker.py

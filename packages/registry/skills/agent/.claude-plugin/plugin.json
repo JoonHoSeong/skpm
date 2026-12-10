@@ -1,0 +1,26 @@
+{
+  "name": "taisly-agent-kit",
+  "description": "Post, schedule and repost short videos to TikTok, Instagram Reels, YouTube Shorts, X and Facebook from Claude through Taisly. Free, OAuth, no API key.",
+  "version": "0.3.2",
+  "author": {
+    "name": "Taisly",
+    "url": "https://taisly.com"
+  },
+  "homepage": "https://taisly.com/en/ai-agent-kit",
+  "repository": "https://github.com/taisly/agent",
+  "license": "MIT",
+  "keywords": [
+    "social-media",
+    "social-media-posting",
+    "schedule-posts",
+    "scheduled-posting",
+    "repost",
+    "cross-posting",
+    "tiktok",
+    "youtube-shorts",
+    "instagram-reels",
+    "short-form-video",
+    "video-publishing",
+    "mcp"
+  ]
+}

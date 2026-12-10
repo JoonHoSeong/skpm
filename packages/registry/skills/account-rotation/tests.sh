@@ -1,0 +1,510 @@
+#!/opt/homebrew/bin/bash
+# Decision tests for rotate.sh: every scenario runs one `dry` pass against a
+# FAKE cswap and checks the decision line (WOULD SWITCH → N [reason], HOLD …,
+# no switch: …, or WARN …). Self-contained: the fake, the conf and the state
+# dir live in a temp dir; Pacer is pointed at a dead port (switch point 93);
+# the real cswap, rotate.conf and state/ are never read or touched.
+#
+#   tests.sh [path/to/rotate.sh]
+set -u
+HERE=$(cd "$(dirname "$0")" && pwd)
+ROT=${1:-$HERE/rotate.sh}
+T=$(mktemp -d "${TMPDIR:-/tmp}/rot-tests.XXXXXX")
+trap 'rm -rf "$T"' EXIT
+mkdir -p "$T/bin"
+
+# The fake. FAKE_ACT=<active slot>
+# FAKE_ACCTS="slot:u5:r5:u7:status[:r7[:lexp]] …"
+#   u5, u7  percent, or "null" for no reading
+#   r5      5h reset, minutes from now ("-" = no running window; negative = past)
+#   r7      7d reset, minutes from now (default 6 days; "-" = none)
+#   lexp    loginExpiresAt, minutes from now (default 30 days; "-" = none)
+cat >"$T/bin/cswap" <<'FAKE'
+#!/bin/bash
+iso() { date -u -r "$1" +%Y-%m-%dT%H:%M:%S.123456+00:00; }
+case "$1" in
+  status) echo "Status: Account-$FAKE_ACT (x@y [org])"
+          [ -n "${FAKE_FOREIGN:-}" ] && echo "  live credential belongs to another account — a switch repairs it";;
+  switch) echo "$2" >>"$FAKE_DIR/switched"; echo "Switched to Account-$2";;
+  list)
+    now=$(date -u +%s)
+    printf '{"schemaVersion":1,"activeAccountNumber":%s,"accounts":[' "$FAKE_ACT"
+    first=1
+    for a in $FAKE_ACCTS; do
+      IFS=: read -r s u5 r5 u7 st r7 lexp <<<"$a"
+      r7=${r7:-8640}; lexp=${lexp:-43200}
+      [ $first = 1 ] || printf ','; first=0
+      act=false; [ "$s" = "$FAKE_ACT" ] && act=true
+      if [ "$u5" = null ]; then fh=null
+      elif [ "$r5" = - ]; then fh="{\"pct\":$u5}"
+      else fh="{\"pct\":$u5,\"resetsAt\":\"$(iso $(( now + r5 * 60 )))\"}"; fi
+      if [ "$u7" = null ]; then sd=null
+      elif [ "$r7" = - ]; then sd="{\"pct\":$u7}"
+      else sd="{\"pct\":$u7,\"resetsAt\":\"$(iso $(( now + r7 * 60 )))\"}"; fi
+      le=null; [ "$lexp" != - ] && le="\"$(date -u -r $(( now + lexp * 60 )) +%Y-%m-%dT%H:%M:%SZ)\""
+      printf '{"number":%s,"organizationUuid":"acc%sacc0000-aaaa","usageStatus":"%s","active":%s,"usage":{"fiveHour":%s,"sevenDay":%s},"usageAgeSeconds":60,"loginExpiresAt":%s}' \
+        "$s" "$s" "$st" "$act" "$fh" "$sd" "$le"
+    done
+    echo ']}';;
+  *) exit 1;;
+esac
+FAKE
+chmod +x "$T/bin/cswap"
+
+n=0; pass=0; fail=0
+NOW=$(date +%s)
+# t NAME DECISION_REGEX ACTIVE ACCOUNTS [CONF] [LAST_SWITCH_RECORD] [OUTPUT_REGEX]
+# Prefix BURN=<%/h> to inject the active burn (BURN_OVERRIDE); without it,
+# Pacer is unreachable and the burn is the assumed 40 %/h (bar 14 points).
+# API=<url> points the script at a Pacer stand-in instead.
+t() {
+  local name=$1 want=$2 act=$3 accts=$4 conf=${5:-} last=${6:-} also=${7:-}
+  local d out line ok=1
+  # ONLY=<name prefix> runs just the scenarios whose name starts with it.
+  [ -n "${ONLY:-}" ] && [[ $name != "$ONLY"* ]] && return
+  n=$(( n + 1 )); d=$T/c$n; mkdir -p "$d/state"
+  # The cap tests below assert a 90% ceiling; AUTO=1 leaves WEEK_MAX at its
+  # default (auto) for the weekly-burn tests.
+  # NO5_TRUST=0 unless NO5T is set: most scenarios describe an account already
+  # known to have no 5h window. NO5SEED="<id> <first> <last> …" seeds the
+  # on-disk record; NO5RAW writes it verbatim (printf %b).
+  { [ -n "${AUTO:-}" ] || echo 'WEEK_MAX=90'; echo "NO5_TRUST=${NO5T:-0}"; printf '%s\n' "$conf"; } >"$d/conf"
+  [ -n "$last" ] && printf '%s\n' "$last" >"$d/state/last_switch"
+  [ -n "${NO5SEED:-}" ] && printf '%s %s %s\n' $NO5SEED >"$d/state/no5.since"
+  [ -n "${NO5RAW:-}" ] && printf '%b' "$NO5RAW" >"$d/state/no5.since"
+  out=$(PATH="$T/bin:$PATH" FAKE_DIR=$T FAKE_ACT=$act FAKE_ACCTS=$accts FAKE_FOREIGN=${FOREIGN:-} \
+        ROTATE_CONF=$d/conf ROTATE_STATE=$d/state PACER_API=${API:-http://127.0.0.1:1} \
+        BURN_OVERRIDE=${BURN:-} BURN7_OVERRIDE=${BURN7:-} "$ROT" dry 2>&1)
+  line=$(printf '%s\n' "$out" | grep -E '^[0-9:]{8} (WOULD SWITCH|HOLD|no switch:|WARN)' | tail -1)
+  printf '%s\n' "$line" | grep -qE -- "$want" || ok=0
+  if [ -n "$also" ]; then printf '%s\n' "$out" | grep -qE -- "$also" || ok=0; fi
+  if [ $ok = 1 ]; then
+    pass=$(( pass + 1 )); printf 'PASS  %-42s %s\n' "$name" "$(printf '%s' "$line" | cut -c10-170)"
+  else
+    fail=$(( fail + 1 )); printf 'FAIL  %-42s want /%s/%s\n' "$name" "$want" "${also:+ and /$also/}"
+    printf '%s\n' "$out" | sed 's/^/        | /'
+  fi
+}
+
+for f in "$ROT" "$0"; do
+  if /opt/homebrew/bin/bash -n "$f"; then pass=$(( pass + 1 )); printf 'PASS  %-42s\n' "bash -n $(basename "$f")"
+  else fail=$(( fail + 1 )); printf 'FAIL  %-42s\n' "bash -n $(basename "$f")"; fi
+done
+
+# Tonight's other two accounts: 5h room, spent weeks.
+SPENT="2:0:-:99:ok 4:0:-:100:ok"
+
+# --- the scenarios the owner asked for -------------------------------------------
+BURN=45 t "1 tonight at 45%/h: HOLD (room 8 < 15)" '^[0-9:]{8} HOLD 1 at 94%.*15\+ points of room \(20 min at 45%/h, override\).*3: 85% room 8, resets (2h59m|3h00m), 7d 77% \[room < 15\]' \
+  1 "1:94:26:63:ok 3:85:180:77:ok $SPENT"
+BURN=45 t "1b 3 at 70 (room 23 >= 15): switch" 'WOULD SWITCH → 3 .*\[limit: 1 at 94%.*3 at 70% \(room 23 ≥ 15 for 20 min at 45%/h' \
+  1 "1:94:26:63:ok 3:70:180:77:ok $SPENT"
+BURN=12 t "1c low burn, floor 6 pts: bridge to 3 at 85" 'WOULD SWITCH → 3 .*\[bridge: 1 at 94%.*\(room 8 ≥ 6 ' \
+  1 "1:94:26:63:ok 3:85:180:77:ok $SPENT"
+BURN=45 t "2 tonight, 3 at 89 (room 4): HOLD" '^[0-9:]{8} HOLD 1 at 94%.*3: 89% room 4, resets (2h59m|3h00m), 7d 77% \[room < 15\]' \
+  1 "1:94:26:63:ok 3:89:180:77:ok $SPENT"
+t "U1 burn unknown = 40%/h: room 13 < 14 HOLD" '^[0-9:]{8} HOLD 1 .*\(20 min at 40%/h, assumed\).*\[room < 14\]' \
+  1 "1:94:26:63:ok 3:80:180:77:ok $SPENT"
+t "U2 burn unknown: room 14 bridges" 'WOULD SWITCH → 3 .*\[bridge:.*\(room 14 ≥ 14 for 20 min at 40%/h' \
+  1 "1:94:26:63:ok 3:79:180:77:ok $SPENT"
+t "3 1 has reset, 3 at 95: back to 1" 'WOULD SWITCH → 1 .*\[limit: 3 at 95%.*1 at 0% \(room 93 ≥ 14 .*, idle\)' \
+  3 "1:94:-5:63:ok 3:95:150:80:ok $SPENT"
+t "4 expiring: 1 at 70 resets 25m" 'WOULD SWITCH → 1 .*\[expiring: 1 has 23 points' \
+  3 "1:70:25:40:ok 3:30:240:77:ok $SPENT"
+t "5 expiring, 1 at 88 (room 5): no" '^[0-9:]{8} no switch: 3 at 30%' \
+  3 "1:88:25:40:ok 3:30:240:77:ok $SPENT"
+BURN=2 t "5e expiring, 42 pts in 44m at 2%/h: unspendable, no" '^[0-9:]{8} no switch: 3 at 30%.*best target 1 at 51%' \
+  3 "1:51:44:40:ok 3:30:240:77:ok $SPENT"
+BURN=30 t "5f expiring, 42 pts in 44m at 30%/h: go" 'WOULD SWITCH → 1 .*\[expiring: 1 has 42 points' \
+  3 "1:51:44:40:ok 3:30:240:77:ok $SPENT"
+BURN=12 t "5b expiring floor: room 7 < 8 pts: no" '^[0-9:]{8} no switch: 3 at 30%.*best target 1 at 86% \(room 7' \
+  3 "1:86:25:40:ok 3:30:240:77:ok $SPENT"
+BURN=60 t "5c expiring burn bar: room 18 < 20: no" '^[0-9:]{8} no switch: 3 at 30%.*best target none' \
+  3 "1:75:25:40:ok 3:30:240:77:ok $SPENT"
+BURN=60 t "5d expiring burn bar: room 23 >= 20: go" 'WOULD SWITCH → 1 .*\[expiring: 1 has 23 points' \
+  3 "1:70:25:40:ok 3:30:240:77:ok $SPENT"
+t "6 active expires first: no" "^[0-9:]{8} no switch: 3 at 30%.*3's own 63 points" \
+  3 "1:70:30:40:ok 3:30:20:77:ok $SPENT"
+t "6b own room expiring blocks stagger" "^[0-9:]{8} no switch: 3 at 30%.*3's own 63 points" \
+  3 "1:94:-5:99:ok 2:0:-:10:ok 3:30:20:77:ok 4:0:-:100:ok"
+t "6c own room small: stagger runs" 'WOULD SWITCH → 2 .*\[stagger: 2 is idle' \
+  3 "1:94:-5:99:ok 2:0:-:10:ok 3:88:20:77:ok 4:0:-:100:ok"
+t "7 ranking: 3 (resets 30m) over idle 2" 'WOULD SWITCH → 3 .*\[limit: 1 at 95%.*3 at 60% \(room 33 ≥ 14 .*, resets 0h' \
+  1 "1:95:26:63:ok 2:0:-:10:ok 3:60:30:50:ok 4:0:-:100:ok"
+t "7b ranking is not slot order" 'WOULD SWITCH → 2 .*\[limit:.*2 at 60%' \
+  1 "1:95:26:63:ok 2:60:30:50:ok 3:0:-:10:ok 4:0:-:100:ok"
+t "7c tie on 5h reset: sooner 7d reset" 'WOULD SWITCH → 3 ' \
+  1 "1:95:26:63:ok 2:50:60:20:ok:3000 3:50:60:20:ok:600 4:0:-:100:ok"
+t "7d tie on both resets: most room" 'WOULD SWITCH → 2 ' \
+  1 "1:95:26:63:ok 2:40:60:20:ok:600 3:50:60:20:ok:600 4:0:-:100:ok"
+t "8 stagger: idle 3 (7d resets 6h) over 2" 'WOULD SWITCH → 3 .*\[stagger: 3 is idle \(7d 50%, 7d resets in (5h59m|6h00m)\), 1 has (99|100)m left' \
+  1 "1:40:100:30:ok 2:0:-:20:ok:2880 3:0:-:50:ok:360 4:0:-:100:ok"
+t "9 weekly cap blocks 3 at 0/92" '^[0-9:]{8} HOLD 1 at 95%.*3: 0% room 93, idle, 7d 92% \[7d cap 90%' \
+  1 "1:95:26:63:ok 3:0:-:92:ok $SPENT"
+
+# --- the old behaviour, kept --------------------------------------------------
+t "9b stagger skips 3 at 7d 89 (1 point of weekly room): picks 2" 'WOULD SWITCH → 2 .*\[stagger: 2 is idle' \
+  1 "1:40:100:30:ok 2:0:-:0:ok:8640 3:0:-:89:ok:4320 4:0:-:100:ok"
+t "9c 7-day avoids a target stagger would leave: picks idle 2" 'WOULD SWITCH → 2 .*\[7-day: 3 at 90%' \
+  3 "1:12:144:87:ok:7200 2:0:-:0:ok:8640 3:4:297:90:ok:4320 4:0:-:100:ok"
+# An idle account under its weekly cap by less than STAGGER of weekly burn is
+# not started by a stagger: 2.3 %/h x 150 min = 6 points > 2 of room.
+AUTO=1 BURN7=2.3 t "9e stagger skips idle 1 with 2 weekly points (bar 6)" '^[0-9:]{8} no switch: 2 at 40%' \
+  2 "1:0:-:88:ok:6600 2:40:149:36:ok:9300 3:13:100:97:ok:3900 4:0:-:100:ok" 'WEEK_MAX_1=90'
+AUTO=1 BURN7=0.3 t "9f stagger takes idle 1 when 2 points last 150 min" 'WOULD SWITCH → 1 .*\[stagger: 1 is idle' \
+  2 "1:0:-:88:ok:6600 2:40:149:36:ok:9300 3:13:100:97:ok:3900 4:0:-:100:ok" 'WEEK_MAX_1=90'
+# Expiring 5h room is only worth a switch if the week can pay for it until the
+# reset: 2 weekly points at 2.5 %/h last 48 min, but 44 min of burn needs 2
+# and the bar is strict (2026-10-22 22:25Z: 66 points of 5h room on an
+# account 2 points under its weekly limit).
+AUTO=1 BURN=20 BURN7=2.5 t "9g expiring skips 5h room the week cannot pay for" '^[0-9:]{8} no switch: 4 at 15%' \
+  4 "1:0:-:90:ok 2:31:44:95:ok:7680 3:0:-:97:ok:2300 4:15:214:6:ok:9720" 'WEEK_MAX_1=90'
+AUTO=1 BURN=20 BURN7=2.5 t "9h expiring takes it when the week has room" 'WOULD SWITCH → 2 .*\[expiring: 2 has' \
+  4 "1:0:-:90:ok 2:31:44:90:ok:7680 3:0:-:97:ok:2300 4:15:214:6:ok:9720" 'WEEK_MAX_1=90'
+# A window that resets before the burn could fill it rides out its reset
+# instead of switching away a minute early: 96% + 24%/h x (1 + 5) min < 100.
+BURN=24 t "L1 at the switch point, resets in 1m: rides it out" '^[0-9:]{8} no switch: 1 at 96% rides out its reset' \
+  1 "1:96:1:30:ok 2:0:-:20:ok 3:0:-:100:ok 4:0:-:100:ok"
+BURN=24 t "L2 at the switch point, resets in 30m: switches" 'WOULD SWITCH → 2 .*\[limit: 1 at 96%' \
+  1 "1:96:30:30:ok 2:0:-:20:ok 3:0:-:100:ok 4:0:-:100:ok"
+t "9d limit keeps a target expiring within 45m (stagger yields there)" 'WOULD SWITCH → 3 .*\[limit: 1 at 95%' \
+  1 "1:95:200:30:ok 2:0:-:10:ok:8640 3:50:30:20:ok:600 4:0:-:100:ok"
+t "10a no 5h reading, 7d present: no 5h limit, so full room" 'WOULD SWITCH → 2 .*\[limit: 1 at 95%' \
+  1 "1:95:26:63:ok 2:null:-:10:ok 3:0:-:99:ok 4:0:-:100:ok" "" "" \
+  ' 2: 5h none 7d 10%'
+t "10a' missing 7d reading is not room" '^[0-9:]{8} HOLD 1 .*2: 0% room 93, idle, 7d -% \[no reading\]' \
+  1 "1:95:26:63:ok 2:0:-:null:ok 3:0:-:99:ok 4:0:-:100:ok"
+t "10b relogin_required is not a target" '^[0-9:]{8} HOLD 1 .*\[relogin_required\]' \
+  1 "1:95:26:63:ok 2:0:-:10:relogin_required 3:0:-:99:ok 4:0:-:100:ok" "" "" \
+  'ERROR slot 2 \(acc2acc0\) is relogin_required'
+t "10c EXCLUDE" '^[0-9:]{8} HOLD 1 .*2: 0% room 93, idle, 7d 10% \[excluded\]' \
+  1 "1:95:26:63:ok 2:0:-:10:ok 3:0:-:99:ok 4:0:-:100:ok" 'EXCLUDE="2"'
+t "10d WEEK_MAX_2=50 blocks 2 at 7d 60" '^[0-9:]{8} HOLD 1 .*\[7d cap 50%' \
+  1 "1:95:26:63:ok 2:0:-:60:ok 3:0:-:99:ok 4:0:-:100:ok" 'WEEK_MAX_2=50'
+t "10d' WEEK_MAX_2=70 admits it" 'WOULD SWITCH → 2 .*\[limit:' \
+  1 "1:95:26:63:ok 2:0:-:60:ok 3:0:-:99:ok 4:0:-:100:ok" 'WEEK_MAX_2=70'
+t "10d'' WEEK_MAX_1=60 moves the active" 'WOULD SWITCH → 2 .*\[7-day: 1 at 63%' \
+  1 "1:30:200:63:ok 2:0:-:10:ok 3:0:-:99:ok 4:0:-:100:ok" 'WEEK_MAX_1=60'
+# A held-back cap is released for the last WEEK_RELEASE_<slot> hours before the
+# slot's 7d reset, so the room it held is spent, not lost at the reset.
+AUTO=1 t "10d''' WEEK_MAX_1=90, release 12 h, reset in 33 h: cap holds" 'WOULD SWITCH → 2 .*\[7-day: 1 at 92%' \
+  1 "1:null:-:92:ok:2000 2:null:-:10:ok" 'WEEK_MAX_1=90 WEEK_RELEASE_1=12' "" \
+  ' 1: 5h none 7d 92% \(lim 90\)'
+AUTO=1 t "10d'''' same, reset in 10 h: the cap lifts to the normal limit" '^[0-9:]{8} no switch:' \
+  1 "1:null:-:92:ok:600 2:null:-:10:ok" 'WEEK_MAX_1=90 WEEK_RELEASE_1=12' "" \
+  ' 1: 5h none 7d 92% \(lim 97\)'
+AUTO=1 t "10d''''' a bad WEEK_RELEASE_1 is ignored with a WARN" 'WOULD SWITCH → 2 .*\[7-day: 1 at 92%' \
+  1 "1:null:-:92:ok:600 2:null:-:10:ok" 'WEEK_MAX_1=90 WEEK_RELEASE_1=soon' "" \
+  'WARN rotate.conf: ignoring WEEK_RELEASE_1=soon'
+t "10e reserve when nothing else has room" 'WOULD SWITCH → 3 .*\[reserve: 1 at 95%' \
+  1 "1:95:26:63:ok 3:0:-:92:ok $SPENT" 'RESERVE_SLOT=3'
+t "10f reserve past its cap: ERROR + HOLD" '^[0-9:]{8} HOLD 3 at 95%' \
+  3 "1:94:26:63:ok 3:95:100:97:ok $SPENT" 'RESERVE_SLOT=3' "" \
+  'ERROR reserve 3 at 7d 97% \(cap 97%\)'
+t "10g 7-day rule" 'WOULD SWITCH → 2 .*\[7-day: 1 at 91% on its 7d' \
+  1 "1:30:200:91:ok 2:50:120:10:ok 3:0:-:99:ok 4:0:-:100:ok"
+t "10h a passed 7d reset counts as 0%" 'WOULD SWITCH → 2 .*\[limit:' \
+  1 "1:95:26:63:ok 2:0:-:99:ok:-5 3:0:-:99:ok 4:0:-:100:ok"
+t "10i no active reading at all (5h and 7d): WARN, hold" '^[0-9:]{8} WARN no reading for the active account 1' \
+  1 "1:null:-:null:ok 2:0:-:10:ok"
+# Ultra (ex-Max 20x) accounts have no 5h window since 2026-10-30: the API sends
+# no five_hour at all. Decide on the 7d alone; keep the 5h path for any that report one.
+t "10i' active with no 5h limit, 7d past its cap: 7-day switch" 'WOULD SWITCH → 2 .*\[7-day: 1 at 91% on its 7d' \
+  1 "1:null:-:91:ok 2:null:-:10:ok 3:null:-:99:ok 4:null:-:100:ok" 'WEEK_MAX_1=90'
+t "10i'' active with no 5h limit, 7d under its cap: no switch" '^[0-9:]{8} no switch: 1 at 0%' \
+  1 "1:null:-:89:ok 2:null:-:10:ok 3:null:-:99:ok 4:null:-:100:ok" 'WEEK_MAX_1=90' "" \
+  ' 1: 5h none 7d 89%'
+t "10m a 5h account at its limit moves onto one with no 5h limit" 'WOULD SWITCH → 2 .*\[limit: 1 at 97%' \
+  1 "1:97:100:40:ok 2:null:-:67:ok 3:null:-:99:ok 4:null:-:100:ok" 'EARLY=0'
+t "10m' no 5h limit anywhere: no stagger, no expiring, no limit" '^[0-9:]{8} no switch: 1 at 0%' \
+  1 "1:null:-:40:ok 2:null:-:10:ok 3:null:-:0:ok 4:null:-:14:ok"
+t "10m'' a stale 5h reading with a passed reset is not shown as a live window" '^[0-9:]{8} no switch:' \
+  1 "1:null:-:40:ok 2:93:-5:10:ok" "" "" \
+  ' 2: 5h 0% \(sw [0-9]+\) left -'
+# "No 5h window" is trusted only once it has lasted NO5_TRUST (default 15 min):
+# a read that merely drops a 5h-spent account's five_hour must not make it a target.
+NO5T=900 t "10n a no-5h target seen just now is not a target" '^[0-9:]{8} HOLD 1 at 97%' \
+  1 "1:97:100:40:ok 3:null:-:67:ok $SPENT" 'EARLY=0' "" ' 3: 5h -% .* 7d 67%'
+NO5T=900 NO5SEED="acc3acc0 $(( NOW - 1200 )) $(( NOW - 60 ))" t "10n' the same, no 5h for 20 min: a target" 'WOULD SWITCH → 3 .*\[limit: 1 at 97%' \
+  1 "1:97:100:40:ok 3:null:-:67:ok $SPENT" 'EARLY=0' "" ' 3: 5h none 7d 67%'
+NO5T=900 t "10n'' an active account seen with no 5h just now: hold, say why" \
+  '^[0-9:]{8} WARN no 5h window reported for the active account 1 yet; holding until that has lasted 15 min' \
+  1 "1:null:-:40:ok 2:0:-:10:ok"
+NO5T=900 NO5SEED="acc1acc0 $(( NOW - 1200 )) $(( NOW - 60 ))" t "10n''' the active one with no 5h for 20 min: judged on 7d" '^[0-9:]{8} no switch: 1 at 0%' \
+  1 "1:null:-:40:ok 2:0:-:10:ok" "" "" ' 1: 5h none 7d 40%'
+# The run must be unbroken: a record last seen 20 min ago (a stopped controller,
+# a cswap outage) is dropped, so the 5h-spent target of 10n stays untrusted.
+NO5T=900 NO5SEED="acc3acc0 $(( NOW - 7200 )) $(( NOW - 1200 ))" t "10n'''' a stale record starts the run again: not a target" '^[0-9:]{8} HOLD 1 at 97%' \
+  1 "1:97:100:40:ok 3:null:-:67:ok $SPENT" 'EARLY=0' "" ' 3: 5h -% .* 7d 67%'
+NO5T=900 NO5RAW="garbage\nacc3acc0 notanumber $NOW\nacc3acc0 $(( NOW - 1200 )) $NOW extra\n\n" t "10n''''' a corrupt record is ignored: not a target" '^[0-9:]{8} HOLD 1 at 97%' \
+  1 "1:97:100:40:ok 3:null:-:67:ok $SPENT" 'EARLY=0'
+NO5T=900 NO5RAW="acc3acc0 $(( NOW - 1200 ))\n" t "10n'''''' the old two-field record is ignored" '^[0-9:]{8} HOLD 1 at 97%' \
+  1 "1:97:100:40:ok 3:null:-:67:ok $SPENT" 'EARLY=0'
+# A stale ~/.claude.json writer (a Claude desktop-app session starting) can move
+# cswap's marker to another account while the live credential stays put; cswap
+# then says "live credential belongs to another account". Repair, don't adopt.
+# The last-switch record says the controller was on 2; the marker says 1 (79%).
+FOREIGN=1 t "10p marker moved under a live credential: repair, decide on 2" '^[0-9:]{8} no switch: 2 at 0%' \
+  1 "1:null:-:79:ok 2:null:-:40:ok 4:null:-:0:ok" "" "$(( NOW - 3600 )) 1 - - 2" \
+  'WOULD REPAIR → 2: the marker says 1, but the live credential is not its'
+FOREIGN=1 t "10p' the same with no record of the account it was on: hold" \
+  '^[0-9:]{8} WARN the live credential is not active account 1.s and the account it belongs to is unknown; holding' \
+  1 "1:null:-:79:ok 2:null:-:40:ok 4:null:-:0:ok"
+FOREIGN=1 t "10p'' marker already on the recorded account, credential moved: hold" \
+  '^[0-9:]{8} WARN the live credential is not active account 2.s' \
+  2 "1:null:-:79:ok 2:null:-:40:ok 4:null:-:0:ok" "" "$(( NOW - 3600 )) 1 - - 2"
+t "10p''' no foreign credential: the marker stands" '^[0-9:]{8} no switch: 1 at 0%' \
+  1 "1:null:-:79:ok 2:null:-:40:ok 4:null:-:0:ok" "" "$(( NOW - 3600 )) 1 - - 2"
+# A leading zero in a config number is decimal, not octal ("value too great for base").
+AUTO=1 t "10o WEEK_RELEASE_1=08 / WEEK_MAX_1=09: read as 8 and 9" 'WOULD SWITCH → 2 .*\[7-day: 1 at 92%' \
+  1 "1:null:-:92:ok:2000 2:null:-:10:ok" 'WEEK_MAX_1=09 WEEK_RELEASE_1=08' "" ' 1: 5h none 7d 92% \(lim 9\)'
+AUTO=1 t "10o' WEEK_RELEASE_1=08 lifts the cap inside 8 h of the reset" '^[0-9:]{8} no switch: 1 at 0%' \
+  1 "1:null:-:92:ok:420 2:null:-:10:ok" 'WEEK_MAX_1=90 WEEK_RELEASE_1=08'
+t "10j login expiry ERROR (1 day) and WARN (3)" '^[0-9:]{8} no switch:' \
+  1 "1:50:200:30:ok 2:0:-:99:ok:8640:600 4:0:-:100:ok:8640:2880" "" "" \
+  'ERROR login for slot 2 .*expires in (9h59m|10h00m)'
+t "10j' (the WARN line)" '^[0-9:]{8} no switch:' \
+  1 "1:50:200:30:ok 2:0:-:99:ok:8640:600 4:0:-:100:ok:8640:2880" "" "" \
+  'WARN login for slot 4 .*expires in (1d23h|2d00h)'
+t "10k near the limit, no target: early HOLD" '^[0-9:]{8} HOLD 1 at 91% \(switch point 93%' \
+  1 "1:91:26:63:ok 3:89:180:77:ok $SPENT"
+t "10l nothing to do: no switch" '^[0-9:]{8} no switch: 1 at 50% < switch point 93%.*best target 3 at 20%' \
+  1 "1:50:200:30:ok 3:20:250:40:ok $SPENT"
+
+# --- the weekly limit from the weekly burn (WEEK_MAX=auto, the default) ----------
+# Burn 5 %/h: safe7 = 100 - 1 = 99, limit 97; a target needs ceil(5*20/60) = 2.
+AUTO=1 BURN7=5 t "W1 auto 5%/h: limit 97 in the status line" '^[0-9:]{8} no switch:' \
+  1 "1:50:200:88:ok 3:20:250:40:ok $SPENT" "" "" '1: 5h 50% .* 7d 88% \(lim 97\)'
+AUTO=1 BURN7=5 t "W2 auto 5%/h: target at 96 blocked (96 >= 97-2)" '^[0-9:]{8} HOLD 1 .*3: 0% room 93, idle, 7d 96% \[7d room 1 <= 2 \(20 min at 5%/h\)\]' \
+  1 "1:95:26:63:ok 3:0:-:96:ok $SPENT"
+AUTO=1 BURN7=5 t "W2b auto 5%/h: target at 94 allowed" 'WOULD SWITCH → 3 .*\[limit:' \
+  1 "1:95:26:63:ok 3:0:-:94:ok $SPENT"
+AUTO=1 BURN7=5 t "W3 auto: active at its limit moves (7-day rule)" 'WOULD SWITCH → 2 .*\[7-day: 1 at 97% on its 7d' \
+  1 "1:30:200:97:ok 2:50:120:10:ok 4:0:-:100:ok"
+AUTO=1 t "W4 auto, no Pacer: limit 99 - EARLY = 97" '^[0-9:]{8} no switch:' \
+  1 "1:50:200:90:ok 3:20:250:40:ok $SPENT" "" "" '1: 5h 50% .* 7d 90% \(lim 97\)'
+AUTO=1 t "W4b auto, no Pacer: target at 95 (need 1) allowed" 'WOULD SWITCH → 3 .*\[limit:' \
+  1 "1:95:26:63:ok 3:0:-:95:ok $SPENT"
+AUTO=1 t "W4c auto, no Pacer: target at 96 (96 >= 97-1) blocked" '^[0-9:]{8} HOLD 1 .*7d room 1 <= 1' \
+  1 "1:95:26:63:ok 3:0:-:96:ok $SPENT"
+# WEEK_MAX_1=90 with a 7d burn: need7 = ceil(9*20/60) = 3 blocks slot 1 at 88
+# (90-88 = 2 <= 3); at 1 %/h need7 = 1 and it passes.
+AUTO=1 BURN7=9 t "W5 WEEK_MAX_1=90, 9%/h: slot 1 at 88 blocked" '^[0-9:]{8} HOLD 3 .*1: 0% room 93, idle, 7d 88% \[7d room 2 <= 3 \(20 min at 9%/h\)\]' \
+  3 "1:0:-:88:ok 3:95:100:50:ok $SPENT" 'WEEK_MAX_1=90'
+AUTO=1 BURN7=1 t "W5b WEEK_MAX_1=90, 1%/h: slot 1 at 88 allowed" 'WOULD SWITCH → 1 .*\[limit:' \
+  3 "1:0:-:88:ok 3:95:100:50:ok $SPENT" 'WEEK_MAX_1=90'
+# A conf value the arithmetic can't read falls back to its default with a
+# WARN, instead of killing the loop.
+AUTO=1 t "C1 unreadable conf values fall back to defaults" 'WOULD SWITCH → 1 .*\[limit:' \
+  3 "1:0:-:88:ok 3:95:100:50:ok $SPENT" $'EARLY=2x\nWEEK_MAX=bogus\nWEEK_MAX_1=nine' \
+  '' 'WARN rotate.conf: ignoring.*EARLY=2x.*WEEK_MAX=bogus.*WEEK_MAX_1=nine'
+AUTO=1 t "W6 numeric WEEK_MAX in the conf is a fixed cap" '^[0-9:]{8} HOLD 1 .*\[7d cap 80%' \
+  1 "1:95:26:63:ok 3:0:-:85:ok $SPENT" 'WEEK_MAX=80'
+
+# --- the post-switch reading gap: WARN only after GAP_WARN_SECS (unit check of the helper;
+# a dry pass holds no state, so the loop itself cannot be driven twice)
+gw=$(bash -c 'DRY=0; '"$(sed -n '/^GAP_WARN_SECS=/p;/^gap_warn_due()/,/^}/p' "$ROT")"'
+  r=""; gap_warn_due 1000 && r+=A; gap_warn_due 1200 && r+=B; gap_warn_due 1300 && r+=C
+  missing_since=0; gap_warn_due 2000 && r+=D; echo "[$r]"')
+if [ "$gw" = "[C]" ]; then pass=$(( pass + 1 )); printf 'PASS  %-42s\n' "G1 WARN only after 300 s missing"
+else fail=$(( fail + 1 )); printf 'FAIL  %-42s got %s\n' "G1 WARN only after 300 s missing" "$gw"; fi
+
+# --- ping-pong guard (state from the last switch) ----------------------------
+PP="1:95:26:63:ok 3:50:120:50:ok $SPENT"
+t "P1 just left 3 (60 s ago, no reset): HOLD" '^[0-9:]{8} HOLD 1 .*3: 50% room 43, resets (1h59m|2h00m), 7d 50% \[just left\]' \
+  1 "$PP" "" "$(( NOW - 60 )) 3 $(( NOW + 7200 )) 50 1"
+t "P2 left 3 400 s ago: allowed" 'WOULD SWITCH → 3 .*\[limit:' \
+  1 "$PP" "" "$(( NOW - 400 )) 3 $(( NOW + 7200 )) 50 1"
+t "P3 3's window reset since we left: allowed" 'WOULD SWITCH → 3 .*\[limit:' \
+  1 "1:95:26:63:ok 3:0:-:50:ok $SPENT" "" "$(( NOW - 120 )) 3 $(( NOW - 30 )) 90 1"
+t "P4 3's use dropped (no reset known): allowed" 'WOULD SWITCH → 3 .*\[limit:' \
+  1 "1:95:26:63:ok 3:0:-:50:ok $SPENT" "" "$(( NOW - 60 )) 3 - 90 1"
+t "P5 guard also covers the reserve" '^[0-9:]{8} HOLD 1 .*\[7d cap 90%' \
+  1 "1:95:26:63:ok 3:0:-:92:ok $SPENT" 'RESERVE_SLOT=3' "$(( NOW - 60 )) 3 - 0 1"
+
+# --- the burn as read from Pacer's /metrics (a file served on a local port) ---
+# Account 1 burns 45 %/h, reading 0 s old: its safe limit is 96, switch point
+# 94; the others have no burn (95, switch point 93); the bar is 15 points.
+mkdir -p "$T/www"
+cat >"$T/www/metrics" <<'EOF'
+pacer_rate_limit_recent_burn_percent_per_hour{account="acc1acc0-0000",window="five_hour"} 45.2
+pacer_rate_limit_sample_age_seconds{account="acc1acc0-0000",window="five_hour"} 0
+pacer_rate_limit_burn_percent_per_hour{account="acc1acc0-0000",window="seven_day"} 3.5
+pacer_rate_limit_recent_burn_percent_per_hour{account="acc1acc0-0000",window="seven_day"} 9.0
+pacer_rate_limit_sample_age_seconds{account="acc1acc0-0000",window="seven_day"} 0
+EOF
+port=$(( 20000 + RANDOM % 20000 ))
+python3 -I -m http.server "$port" --bind 127.0.0.1 --directory "$T/www" >/dev/null 2>&1 &
+srv=$!
+trap 'kill "$srv" 2>/dev/null; rm -rf "$T"' EXIT
+for _ in $(seq 50); do curl -s -m 1 -o /dev/null "http://127.0.0.1:$port/metrics" && break; sleep 0.1; done
+API=http://127.0.0.1:$port t "M1 Pacer burn 45: room 13 < 15 HOLD" '^[0-9:]{8} HOLD 1 at 94% \(switch point 94%.*\(20 min at 45%/h, pacer\).*\[room < 15\]' \
+  1 "1:94:26:63:ok 3:80:180:77:ok $SPENT" "" "" 'burn 45%/h \(pacer\): a target needs 15 points'
+API=http://127.0.0.1:$port t "M2 Pacer burn 45: room 15 bridges" 'WOULD SWITCH → 3 .*\[bridge:.*\(room 15 ≥ 15 for 20 min at 45%/h' \
+  1 "1:94:26:63:ok 3:78:180:77:ok $SPENT"
+# The 7d burn is read from the same file (recent preferred): 9 %/h, reading 0 s
+# old: safe7 = 99, limit 97, need7 = 3.
+AUTO=1 API=http://127.0.0.1:$port t "M3 Pacer 7d burn 9: limit 97, need 3" '^[0-9:]{8} no switch:' \
+  1 "1:50:200:88:ok 3:20:250:40:ok $SPENT" "" "" '7d 88% \(lim 97\).*7d burn 9\.000%/h \(pacer\): a target needs 3 points of 7d room'
+# --- stale login: a non-active slot keeps burning while the active one is quiet ---
+cat >"$T/www/metrics" <<'EOF'
+pacer_rate_limit_recent_burn_percent_per_hour{account="acc1acc0-0000",window="five_hour"} 2
+pacer_rate_limit_recent_burn_percent_per_hour{account="acc3acc0-0000",window="five_hour"} 25
+EOF
+ST="1:30:200:40:ok 3:60:150:40:ok 4:10:250:40:ok"
+# The detour is never the burning slot (3); minutes are a range because a slow
+# machine can run this minutes after NOW was taken.
+ACTIVE_SINCE_OVERRIDE=$(( $(date +%s) - 2400 )) API=http://127.0.0.1:$port t "S1 slot 3 burns 25, active 2, 40m: WARN" \
+  '^[0-9:]{8} WARN slot 3 \(acc3acc0\) is still burning 25%/h while active 1 burns 2%/h for 4[0-9]m.*re-apply with: cswap switch 4; cswap switch 1$' 1 "$ST"
+ACTIVE_SINCE_OVERRIDE=$(( $(date +%s) - 600 )) API=http://127.0.0.1:$port t "S2 same, active changed 10m ago: quiet" \
+  '^[0-9:]{8} no switch:' 1 "$ST"
+sed -i '' 's/ 25$/ 5/' "$T/www/metrics"
+ACTIVE_SINCE_OVERRIDE=$(( NOW - 2400 )) API=http://127.0.0.1:$port t "S3 slot 3 burns only 5: quiet" \
+  '^[0-9:]{8} no switch:' 1 "$ST"
+# --- Pacer's live estimate (tokens since the last poll) may only raise a figure ---
+# EARLY=0 and no burn: the 7d limit is 99, so a polled 98% has room and a live
+# 99.1% has none.
+cat >"$T/www/metrics" <<'EOF'
+pacer_rate_limit_used_ratio{account="acc1acc0-0000",window="seven_day"} 0.98
+pacer_rate_limit_live_used_ratio{account="acc1acc0-0000",window="seven_day"} 0.991
+EOF
+AUTO=1 API=http://127.0.0.1:$port t "V1 live 7d 99.1% over a polled 98%: 7-day switch" 'WOULD SWITCH → 3 .*\[7-day: 1 at 99%' \
+  1 "1:20:200:98:ok 3:20:250:40:ok $SPENT" 'EARLY=0'
+cat >"$T/www/metrics" <<'EOF'
+pacer_rate_limit_live_used_ratio{account="acc1acc0-0000",window="seven_day"} 0.95
+pacer_rate_limit_used_ratio{account="acc1acc0-0000",window="seven_day"} 0.98
+EOF
+AUTO=1 API=http://127.0.0.1:$port t "V2 a lower live estimate never lowers a reading" '^[0-9:]{8} no switch: 1 at 20%' \
+  1 "1:20:200:98:ok 3:20:250:40:ok $SPENT" 'EARLY=0'
+# A last line that raises nothing must not make the whole read count as failed.
+cat >"$T/www/metrics" <<'EOF'
+pacer_rate_limit_used_ratio{account="acc1acc0-0000",window="seven_day"} 0.991
+pacer_rate_limit_live_used_ratio{account="acc1acc0-0000",window="seven_day"} 0.95
+EOF
+AUTO=1 API=http://127.0.0.1:$port t "V3 the last metrics line raises nothing: the read still counts" 'WOULD SWITCH → 3 .*\[7-day: 1 at 99%' \
+  1 "1:20:200:98:ok 3:20:250:40:ok $SPENT" 'EARLY=0'
+# --- cswap drops a 5h window: Pacer's reading stands in if under an hour old ---
+cat >"$T/www/metrics" <<'EOF'
+pacer_rate_limit_used_ratio{account="acc1acc0-0000",window="five_hour"} 0.97
+pacer_rate_limit_reset_seconds{account="acc1acc0-0000",window="five_hour"} 5400
+pacer_rate_limit_sample_age_seconds{account="acc1acc0-0000",window="five_hour"} 600
+EOF
+API=http://127.0.0.1:$port t "F1 cswap has no 5h, Pacer says 97% (10 min old): switch" 'WOULD SWITCH → 3 .*\[limit: 1 at 97%' \
+  1 "1:null:-:40:ok 3:20:250:40:ok $SPENT"
+sed -i '' 's/ 600$/ 7200/' "$T/www/metrics"
+API=http://127.0.0.1:$port t "F2 Pacer's 5h is 2 h old: ignored, so no 5h limit" '^[0-9:]{8} no switch: 1 at 0%' \
+  1 "1:null:-:40:ok 3:20:250:40:ok $SPENT" "" "" \
+  ' 1: 5h none 7d 40%'
+# --- the decimal 7d estimate (#318) once Pacer's ingest is fresh (#608) ---
+# Active 1: reading 96%, 3 min old, 7d burn 24 %/h. Whole rule: limit
+# 100 - ceil(24 × 480 s / 3600) = 96, and the live 96.5% rounds to 97: switch.
+# Decimal rule: limit 100 - (1.0 + 24 × (30 + 90) s / 3600) = 98.2.
+m7() {  # live estimate? ingest-lag-line [reading, default 0.96]
+  cat >"$T/www/metrics" <<M
+pacer_rate_limit_used_ratio{account="acc1acc0-0000",window="seven_day"} ${4:-0.96}
+pacer_rate_limit_recent_burn_percent_per_hour{account="acc1acc0-0000",window="seven_day"} 24
+pacer_rate_limit_sample_age_seconds{account="acc1acc0-0000",window="seven_day"} 180
+pacer_rate_limit_live_used_ratio{account="acc1acc0-0000",window="seven_day"} $1
+pacer_rate_limit_live_estimate{account="acc1acc0-0000",window="seven_day"} $2
+pacer_rate_limit_live_age_seconds{account="acc1acc0-0000",window="seven_day"} 30
+$3
+M
+}
+DA="1:20:200:96:ok 3:20:250:40:ok $SPENT"
+m7 0.965 1 'pacer_ingest_lag_seconds 0'
+AUTO=1 API=http://127.0.0.1:$port t "D1 decimal 96.5 < limit 98.2: stays (whole rule: switch)" '^[0-9:]{8} no switch: 1 at 20%' \
+  1 "$DA" 'EARLY=0' "" ' 1: 5h 20% .* 7d 97% \(live 96\.5%, lim 98\.2\)'
+m7 0.983 1 'pacer_ingest_lag_seconds 0'
+AUTO=1 API=http://127.0.0.1:$port t "D2 decimal 98.3 >= 98.2: 7-day switch" 'WOULD SWITCH → 3 .*\[7-day: 1 at 98\.3% \(live; limit 98\.2%\) on its 7d' \
+  1 "$DA" 'EARLY=0'
+m7 0.965 1 'pacer_ingest_lag_seconds 300'
+AUTO=1 API=http://127.0.0.1:$port t "D3 ingest 5 min behind: whole rule" 'WOULD SWITCH → 3 .*\[7-day: 1 at 97% on its 7d' \
+  1 "$DA" 'EARLY=0'
+m7 0.96 0 'pacer_ingest_lag_seconds 0'
+AUTO=1 API=http://127.0.0.1:$port t "D4 not an estimate (nothing counted): whole rule" 'WOULD SWITCH → 3 .*\[7-day: 1 at 96% on its 7d' \
+  1 "$DA" 'EARLY=0'
+m7 0.965 1 ''
+AUTO=1 API=http://127.0.0.1:$port t "D5 no ingest gauge (Pacer before #608): whole rule" 'WOULD SWITCH → 3 .*\[7-day: 1 at 97% on its 7d' \
+  1 "$DA" 'EARLY=0'
+m7 0.965 1 'pacer_ingest_lag_seconds{scope="all"} 12'
+AUTO=1 API=http://127.0.0.1:$port t "D6 a fresher whole cswap 99 beats the estimate" 'WOULD SWITCH → 3 .*\[7-day: 1 at 99\.0% \(live; limit 98\.2%\)' \
+  1 "1:20:200:99:ok 3:20:250:40:ok $SPENT" 'EARLY=0'
+m7 0.897 1 'pacer_ingest_lag_seconds 0' 0.89
+AUTO=1 API=http://127.0.0.1:$port t "D7 the owner's slot cap 90 holds in tenths: 89.7 stays" '^[0-9:]{8} no switch: 1 at 20%' \
+  1 "1:20:200:89:ok 3:20:250:40:ok $SPENT" $'EARLY=0\nWEEK_MAX_1=90' "" '\(live 89\.7%, lim 90\.0\)'
+m7 0.901 1 'pacer_ingest_lag_seconds 0' 0.89
+AUTO=1 API=http://127.0.0.1:$port t "D8 slot cap 90: 90.1 switches" 'WOULD SWITCH → 3 .*\[7-day: 1 at 90\.1% \(live; limit 90\.0%\)' \
+  1 "1:20:200:89:ok 3:20:250:40:ok $SPENT" $'EARLY=0\nWEEK_MAX_1=90'
+m7 0.983 1 'pacer_ingest_lag_seconds 0'
+AUTO=1 API=http://127.0.0.1:$port t "D9 nowhere with room: HOLD with the decimal" '^[0-9:]{8} HOLD 1 at 20% .*7d 98\.3% \(live; limit 98\.2%\)' \
+  1 "1:20:200:96:ok 3:20:250:99:ok $SPENT" 'EARLY=0'
+m7 0.965 1 'pacer_ingest_lag_seconds 0'
+API=http://127.0.0.1:$port t "D10 a fixed WEEK_MAX keeps whole points" 'WOULD SWITCH → 3 .*\[7-day: 1 at 97% on its 7d' \
+  1 "$DA"
+m7 0.965 1 'pacer_ingest_lag_seconds 0' 0.99
+AUTO=1 API=http://127.0.0.1:$port t "D11 Pacer's whole reading above its estimate wins" 'WOULD SWITCH → 3 .*\[7-day: 1 at 99\.0% \(live; limit 98\.2%\)' \
+  1 "$DA" 'EARLY=0'
+kill "$srv" 2>/dev/null
+
+# --- the heartbeat Pacer reads (Skills/pacer/reference.md, "Rotation") -------------
+# hb NAME REGEX ACTIVE ACCOUNTS [LAST_SWITCH_RECORD]: one dry pass writing the
+# heartbeat to a temp file. A last-switch record makes the pass honour
+# MIN_SWITCH_GAP (DRY_HONOR_GAP), as the live loop does.
+hb() {
+  local d=$T/hb${1// /_} out
+  mkdir -p "$d/state"; echo 'WEEK_MAX=90' >"$d/conf"
+  [ -n "${5:-}" ] && printf '%s\n' "$5" >"$d/state/last_switch"
+  PATH="$T/bin:$PATH" FAKE_DIR=$T FAKE_ACT=$3 FAKE_ACCTS=$4 ROTATE_CONF=$d/conf ROTATE_STATE=$d/state \
+    PACER_API=http://127.0.0.1:1 BURN_OVERRIDE=45 PACE_ROTATION=$d/rotation.json \
+    DRY_HONOR_GAP=${5:+1} "$ROT" dry >/dev/null 2>&1
+  out=$(cat "$d/rotation.json" 2>/dev/null)
+  if printf '%s\n' "$out" | grep -qE -- "$2"; then
+    pass=$(( pass + 1 )); printf 'PASS  %-42s %s\n' "heartbeat $1" "$out"
+  else
+    fail=$(( fail + 1 )); printf 'FAIL  %-42s want /%s/, got: %s\n' "heartbeat $1" "$2" "${out:-<none>}"
+  fi
+}
+hb "names the target with room" '"active": "acc1acc0", "holding": false, "targets": \["acc3acc0"\]' \
+  1 "1:94:26:63:ok 3:70:180:77:ok $SPENT"
+hb "holding, no target" '"holding": true, "targets": \[\]' \
+  1 "1:94:26:63:ok 3:89:180:77:ok $SPENT"
+# Just switched 2 → 1: no pass inside MIN_SWITCH_GAP, so no targets, though 3
+# qualifies by its numbers (the first case) and is not the slot just left.
+hb "no targets right after a switch" '"active": "acc1acc0", "holding": false, "targets": \[\]' \
+  1 "1:94:26:63:ok 3:70:180:77:ok $SPENT" "$(( NOW - 60 )) 2 - 0 1"
+# The same record 10 minutes old: the pass runs again and names 3.
+hb "targets again once the gap has passed" '"targets": \["acc3acc0"\]' \
+  1 "1:94:26:63:ok 3:70:180:77:ok $SPENT" "$(( NOW - 600 )) 2 - 0 1"
+
+# The loop that switches: its targets were judged before the switch, so they
+# can name the account now active. The heartbeat must leave it out.
+hbw=$(PACE_ROTATION=$T/hbw.json bash -c 'DRY=0; hb_pass=1; hold_said=0; hb_targets="acc3acc0 acc1acc0"; '"$(sed -n '/^HEARTBEAT=/p;/^write_heartbeat()/,/^}/p' "$ROT")"'
+  write_heartbeat acc3acc0; cat "$PACE_ROTATION"')
+if printf '%s\n' "$hbw" | grep -qE '"active": "acc3acc0", "holding": false, "targets": \["acc1acc0"\]'; then
+  pass=$(( pass + 1 )); printf 'PASS  %-42s %s\n' "heartbeat never lists the active account" "$hbw"
+else
+  fail=$(( fail + 1 )); printf 'FAIL  %-42s got: %s\n' "heartbeat never lists the active account" "${hbw:-<none>}"
+fi
+
+# A repair switch that cswap could not attribute may restore an older token;
+# its warning is an earlier line of the switch output, not the last one.
+rs=$(bash -c "$(sed -n '/^RISKY_SWITCH=/p;/^risky_switch()/p' "$ROT")"'
+  r=""
+  risky_switch "$(printf "Backed up nothing\nThe live credential was previously identified as another account'"'"'s; it was kept in a safety copy.\nSwitched from account 1 to 2")" && r+=K
+  risky_switch "$(printf "The live credential does not match a managed account; it was kept in a safety copy.\nSwitched from account 1 to 2")" && r+=A
+  risky_switch "$(printf "Credential ownership mismatch detected. The live credential was preserved.\nSwitched from account 1 to 2")" && r+=M
+  risky_switch "$(printf "Wrote target credentials\nSwitched from account 1 to 2")" && r+=N
+  echo "[$r]"')
+if [ "$rs" = "[KA]" ]; then
+  pass=$(( pass + 1 )); printf 'PASS  %-42s %s\n' "repair: risky cswap switch output detected" "$rs"
+else
+  fail=$(( fail + 1 )); printf 'FAIL  %-42s want [KA], got: %s\n' "repair: risky cswap switch output detected" "${rs:-<none>}"
+fi
+
+if [ -e "$T/switched" ]; then
+  fail=$(( fail + 1 )); echo "FAIL  dry mode called cswap switch: $(tr '\n' ' ' <"$T/switched")"
+else
+  pass=$(( pass + 1 )); printf 'PASS  %-42s\n' "dry mode never called cswap switch"
+fi
+echo "$pass passed, $fail failed"
+[ "$fail" = 0 ]

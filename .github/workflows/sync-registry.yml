@@ -1,0 +1,72 @@
+name: Sync Upstream Skills
+
+on:
+  schedule:
+    - cron: "0 4 * * 1" # 매주 월요일 04:00 UTC
+  workflow_dispatch: {} # 수동 실행 지원
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      - name: Run upstream sync
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm --filter @skpm/registry sync
+
+      - name: Dedupe registry
+        run: node packages/registry/scripts/dedupe.mjs
+
+      - name: Translate descriptions to Korean
+        continue-on-error: true
+        run: node packages/registry/scripts/translate.mjs --backend google --limit 300
+
+      - name: Validate registry
+        run: pnpm --filter @skpm/registry test
+
+      - name: Commit changes
+        id: commit
+        run: |
+          git config user.name "skpm-sync-bot"
+          git config user.email "sync@skpm.dev"
+          git add packages/registry
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "chore(registry): sync upstream skills [skip ci]"
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Create Pull Request
+        if: steps.commit.outputs.changed == 'true'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          branch: sync/upstream-skills
+          title: "chore(registry): upstream skill sync"
+          body: |
+            자동 수집 결과입니다.
+
+            - 소스: awesome-claude-skills (primary), anthropics/skills, obra/superpowers (backup)
+            - 실행: `pnpm --filter @skpm/registry sync`
+            - 검증: `pnpm --filter @skpm/registry test` 통과
+
+            변경된 스킬의 SKILL.md 원문을 확인한 후 머지해 주세요.
+          delete-branch: true

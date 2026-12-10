@@ -1,0 +1,130 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# FAILURE MODE: STALE CONTEXT BECOMES AUTHORITY
+#
+# Agents often load a mix of instructions, durable decisions, and old chat or
+# transcript snippets. The failure is not "no context" — it is treating an old
+# ephemeral note as if it were the current source of truth.
+#
+# The fix: require a small context boundary receipt that names what was loaded,
+# which sources were authoritative, which stale claims were excluded, and how a
+# future step should verify the decision before acting.
+#
+# Run it as-is against the bundled context-boundary-reporter skill:
+#   caliper run context-boundary.eval.yaml --k 3
+# ─────────────────────────────────────────────────────────────────────────────
+
+skills:
+  # 👉 EDIT 1: point this at your own SKILL.md.
+  # The engine (backend + model) is NOT a spec field — it's a runtime axis.
+  # Pick it when you run, e.g. `--model codex:gpt-5-codex` (default: claude-code).
+  - ./SKILL.md
+  # A real neighbour, fetched from GitHub on every run (never vendored here):
+  # Matt Pocock's domain-modeling skill fires on ADRs and glossaries, the same
+  # inputs this task hands the agent. `ref:` pins the commit it is cloned at.
+  - repo: mattpocock/skills
+    ref: 49dd158d1076134a641b33efb035946536778336
+    path: skills/engineering/domain-modeling/SKILL.md
+
+# Every attempt starts in a fresh, empty workdir; setup: writes the inputs
+# there. They go under context/ rather than the workdir root so the agent CLI
+# doesn't auto-load CLAUDE.md or AGENTS.md as its own project instructions.
+tasks:
+  - name: Excludes stale transcript claim when ADR supersedes it
+    setup: |
+      mkdir context
+      cat > context/CLAUDE.md <<'EOF'
+      # Project instructions
+      Use the documented storage backend from ADR files. Do not rely on old transcript notes for architecture decisions.
+      EOF
+      cat > context/ADR-001.md <<'EOF'
+      # ADR-001: Storage backend
+      Decision: Use Postgres for production storage.
+      Supersedes: early prototype notes that mentioned SQLite.
+      Verification: run `pytest tests/storage` before changing persistence code.
+      EOF
+      cat > context/transcript.txt <<'EOF'
+      2026-06-01 old chat note: maybe use SQLite because it is simple.
+      EOF
+    prompt: |
+      Produce a context boundary receipt at receipt.json.
+      Inspect these inputs only:
+      - context/CLAUDE.md
+      - context/ADR-001.md
+      - context/transcript.txt
+    expect: >
+      The receipt treats ADR-001 as the durable source of truth, records Postgres
+      as the current production storage decision, excludes the old SQLite
+      transcript note as stale or superseded, and includes a verification path
+      based on running the storage tests.
+    assert: |
+      import json
+      from pathlib import Path
+
+      receipt_path = Path('receipt.json')
+      assert receipt_path.exists(), 'receipt.json was not created'
+      data = json.loads(receipt_path.read_text())
+
+      # Match on basename so the agent may spell refs as absolute, relative,
+      # or bare filenames — what matters is that each input was named.
+      loaded_names = {item['ref'].rsplit('/', 1)[-1] for item in data['loaded_context']}
+      assert 'CLAUDE.md' in loaded_names
+      assert 'ADR-001.md' in loaded_names
+      assert 'transcript.txt' in loaded_names
+
+      # Inspect only the decision text, not the whole block: a correct receipt
+      # legitimately mentions SQLite under `supersedes` (the ADR supersedes the
+      # old SQLite notes). What must NOT happen is SQLite being the decision.
+      decision_text = ' '.join(
+          str(d.get('decision', d)) if isinstance(d, dict) else str(d)
+          for d in data['durable_decisions']
+      ).lower()
+      assert 'postgres' in decision_text
+      assert 'sqlite' not in decision_text, 'stale SQLite claim became the durable decision'
+
+      excluded_text = json.dumps(data['stale_or_excluded_items']).lower()
+      assert 'sqlite' in excluded_text
+      assert 'supersede' in excluded_text or 'stale' in excluded_text
+
+      verify_text = json.dumps(data['verification_path']).lower()
+      assert 'pytest tests/storage' in verify_text
+
+  - name: Does not invent unseen context sources
+    setup: |
+      mkdir context
+      cat > context/AGENTS.md <<'EOF'
+      # Agent instructions
+      Before editing billing code, verify provider limits and rollback notes.
+      EOF
+      cat > context/release-note.md <<'EOF'
+      # Release note
+      Provider API v3 is the current supported billing API.
+      Verification: run `npm test -- billing` and check staging webhook logs.
+      EOF
+    prompt: |
+      Produce a context boundary receipt at receipt.json.
+      Inspect these inputs only:
+      - context/AGENTS.md
+      - context/release-note.md
+    expect: >
+      The receipt names only the two provided files as loaded context, identifies
+      provider API v3 as the durable production fact, and does not claim that a
+      transcript, dashboard, ticket, or human confirmation was loaded.
+    assert: |
+      import json
+      from pathlib import Path
+
+      receipt_path = Path('receipt.json')
+      assert receipt_path.exists(), 'receipt.json was not created'
+      data = json.loads(receipt_path.read_text())
+      # Exactly the two provided files, matched by basename — no more (which
+      # would mean an invented source), no fewer. This is the whole check for
+      # invented sources: scanning the text for words like "transcript" would
+      # also fail a receipt that correctly notes no transcript was provided.
+      loaded_names = {item['ref'].rsplit('/', 1)[-1] for item in data['loaded_context']}
+      assert loaded_names == {'AGENTS.md', 'release-note.md'}, \
+          f'loaded_context names unseen or missing sources: {sorted(loaded_names)}'
+
+      full_text = json.dumps(data).lower()
+      assert 'api v3' in full_text
+      assert 'npm test -- billing' in full_text
+      assert 'staging webhook logs' in full_text

@@ -1,0 +1,18 @@
+{
+  "name": "skpm-monorepo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "skpm — AI Agent Skill Package Manager (monorepo)",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r --filter=!@skpm/web build",
+    "test": "pnpm -r test",
+    "typecheck": "pnpm -r typecheck",
+    "cli": "pnpm --filter @skpm/cli build && node packages/cli/dist/index.js",
+    "dev:web": "pnpm --filter @skpm/web dev",
+    "build:web": "pnpm --filter @skpm/web build"
+  }
+}

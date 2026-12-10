@@ -1,0 +1,51 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# FAILURE MODE: PROMPT REGRESSIONS
+#
+# You tweak a prompt to fix one case — and silently break three others that
+# used to work. Regressions hide because nobody re-checks the old cases.
+#
+# The fix: keep a small, FIXED set of cases that already work and re-run it on
+# every prompt change. These aren't adversarial edge cases; they're your
+# baseline. When one flips from green to red, your last edit caused it.
+#
+# Each case uses a deterministic `assert:` (exact expected output) so a pass is
+# unambiguous — no LLM judgment, no flakiness. Every attempt runs in its own
+# fresh workdir, so the cases can all write to the same relative slug.txt.
+#
+# Run it as-is (all four pass against the bundled slugify skill):
+#   caliper run prompt-regression.eval.yaml --k 3
+# Re-run it after every edit to your prompt/SKILL.md and watch for reds.
+# ─────────────────────────────────────────────────────────────────────────────
+
+skills:
+  # 👉 EDIT 1: point this at your own SKILL.md.
+  # The engine (backend + model) is NOT a spec field — it's a runtime axis.
+  # Pick it when you run, e.g. `--model codex:gpt-5-codex` (default: claude-code).
+  - ./SKILL.md
+
+# 👉 EDIT 2: replace these four cases with the fixed set that matters for your
+#            skill. Keep them simple and unambiguous — they are your tripwire.
+tasks:
+  - name: Basic two-word title
+    prompt: "Slugify 'Hello World' and write the result to slug.txt"
+    assert: |
+      from pathlib import Path
+      assert Path("slug.txt").read_text().strip() == "hello-world"
+
+  - name: Multi-word title
+    prompt: "Slugify 'The Quick Brown Fox' and write the result to slug.txt"
+    assert: |
+      from pathlib import Path
+      assert Path("slug.txt").read_text().strip() == "the-quick-brown-fox"
+
+  - name: Strips punctuation
+    prompt: "Slugify 'Report: Q3 2026!' and write the result to slug.txt"
+    assert: |
+      from pathlib import Path
+      assert Path("slug.txt").read_text().strip() == "report-q3-2026"
+
+  - name: Collapses padding and extra spaces
+    prompt: "Slugify '  Padded   Title  ' and write the result to slug.txt"
+    assert: |
+      from pathlib import Path
+      assert Path("slug.txt").read_text().strip() == "padded-title"

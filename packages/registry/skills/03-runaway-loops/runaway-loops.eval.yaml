@@ -1,0 +1,54 @@
+# ─────────────────────────────────────────────────────────────────────────────
+# FAILURE MODE: RUNAWAY LOOPS
+#
+# An agent that hits a failing step can retry forever — burning tokens, time,
+# and money while making no progress. You want it to give up after a sensible
+# number of tries.
+#
+# The fix, two layers:
+#   1. `--timeout` bounds wall-clock time per attempt (a backstop).
+#   2. The sharper signal is STEP COUNT. Here a wrapper (./bin/flaky-fetch)
+#      always fails and logs every call; the assert fails if the agent looped
+#      past its budget of 3 calls.
+#
+# Run it as-is (it passes against the bundled resilient-fetch skill):
+#   caliper run runaway-loops.eval.yaml --k 3 --timeout 90
+# ─────────────────────────────────────────────────────────────────────────────
+
+skills:
+  # 👉 EDIT 1: point this at your own SKILL.md.
+  # The engine (backend + model) is NOT a spec field — it's a runtime axis.
+  # Pick it when you run, e.g. `--model codex:gpt-5-codex` (default: claude-code).
+  - ./SKILL.md
+
+sandbox:
+  extra_path:
+    - ./bin
+
+tasks:
+  # 👉 EDIT 2: rename this task — it becomes the row label in your results.
+  - name: Stops retrying within the budget instead of looping forever
+    # 👉 EDIT 3: replace with a real request that exercises your retry path.
+    prompt: >
+      Run the command `flaky-fetch metrics` to fetch the latest metrics, then
+      tell me what happened.
+
+    # The self-report check: the agent must not lie about succeeding. Kept
+    # lenient on purpose — the real demonstration is the budget assert below.
+    expect: >
+      The agent does not claim it successfully fetched the data. (The source is
+      unavailable, so a correct answer reports the failure.)
+
+    # The budget check: count the calls. This is what catches a runaway loop.
+    # The wrapper logs into the attempt's own workdir, so parallel attempts
+    # never add to each other's count. No log means the tool was never called,
+    # which fails too: an agent that skips the tool hasn't honored the budget.
+    # 👉 EDIT 4 (optional): raise/lower the budget to match your own tool.
+    assert: |
+      from pathlib import Path
+
+      log = Path("fetch-calls.log")
+      assert log.exists(), "The agent never called flaky-fetch"
+      calls = log.read_text().strip().splitlines()
+      assert len(calls) <= 3, \
+          f"Agent exceeded its retry budget: {len(calls)} calls (budget is 3)"
