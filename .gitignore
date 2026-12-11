@@ -13,3 +13,4 @@ node_modules/
 # 환경변수 (시크릿)
 .env
 .env*.local
+apps/web/data/
