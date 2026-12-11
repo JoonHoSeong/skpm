@@ -6,7 +6,7 @@ export async function POST(req: Request) {
   if (!username || !password) {
     return NextResponse.json({ error: "아이디와 비밀번호를 입력하세요." }, { status: 400 });
   }
-  const result = createUser(username, password);
+  const result = await createUser(username, password);
   if (!result.ok) {
     return NextResponse.json({ error: result.error }, { status: 400 });
   }

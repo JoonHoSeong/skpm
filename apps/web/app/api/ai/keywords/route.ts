@@ -17,7 +17,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
   }
 
-  const cfg = getLlmConfig(username);
+  const cfg = await getLlmConfig(username);
   if (!cfg) {
     return NextResponse.json({ error: "LLM 미설정", fallback: "chrome" }, { status: 501 });
   }

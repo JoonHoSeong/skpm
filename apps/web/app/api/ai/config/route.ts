@@ -5,7 +5,7 @@ import { currentUsername, getLlmSummary, setLlmConfig } from "@/lib/auth";
 export async function GET() {
   const username = await currentUsername();
   if (!username) return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
-  return NextResponse.json({ llm: getLlmSummary(username) });
+  return NextResponse.json({ llm: await getLlmSummary(username) });
 }
 
 /** LLM 설정 저장 (URL/모델/API 키 — 키는 암호화 저장) */
@@ -21,7 +21,7 @@ export async function POST(req: Request) {
   if (!url || !model || !apiKey) {
     return NextResponse.json({ error: "URL, 모델, API 키를 모두 입력하세요." }, { status: 400 });
   }
-  const result = setLlmConfig(username, { url, model, apiKey });
+  const result = await setLlmConfig(username, { url, model, apiKey });
   if (!result.ok) return NextResponse.json({ error: result.error }, { status: 400 });
-  return NextResponse.json({ ok: true, llm: getLlmSummary(username) });
+  return NextResponse.json({ ok: true, llm: await getLlmSummary(username) });
 }

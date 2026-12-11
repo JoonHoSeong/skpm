@@ -7,6 +7,6 @@ export async function GET() {
   return NextResponse.json({
     loggedIn: true,
     username,
-    llm: getLlmSummary(username),
+    llm: await getLlmSummary(username),
   });
 }

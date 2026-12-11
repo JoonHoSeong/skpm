@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@libsql/client": "^0.18.0",
     "@skpm/registry": "workspace:*",
     "next": "^15.1.0",
     "react": "^19.0.0",
