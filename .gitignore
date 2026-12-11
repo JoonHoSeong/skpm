@@ -1,10 +1,15 @@
+# 의존성/빌드 산출물 (루트 기준 — 스킬 내부 경로 오탐 방지)
 node_modules/
-dist/
-.next/
-out/
+/dist/
+/packages/*/dist/
+/apps/*/dist/
+/.next/
+/apps/web/.next/
+/out/
+/coverage/
 *.tsbuildinfo
 .DS_Store
+
+# 환경변수 (시크릿)
 .env
 .env*.local
-coverage/
-apps/web/data/
