@@ -1,7 +1,8 @@
 name: Deploy Web Registry
 
-# apps/web (4단계에서 구현) 이 존재하면 자동으로 활성화되는 웹 배포 파이프라인.
-# Vercel 기준 — Cloudflare Pages 로 바꾸려면 deploy 스텝만 교체하면 된다.
+# apps/web (Next.js) 빌드 + 배포 파이프라인
+# - VERCEL_TOKEN 미설정 시: 빌드만 수행하고 배포는 스킵 (CI는 성공으로 유지)
+# - secret 설정 후: main push 시 자동 프로덕션 배포
 on:
   push:
     branches: [main]
@@ -9,7 +10,6 @@ on:
 
 jobs:
   deploy:
-    # apps/web 가 없으면 (아직 미구현) 이 워크플로우는 자동 스킵된다
     if: ${{ hashFiles('apps/web/package.json') != '' }}
     runs-on: ubuntu-latest
     steps:
@@ -29,7 +29,18 @@ jobs:
       - name: Build (SSG — registry.json 포함)
         run: pnpm --filter @skpm/registry test && pnpm --filter @skpm/web build
 
+      - name: Check Vercel secrets
+        id: check
+        run: |
+          if [ -n "${{ secrets.VERCEL_TOKEN }}" ]; then
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::VERCEL_TOKEN 미설정 — 배포 단계는 스킵됩니다 (빌드는 통과 확인)"
+          fi
+
       - name: Deploy to Vercel
+        if: steps.check.outputs.has_token == 'true'
         run: |
           npx vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
           npx vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
