@@ -7,3 +7,4 @@ out/
 .env
 .env*.local
 coverage/
+apps/web/data/

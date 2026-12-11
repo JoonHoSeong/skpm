@@ -1,3 +1,0 @@
-# Release checklist
-
-- Changelog updated

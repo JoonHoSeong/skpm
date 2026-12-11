@@ -1,6 +1,0 @@
-{
-	"linear": {
-		"url": "https://mcp.linear.app/sse",
-		"includeTools": ["list_issues"]
-	
-}

@@ -34,6 +34,9 @@ jobs:
       - name: Dedupe registry
         run: node packages/registry/scripts/dedupe.mjs
 
+      - name: Fix collection skill names
+        run: node packages/registry/scripts/fix-collection-names.mjs
+
       - name: Translate descriptions to Korean
         continue-on-error: true
         run: node packages/registry/scripts/translate.mjs --backend google --limit 300

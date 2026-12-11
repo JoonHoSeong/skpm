@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import "./globals.css";
+import { AuthMenu } from "@/components/AuthMenu";
 import { ThemeToggle } from "@/components/ThemeToggle";
 
 export const metadata: Metadata = {
@@ -52,6 +53,13 @@ export default function RootLayout({
               >
                 npm
               </a>
+              <Link
+                href="/settings"
+                className="text-xs text-zinc-500 transition hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+              >
+                ⚙️ 설정
+              </Link>
+              <AuthMenu />
               <ThemeToggle />
             </div>
           </div>

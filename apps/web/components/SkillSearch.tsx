@@ -9,6 +9,8 @@ export interface SkillCard {
   description: string;
   /** 사전 번역된 한국어 요약 (없으면 description 표시) */
   descriptionKo?: string;
+  /** 상세 설명 (커뮤니티 스킬은 대부분 없음) */
+  longDescription?: string;
   tags: string[];
   version: string;
   author: string;
@@ -97,9 +99,21 @@ const KO_EN: Record<string, string[]> = {
 };
 
 /** 검색어 토큰을 매칭 후보 단어들로 확장 */
+/** 짧은 토큰(3자 이하)은 단어 경계 매칭, 긴 토큰은 부분 문자열 매칭 */
+function matchesTerm(haystack: string, term: string): boolean {
+  if (term.length <= 3) {
+    try {
+      return new RegExp(`(^|[^a-z0-9가-힣])${term}([^a-z0-9가-힣]|$)`, "i").test(haystack);
+    } catch {
+      return haystack.includes(term);
+    }
+  }
+  return haystack.includes(term);
+}
+
 function expandToken(token: string): string[] {
   const t = token.toLowerCase();
-  const extra = KO_EN[t] ?? [];
+  const extra = [...(KO_EN[t] ?? [])]; // 원본 배열 복사 (자기 참조 push로 맵 오염 방지)
   // 부분 일치 키도 지원 (예: "보안검색" → 보안 포함)
   for (const ko of Object.keys(KO_EN)) {
     if (t.length > 1 && ko.length > 1 && (t.includes(ko) || ko.includes(t))) {
@@ -163,7 +177,114 @@ function Checkbox({
   );
 }
 
-/** 설치 명령어 생성 패널 */
+/** 카드 클릭 시 열리는 상세 모달 (툴팁형) */
+function SkillDetailModal({
+  skill,
+  onClose,
+}: {
+  skill: SkillCard;
+  onClose: () => void;
+}) {
+  const desc = skill.descriptionKo ?? skill.description;
+  const isKo = skill.descriptionKo != null;
+  const command = `npx @skpm/cli add ${skill.id} --target ${skill.targets[0]}`;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+      onClick={onClose}
+    >
+      <div
+        className="max-h-[85vh] w-full max-w-lg overflow-y-auto rounded-xl border border-zinc-200 bg-white p-5 shadow-xl dark:border-zinc-700 dark:bg-zinc-900"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="flex items-start justify-between gap-3">
+          <div className="min-w-0">
+            <h3 className="text-base font-bold">{skill.name}</h3>
+            <p className="mono mt-0.5 text-[11px] text-zinc-400 dark:text-zinc-500">
+              {skill.id} · v{skill.version} · {skill.author}
+            </p>
+          </div>
+          <button
+            onClick={onClose}
+            className="shrink-0 text-zinc-400 transition hover:text-zinc-700 dark:hover:text-zinc-200"
+            aria-label="닫기"
+          >
+            ✕
+          </button>
+        </div>
+
+        {/* 설명 */}
+        <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
+          {desc}
+        </p>
+        {skill.longDescription && (
+          <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+            {skill.longDescription}
+          </p>
+        )}
+        {isKo && (
+          <p className="mt-2 text-[10px] text-zinc-400">
+            🇰🇷 레지스트리에 사전 번역된 요약입니다. 영어 원문은 GitHub에서 확인할 수 있습니다.
+          </p>
+        )}
+
+        {/* 태그/타깃 */}
+        <div className="mt-3 flex flex-wrap gap-1">
+          {skill.targets.map((t) => (
+            <span
+              key={t}
+              className="rounded bg-blue-50 px-1.5 py-0.5 text-[10px] text-blue-700 dark:bg-blue-950 dark:text-blue-300"
+            >
+              {t}
+            </span>
+          ))}
+          {skill.tags.map((t) => (
+            <span
+              key={t}
+              className="mono rounded bg-zinc-100 px-1.5 py-0.5 text-[10px] text-zinc-500 dark:bg-zinc-800 dark:text-zinc-400"
+            >
+              #{t}
+            </span>
+          ))}
+        </div>
+
+        {/* 설치 명령어 */}
+        <div className="mt-4 flex items-center gap-2 rounded-md bg-zinc-950 px-3 py-2 dark:bg-black">
+          <code className="mono flex-1 overflow-x-auto whitespace-nowrap text-xs text-emerald-400">
+            <span className="select-none text-zinc-500">$ </span>
+            {command}
+          </code>
+          <button
+            onClick={() => navigator.clipboard.writeText(command).catch(() => {})}
+            className="mono shrink-0 rounded-md bg-zinc-800 px-2 py-1 text-xs text-zinc-300 transition hover:bg-zinc-700"
+          >
+            복사
+          </button>
+        </div>
+        <p className="mt-1.5 text-[10px] text-zinc-400">
+          다른 도구/전역 설치 등 모든 옵션은 카드의 ✓ 체크 후 <b>⚡ 설치 명령어 생성</b> 에서
+          만들 수 있습니다.
+        </p>
+
+        {/* GitHub 링크 */}
+        <a
+          href={skill.repoUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="mono mt-4 block rounded-md border border-zinc-300 py-2 text-center text-xs text-zinc-600 transition hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
+        >
+          GitHub에서 SKILL.md 원문 보기 ↗
+        </a>
+        <p className="mt-2 text-center text-[10px] text-zinc-400">
+          설치 전 원문을 확인하세요. 설치·사용에 따른 책임은 사용자 본인에게 있습니다.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+/** 설치 명령어 생성 패널 — 타깃 여러 개 선택 시 타깃별 명령어를 모두 표시 */
 function GeneratePanel({
   selected,
   onClose,
@@ -171,24 +292,46 @@ function GeneratePanel({
   selected: SkillCard[];
   onClose: () => void;
 }) {
-  const [target, setTarget] = useState<(typeof ALL_TARGETS)[number]>("claude");
+  const [targets, setTargets] = useState<Set<string>>(new Set(["claude"]));
   const [isGlobal, setIsGlobal] = useState(false);
   const [dir, setDir] = useState(".skpm/skills");
-  const [copied, setCopied] = useState(false);
+  const [copiedIdx, setCopiedIdx] = useState<number | null>(null);
 
   const ids = selected.map((s) => s.id).join(" ");
-  const needsForce =
-    target !== "custom" && selected.some((s) => !s.targets.includes(target));
-  const command =
-    `npx @skpm/cli add ${ids}` +
-    ` --target ${target}` +
-    (isGlobal ? " --global" : "") +
-    (target === "custom" ? ` --dir ${dir}` : "") +
-    (needsForce ? " --force" : "");
+
+  function toggleTarget(t: string) {
+    setTargets((prev) => {
+      const next = new Set(prev);
+      if (next.has(t)) next.delete(t);
+      else next.add(t);
+      return next;
+    });
+  }
+
+  function commandFor(t: string): string {
+    const needsForce = t !== "custom" && selected.some((s) => !s.targets.includes(t));
+    return (
+      `npx @skpm/cli add ${ids}` +
+      ` --target ${t}` +
+      (isGlobal ? " --global" : "") +
+      (t === "custom" ? ` --dir ${dir}` : "") +
+      (needsForce ? " --force" : "")
+    );
+  }
+
+  const orderedTargets = ALL_TARGETS.filter((t) => targets.has(t));
+
+  async function copy(text: string, idx: number) {
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedIdx(idx);
+      setTimeout(() => setCopiedIdx(null), 1500);
+    } catch {}
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-      <div className="w-full max-w-xl rounded-xl border border-zinc-200 bg-white p-5 shadow-xl dark:border-zinc-700 dark:bg-zinc-900">
+      <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-xl border border-zinc-200 bg-white p-5 shadow-xl dark:border-zinc-700 dark:bg-zinc-900">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-bold">
             설치 명령어 생성{" "}
@@ -214,20 +357,26 @@ function GeneratePanel({
           ))}
         </div>
 
-        {/* 타깃 선택 */}
+        {/* 타깃 다중 선택 */}
         <div className="mt-4">
-          <p className="mb-1.5 text-xs font-semibold">타깃 도구</p>
+          <p className="mb-1.5 text-xs font-semibold">
+            타깃 도구{" "}
+            <span className="font-normal text-zinc-400">
+              (여러 개 선택 가능 — 각 타깃별 명령어가 생성됩니다)
+            </span>
+          </p>
           <div className="flex flex-wrap gap-1.5">
             {ALL_TARGETS.map((t) => (
               <button
                 key={t}
-                onClick={() => setTarget(t)}
+                onClick={() => toggleTarget(t)}
                 className={`mono rounded-md px-2.5 py-1 text-xs transition ${
-                  target === t
+                  targets.has(t)
                     ? "bg-blue-600 text-white"
                     : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
                 }`}
               >
+                {targets.has(t) ? "✓ " : ""}
                 {t}
               </button>
             ))}
@@ -266,11 +415,11 @@ function GeneratePanel({
           </p>
         </div>
 
-        {/* custom dir */}
-        {target === "custom" && (
+        {/* custom dir (custom 선택 시) */}
+        {targets.has("custom") && (
           <div className="mt-4">
             <p className="mb-1.5 text-xs font-semibold">
-              기준 디렉터리{" "}
+              custom 기준 디렉터리{" "}
               {isGlobal && (
                 <span className="font-normal text-amber-600">
                   (전역이므로 절대 경로)
@@ -285,39 +434,72 @@ function GeneratePanel({
           </div>
         )}
 
-        {needsForce && (
-          <p className="mt-3 rounded-md bg-amber-50 p-2 text-[11px] text-amber-700 dark:bg-amber-950/40 dark:text-amber-400">
-            ⚠️ 선택한 스킬 중 일부가 <b>{target}</b> 타깃을 공식 지원하지 않아
-            <code className="mono"> --force</code> 가 자동 추가됩니다.
-          </p>
-        )}
-
-        {/* 생성 결과 */}
+        {/* 생성된 명령어들 */}
         <div className="mt-4">
-          <p className="mb-1.5 text-xs font-semibold">생성된 명령어</p>
-          <div className="flex items-center gap-2 rounded-md bg-zinc-950 px-3 py-2.5 dark:bg-black">
-            <code className="mono flex-1 overflow-x-auto whitespace-nowrap text-xs text-emerald-400">
-              <span className="select-none text-zinc-500">$ </span>
-              {command}
-            </code>
-            <button
-              onClick={() => {
-                navigator.clipboard.writeText(command).then(() => {
-                  setCopied(true);
-                  setTimeout(() => setCopied(false), 1500);
-                });
-              }}
-              className={`mono shrink-0 rounded-md px-2.5 py-1 text-xs font-medium transition ${
-                copied ? "bg-emerald-600 text-white" : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
-              }`}
-            >
-              {copied ? "복사됨 ✓" : "복사"}
-            </button>
+          <div className="mb-1.5 flex items-center justify-between">
+            <p className="text-xs font-semibold">
+              생성된 명령어{" "}
+              <span className="font-normal text-zinc-400">
+                ({orderedTargets.length}개 타깃)
+              </span>
+            </p>
+            {orderedTargets.length > 1 && (
+              <button
+                onClick={() => copy(orderedTargets.map(commandFor).join("\n"), -1)}
+                className="mono rounded border border-zinc-300 px-2 py-0.5 text-[10px] text-zinc-500 transition hover:bg-zinc-100 dark:border-zinc-600 dark:hover:bg-zinc-800"
+              >
+                {copiedIdx === -1 ? "복사됨 ✓" : "전체 복사"}
+              </button>
+            )}
           </div>
-          <p className="mt-1.5 text-[10px] text-zinc-400">
-            터미널에서 실행하면 {"{현재 디렉터리}"}
-            {isGlobal ? "와 무관하게 홈 경로" : "의 프로젝트 루트"}에 설치됩니다.
-          </p>
+
+          {orderedTargets.length === 0 ? (
+            <p className="rounded-md bg-zinc-50 p-3 text-xs text-zinc-500 dark:bg-zinc-800">
+              타깃 도구를 하나 이상 선택하세요.
+            </p>
+          ) : (
+            <div className="space-y-2">
+              {orderedTargets.map((t, idx) => {
+                const needsForce =
+                  t !== "custom" && selected.some((s) => !s.targets.includes(t));
+                return (
+                  <div key={t}>
+                    <div className="flex items-center gap-2 rounded-md bg-zinc-950 px-3 py-2 dark:bg-black">
+                      <span className="mono w-14 shrink-0 text-[10px] text-zinc-500">
+                        [{t}]
+                      </span>
+                      <code className="mono flex-1 overflow-x-auto whitespace-nowrap text-xs text-emerald-400">
+                        {commandFor(t)}
+                      </code>
+                      <button
+                        onClick={() => copy(commandFor(t), idx)}
+                        className={`mono shrink-0 rounded-md px-2 py-1 text-xs font-medium transition ${
+                          copiedIdx === idx
+                            ? "bg-emerald-600 text-white"
+                            : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
+                        }`}
+                      >
+                        {copiedIdx === idx ? "✓" : "복사"}
+                      </button>
+                    </div>
+                    {needsForce && (
+                      <p className="mt-0.5 pl-1 text-[10px] text-amber-600 dark:text-amber-400">
+                        ⚠️ {selected.filter((s) => !s.targets.includes(t)).length}개 스킬이
+                        이 타깃을 공식 지원하지 않아 --force 가 포함되었습니다.
+                      </p>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          {orderedTargets.length > 0 && (
+            <p className="mt-2 text-[10px] leading-relaxed text-zinc-400">
+              명령어를 그대로 터미널에 붙여넣으면 설치됩니다. 설치 범위:{" "}
+              {isGlobal ? "전역 (~)" : "현재 프로젝트"} · 여러 줄을 한 번에 붙여넣어도
+              순서대로 실행됩니다.
+            </p>
+          )}
         </div>
       </div>
     </div>
@@ -332,6 +514,10 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
   const [showGenerator, setShowGenerator] = useState(false);
   // 한국어 기본 표시 (사전 번역된 descriptionKo, 없으면 영어 원문)
   const [ko, setKo] = useState(true);
+  // AI 검색이 추출한 키워드 (검색창 입력과 별개로 OR 매칭)
+  const [aiKeywords, setAiKeywords] = useState<string[]>([]);
+  // 카드 클릭 시 열리는 상세 모달
+  const [detail, setDetail] = useState<SkillCard | null>(null);
 
   const topTags = useMemo(() => {
     const counts = new Map<string, number>();
@@ -346,25 +532,30 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
 
   const filtered = useMemo(() => {
     const tokens = q.trim().split(/\s+/).filter(Boolean);
+    const hasQuery = tokens.length > 0 || aiKeywords.length > 0;
     return skills.filter((s) => {
       if (tag && !s.tags.includes(tag)) return false;
-      if (tokens.length === 0) return true;
-      // 토큰 중 하나라도 매칭되면 통과 (한글 → 영어 동의어 확장 포함)
-      return tokens.some((token) => {
-        const candidates = expandToken(token);
-        const haystack = (
-          s.id +
-          " " +
-          s.name.toLowerCase() +
-          " " +
-          s.description.toLowerCase() +
-          " " +
-          s.tags.join(" ").toLowerCase()
-        );
-        return candidates.some((c) => haystack.includes(c));
-      });
+      if (!hasQuery) return true;
+      const haystack = (
+        s.id +
+        " " +
+        s.name.toLowerCase() +
+        " " +
+        s.description.toLowerCase() +
+        " " +
+        (s.descriptionKo ?? "") +
+        " " +
+        s.tags.join(" ").toLowerCase()
+      );
+      // 검색창 토큰 (한글 → 영어 동의어 확장) 중 하나라도 매칭
+      if (tokens.some((token) => expandToken(token).some((c) => matchesTerm(haystack, c)))) {
+        return true;
+      }
+      // AI 추출 키워드 중 하나라도 매칭
+      if (aiKeywords.some((k) => matchesTerm(haystack, k))) return true;
+      return false;
     });
-  }, [skills, q, tag]);
+  }, [skills, q, tag, aiKeywords]);
 
   const visible = filtered.slice(0, limit);
 
@@ -381,8 +572,8 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
     <section id="skills">
       {/* AI 검색 (Chrome 내장 AI) */}
       <AISearch
-        onKeywords={(k) => {
-          setQ(k);
+        onKeywords={(kws) => {
+          setAiKeywords(kws);
           setLimit(PAGE);
         }}
       />
@@ -438,6 +629,11 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
               · {selected.size}개 선택됨
             </span>
           )}
+          {aiKeywords.length > 0 && (
+            <span className="text-violet-600 dark:text-violet-400">
+              · ✨ AI 키워드 {aiKeywords.length}개 적용 중
+            </span>
+          )}
         </p>
         {/* 한국어 / 원문 토글 */}
         <div className="mt-2 flex items-center gap-2">
@@ -469,26 +665,25 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
           {visible.map((s) => (
             <div
               key={s.id}
-              className={`group flex flex-col rounded-lg border bg-white p-4 transition dark:bg-zinc-900 ${
+              onClick={() => setDetail(s)}
+              role="button"
+              tabIndex={0}
+              onKeyDown={(e) => e.key === "Enter" && setDetail(s)}
+              className={`group flex cursor-pointer flex-col rounded-lg border bg-white p-4 transition dark:bg-zinc-900 ${
                 selected.has(s.id)
                   ? "border-blue-500 ring-1 ring-blue-500"
                   : "border-zinc-200 hover:border-blue-400 hover:shadow-sm dark:border-zinc-800 dark:hover:border-blue-500"
               }`}
             >
               <div className="flex items-start justify-between gap-2">
-                <a
-                  href={s.repoUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="min-w-0 flex-1"
-                >
+                <div className="min-w-0 flex-1">
                   <h3 className="truncate text-sm font-semibold group-hover:text-blue-600 dark:group-hover:text-blue-400">
                     {s.name}
                   </h3>
                   <p className="mono mt-0.5 truncate text-[11px] text-zinc-400 dark:text-zinc-500">
                     {s.id} · {s.author}
                   </p>
-                </a>
+                </div>
                 <Checkbox checked={selected.has(s.id)} onChange={() => toggleSelect(s)} />
               </div>
               <p className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
@@ -520,9 +715,10 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
                   href={s.repoUrl}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={(e) => e.stopPropagation()}
                   className="mono text-[10px] text-zinc-400 transition hover:text-blue-500"
                 >
-                  GitHub에서 원문 보기 ↗
+                  GitHub 원문 ↗
                 </a>
               </div>
             </div>
@@ -576,6 +772,9 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
           onClose={() => setShowGenerator(false)}
         />
       )}
+
+      {/* 카드 상세 모달 */}
+      {detail && <SkillDetailModal skill={detail} onClose={() => setDetail(null)} />}
     </section>
   );
 }
