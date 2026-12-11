@@ -69,6 +69,8 @@ export const SkillSchema = z.object({
   source: z.string().default("curated"),
   /** 업스트림 레포 내 스킬 디렉터리 경로 (curated 는 없음) */
   sourcePath: z.string().optional(),
+  /** 업스트림 레포의 기본 브랜치 (원격 파일 다운로드 시 사용) */
+  sourceBranch: z.string().optional(),
   /** 파일 내용 해시 — sync 시 변경 감지 및 버전 bump 판단에 사용 */
   contentHash: z.string().optional(),
   /** 업스트림 레포 스타 수 (참고용) */

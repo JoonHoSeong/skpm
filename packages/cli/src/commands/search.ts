@@ -1,9 +1,13 @@
 import chalk from "chalk";
-import { searchSkills } from "@skpm/registry";
+import { activeRegistry, searchSkillsLocal } from "../lib/remote.js";
 import { renderTable, truncate } from "../lib/table.js";
 
 export function runSearch(keyword: string): void {
-  const results = searchSkills(keyword);
+  const { source } = activeRegistry();
+  if (source === "remote-cache") {
+    console.log(chalk.dim("(원격 캐시 레지스트리 사용 — 최신 상태는 skpm update 로 갱신 가능)"));
+  }
+  const results = searchSkillsLocal(keyword);
 
   if (results.length === 0) {
     console.log(chalk.yellow(`"${keyword}" 에 해당하는 스킬이 없습니다.`));

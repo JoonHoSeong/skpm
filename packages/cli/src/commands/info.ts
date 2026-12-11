@@ -1,11 +1,12 @@
 import chalk from "chalk";
-import { getSkill, resolveInstallPaths, TARGET_PATHS, type Target } from "@skpm/registry";
+import { resolveInstallPaths, TARGET_PATHS, type Target } from "@skpm/registry";
+import { findSkill } from "../lib/remote.js";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { resolveSkillsDir } from "../lib/skills-dir.js";
 
 export function runInfo(id: string): void {
-  const skill = getSkill(id);
+  const skill = findSkill(id);
   if (!skill) {
     console.error(chalk.red(`✗ "${id}" 스킬을 찾을 수 없습니다. skpm search 로 검색해 보세요.`));
     process.exitCode = 1;

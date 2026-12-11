@@ -411,6 +411,7 @@ async function main() {
         : "0.1.0",
       source: cand.sourceId,
       sourcePath: cand.path,
+      sourceBranch: cand.branch,
       contentHash: hash,
     };
 

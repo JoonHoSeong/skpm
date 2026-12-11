@@ -20,8 +20,16 @@
 | `npx @skpm/cli add <skill-ids...> --target <t>` | 스킬 설치 (다중 ID 가능). t = claude, cursor, windsurf, codex, kiro, pi, harness, custom |
 | `npx @skpm/cli add <id> --target <t> --global` | 전역(사용자 홈) 설치 — 모든 프로젝트에서 사용 |
 | `npx @skpm/cli list` | 프로젝트 + 전역 설치 목록 |
+| `npx @skpm/cli remove <skill-ids...>` | 설치된 스킬 제거 (`--global` 로 전역본) |
+| `npx @skpm/cli update` | 원격 레지스트리 갱신 (최신 스킬 검색/설치) |
 
 `custom` 타깃은 `--dir <path>` 와 함께 쓴다. 기존 파일 덮어쓰기나 미지원 타깃 강제 설치에는 `--force`가 필요하다.
+
+### 최신 레지스트리 사용
+
+레지스트리는 매주 자동 갱신된다. 사용자가 "최신 스킬로 검색해줘" 라면 먼저
+`npx @skpm/cli update` 를 실행해 원격 캐시를 갱신한 뒤 search 를 수행한다.
+(최초 1회는 `update --url <registry.json URL>` 로 등록 필요 — 프로젝트 README 참고)
 
 ### 설치 범위 선택 가이드
 

@@ -4,6 +4,8 @@ import { runSearch } from "./commands/search.js";
 import { runInfo } from "./commands/info.js";
 import { runAdd } from "./commands/add.js";
 import { runList } from "./commands/list.js";
+import { runUpdate } from "./commands/update.js";
+import { runRemove } from "./commands/remove.js";
 
 const program = new Command();
 
@@ -33,6 +35,19 @@ program
   .option("--dir <path>", "custom 타깃의 설치 기준 디렉터리")
   .option("-f, --force", "미지원 타깃/기존 파일 덮어쓰기 허용", false)
   .action(runAdd);
+
+program
+  .command("update")
+  .description("원격 레지스트리 메타데이터 갱신 (최신 스킬 검색/설치)")
+  .option("--url <url>", "registry.json URL (최초 1회 등록)")
+  .action(runUpdate);
+
+program
+  .command("remove")
+  .description("설치된 스킬 제거")
+  .argument("<skill-ids...>", "스킬 ID")
+  .option("-g, --global", "전역 설치본 제거", false)
+  .action(runRemove);
 
 program
   .command("list")

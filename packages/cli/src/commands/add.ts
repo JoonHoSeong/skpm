@@ -1,14 +1,13 @@
 import chalk from "chalk";
 import {
-  getSkill,
   TARGET_PATHS,
   SUPPORTED_TARGETS,
   type Target,
 } from "@skpm/registry";
-import { copyFileSync, mkdirSync, existsSync } from "node:fs";
+import { copyFileSync, mkdirSync, existsSync, writeFileSync } from "node:fs";
+import { findSkill, getSkillFile } from "../lib/remote.js";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
-import { resolveSkillsDir } from "../lib/skills-dir.js";
 import { readLog, upsertInstalled, upsertGlobalInstalled } from "../lib/install-log.js";
 
 interface AddOptions {
@@ -74,12 +73,11 @@ export async function runAdd(ids: string[], opts: AddOptions): Promise<void> {
   const scopeLabel = opts.global ? chalk.magenta("전역(~)") : chalk.blue("프로젝트");
   console.log(chalk.dim(`\n설치 범위: ${scopeLabel} → 타깃: ${target}\n`));
 
-  const skillsDir = resolveSkillsDir();
   let okCount = 0;
   let failCount = 0;
 
   for (const id of ids) {
-    const skill = getSkill(id);
+    const skill = findSkill(id);
     if (!skill) {
       console.error(chalk.red(`✗ "${id}" 스킬을 찾을 수 없습니다.`));
       failCount++;
@@ -101,9 +99,10 @@ export async function runAdd(ids: string[], opts: AddOptions): Promise<void> {
     const installedFiles: string[] = [];
     let failed = false;
     for (const rel of skill.files) {
-      const src = join(skillsDir, skill.id, rel);
-      if (!existsSync(src)) {
-        console.error(chalk.red(`✗ [${skill.id}] 레지스트리에 파일이 없습니다: ${rel}`));
+      // 파일 확보: 로컬 번들 → 캐시 → 업스트림 GitHub raw 순
+      const content = await getSkillFile(skill, rel);
+      if (content == null) {
+        console.error(chalk.red(`✗ [${skill.id}] 파일을 확보할 수 없습니다: ${rel}`));
         failed = true;
         break;
       }
@@ -118,7 +117,7 @@ export async function runAdd(ids: string[], opts: AddOptions): Promise<void> {
         failed = true;
         break;
       }
-      copyFileSync(src, dest);
+      writeFileSync(dest, content);
       installedFiles.push(dest);
     }
     if (failed) {
