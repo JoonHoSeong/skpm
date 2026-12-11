@@ -1,8 +1,5 @@
 name: Deploy Web Registry
 
-# apps/web (Next.js) 빌드 + 배포 파이프라인
-# - VERCEL_TOKEN 미설정 시: 빌드만 수행하고 배포는 스킵 (CI는 성공으로 유지)
-# - secret 설정 후: main push 시 자동 프로덕션 배포
 on:
   push:
     branches: [main]
@@ -10,41 +7,7 @@ on:
 
 jobs:
   deploy:
-    if: ${{ hashFiles('apps/web/package.json') != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-
-      - uses: pnpm/action-setup@v4
-        with:
-          version: 9.15.0
-
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: pnpm
-
-      - run: pnpm install --frozen-lockfile
-
-      - name: Build (SSG — registry.json 포함)
-        run: pnpm --filter @skpm/registry test && pnpm --filter @skpm/web build
-
-      - name: Check Vercel secrets
-        id: check
-        run: |
-          if [ -n "${{ secrets.VERCEL_TOKEN }}" ]; then
-            echo "has_token=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_token=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::VERCEL_TOKEN 미설정 — 배포 단계는 스킵됩니다 (빌드는 통과 확인)"
-          fi
-
-      - name: Deploy to Vercel
-        if: steps.check.outputs.has_token == 'true'
-        run: |
-          npx vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-          npx vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
-          npx vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
-        env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+      - run: echo "probe 1 — minimal deploy-web"
