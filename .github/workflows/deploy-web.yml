@@ -1,5 +1,11 @@
 name: Deploy Web Registry
 
+# apps/web (Next.js) 빌드 + 배포 파이프라인
+# - VERCEL_TOKEN 미설정 시: 빌드만 수행하고 배포는 스킵 (CI는 성공으로 유지)
+# - secret 설정 후: main push 시 자동 프로덕션 배포
+#
+# 주의: hashFiles() 는 job-level if 에서 쓸 수 없어(워크플로우 파싱 실패)
+#       step-level 셸 체크로 apps/web 존재 여부를 판단한다.
 on:
   push:
     branches: [main]
@@ -7,21 +13,56 @@ on:
 
 jobs:
   deploy:
-    if: ${{ hashFiles('apps/web/package.json') != '' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check apps/web exists
+        id: web
+        run: |
+          if [ -f apps/web/package.json ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::apps/web 없음 — 웹 배포 워크플로우 스킵"
+          fi
+
       - uses: pnpm/action-setup@v4
+        if: steps.web.outputs.exists == 'true'
         with:
           version: 9.15.0
 
       - uses: actions/setup-node@v4
+        if: steps.web.outputs.exists == 'true'
         with:
           node-version: 22
           cache: pnpm
 
-      - run: pnpm install --frozen-lockfile
+      - name: Install
+        if: steps.web.outputs.exists == 'true'
+        run: pnpm install --frozen-lockfile
 
       - name: Build (SSG — registry.json 포함)
+        if: steps.web.outputs.exists == 'true'
         run: pnpm --filter @skpm/registry test && pnpm --filter @skpm/web build
+
+      - name: Check Vercel secrets
+        if: steps.web.outputs.exists == 'true'
+        id: vercel
+        run: |
+          if [ -n "${{ secrets.VERCEL_TOKEN }}" ]; then
+            echo "has_token=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has_token=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::VERCEL_TOKEN 미설정 — 배포 단계는 스킵됩니다 (빌드는 통과 확인)"
+          fi
+
+      - name: Deploy to Vercel
+        if: steps.web.outputs.exists == 'true' && steps.vercel.outputs.has_token == 'true'
+        run: |
+          npx vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+          npx vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+          npx vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+        env:
+          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
