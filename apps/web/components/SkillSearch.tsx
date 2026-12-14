@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AISearch } from "@/components/AISearch";
+import { useI18n, type Locale } from "@/lib/i18n";
 
 export interface SkillCard {
   id: string;
@@ -9,6 +10,8 @@ export interface SkillCard {
   description: string;
   /** 사전 번역된 한국어 요약 (없으면 description 표시) */
   descriptionKo?: string;
+  descriptionJa?: string;
+  descriptionZh?: string;
   /** 상세 설명 (커뮤니티 스킬은 대부분 없음) */
   longDescription?: string;
   tags: string[];
@@ -19,6 +22,19 @@ export interface SkillCard {
 }
 
 const PAGE = 48;
+
+/** 현재 언어의 사전 번역 설명을 고른다 — 없으면 영어 원문으로 폴백 */
+export function localizedDescription(
+  s: SkillCard,
+  locale: Locale
+): string {
+  if (locale === "ko" && s.descriptionKo) return s.descriptionKo;
+  if (locale === "ja" && s.descriptionJa) return s.descriptionJa;
+  if (locale === "zh" && s.descriptionZh) return s.descriptionZh;
+  return s.description;
+}
+
+
 
 /** 지원 타깃 목록 (레지스트리 SUPPORTED_TARGETS 와 동기) */
 const ALL_TARGETS = [
@@ -125,6 +141,7 @@ function expandToken(token: string): string[] {
 }
 
 function CopyButton({ command }: { command: string }) {
+  const { t: tr } = useI18n();
   const [copied, setCopied] = useState(false);
   return (
     <button
@@ -146,7 +163,7 @@ function CopyButton({ command }: { command: string }) {
       }`}
       title={command}
     >
-      {copied ? "복사됨 ✓" : "npx 복사"}
+      {copied ? tr("search.card.copied") : tr("search.card.copy")}
     </button>
   );
 }
@@ -158,6 +175,7 @@ function Checkbox({
   checked: boolean;
   onChange: () => void;
 }) {
+  const { t: tr } = useI18n();
   return (
     <button
       onClick={(e) => {
@@ -165,7 +183,7 @@ function Checkbox({
         e.stopPropagation();
         onChange();
       }}
-      aria-label={checked ? "선택 해제" : "선택"}
+      aria-label={checked ? tr("card.deselect") : tr("card.select")}
       className={`flex h-4.5 w-4.5 shrink-0 items-center justify-center rounded border text-[10px] transition ${
         checked
           ? "border-blue-600 bg-blue-600 text-white"
@@ -185,8 +203,9 @@ function SkillDetailModal({
   skill: SkillCard;
   onClose: () => void;
 }) {
-  const desc = skill.descriptionKo ?? skill.description;
-  const isKo = skill.descriptionKo != null;
+  const { t: tr, locale } = useI18n();
+  const desc = localizedDescription(skill, locale);
+  const isTranslated = desc !== skill.description;
   const command = `npx @skpm/cli add ${skill.id} --target ${skill.targets[0]}`;
 
   return (
@@ -208,7 +227,7 @@ function SkillDetailModal({
           <button
             onClick={onClose}
             className="shrink-0 text-zinc-400 transition hover:text-zinc-700 dark:hover:text-zinc-200"
-            aria-label="닫기"
+            aria-label={tr("modal.close")}
           >
             ✕
           </button>
@@ -223,9 +242,9 @@ function SkillDetailModal({
             {skill.longDescription}
           </p>
         )}
-        {isKo && (
+        {isTranslated && (
           <p className="mt-2 text-[10px] text-zinc-400">
-            🇰🇷 레지스트리에 사전 번역된 요약입니다. 영어 원문은 GitHub에서 확인할 수 있습니다.
+            {tr("modal.translated")}
           </p>
         )}
 
@@ -259,12 +278,11 @@ function SkillDetailModal({
             onClick={() => navigator.clipboard.writeText(command).catch(() => {})}
             className="mono shrink-0 rounded-md bg-zinc-800 px-2 py-1 text-xs text-zinc-300 transition hover:bg-zinc-700"
           >
-            복사
+            {tr("gen.copy")}
           </button>
         </div>
         <p className="mt-1.5 text-[10px] text-zinc-400">
-          다른 도구/전역 설치 등 모든 옵션은 카드의 ✓ 체크 후 <b>⚡ 설치 명령어 생성</b> 에서
-          만들 수 있습니다.
+          {tr("modal.installHint")}
         </p>
 
         {/* GitHub 링크 */}
@@ -274,10 +292,10 @@ function SkillDetailModal({
           rel="noopener noreferrer"
           className="mono mt-4 block rounded-md border border-zinc-300 py-2 text-center text-xs text-zinc-600 transition hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
         >
-          GitHub에서 SKILL.md 원문 보기 ↗
+          {tr("modal.github")}
         </a>
         <p className="mt-2 text-center text-[10px] text-zinc-400">
-          설치 전 원문을 확인하세요. 설치·사용에 따른 책임은 사용자 본인에게 있습니다.
+          {tr("modal.responsibility")}
         </p>
       </div>
     </div>
@@ -292,6 +310,7 @@ function GeneratePanel({
   selected: SkillCard[];
   onClose: () => void;
 }) {
+  const { t: tr } = useI18n();
   const [targets, setTargets] = useState<Set<string>>(new Set(["claude"]));
   const [isGlobal, setIsGlobal] = useState(false);
   const [dir, setDir] = useState(".skpm/skills");
@@ -334,9 +353,9 @@ function GeneratePanel({
       <div className="max-h-[90vh] w-full max-w-xl overflow-y-auto rounded-xl border border-zinc-200 bg-white p-5 shadow-xl dark:border-zinc-700 dark:bg-zinc-900">
         <div className="flex items-center justify-between">
           <h3 className="text-sm font-bold">
-            설치 명령어 생성{" "}
+            {tr("gen.title")}{" "}
             <span className="font-normal text-zinc-400">
-              ({selected.length}개 선택)
+              ({tr("gen.selected", { count: selected.length })})
             </span>
           </h3>
           <button
@@ -360,9 +379,9 @@ function GeneratePanel({
         {/* 타깃 다중 선택 */}
         <div className="mt-4">
           <p className="mb-1.5 text-xs font-semibold">
-            타깃 도구{" "}
+            {tr("gen.target")}{" "}
             <span className="font-normal text-zinc-400">
-              (여러 개 선택 가능 — 각 타깃별 명령어가 생성됩니다)
+              {tr("gen.targetHint")}
             </span>
           </p>
           <div className="flex flex-wrap gap-1.5">
@@ -385,7 +404,7 @@ function GeneratePanel({
 
         {/* 설치 범위 */}
         <div className="mt-4">
-          <p className="mb-1.5 text-xs font-semibold">설치 범위</p>
+          <p className="mb-1.5 text-xs font-semibold">{tr("gen.scope")}</p>
           <div className="flex gap-1.5">
             <button
               onClick={() => setIsGlobal(false)}
@@ -395,7 +414,7 @@ function GeneratePanel({
                   : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
               }`}
             >
-              📁 이 프로젝트에만
+              {tr("gen.project")}
             </button>
             <button
               onClick={() => setIsGlobal(true)}
@@ -405,13 +424,11 @@ function GeneratePanel({
                   : "bg-zinc-100 text-zinc-600 hover:bg-zinc-200 dark:bg-zinc-800 dark:text-zinc-300"
               }`}
             >
-              🌐 전역 (모든 프로젝트)
+              {tr("gen.global")}
             </button>
           </div>
           <p className="mt-1 text-[10px] text-zinc-400">
-            {isGlobal
-              ? "홈 디렉터리의 표준 경로(~/.claude/skills, ~/.pi/agent/skills 등)에 설치됩니다."
-              : "현재 프로젝트 루트의 표준 경로(.claude/skills, .cursor/rules 등)에 설치됩니다."}
+            {isGlobal ? tr("gen.scopeGlobal") : tr("gen.scopeProject")}
           </p>
         </div>
 
@@ -419,10 +436,10 @@ function GeneratePanel({
         {targets.has("custom") && (
           <div className="mt-4">
             <p className="mb-1.5 text-xs font-semibold">
-              custom 기준 디렉터리{" "}
+              {tr("gen.customDir")}{" "}
               {isGlobal && (
                 <span className="font-normal text-amber-600">
-                  (전역이므로 절대 경로)
+                  {tr("gen.customDirGlobal")}
                 </span>
               )}
             </p>
@@ -438,9 +455,9 @@ function GeneratePanel({
         <div className="mt-4">
           <div className="mb-1.5 flex items-center justify-between">
             <p className="text-xs font-semibold">
-              생성된 명령어{" "}
+              {tr("gen.generated")}{" "}
               <span className="font-normal text-zinc-400">
-                ({orderedTargets.length}개 타깃)
+                ({tr("gen.targetCount", { count: orderedTargets.length })})
               </span>
             </p>
             {orderedTargets.length > 1 && (
@@ -448,14 +465,14 @@ function GeneratePanel({
                 onClick={() => copy(orderedTargets.map(commandFor).join("\n"), -1)}
                 className="mono rounded border border-zinc-300 px-2 py-0.5 text-[10px] text-zinc-500 transition hover:bg-zinc-100 dark:border-zinc-600 dark:hover:bg-zinc-800"
               >
-                {copiedIdx === -1 ? "복사됨 ✓" : "전체 복사"}
+                {copiedIdx === -1 ? tr("search.card.copied") : tr("gen.copyAll")}
               </button>
             )}
           </div>
 
           {orderedTargets.length === 0 ? (
             <p className="rounded-md bg-zinc-50 p-3 text-xs text-zinc-500 dark:bg-zinc-800">
-              타깃 도구를 하나 이상 선택하세요.
+              {tr("gen.noTarget")}
             </p>
           ) : (
             <div className="space-y-2">
@@ -479,13 +496,14 @@ function GeneratePanel({
                             : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
                         }`}
                       >
-                        {copiedIdx === idx ? "✓" : "복사"}
+                        {copiedIdx === idx ? "✓" : tr("gen.copy")}
                       </button>
                     </div>
                     {needsForce && (
                       <p className="mt-0.5 pl-1 text-[10px] text-amber-600 dark:text-amber-400">
-                        ⚠️ {selected.filter((s) => !s.targets.includes(t)).length}개 스킬이
-                        이 타깃을 공식 지원하지 않아 --force 가 포함되었습니다.
+                        {tr("gen.forceWarn", {
+                          count: selected.filter((s) => !s.targets.includes(t)).length,
+                        })}
                       </p>
                     )}
                   </div>
@@ -495,9 +513,9 @@ function GeneratePanel({
           )}
           {orderedTargets.length > 0 && (
             <p className="mt-2 text-[10px] leading-relaxed text-zinc-400">
-              명령어를 그대로 터미널에 붙여넣으면 설치됩니다. 설치 범위:{" "}
-              {isGlobal ? "전역 (~)" : "현재 프로젝트"} · 여러 줄을 한 번에 붙여넣어도
-              순서대로 실행됩니다.
+              {tr("gen.pasteHint", {
+                scope: isGlobal ? tr("gen.global") : tr("gen.project"),
+              })}
             </p>
           )}
         </div>
@@ -507,6 +525,7 @@ function GeneratePanel({
 }
 
 export function SkillSearch({ skills }: { skills: SkillCard[] }) {
+  const { t: tr, locale } = useI18n();
   const [q, setQ] = useState("");
   const [tag, setTag] = useState<string | null>(null);
   const [limit, setLimit] = useState(PAGE);
@@ -586,7 +605,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
             setQ(e.target.value);
             setLimit(PAGE);
           }}
-          placeholder={`${skills.length.toLocaleString()}개 스킬 검색… 한글도 됩니다 (예: 보안, 디버깅, 테스트)`}
+          placeholder={tr("search.placeholder", { count: skills.length.toLocaleString(locale) })}
           className="mono w-full rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm outline-none transition placeholder:text-zinc-400 focus:border-blue-500 dark:border-zinc-700 dark:bg-zinc-900 dark:placeholder:text-zinc-500 dark:focus:border-blue-500"
         />
         <div className="mt-2 flex flex-wrap gap-1.5">
@@ -601,7 +620,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
                 : "bg-zinc-200 text-zinc-600 hover:bg-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
             }`}
           >
-            전체
+            {tr("search.all")}
           </button>
           {topTags.map((t) => (
             <button
@@ -621,17 +640,17 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
           ))}
         </div>
         <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
-          {filtered.length.toLocaleString()}개 결과
+          {tr("search.results", { count: filtered.length.toLocaleString(locale) })}
           {filtered.length > visible.length &&
-            ` · ${visible.length.toLocaleString()}개 표시 중`}{" "}
+            ` · ${tr("search.showing", { shown: visible.length.toLocaleString(locale) })}`}{" "}
           {selected.size > 0 && (
             <span className="text-blue-600 dark:text-blue-400">
-              · {selected.size}개 선택됨
+              · {tr("search.selected", { count: selected.size })}
             </span>
           )}
           {aiKeywords.length > 0 && (
             <span className="text-violet-600 dark:text-violet-400">
-              · ✨ AI 키워드 {aiKeywords.length}개 적용 중
+              · {tr("search.aiActive", { count: aiKeywords.length })}
             </span>
           )}
         </p>
@@ -645,12 +664,10 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
                 : "bg-violet-100 text-violet-700 hover:bg-violet-200 dark:bg-violet-950 dark:text-violet-300 dark:hover:bg-violet-900"
             }`}
           >
-            {ko ? "🇰🇷 한국어 보기" : "🌐 영어 원문 보기"}
+            {ko ? tr("lang.translated") : tr("lang.original")}
           </button>
           <span className="text-[10px] text-zinc-400">
-            {ko
-              ? "수집 시점에 사전 번역된 한국어 요약을 바로 표시합니다. 미번역 스킬은 영어 원문이 표시됩니다."
-              : "GitHub 원문 기준 영어 설명을 표시합니다."}
+{ko ? tr("lang.translatedHint") : tr("lang.originalHint")}
           </span>
         </div>
       </div>
@@ -658,7 +675,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
       {/* 카드 그리드 */}
       {visible.length === 0 ? (
         <p className="py-20 text-center text-sm text-zinc-500 dark:text-zinc-400">
-          &quot;{q}&quot; 에 해당하는 스킬이 없습니다.
+          {tr("search.noResults", { query: q })}
         </p>
       ) : (
         <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -687,7 +704,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
                 <Checkbox checked={selected.has(s.id)} onChange={() => toggleSelect(s)} />
               </div>
               <p className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
-                {ko ? (s.descriptionKo ?? s.description) : s.description}
+                {ko ? localizedDescription(s, locale) : s.description}
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-1">
                 {s.targets.map((t) => (
@@ -718,7 +735,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
                   onClick={(e) => e.stopPropagation()}
                   className="mono text-[10px] text-zinc-400 transition hover:text-blue-500"
                 >
-                  GitHub 원문 ↗
+                  {tr("search.card.github")}
                 </a>
               </div>
             </div>
@@ -732,7 +749,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
             onClick={() => setLimit(limit + PAGE * 2)}
             className="mono rounded-lg border border-zinc-300 px-6 py-2 text-sm transition hover:bg-zinc-100 dark:border-zinc-700 dark:hover:bg-zinc-800"
           >
-            더 보기 ({(filtered.length - visible.length).toLocaleString()}개 남음)
+            {tr("search.loadMore", { count: (filtered.length - visible.length).toLocaleString(locale) })}
           </button>
         </div>
       )}

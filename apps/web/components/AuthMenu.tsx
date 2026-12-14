@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useI18n } from "@/lib/i18n";
 
 /**
  * 헤더 우측 상단 로그인 메뉴
@@ -9,6 +10,7 @@ import { useEffect, useState } from "react";
  * - 로그인 상태: 아이디 + 로그아웃 버튼
  */
 export function AuthMenu() {
+  const { t: tr } = useI18n();
   const [username, setUsername] = useState<string | null>(null);
   const [checked, setChecked] = useState(false);
 
@@ -38,7 +40,7 @@ export function AuthMenu() {
         href="/settings"
         className="rounded-md border border-blue-500 px-2.5 py-1 text-xs font-medium text-blue-600 transition hover:bg-blue-50 dark:border-blue-400 dark:text-blue-400 dark:hover:bg-blue-950"
       >
-        🔑 로그인
+        {tr("nav.login")}
       </Link>
     );
   }
@@ -52,7 +54,7 @@ export function AuthMenu() {
         onClick={logout}
         className="rounded-md border border-zinc-300 px-2.5 py-1 text-xs text-zinc-600 transition hover:bg-zinc-100 dark:border-zinc-600 dark:text-zinc-300 dark:hover:bg-zinc-800"
       >
-        로그아웃
+        {tr("nav.logout")}
       </button>
     </div>
   );

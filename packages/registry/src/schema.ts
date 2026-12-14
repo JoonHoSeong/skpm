@@ -51,6 +51,10 @@ export const SkillSchema = z.object({
   description: z.string().min(1),
   /** 한국어 요약 (사전 번역됨 — 없으면 description 표시) */
   descriptionKo: z.string().optional(),
+  /** 일본어 요약 (사전 번역 파이프라인 확장용) */
+  descriptionJa: z.string().optional(),
+  /** 중국어 요약 (사전 번역 파이프라인 확장용) */
+  descriptionZh: z.string().optional(),
   /** 상세 설명 (info 명령, 상세 페이지용) */
   longDescription: z.string().optional(),
   /** 검색용 태그 */
