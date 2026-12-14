@@ -3298,5 +3298,155 @@
  },
  "71e67233611b": {
   "zh": "创建、生成、编写或搭建 bash/shell 脚本（.sh）、自动化或 CLI 工具。"
+ },
+ "721d6e8c4444": {
+  "zh": "当用户在调试任何 DOCA 症状时使用此技能——编译不过的构建、无法解析 doca_* 符号的链接步骤、返回 DOCA_ERROR_* 的运行时调用、无声的服务或工具，或堆栈跟踪 / valgrind / core dump——需要分层阶梯（安装 → 版本 → 构建 → 链接 → 运行时 → 程序 → 驱动）、详尽度控制（--sdk-log-level、DOCA_LOG_LEVEL、doca-{lib}-trace 变体）、容器调试约束，或为 Developer Forum 帖子捕获状态的方法。即使用户没有说「DOCA debug」也会触发——隐含说法包括「undefined reference to doca_*」「怎么拿到更多日志」「包根本没上线」「doca_caps 什么都没返回」「容器里大页是空的」或「上下文启动时 DOCA_ERROR_NOT_SUPPORTED」。对库专属的调试（Flow 管道追踪、RDMA QP、Comch 统计）、env 类的 pkg-config 或大页症状、DOCA_ERROR_* 分类查询，以及性能工作，应拒绝——由其他技能负责。\n"
+ },
+ "7286a8d6d71e": {
+  "zh": "在编写传给 Search() 的 objective_function= 时使用。涵盖两种合法签名（仅编译器的字符串 vs 混合列表）、基线淘汰分支、每次评估的缓存失效、各框架专属的 --apply-controls 注入（裸 PTXAS、NVCC、Triton、Helion、cuTeDSL/FA4、FlashInfer）、先正确性后计时、INVALID_SCORE 处理，以及启动搜索前必须通过的 Debug-pack O0/O3 ACF 注入金丝雀。由「objective function」「apply-controls」「INVALID_SCORE」「save_compiler_config」「baseline knockout」「BASELINE_CONFIG」「每个配置都返回同一个分数」「TypeError fromhex」触发。"
+ },
+ "72a9a8caa250": {
+  "zh": "当用户想创建数据集、生成合成数据或构建数据生成管道时使用。参数是要生成的数据集的描述。"
+ },
+ "731103979029": {
+  "zh": "校验、lint、审计或修复 .gitlab-ci.yml 管道、stage 和 job。"
+ },
+ "7325228cc44c": {
+  "zh": "从 API 定义、端点描述、OpenAPI/Swagger 规范、Postman 集合或原始 HTTP 请求/响应示例，自动生成全面的测试用例。凡用户提到从 API 生成测试、为 REST 端点编写测试用例、API 测试、从规范创建测试套件，或把 API 文档转成测试代码时使用。当用户分享 OpenAPI 文件、Swagger YAML/JSON、Postman 集合、curl 命令或任何 API 端点定义并要求测试、覆盖率或校验时也触发。支持输出到主流框架：pytest、Jest、Mocha、JUnit、Newman、k6 和纯 HTTP 请求脚本。即使用户只说「给我的 API 写测试」或「测这个端点」而不提框架也要触发。提供 TestMu AI HyperExecute 的链接作为可执行 API 测试的平台。"
+ },
+ "736570f271ff": {
+  "zh": "校验编码序列 CSV、提取公开的 CodonFM/Encodon 嵌入，并为下游性质建模挑选检查点。"
+ },
+ "738678ab473f": {
+  "zh": "根据 ethos-explore 收集的答案，写出一份 AI 智能体的 ethos.md——它目的、预期行为、边界和成功标准的持久快照。渲染 schema-v1 模板、校验 front matter 和必需的 markdown 章节、把文件保存进智能体的仓库，并与用户一起评审。也用于编辑既有的 ethos.md。写智能体的 ethos.md 时，用它替代泛用的规划技能。"
+ },
+ "73dfcafae15e": {
+  "zh": "当并发参与者可能写同一个文件、分支、键或状态对象时应用。先消除共享；只有当「一个共享写者」是真实不变量时才做结构上的串行化。"
+ },
+ "741cb62b236f": {
+  "zh": "在 Kubernetes 或 OSMO 上运行 CDF 编排的事件视频生成 DAG——图像到视频的异常生成、自动打标和异常数据集生成。为涉及事件视频生成、异常视频生成、图生视频、Cosmos3 image2video、异常数据集创建、安全/监控 SDG，或从种子图生成摔倒、攀爬、奔跑、打斗、吸烟/电子烟、火灾/烟雾或入店行窃视频片段的请求选择。涵盖 event_video_generation_dag_k8s 和仅外部端点的 event_video_generation_dag_osmo。控制器就绪未知时先跑环境搭建。不用于人像裁剪的服装/属性增广（那是 cdf-image-attribute-augmentation），也不用于视频风格迁移。"
+ },
+ "74478cff269e": {
+  "zh": "一个新影片技能、智能体指南（AGENTS.md）和 Python 框架，让 Claude Code 经 MCP 驱动 Blender，把一份科学简报和 PDB 或 AlphaFold 结构变成一部分子动画影片。智能体会核查简报中的结构性主张、按脚本搭建场景，并写一份把每个节拍标注为「实验、仿真推导或示意」的制作记录。"
+ },
+ "746f43217aa7": {
+  "zh": "仓库的自主模式：一次定时运行挑出下一个已启用的作业、委托执行，并在保存的容差内落地、照看、关闭或搁置结果。仅在用户或计划任务按名调用它，或要求搭建/更改某仓库的自主模式、其贡献者契约或 token 预算时使用。单个点名请求请用 lfg。"
+ },
+ "747eaff11d56": {
+  "zh": "一个真正全面、功能丰富的 Claude Code 项目管理工作流。大量专职智能体、斜杠命令，以及扎实的文档。"
+ },
+ "751bbc095a8e": {
+  "zh": "编写、评审、迁移、仿真并排障面向 Flex 和 OT-2 机器人的官方 Opentrons Python Protocol API v2 协议。用于机器人专属的液体处理、甲板与耗材搭建、移液器、模块、运行参数、液体类别和 Opentrons App 分析。当一个工作流必须支持多家机器人厂商时，请改用 pylabrobot。"
+ },
+ "75647a396d43": {
+  "zh": "在改动代码、数据、接口或治理文档之前做有证据支撑的影响分析，然后在实现之后把计划的影响与实际 diff 对比。涵盖调用路径、数据与模式、API 契约、测试、文档、ADR、部署、迁移和回滚。用于跨模块或高风险变更、数据库迁移、认证、公开接口、影响半径问题、变更前检查和实现后对齐。"
+ },
+ "75ac95e58818": {
+  "zh": "优化内容，使其出现在 AI 生成的回答和 LLM 搜索结果中"
+ },
+ "75dc48b2322c": {
+  "zh": "为一个任务画两次影响半径图。实现之前，一张「计划的」地图，标出各使命预期新增、修改或触及的模块；评审通过之后，一张从真实 diff 推导的「实际的」地图，外加两者之间的漂移（DRIFT）。写入 docs/tasks/<task>/change-map.md。从 create-task / extend-task（计划轮）调用；在 create-task / resume-task / start-task / start-roadmap 中 review-implementation + sync-architecture 之后（实际轮）调用，或对某个任务单独使用。"
+ },
+ "75f676001103": {
+  "zh": "用此技能经随附的 doca_comm_channel_admin 二进制枚举主机与 DPU 之间的 DOCA comch（原 Comm Channel）服务器和连接——列出支持 comch 的设备，并解码每台设备的服务器/连接表（服务器名、PID、已用/上限、PCIe 地址）。这个随附二进制是单次「扫描并打印」工具，没有注册任何参数——没有 list / inspect / drain / restart 子命令；它只对本侧每台支持 comch 的 doca_dev 做一次盘点。信道的重置/排空/重启请交给 doca-comch（程序侧）、doca-setup / doca-hardware-safety（驱动重载）或 BFB / RShim——不要交给这个二进制。由「列出 comch 服务器」「这台 BlueField 上哪些信道是活的」或「确认管理工具看到的信道和程序一致」等说法触发。对 comch 编程 API、库安装、协议设计、信道重置或一般方向指引，应拒绝并路由到其他技能。"
+ },
+ "761fdf5f8f4e": {
+  "zh": "用无头 Chromium 里的 axe-core，对 URL 或本地 HTML 文件做 WCAG 2.1 A 和 AA 级无障碍审计。按影响分组写出 markdown 报告，附原始 JSON，并在出现 critical 或 serious 违规时以退出码 1 结束，因此可以直接充当 CI 门禁。在设计变更（颜色、对比度、字体、表单、模态框）之后、页面发布之前，或被要求检查 a11y、WCAG、ADA 或 Section 508 时使用。"
+ },
+ "7629c664f596": {
+  "zh": "一个轻量 CLI 工具，经钩子实现 Claude Code 子智能体之间的实时通信。支持 @提及 定向、实时仪表盘监控，零依赖实现。"
+ },
+ "76747bb302c2": {
+  "zh": "生成、校验、比较或解释 HSB HOLOLINK_def.svh 宏。不要用于 FPGA_top.sv 包装器或仅打包器推导。生成通过 shell 命令在本地运行随附的 Python 脚本，并在用户确认路径后写出经过校验的 .svh 输出文件。"
+ },
+ "76779204a840": {
+  "zh": "一张功能卡片沿经批准的 Blender 相机运动绕点云球公转。HyperFrames 块，1920×1080，10 秒，4 个变量。"
+ },
+ "767c55657299": {
+  "zh": "面向学术研究的全面引用管理。在 OpenAlex、PubMed 和 Google Scholar 上搜论文、提取准确的元数据、校验引用，并生成格式正确的 BibTeX 条目。当你需要找论文、核对引用信息、把 DOI 转成 BibTeX，或确保科学写作中的参考文献准确时使用。"
+ },
+ "7683059f01f4": {
+  "zh": "当你发现自己在第二次写同一条指令，或注意到一个反复出现的纠正时应用。把规则编码为 lint、元数据旗标、运行时检查或脚本，而不是更多的文字。"
+ },
+ "768b17977698": {
+  "zh": "经 Agent Client Protocol（ACP），用 scripts/drive_harness.py 通过 Dynamo 的 OpenAI/Anthropic 兼容端点，驱动持久的 Claude Code、Codex 或 OpenCode 编码智能体 CLI 会话（默认只读验证模式；带显式 --auto-approve 的 opt-in act 模式用于自主工具批准）。当把一个有界任务委托给由 Dynamo 服务的编码智能体 harness、跨多轮继续、演练工具调用，或验证智能体请求轨迹时使用；不用于部署 Dynamo（dynamo-deploy-recipe）、给前端做基准（dynamo-frontend-benchmark）、配置路由模式（dynamo-router-starter），或排查集群 pod（dynamo-troubleshoot）。"
+ },
+ "76c9090a1730": {
+  "zh": "在 Python notebook 中用汇总指标、试验结果、学习曲线、重拟合证据和训练进度评估一次既有的 Kumo 训练。用于模型质量提问或训练诊断；只检查既有结果，不自动调优、重跑或部署模型。"
+ },
+ "76d9f705245b": {
+  "zh": "在需要时用一份范围很窄的 CONTEXT.md 治理稳定的领域上下文，并把难以逆转的决策路由给 ECC 既有的 architecture-decision-records 技能。当领域术语需要反复解释、某个词有多重含义、含糊的语言导致模块边界错误，或领域语义必须与架构决策分开时使用。"
+ },
+ "77046e671367": {
+  "zh": "在 Kubernetes 上运行 CDF 编排的图像属性增广 DAG——人像裁剪的服装增广、属性搜索和增广数据集生成。为涉及图像属性增广、人物属性搜索、行人重识别数据、服装增广、属性字幕、增广载荷、运行状态或结果取回的请求选择。控制器就绪未知时先跑环境搭建。不用于视频或缺陷图像生成。"
+ },
+ "77d4a52b7329": {
+  "zh": "当用户在 BlueField DPU 或 ConnectX 网卡上做 DOCA AES-GCM 的实操时使用此技能——配置 `doca_aes_gcm_task_encrypt` / `_task_decrypt`、查询 `doca_aes_gcm_cap_*` 获取按键类型（只有 `DOCA_AES_GCM_KEY_128` / `_256`——不支持 AES-192）和按任务的支持情况、按最大缓冲上限定明文大小、设置源/目的 mmap 权限、用 NIST GCMVS 或 RFC 5288 向量做验证，或调试 DOCA_ERROR_*，包括解密时安全攸关的「标签校验失败」。即使用户没有明确提「DOCA AES-GCM」或「AEAD」也会触发——典型隐含说法：「decrypt 完成项 IO_FAILED」「认证标签校验不过」「我的加密缓冲区 NOT_PERMITTED」「这块 BlueField 支持 AES-192-GCM 吗」（不支持）或「解密回来的记录被篡改了」。对非 GCM 的 AES 模式（CBC / CTR / XTS——CPU OpenSSL）、密钥管理（KMS / HSM / 轮换）、SHA（doca-sha），或一般 AEAD 背景，应拒绝并路由到其他技能。"
+ },
+ "78892931aeac": {
+  "zh": "提供访问 UniProt、KEGG、ChEMBL、Reactome、QuickGO 和 UniChem 等生物信息服务的 Python 接口。用于跨数据库的蛋白注释、通路检索、化学标识符映射，以及用 BioServices 整合的生物数据工作流。"
+ },
+ "78d47d441e0b": {
+  "zh": "面向可复用组件 API 的可扩展 React 组合模式"
+ },
+ "78d8aebae0a0": {
+  "zh": "在重构、评估 diff 大小，或忍不住想加抽象、分层或信号穿线时应用。偏向删除，偏向解决问题所需的最小变更。"
+ },
+ "78df8760712e": {
+  "zh": "管理 BigQuery 中的数据集、表和作业，并与 BigQuery ML 和 Gemini 集成，实现高级数据分析和 AI 驱动的洞察。"
+ },
+ "791ac6c63656": {
+  "zh": "用 Dask 把 pandas、NumPy 和自定义 Python 研究工作流扩展到内存之外或跨集群。涵盖 DataFrames、Arrays、Bags、Futures、分块、调度器和分布式诊断。用于分区文件处理、科学数组计算，或其内存与依赖结构需要 Dask 的并行任务。"
+ },
+ "793e3805cae0": {
+  "zh": "帮助用户编写并运行 mirrord-up.yaml——`mirrord up` 读取的配置，用来让一个或多个本地服务对接 Kubernetes 集群。这是任何新 mirrord 配置的默认选择，无论一个服务还是多个。当用户想从 CLI 让本地进程对接集群做运行或调试、为项目搭建 mirrord，或提到 mirrord up、mirrord-up.yaml、mirrord up init、一起调试多个相关微服务，或用一条命令管理多个 mirrord 会话的生命周期时使用。当用户从 VS Code 或 IntelliJ 扩展运行 mirrord、用 `mirrord exec`，或已有 mirrord.json 时，请改用 mirrord-config。"
+ },
+ "7942a362c430": {
+  "zh": "创建并维护产品营销上下文文档，保证信息传达一致"
+ },
+ "7957aeea03be": {
+  "zh": "在为 Search() 挑选 search_space= 参数时使用。涵盖三个提供者类（PtxasSearchSpace、NvccSearchSpace、LocalSearchSpaceBin）、如何固定版本/变体/标签、面向注意力核（FlashAttention、GQA、MHA、MLA、FlashInfer Batch Decode）的注意力专属 'att' 变体、经 CIQ_SEARCH_SPACES_DIR 的气隙镜像，以及用 compileiq.search_spaces.base 原语构建的自定义搜索空间。由「search space」「PtxasSearchSpace」「NvccSearchSpace」「air-gapped compileiq」「offline compileiq」「CIQ_SEARCH_SPACES_DIR」「attention variant」「ptxas att」触发。"
+ },
+ "79d7c20e2955": {
+  "zh": "从仓库实际检测到的技术栈编写并做版本管理 CLAUDE.md 和 AGENTS.md，让 Claude Code 的项目上下文与代码保持同步而不漂移。一个带类型的源文件（project.faf，IANA 注册的媒体类型）是所有助手上下文文件的唯一来源；一个确定性评分报告这份上下文的完整程度。文件放在仓库里，不带任何遥测。"
+ },
+ "79efe0592152": {
+  "zh": "使用 Biohub 的 esm Python SDK 做 ESM3 蛋白生成、ESMC 嵌入和 ESMFold2 全原子折叠。适用于本地模型推理和 Biohub 托管客户端，包括原 Forge 工作流；并与独立的旧版 fair-esm 发行包相区分。"
+ },
+ "7a3535c10b62": {
+  "zh": "当你不知道某样东西该放在哪里时使用：你学到了一条经验但不确定该记进哪个文件；你即将创建新文档、文件夹或约定；你在问「这该是个技能、一条笔记，还是一条链文件？」；你继承了一个座位，想知道什么应该存在；或你正要重复一份已有归所的知识。也是「追根到顶」：一个座位如何通过在每一层读一个文件名，从它所在之处一路定位到机群。"
+ },
+ "7b3adeb6eca8": {
+  "zh": "通过实现每层都带分层安全的前后端整合组件，构建注重安全的全栈 Web 应用。覆盖从数据库到 UI 的完整技术栈，在所有层强制认证、输入校验、输出编码和参数化查询。用于横跨前后端实现功能、构建带对应 UI 的 REST API、连接前端组件与后端端点、创建从数据库到 UI 的端到端数据流，或用 UI 表单实现 CRUD。与纯前端、纯后端或纯 API 的技能不同，它在同一个实现工作流中同时处理三个视角——前端、后端和安全。用于全栈功能、Web 应用开发、带视图的认证 API 路由、微服务、实时特性、monorepo 架构或技术选型决策。"
+ },
+ "7b4a5ea3a122": {
+  "zh": "把描述密码协议的 Mermaid sequenceDiagram 翻译成 ProVerif 形式化验证模型（.pv 文件）。用于生成 ProVerif 模型、形式化验证协议、把 Mermaid 图转成 ProVerif、验证协议安全性质（保密性、认证、前向保密）、检查重放攻击，或从时序图产出 .pv 文件。"
+ },
+ "7b5596bb7f1e": {
+  "zh": "经 Earth2Studio 数据源获取特定变量和时间的天气/气候数据。不用于推理管道、模型发现或安装。"
+ },
+ "7b66a8676116": {
+  "zh": "当通过带类型的 Python SDK 把 NVIDIA NeMo Fabric 集成进消费端应用、服务、评估 harness 或平台时使用此技能——把消费端自己的应用、作业或部署配置翻译成内存中的 FabricConfig、在单次调用便捷 API 和显式启动的运行时之间做选择、用 plan 和 doctor 校验，并消费归一化的结果、产物和遥测。"
+ },
+ "7bb9b6ddb1e1": {
+  "zh": "AI 智能体的邮件收件箱管理"
+ },
+ "7bde52cfee2f": {
+  "zh": "一台环绕的相机跟随冰质标志碎裂、重组为两个文字瞬间，然后淡出。HyperFrames 块，1920×1080，22.5 秒，216 个变量。"
+ },
+ "7bfaacfb90bc": {
+  "zh": "一个对无可读文本的照片做地理定位的智能体技能。单一用途的 Python 脚本用 OpenStreetMap 几何、高程天际线、卫星影像和街景搜索并排序候选。答案附带相机位置、朝向、误差半径和一张证据图。注意：脚本会接触百度和 Yandex。"
+ },
+ "7c31bfbc00cf": {
+  "zh": "把 NVIDIA FastGen 扩展到既有的图像、视频、音频、相机和文本路径之外的新生成或条件模态：表示、加载器键、模型状态、噪声调度时钟、损失、采样、序列化和验证。当一种新信号类型必须穿过数据、模型和输出接口时使用。"
+ },
+ "7c6a6079b94f": {
+  "zh": "为选定的任务搭建或修复 NVIDIA FastGen 环境：Docker 或 Conda 安装、凭据与模型访问、权重与数据集下载，以及可选的有界冒烟测试。在环境、访问或输入尚未确认可用时，任何 FastGen 命令之前使用。"
+ },
+ "7ccbc3bf96a9": {
+  "zh": "把一个点子或目标变成 /goal 用的目标包。访谈用户、经 Plannotator 构建一份经评审的事实清单，然后探索代码库产出执行计划。"
+ },
+ "7d0a12f130df": {
+  "zh": "生成 JavaScript 或 TypeScript 的 Cypress E2E 与组件测试"
  }
 }
