@@ -4198,5 +4198,155 @@
  },
  "b6e827f17f22": {
   "zh": "用 NVIDIA Compute Sanitizer 检测并诊断 CUDA 正确性缺陷。把 GPU 内存错误、共享内存数据竞争、未初始化内存读取和同步/栅栏缺陷路由到正确的子工具（memcheck、racecheck、initcheck、synccheck），并解释如何构建、运行和阅读报告。用于调试非法内存访问、越界、未对齐访问、泄漏、WAW/WAR/RAW 竞争、__shared__ 隐患、未初始化读取、垃圾结果、挂起、分歧的 __syncthreads/__syncwarp，或 cuda::barrier / wgmma 问题。不要用于主机/CPU 侧缺陷（用 valgrind 或 AddressSanitizer）或全局内存数据竞争（超出范围）。触发关键词：compute-sanitizer、memcheck、racecheck、initcheck、synccheck、CUDA memory error、OOB、race condition、uninitialized memory、__syncthreads、barrier、deadlock。"
+ },
+ "b749aedc04fd": {
+  "zh": "生成 Markdown 格式的 Gauge 规格，步骤用 Java、Python、JS 或 Ruby"
+ },
+ "b7708dbec900": {
+  "zh": "当用户要求为模型寻找、搜索或优化最佳量化配方时使用，包括「找到最佳量化配方并生成 PTQ 检查点」这类直接请求。引导多候选循环：选择算力对内存的成功指标、挑选 ModelOpt 配方基线、设计 AutoQuant/手动配方差异、解读敏感度，并决定下一批候选。不要用于单个已知 PTQ 配方的运行（用 modelopt-ptq）、部署（用 modelopt-deployment）、创建/运行评估（用 modelopt-evaluation 或 modelopt-launching-evals）、监控作业（用 modelopt-monitor）、浏览 MLflow（用 modelopt-accessing-mlflow），或仅比较已完成的基线对候选分数（用 modelopt-compare-results）。"
+ },
+ "b783df897e57": {
+  "zh": "组织、查询、校验和转换脑成像数据结构（BIDS）数据集。支持整理神经科学与生物医学数据（MRI、EEG、MEG、iEEG、PET、显微、NIRS、动作捕捉、EMG、磁共振波谱、行为学）、查询 BIDS 布局、校验合规性、把 DICOM 转为 BIDS、编写元数据 sidecar，或创建 BIDS 衍生数据。"
+ },
+ "b83509932c2b": {
+  "zh": "生成包含问题、方案、独特价值主张和指标的精益画布"
+ },
+ "b8630001c98d": {
+  "zh": "为任意 NVIDIA Jetson 上的 LLM/VLM 工作负载挑选服务栈和各运行时的内存旗标（vLLM、SGLang、llama.cpp、TensorRT Edge-LLM）。"
+ },
+ "b95f2c045ce9": {
+  "zh": "创建、更新和修复 Cypress E2E 与组件测试。"
+ },
+ "b9c4f487ad90": {
+  "zh": "把已完成或可构建的 Web 应用变成可从 macOS Dock 启动的 .app，它提供构建产物而不是开发服务器。当用户要求 app-it-static、成品站点/应用启动器、轻量 Dock 应用，或可从 Dock 点击的 dist/build/out 包时使用。构建一次，经 static-server.py 或 file:// 提供快照，并把活跃项目路由到 app-it。仅限 macOS。"
+ },
+ "b9e492be1e07": {
+  "zh": "通过编辑 BPMP DTB 并在刷机前修改 nvpower.sh，来锁定/限制 Jetson CPU/GPU/EMC 时钟、切换 EMC/CPU DVFS，或更改 cpufreq governor。不要用于实时调优或 nvpmodel 修改。"
+ },
+ "ba27424ea5fa": {
+  "zh": "当操作员正驱动 DOCA Telemetry Traceback 应用，在 BlueField DPU 或 ConnectX 网卡上本地监控遥测数据、用用户自定义规则检测长期趋势和阈值突破，并把事件前历史加活动事件数据捕获到日志文件时使用此技能。即使用户没有明确提「DOCA Telemetry Traceback」也会触发——典型隐含说法：「在 DPU 上监控遥测趋势而不流式传输全部原始数据」「记录阈值突破前后的采样」「设置一条 rx bytes/s 超过 1M 就触发的规则」「某个 data ID 的差值大于规则」「遥测采样的环形缓冲」或「traceback 事件日志」。应拒绝并路由：DOCA Telemetry Diag 编程 API 和裸计数器读取交给 doca-telemetry，DOCA 安装/启动交给 doca-setup，版本问题交给 doca-version。"
+ },
+ "ba5c1568cd15": {
+  "zh": "识别 3-5 个客户细分，附 JTBD 和产品契合度"
+ },
+ "ba73dfcb416f": {
+  "zh": "在 Newark、Farnell 和 element14 搜索电子元器件——按 MPN 或分销商料号找料件、查价格/库存、下载规格书、分析参数。一个统一 API 覆盖三家店面（Newark 面向美国、Farnell 面向英国/欧盟、element14 面向亚太）。免费 API 密钥、简单的查询参数鉴权、无 OAuth。规格书直接从 farnell.com CDN 下载，无机器人防护。可为 KiCad 项目同步并维护本地规格书目录，或用批量 MPN 清单播种（`--mpn-list`）做无项目的批量工作流。当用户提到 Newark、Farnell、element14、需要非美国分销商的料件、想跨地区比价，或需要从无需复杂 API 鉴权的来源获取规格书时使用。封装交叉对照表和 BOM 工作流见 `bom` 技能。"
+ },
+ "ba9f50af1906": {
+  "zh": "当 holoscan-applications 中的具体 holoscan 命令或独立 Module 失败、挂起、回归或返回错误输出时使用。"
+ },
+ "bae178fa20ef": {
+  "zh": "面向智能体技能的评估 harness：在隔离的 home 中，对每个任务带或不带该技能各运行 Claude Code（或其他智能体 CLI）k 次。每次尝试由 LLM 裁判或 Python 断言评分"
+ },
+ "baf3447d6651": {
+  "zh": "使用经验证的原子映射、mfapy 同位素仿真、约束多起点拟合和通量画像诊断，从稳态碳-13 同位素示踪测量估计细胞内代谢通量。用于 13C-MFA、碳示踪、质量同位素异构分布（MDV/MID）、位置同位素异构体、平行示踪实验，以及判定标记数据是否约束某条通路通量。能区分基于实测标记的推断与 COBRA 通量平衡分析，并标记需要非稳态 MFA 的实验。"
+ },
+ "bb244d20a79c": {
+  "zh": "在组合 Search(...) 调用并调用 .start() 时使用。涵盖四种 worker 类（MultiProcessWorker / IsoMultiProcessWorker / RayWorker / AsyncWorker）及各自的选择时机、SearchConfiguration 定尺寸规则、dump_results 检查点、tracker_config 选择（Disabled / Loguru / MLflow）、num_workers/task_timeout 语义，以及为稳定测量锁定 GPU 时钟。由「Search()」「tuner.start()」「pool_size」「num_workers」「task_timeout」「IsoMultiProcessWorker」「RayWorker」「dump_results」「MLflow」「GPU clocks」触发。"
+ },
+ "bbe006b3d285": {
+  "zh": "当开发期间需要一个页面与用户一起共事时使用——喂入项目的真实数据（对比模型回答、逐次走一遍智能体调用、按模板度量输出）；当这样的工作台需要变更、返工或其数据源断了；或在会话中途，当对话花在了和用户对齐某种反复出现的工作该怎么做、而真实项目数据本可以说明它的时候。在 aiview 中以 kind `workbench` 产出页面，以及项目的 `workbench-<bench>` 技能及其数据源和操作步骤。不用于设计产品界面（design-prototype）或验证用户故事（verification-skill-create）。"
+ },
+ "bc88623ccfe0": {
+  "zh": "把 PRD 意图、路线图诉求或产品讨论翻译成可直接实施的实施方案，在多服务开工之前暴露约束、不变量、接口和未决事项。当用户需要 ECC 原生的 PRD 到 SRS 通道，而不是含糊的规划文字时使用。"
+ },
+ "bc8f61e45447": {
+  "zh": "从源代码、RFC、学术论文、伪代码、非正式散文、ProVerif（.pv）或 Tamarin（.spthy）模型中提取协议消息流，并生成带密码学注释的 Mermaid sequenceDiagram。用于绘制密码协议图、可视化握手或密钥交换流程、从规范或 RFC 提取消息流、绘制 ProVerif 或 Tamarin 模型，或为 TLS、Noise、Signal、X3DH、Double Ratchet、FROST、DH 或 ECDH 协议画时序图。"
+ },
+ "bcc52056f780": {
+  "zh": "用 matchms 处理、清洗、比较和搜索串联质谱。用于 MS/MS 文件读写、元数据协调、峰过滤、谱相似性、谱库匹配、打分矩阵和分子相似性网络。LC-MS 特征检测或蛋白质组学管道请改用 pyopenms。"
+ },
+ "bce2909d431e": {
+  "zh": "在 Google、Meta、LinkedIn 等平台创建并优化付费广告活动"
+ },
+ "bce3ad8f2747": {
+  "zh": "规划产品发布、功能公告和进入市场策略"
+ },
+ "bde5b0027116": {
+  "zh": "把宽泛的文档治理请求路由到既有 ECC 技能，并对映射的文档角色、链接、ADR 索引和证据引用执行可选加入的只读审计。当用户要求文档治理、项目知识组织、文档完整性，或一次确定性的文档审计而未点名更窄的技能时使用。"
+ },
+ "be098c82351b": {
+  "zh": "面向 Node.js/Express/TypeScript 微服务的全面后端开发指南。在创建路由、控制器、服务、仓储、中间件，或处理 Express API、Prisma 数据库访问、Sentry 错误追踪、Zod 校验、unifiedConfig、依赖注入或异步模式时使用。涵盖分层架构（routes → controllers → services → repositories）、BaseController 模式、错误处理、性能监控、测试策略，以及从遗留模式的迁移。"
+ },
+ "be21be0e2393": {
+  "zh": "查询固定的 Precision Medicine Knowledge Graph（PrimeKG）CSV，获取带类型的基因、药物、疾病和表型节点、直接关联、疾病语境，以及一跳或两跳路径。用于 PrimeKG 可复现性、生物学关联查找，以及保留关系和数据来源的假设生成。"
+ },
+ "be5a7f541e5f": {
+  "zh": "把输出导向的路线图转化为以结果为导向的战略计划"
+ },
+ "be64c35202a0": {
+  "zh": "为开源项目注册 OSS-Fuzz（Google 免费的持续模糊测试服务），并在本地驱动它。涵盖 project.yaml、Dockerfile 和 build.sh 配置、辅助脚本、复现 OSS-Fuzz 崩溃报告，以及验收标准。用于为开源项目搭建持续模糊测试、复现 OSS-Fuzz 缺陷报告，或在提交前测试 OSS-Fuzz 构建。"
+ },
+ "bf0c72009182": {
+  "zh": "把 grover_base 检查点（仅编码器，或编码器 + 词头）转换为混合检查点：加上随机初始化的 cMIM 解码器和 latent_dist，然后在用户的语料上以混合目标（词 + 对比）继续预训练。实质上是 kermt-continue-pretrain 前置一次性的 ckpt-conversion 步骤。"
+ },
+ "c02368420267": {
+  "zh": "构建并应用模糊测试字典，让 fuzzer 能产生目标期望的关键字、魔数字节和 token。涵盖从源码、头文件、二进制和规范中提取 token、字典语法，以及接入 libFuzzer 或 AFL++。用于模糊测试解析器、协议或文件格式、覆盖在输入校验处停滞，或目标与固定字符串比较时。"
+ },
+ "c024dfe6ff7f": {
+  "zh": "当你即将提交或推送一个触及同一文件茎的两个或更多语言变体、添加目录或清单条目、陈述基准数字、发布日期或点名前沿模型的许可证的 diff，或合并任何子智能体或委托的输出时使用。调和各车道结果、运行匹配的预设，并返回 PASS、CONDITIONAL PASS 或 FAIL 及证据。"
+ },
+ "c052f8a22432": {
+  "zh": "为另一个智能体创建会话交接，或恢复、查找并阅读任何用户选定的连续性来源。当工作或对话必须在无法访问当前会话历史的情况下继续时使用。"
+ },
+ "c0bbd19eef3b": {
+  "zh": "此技能面向 MolMIM——NVIDIA 的小分子潜空间生成与优化 BioNeMo NIM 微服务。涉及 MolMIM、分子嵌入、隐状态、潜解码、围绕种子 SMILES 采样、CMA-ES 引导的分子生成、QED 或 plogP 优化、调用 NVIDIA 托管 API，或本地 Docker 部署时调用。"
+ },
+ "c13259e3ff91": {
+  "zh": "用 cuPhoton xRep 把 FITS 曝光重投影到选定的参考图像上。用于匹配天球 WCS 网格、在重采样期间保留掩码位，或在比较图像前检查对齐。"
+ },
+ "c15673287d54": {
+  "zh": "头脑风暴鼓舞人心且可达成的产品愿景宣言"
+ },
+ "c1b8139dfcb0": {
+  "zh": "带递归自我评估的 AI 创意总监：20+ 种方法论（SIT、TRIZ、Bisociation、SCAMPER、Synectics）、按 Cannes/D&AD/HumanKind 校准的三轴评估，以及从简报到演示的五阶段流程"
+ },
+ "c1bb9a578329": {
+  "zh": "精确定义买家是谁、他们想要什么、已经试过什么，以及什么在驱动他们的决策"
+ },
+ "c23e5b6947a1": {
+  "zh": "把一个已解决问题的教训以其最廉价的持久形式记录下来——测试或 lint 规则、编码标准或仓库学习——或对照代码库刷新既有学习。当经过验证的工作纠正了关于某事物行为的错误认知时使用，例如失败的方案、评审抓到的真实缺陷，或错误的假设或文档；或当要审计过时、重叠或漂移的学习时。对按计划顺利推进的工作不要自动调用。"
+ },
+ "c242bbccef7e": {
+  "zh": "创建经过校验的架构、工作流、时序、数据流、生命周期/状态、ERD、类、树、时间线和瀑布图，作为可探索的独立 HTML，带明暗主题、动效和图像/SVG/WebM 导出。接受需求或 Mermaid，并为有代码依据的图追溯仓库证据。用于可视化系统、API 调用、管道、模式、历史、时序，以及日常的步骤与关系。用 Code Analysis 调查仓库架构、耦合和重构范围。为原生图添加引导故事和视频。对页面或讲解类请求（做成一页、用页面讲），把答案变成结论先行、结构化面板、原生图和图表的一页 Explainer。默认情况下，对复杂流程、诊断、对比或测试/评审报告简短地提议一个页面，仅在请求时生成。设 [archify explainer: on-demand] 可静默提议，设 [archify explainer: proactive] 可对符合条件的答案未经请求即生成。不用于仪表盘。"
+ },
+ "c26915531753": {
+  "zh": "设计并优化升级界面、付费墙和追加销售弹窗"
+ },
+ "c292d2298e3a": {
+  "zh": "为已交付的功能起草发布或推广文案。"
+ },
+ "c2d6daee6925": {
+  "zh": "帮助用户用 mirrord 对其应用做混沌测试：经 `mirrord chaos` CLI 管理的按会话混沌规则，向 mirrord 会话的出站流量注入人为延迟或连接错误。当用户想给出站连接或某个依赖（如慢数据库）加延迟、模拟连接失败（reset、超时、拒绝）、测试应用在降级网络下的行为，或把混沌规则接入 CI 测试运行时使用。始终用此技能，而不是已弃用的 _experimental_.latency mirrord 配置项。"
+ },
+ "c346ac40c3fe": {
+  "zh": "提交、推送并打开 PR。当被要求交付/打开 PR，或用于仅需 PR 描述的流程（撰写、重写或描述 PR 正文）时使用。"
+ },
+ "c34abc8e8ddd": {
+  "zh": "面向 30 引脚 ESP32-WROOM-32 开发板的固件开发——DOIT ESP32 DevKit V1 / ESP32 CH340 Type-C / NodeMCU-ESP32 30 引脚形态，每侧 15 引脚，CH340G 或 CP2102 USB-UART 桥，AMS1117 LDO，GPIO2 上的用户 LED。适用于 30 引脚 ESP32 devkit（ESP32-D0WDQ6 / ESP32-D0WD-V3，ESP-WROOM-32 模块）：项目搭建、面向 ESP-IDF 或 Arduino 的 platformio.ini 与 sdkconfig、引脚映射及哪些 GPIO 安全、strapping 引脚、配合 Wi-Fi 的 ADC1 与 ADC2、SPI 速度与 IO_MUX 引脚、I2C、深度睡眠与 RTC 唤醒引脚、经 CH340 桥烧录、BOOT/EN 恢复、掉电复位，或排查板子某处不工作的原因。"
+ },
+ "c37c308cf3b0": {
+  "zh": "在任何发布之前，对基于受限或机密数据的分析输出（表格、图形、日志）做统计披露限制问题的预筛。扫描小单元格计数、互补抑制缺口、优势度（p-percent / (n,k)）、可重识别的精确计数、PII 泄漏，以及未舍入的敏感统计量；把每条发现分类为 CRITICAL / WARNING / OK，并在任何 CRITICAL 处设门禁。用于存缴或共享受限数据结果之前，或当用户说「disclosure check」「SDL scan」「这个输出能安全发布吗」「检查小单元格」「disclosure avoidance」「为 RDC 做预筛」或「我能把这个从 enclave 导出来吗」时。"
+ },
+ "c37e66fd8b7c": {
+  "zh": "以显式的端点、过滤器、分页和来源信息，查询有文档记录的公开数据库 API。当必须从点名来源可复现地获取科学、监管、财务或其他数据库支撑的事实，而不是从一般知识推断时使用。"
+ },
+ "c3828af070b1": {
+  "zh": "规划 NVIDIA Parabricks pbrun 命令、翻译 CPU 选项并检查运行时就绪状态。用于各个工具，包括仅规划的提问。"
+ },
+ "c3fd3ca3a804": {
+  "zh": "设计读者的旅程，并为非虚构图书创建全面的结构蓝图。每个结构决定都服务于读者——问题从来不是「我该怎么组织我的想法？」而是「w"
+ },
+ "c41fd2b63c6e": {
+  "zh": "简洁的原始人声线：先给答案、去掉废话、保留每一条技术事实。用于 /caveman、「caveman mode」「talk like caveman」「be brief」「less tokens」。保持开启直到「stop caveman」或「normal mode」。"
+ },
+ "c4bd84956ad1": {
+  "zh": "当操作员正驱动 DOCA Pipeline Language（DPL）开发者工具，在 BlueField DPU 上检查或调试 DPL 程序时使用此技能——DPL Nspect 查看运行时状态（表、键、计数器）、DPL Debugger 查看包流、DPL Admin 在 DPL Runtime Daemon 中做动态配置变更、P4 Runtime Shell 作为 P4Runtime 控制平面管理器，或 DPL Runtime Controller SDK 用于自定义 P4Runtime 应用和 DPL 共享内存 API。即使用户没有明确提「DPL Developer Tools」也会触发——隐含说法包括「检查 DPU 上的 DPL 表」「为什么我起不了 DPL 调试会话」「不重启就改一个 dpl_rtd 配置项」「给我自己写一个 DPL 的 P4Runtime 应用」或「可视化包流穿过我的 DPL 程序」。应拒绝并路由：DPL 程序的编写、编译和部署交给 DOCA Pipeline Language Service Guide，DOCA 安装/启动交给 doca-setup，硬件或固件状态变更交给 doca-hardware-safety。"
+ },
+ "c4c5da966065": {
+  "zh": "准备有证据边界、建设性的同行评审草稿和结构化的书稿评估。支持对科学手稿、方案、预印本或研究提案的授权评审；报告指南选择；主张-证据核查；方法、统计、可复现性、伦理、图表和引用的批评；以及修订回应规划。"
+ },
+ "c4e407a8e757": {
+  "zh": "让代码库端到端传播 W3C baggage（携带 `mirrord-session=<key>` 的 `baggage` 头），使 mirrord HTTP 过滤器、预览环境和队列拆分能把整条请求链路由到某一个开发者的会话。检测已有的 OpenTelemetry、Datadog 或其他已能传播 baggage 的追踪并启用它；否则添加一个小传播层。涵盖入站/出站 HTTP 和 gRPC、向 Kafka、RabbitMQ、SQS/SNS、GCP Pub/Sub、Azure Service Bus、NATS、Redis Pub/Sub、BullMQ 和 Temporal 发布与消费、消费者中逐消息的上下文恢复，以及存储交接（如触发 Pub/Sub 的 GCS 签名 URL 上传，或触发 SQS 的 S3 预签名上传）。最后报告发现的每条流，以及哪些仍在丢弃该头。当用户要求跨服务或队列传播头、baggage、tracestate、mirrord 会话密钥或追踪上下文，或当 mirrord 过滤器匹配了第一个服务却不匹配下游服务或队列消费者时使用。"
  }
 }
