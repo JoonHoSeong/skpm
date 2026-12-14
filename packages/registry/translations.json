@@ -4348,5 +4348,155 @@
  },
  "c4e407a8e757": {
   "zh": "让代码库端到端传播 W3C baggage（携带 `mirrord-session=<key>` 的 `baggage` 头），使 mirrord HTTP 过滤器、预览环境和队列拆分能把整条请求链路由到某一个开发者的会话。检测已有的 OpenTelemetry、Datadog 或其他已能传播 baggage 的追踪并启用它；否则添加一个小传播层。涵盖入站/出站 HTTP 和 gRPC、向 Kafka、RabbitMQ、SQS/SNS、GCP Pub/Sub、Azure Service Bus、NATS、Redis Pub/Sub、BullMQ 和 Temporal 发布与消费、消费者中逐消息的上下文恢复，以及存储交接（如触发 Pub/Sub 的 GCS 签名 URL 上传，或触发 SQS 的 S3 预签名上传）。最后报告发现的每条流，以及哪些仍在丢弃该头。当用户要求跨服务或队列传播头、baggage、tracestate、mirrord 会话密钥或追踪上下文，或当 mirrord 过滤器匹配了第一个服务却不匹配下游服务或队列消费者时使用。"
+ },
+ "c5247e7b37e7": {
+  "zh": "把开源生物信息学数据管道移植进 BioIR 管道架构。当用户要求从 OSS 代码创建、移植、转换或编写新数据管道，或给 BioIR 系统添加新模型的数据处理时使用。第 2 级是对示例清单做一次完整的 build_workflow 运行，串行和 Ray 各一次。"
+ },
+ "c54ea56bce9b": {
+  "zh": "面向 Python ETL、分析和 pandas 迁移的高性能 DataFrame 库。支持基于表达式的惰性查询优化数据操作、并行执行、流式核外处理、Arrow 互操作，以及可选的 GPU 执行。"
+ },
+ "c5a06ce0a9e1": {
+  "zh": "经 Exa MCP 做面向网页、代码和公司调研的神经搜索。当用户需要网络搜索、代码示例、公司情报、人物查找，或用 Exa 神经搜索引擎做 AI 深度研究时使用。"
+ },
+ "c63cb2e491ef": {
+  "zh": "用 DeepSpot-M 从 H&E 组织学生成全转录组虚拟空间转录组。用于从约 20x 的 224x224 瓦片预测 log1p-CPM 表达、按符号查询已发布的蛋白编码基因面板，以及经 histolab 做分辨率感知分块后的全切片预测。"
+ },
+ "c6ad69855a0a": {
+  "zh": "当智能体在一项工作上编排其他智能体时使用，无论哪种工作（计划、任务群、脑暴群）：提出一项为该工作调优的运行、构建在最接近的协议之上（build-verify、idea-to-outcome、brainstorm、debate、council、red-team、editorial、项目自己的）、与当事人敲定它、带着各自的简报和角色派遣每个成员、观察他们、评判他们的发现并纠正漂移。不用于某一类附加的职责（计划用 orchestrate-plan、任务群用 swarm、座位群用 brainswarm），也不用于他们交谈的看板（swarm-board）。"
+ },
+ "c6bba725e0ad": {
+  "zh": "把心理学原理和行为科学应用于文案与设计"
+ },
+ "c6c3f09da1f9": {
+  "zh": "指导 Claude 避开「AI slop」和千篇一律的审美，做出大胆的设计决策。对 React 和 Tailwind 效果非常好。"
+ },
+ "c6c89668afa9": {
+  "zh": "通过 pz CLI 在 Paperzilla 中读取项目、搜索项目 feed，并获取推荐和正典论文。支持近期推荐、论文详情、基于 markdown 的摘要、推荐反馈、JSON 导出和 Atom feed URL。"
+ },
+ "c6d1b602648f": {
+  "zh": "在上下文即将填满时应用：大输出、长文件、重复读取、扇出规划。把批量路由给子智能体；主线程只保留摘要，不留原始载荷。"
+ },
+ "c74ad47a7803": {
+  "zh": "扫描 Cairo/StarkNet 智能合约中的 6 类严重漏洞，包括 felt252 算术溢出、L1-L2 消息问题、地址转换问题和签名重放。用于审计 StarkNet 项目。"
+ },
+ "c776683df053": {
+  "zh": "当你需要从运行中的 Jetson 目标打印设备信息（模块型号、L4T 版本、内核、OS 版本、当前功耗模式）时使用。这是一个示例技能。"
+ },
+ "c79168a16d97": {
+  "zh": "用 NeuroConv 和 PyNWB 把神经科学采集数据转换为 Neurodata Without Borders 文件，保留元数据和时间基，检查有证据支撑的时钟对齐，并产出模式校验、NWB Inspector 发现和往返检查。用于平面单通道双光子 TIFF 成像加带时间戳的行为位置 CSV 的 NWB 转换与同步；此技能不做 spike sorting，也不声称对任意采集格式有经过测试的支持。"
+ },
+ "c7d1bd71ab72": {
+  "zh": "开发者在 Google Cloud 上迈出第一步的指导，涵盖账户创建、计费设置、项目管理和部署第一个资源。"
+ },
+ "c80ab043d941": {
+  "zh": "用亚马逊 Working Backwards 方法，以未来的新闻稿澄清产品愿景"
+ },
+ "c853f0bc307f": {
+  "zh": "分析竞品的优势、劣势和差异化"
+ },
+ "c85cd60710a4": {
+  "zh": "面向需要 Astropy API 的天文与天体物理工作流的核心 Python 库，包括单位/量、坐标、FITS 读写、表格、时间系统、WCS 和宇宙学。用于实现或调试使用 Astropy 的天文数据分析代码。"
+ },
+ "c88466184ae9": {
+  "zh": "当点名 Earth Engine、GEE、ee. 或 geemap 时调用；当工作需要其服务端目录时；或在为大面积或长档案在 Earth Engine 与本地 xarray 或桌面处理之间做选择时。涵盖影像集合、掩膜、合成、reducer、分区统计、时间序列、分类、配额感知的批处理和导出。这是一个执行平台技能；当 remote-sensing-analysis 或 change-detection 拥有科学方法时请与它们搭配。"
+ },
+ "c88e7e2e6724": {
+  "zh": "当用户正在调用 DOCA PCC Counters 工具——DOCA tools 目录下的 `pcc_counters.sh` bash 脚本——经 mst 加 mlx5 debugfs 的 `diag_cnt` 接口，武装并读取 ConnectX / BlueField 设备上固定的固件/硬件 PCC（可编程拥塞控制）诊断计数器（CNP、RTT、WRED-drop 等）时使用此技能。脚本接受两个位置参数——`set | query` 和一个 mst 设备路径——没有 `--help` 也没有子命令。即使没有说「pcc_counters.sh」或「PCC counters」也会触发：「怎么读 CNP / RTT / WRED-drop 计数器」「PCC 计数器卡在零」「脚本说 Bad Device」或「这个端口的拥塞控制在丢包吗？」。对编写自定义 PCC 算法（doca-pcc）、工厂固件 PCC 配置、DOCA 安装，或全队 CC 调优，应路由到其他技能。"
+ },
+ "c8a7342c428d": {
+  "zh": "生成 JavaScript 的 Mocha 测试，配 Chai 和 Sinon"
+ },
+ "c8e0d4272a40": {
+  "zh": "警告：本技能指导不可逆的 BlueField-4 硬件操作（PLDM 固件烧写、ISO 重刷、电源循环、BMC 恢复出厂）；每个变更步骤都受 doca-hardware-safety 管辖（窗口、回滚）。仅限 BlueField-4：BlueField-3 的启动是 doca-bf3-deployment。用此技能做从 BMC 开始的 BlueField-4（BF4）首日平台启动：经 UEFI HTTP Boot、PXE 或 Redfish Virtual Media 向 DPU（Grace，Arm 复合体）安装 BlueField/DOCA 捆绑 ISO；经 Redfish UpdateService 和 pldmtool 的 PLDM 平台固件更新；以及带可选 cloud-init 的 Grace Ubuntu 镜像。由 BlueField-4/BF4 启动的说法触发，即使没有「BF4」：{bring up my new BlueField-4}、{the BlueField ISO will not boot over HTTP from the BMC}、{attach BF4 virtual media via Redfish}、{BF4 firmware Task stuck at Running}，或准备一台 BlueField-4 主机（平台支持、版本对齐、最安全的冒烟测试）。应用启动和库 API 请路由到其他技能。"
+ },
+ "c8e5a08a3515": {
+  "zh": "以源自所提供示例或品牌指南的独特声线，撰写文章、指南、博客、教程、新闻通讯期次和其他长篇内容。当用户想要超过一段篇幅的精修文字内容，尤其是声线一致性、结构和可信度重要时，使用此技能。"
+ },
+ "c93d9f65d77e": {
+  "zh": "当用户在处理其工作负载周围的 DOCA 环境时使用此技能——验证安装是否健康、准备构建环境（pkg-config、头文件、LD_LIBRARY_PATH、大页、devlink、代表口）、调试 env 类故障、决定容器还是裸机的部署形态，或经由 NGC DOCA 容器的 Stage-1 回退，从还没有 DOCA 安装的主机触达一个 DOCA 安装。即使用户没有明确提「DOCA setup」也会触发——典型隐含说法：「刚拿到一块 BlueField，接下来呢」「代码编好了，怎么跑」「pkg-config 找不到 doca-flow」「没有空闲的 2048 kB 大页」「representor X 找不到」「我的服务器上有哪些 DOCA 库」「在 Mac 上想学 DOCA」。对库 API 细节（Flow 管道、RDMA 队列）、modify-a-sample 的首个应用工作流或 DOCA_ERROR_* 程序侧调试，以及「X 在哪有文档」的知识地图问题，应拒绝并路由到其他技能。\n"
+ },
+ "c947bb4bf92b": {
+  "zh": "在编写或调试 nvMolKit 的 Python 代码时使用，涉及 GPU 加速的 RDKit 指纹、相似性、构象、聚类和分子搜索。"
+ },
+ "c94ccf54fc2c": {
+  "zh": "把应用和网站部署到 Vercel"
+ },
+ "c975f6173daf": {
+  "zh": "用此技能经按域划分的 Telemetry 读取库（`doca_telemetry_pcc`、`_dpa`、`_diag`、`_adp_retx`、`_phy`、`_pci`）从 `doca_dev` 读取 DOCA 硬件计数器事件。涵盖能力检查、上下文创建、启动，以及按域的读取或采样。由隐含请求触发，如「从我的 BlueField 应用读 PCC 计数器」「采样 DPA 计数器导出」或「从这个 doca_dev 暴露 PHY、PCI 或 DIAG 计数器」。这是计数器读取界面，不是 NetFlow、IPFIX 或本地套接字采集器。发布和导出请路由到 `doca-telemetry-exporter`；已部署的 DOCA Telemetry Service 请路由到 `doca-dts`；采集器和纯 stdout 日志路由到别处。"
+ },
+ "c9d9417371e7": {
+  "zh": "注意：你的蛋白序列和检索到的 MSA 比对会在每次调用时传输到外部 NVIDIA 托管 API（health.api.nvidia.com）。机密或专有序列请使用本地 NIM 容器。用 NVIDIA BioNeMo NIM 运行完整的蛋白结构预测管道：先用 MSA-Search（ColabFold）搜索 MSA 比对，再用 OpenFold3 基于检索到的比对预测结构。每当用户想用 MSA 语境以最高精度预测蛋白结构、运行完整的 AlphaFold3 式管道、生成 MSA 辅助的结构预测，或通过提供演化信息提高结构预测精度时使用此技能。触发词：MSA structure prediction pipeline、structure prediction pipeline、MSA-informed prediction、OpenFold3、ColabFold MSA、AlphaFold3 pipeline、protein structure、homology search、a3m alignment、UniRef30、NIM microservice。此管道串联 MSA-Search 和 OpenFold3。"
+ },
+ "ca103000eb1c": {
+  "zh": "创建高质量 MCP 服务器以集成外部 API 和服务的指南"
+ },
+ "ca79192187ad": {
+  "zh": "生成 Java、Python 或 JS 的 Android 和 iOS Appium 移动自动化"
+ },
+ "ca868e87af8b": {
+  "zh": "分析 KiCad 项目和 PDF 原理图：原理图、PCB 布局、Gerber、封装、符号、网表和设计规则。评审设计的缺陷、追踪网络、交叉引用原理图与 PCB、提取 BOM 数据、检查 DRC/ERC、DFM、电源树和稳压器电路。每条发现都带置信度标签和证据来源，并有 trust_summary 汇总。也分析来自开发板、参考设计、评估套件和规格书的 PDF 原理图。支持 KiCad 5–10。凡用户提到 .kicad_sch、.kicad_pcb、.kicad_pro、PCB 设计评审、原理图分析、PDF 原理图、参考设计、Gerber 文件、DRC/ERC、网表问题、BOM 提取、信号追踪、功耗预算、DFM，或想理解、调试、比较或评审任何硬件设计时使用。也用于「检查我的板子」「制造前评审」「我的原理图哪里有问题」「这能下单了吗」「检查我的电源」「核实这个电路」、OSHWA 认证就绪度，或任何电子/PCB 设计问题。"
+ },
+ "ca90e0dea1fd": {
+  "zh": "在构建 .NET 10+ 应用、使用最小 API、整洁架构或云原生微服务时使用。涉及 Entity Framework Core、MediatR 的 CQRS、JWT 认证、AOT 编译时调用。"
+ },
+ "ca9678749638": {
+  "zh": "经 Folklore Clinical Variant Interpretation MCP，检索某个公开基因或疾病的 ClinGen 基因-疾病有效性断言，并对一个有据可依的 GRCh38 胚系核 SNV 或简单 indel 评审带来源链接的公开证据和文献。当科学智能体必须在已解析、含糊、未找到、无效、无支撑或不可用的变异结果之间确定性分支时；当要把一个已解析的公开变异链接到相关文献或出版详情时；或在不接受患者、表型、家族、连锁或私人病例数据的前提下保留证据来源时使用。"
+ },
+ "cad34ac0f3e1": {
+  "zh": "经 AutoMagicCalib REST API 从实时 RTSP 相机流校准新数据集。当用户提供 RTSP URL 或要求校准实时相机时使用；VIOS 录制片段、AMC 摄取它们，然后运行校准。"
+ },
+ "cb21537202cc": {
+  "zh": "校验、lint、审计或调试 Ansible playbook、role、inventory、FQCN 和 task。"
+ },
+ "cb400b7c1911": {
+  "zh": "NVIDIA 官方编写的 NVIDIA cuDF GPU DataFrames、pandas 加速、dask-cuDF、ETL、连接、groupby、CSV/Parquet 读写、可空语义和多 GPU DataFrame 工作负载指导。"
+ },
+ "cb9056190b17": {
+  "zh": "调查 cuPotential 的能量或力差异、验证一个已转换的模拟，并评估数值或物理仿真失败。用于与 OpenMM 的比较、自定义力的有限差分、截断伪影、能量漂移，或可疑的模拟结果。"
+ },
+ "cc127f24ec5b": {
+  "zh": "生成 Groovy 的 Geb 浏览器自动化，配 Spock 和页面对象"
+ },
+ "cc2bfa83052a": {
+  "zh": "不用于编写库代码（那请用对应的库技能）。当另一个 DOCA 技能说「按 doca-structured-tools-contract 优先使用结构化工具」时，或当用户想要一次性汇总多个手动命令产物的答案时使用此技能——DOCA 环境 / 版本 / 设备 / 能力 / 验证 / 主机对 DPU 状态。即使没有「structured tool」或「env report as JSON」这些说法也会触发——典型说法包括「有没有一条命令能告诉我 DOCA 安装的一切」「X 功能从哪个版本开始可用」「这台 BlueField 上每个 PF/VF/SF 及其 PCIe 地址」或「这条管道提交前能通过 validate 吗」。对一般 DOCA 方向指引、库 API 用法，或从零安装的指导，应拒绝并路由——那些属于按库的技能、doca-public-knowledge-map 或 doca-setup。"
+ },
+ "cc2d4529d1a2": {
+  "zh": "基于 Teresa Torres 的方法构建机会解决方案树"
+ },
+ "cc3525536d6e": {
+  "zh": "在带有明确阶段边界的重写和迁移期间应用。向目标架构收敛；不要用一次性的兼容代码去维持平滑的中间状态。"
+ },
+ "cc7d53f19bff": {
+  "zh": "在 cc-safety-net 仓库中寻找不明显的简化候选时使用：shell 解析器、分析器、防护、机密保护、策略、规则管理器、审计日志、hosts、CLI 或 GUI 中死代码、重复、投机性、过度建设或超出契约的表面。产出给维护者的有证据提案，而不是一堆猜测。"
+ },
+ "ccc2a9f6e247": {
+  "zh": "规划内容策略，决定优先做哪些主题和形式"
+ },
+ "cceaf38f326d": {
+  "zh": "为 ClaudeBar 添加分析本地数据源、以对比增量展示指标的新报告卡的指南。使用此技能的场景：(1) 添加新的报告/分析卡（如每周摘要、模型细分、会话统计）(2) 以新方式展示使用历史，或读取其他工具的使用日志 (3) 添加展示「今天对比上次」增量的对比卡 (4) 构建任何遵循 DailyUsage 模式（天数 → 报告值 → 卡片）的功能"
+ },
+ "cd5837e9c9db": {
+  "zh": "在仅含 SMILES 的 CSV 上用微调过的 KERMT 检查点运行预测。技能会验证输入 ckpt 是否有任务 FFN 头（拒绝预训练 ckpt 并重定向到 kermt-finetune）、验证 CSV、准备数据（clean + rdkit_2d 特征），然后在 kermt 容器内启动 main.py predict（阻塞式，分钟级）。"
+ },
+ "cd71019bfd47": {
+  "zh": "按主题、影响、工作量和风险为功能请求排定优先级"
+ },
+ "cd847beffde1": {
+  "zh": "在优化 PostgreSQL 查询、配置复制或实现高级数据库特性时使用。可调用它处理 EXPLAIN 分析、JSONB 操作、扩展使用、VACUUM 调优和性能监控。"
+ },
+ "cda5c6952f91": {
+  "zh": "用 DiffDock 和 DiffDock-L，从 PDB 或序列加 SMILES/SDF/MOL2 预测蛋白-小分子结合姿态。涵盖批量对接、姿态分诊、置信度解读和验证。用于分子对接和虚拟筛选的姿态生成，不用于结合亲和力预测。"
+ },
+ "cdf3d77c3f1d": {
+  "zh": "用 `mirrord dump` 扫描实时 Kubernetes 环境，找出 mirrord 可以据以过滤流量的标识符：头部、`baggage` 或 `tracestate` 成员、租户或用户 id、trace id（W3C、B3、X-Ray、Google、Jaeger）、JWT 声明、cookie、路径段，或请求链每一跳都存在、对某个开发者的流量唯一、且可由该开发者设置的 JSON body 字段。对每个服务做仅镜像的 dump、在边缘发送带标记的探测请求或观察真实流量、给候选打分，并产出匹配的 `http_filter`（regex、对 headers/path/method/body 的 jq 或其组合）外加逐跳报告，标明每个标识符在哪里被丢弃。mirrord CLI 缺失时会经包管理器安装。当用户问该按什么过滤、集群是否已经传播请求 id 或追踪上下文、如何在共享 staging 集群上隔离自己的请求、如何用 mirrord 按 JWT 或 cookie 过滤，或想用 mirrord dump 检查实时流量时使用。不改动任何应用代码：传播缺口交给 mirrord-header-propagation 技能。"
+ },
+ "ce7a5e2f2bdc": {
+  "zh": "在规划外链获取时使用。根据站点年龄和可见信号判定站点的权威阶段，然后从随附的战术手册库推荐适合该阶段的打法。无需任何外链工具。"
+ },
+ "cee0070533b3": {
+  "zh": "创建原子化的约定式提交。在提交代码变更、把 diff 拆成可独立回滚的块、非交互式地暂存精确补丁，或撰写提交信息时使用。"
+ },
+ "cee7cd9bdac7": {
+  "zh": "主持结构化的需求工作坊，产出功能规格、用户故事、EARS 格式的功能需求、验收标准和实施清单。在定义新功能、收集需求或撰写规格时使用。可调用它处理功能定义、需求收集、用户故事、EARS 格式规格、PRD、验收标准或需求矩阵。"
  }
 }
