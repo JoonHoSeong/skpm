@@ -2998,5 +2998,155 @@
  },
  "5a79d2b33ceb": {
   "zh": "用 Matplotlib 创建和定制科学图形。用于对图形元素的细粒度控制、新颖图型和科学工作流。导出为 PNG/PDF/SVG 以供发表。快速统计图请用 seaborn；交互图请用 plotly；面向发表、带期刊风格的多面板图请用 scientific-visualization。"
+ },
+ "5a7e0da65728": {
+  "zh": "此技能用于在 BlueField DPU 或 ConnectX 网卡上做 DOCA 以太网包队列的实操——在端口/代表口/SF 上建立 `doca_eth_rxq` 或 `doca_eth_txq`、在 `enum doca_eth_rxq_type` 的四个值（`_REGULAR` / `_CYCLIC` / `_MANAGED_MEMPOOL` / `_SHARED_MEMPOOL`）中选择、按 `_cap_*` 查询定 burst 或分散-聚合长度、提交 `doca_eth_txq_task_send` / `_lso_send`（携带数据包的 `doca_buf`——不存在 `doca_eth_frame` 结构体），或调试以太网调用返回的 DOCA_ERROR_*。`doca_eth_rxq` 和 `doca_eth_txq` 是两个独立的 Core 上下文；一次 `doca_ctx_start()` 无法同时覆盖两者。由隐含说法触发：「我的 RX 队列建起来了但收不到包」「send 任务在线速下返回 AGAIN」「固定 MTU 的入流量该用哪种队列」「不开 sudo 设备就打不开」或「这里支不支持 L3 校验和卸载」。对安装 DOCA、流规则/引导编程、主机与 DPU 间控制消息，或 RDMA 数据搬运，应拒绝并路由到其他技能。"
+ },
+ "5afeee1796f8": {
+  "zh": "TDD 实现（RED→GREEN→REFACTOR）→ 验证 → 评审"
+ },
+ "5b20091e7533": {
+  "zh": "用 firecrawl 和 exa MCP 做多来源深度研究。搜索网络、综合发现，并交付带来源归属的引用式报告。当用户想要任何主题的、有证据有引用的彻底调研时使用。"
+ },
+ "5b395e1077a9": {
+  "zh": "在早期探索阶段为新产品头脑风暴功能点子"
+ },
+ "5b7469c39bce": {
+  "zh": "创建、构建和使用 Claude Code 子智能体与 Task 工具的专家指导。用于操作子智能体、配置智能体、理解智能体的运作方式，或用 Task 工具启动专职智能体。"
+ },
+ "5b998ea034d9": {
+  "zh": "以带测量的循环优化一个指定目标：归因某个工作负载的成本，或对变体打分并保留赢家。当一个可运行系统的指标应该移动、而制胜改动尚不明确时使用。诊断的活用 ce-debug；改动已知的活用 ce-work。"
+ },
+ "5c1b7f3d3edb": {
+  "zh": "NVIDIA CDF 策展与检索。Cosmos Curator 的视频和图像管道（切分、去重、分片、标注），带过滤、打字幕和嵌入。Cosmos Dataset Search 的摄取、搜索和能力确认。TAO 数据挖掘嵌入与近邻匹配。随附领域事件目录，包括职场员工行为监控——使用前须经法律审查。当请求点名 Cosmos Curator、Cosmos Dataset Search、CDF 或其 Make 与 CLI 界面时使用。不用于模型训练、编排或无关的数据集问题。"
+ },
+ "5c847e9f2790": {
+  "zh": "在 Proof 上发布、阅读、评论或编辑 markdown。用于 Proof 链接、分享规格/计划/草稿，或规划工作流的发布交接；避免「校对、数学、证据、概念验证」这些含义。"
+ },
+ "5c9d1021687f": {
+  "zh": "生成/创建/搭建 azure-pipelines.yml、stage、job、step 或可复用模板。"
+ },
+ "5ce4b77d361a": {
+  "zh": "用 nmrglue 处理已校准的一维复数 NMR 自由感应衰减信号，得到相位校正谱、峰候选和带符号的积分区间。用于原始 1D NMR 处理、ppm 轴核验、切趾、傅里叶变换、手动调相、基线校正，或可复现的谱积分。"
+ },
+ "5d0f1a455c96": {
+  "zh": "经 AutoMagicCalib REST API 校准预先录制的 `cam_*.mp4` 数据集。用于用户提供的本地 MP4；实时 RTSP 流请交给 `amc-run-rtsp-calibration`。"
+ },
+ "5d3ae132ce96": {
+  "zh": "在 Kubernetes 上部署一份 DynamoGraphDeployment（DGD）清单，并用一道门控的 OpenAI 兼容冒烟测试加以证明。支持从 DGD YAML 或配方路径的独立部署，也支持来自 user-interviewer 或 hypothesis-challenger 的优化循环交接；不用于搜索或挑选配方（dynamo-find-serving-recipe）、配置路由模式（dynamo-router-starter）、验证 NIXL/RDMA 传输（dynamo-interconnect-check），或诊断已经失败的集群（dynamo-troubleshoot）。"
+ },
+ "5d4a8554ecc8": {
+  "zh": "用 GenMol NIM 微服务生成新颖的类药分子。用于从头生成、骨架装饰、基序延伸、先导优化、SAFE 记法、QED 或 LogP 排序、调用 NVIDIA 托管 API，或本地 Docker 部署。GenMol 的 smiles 字段接收的是 SAFE 记法，不是普通 SMILES。"
+ },
+ "5d4d3b280c42": {
+  "zh": "从政治、经济、社会、技术、环境、法律六个维度分析外部因素"
+ },
+ "5e2cd36f6b61": {
+  "zh": "结合竞品分析和支付意愿（WTP）估计设计定价策略"
+ },
+ "5ed06eb15820": {
+  "zh": "一旦书面设计存在，就用这个提示词派遣一个全新的通用子智能体。填入领域和文档路径。``` You are a talented [DOMAIN, e.g. \"software engineer\", \"event pl"
+ },
+ "5ee6d2a10625": {
+  "zh": "编辑并改进既有营销文案，提升清晰度与冲击力"
+ },
+ "5f404359a0ff": {
+  "zh": "把含糊或宏大的想法探索成一份大小适中、只含需求的统一计划。当用户想就「要做什么」头脑风暴或界定范围时使用。不用于执行已经明确的任务。对是否采用某个点名的外部技术的裁定请用 ce-pov。"
+ },
+ "5f611f4b16a5": {
+  "zh": "用 @plannotator/diagrams 设计、创建或修订渲染为 SVG 的结构化图示（.diagram.json）——选择布局、视觉层级、嵌入媒体、可点击部分、来源引用，以及带固定反馈的修订。"
+ },
+ "5f712435213c": {
+  "zh": "为 HOLOLINK_def.svh 选择或解释 HSB Sensor RX 打包器字段。不要用于完整定义、校验或运行时 APB 编程。"
+ },
+ "5f87d2398f77": {
+  "zh": "经 Snowflake registry 发布并重载 Kumo 模型、重建兼容的打分输入，并通过 Snowflake stage 保留或取回运行诊断与输出文件。用于保存模型的打分和产物留存，默认不重新训练。"
+ },
+ "5fb5ae62b03f": {
+  "zh": "基于 Google Cloud Well-Architected Framework 的设计原则和建议，为 Google Cloud 工作负载生成面向可靠性的指导。"
+ },
+ "5ff755078b44": {
+  "zh": "在确认发布可用性和主机兼容性之后，安装并验证 Holoscan SDK 5.x 的 CUDA 13 开发容器。"
+ },
+ "601787bbd72f": {
+  "zh": "使用调用方提供的标签、权重和切分来训练，或经 Snowflake 源表用本地 Kumo API 对确切的实体/锚点行打分。当生成的总体不能代表所请求的行时使用。"
+ },
+ "608df06d0b44": {
+  "zh": "当用户描述一个自定义 CDF 编排管道——某个现有 airflow/dags/workflows/ 中的 DAG 都未覆盖的、按特定顺序组合的 stage，如只增广、只自动打标、只检测+打字幕，或不带完整自动打标的图像属性增广——并要求一个新 Kubernetes DAG 时使用。也用于核对生成或既有 DAG 的模型/容器/提示词选择是否与外部规格文档（如 CDF 的 `launchable.md`）一致。不用于既有 DAG 已覆盖的请求，包括仅改载荷的请求如不同输入、端点、模型或变体数量——那些请路由到匹配的工作流技能，除非用户在被指路之后仍想要独立 DAG。"
+ },
+ "609dfdc7a283": {
+  "zh": "把 Figma 带进 HyperFrames 视频——渲染素材、品牌令牌、组件、把故事板帧重建为运动（把帧当作状态而非幻灯）、着色器和借助连接器的动效。当用户要求在视频中用某个 Figma 设计、帧、标志或品牌时使用；一个光秃秃的 figma.com 链接不算这个请求。"
+ },
+ "60d5bcb3c20c": {
+  "zh": "GATEWAY——在创作任何 HyperFrames 动画或视频之前必须先加载。这条高层运动法则让多场景视频感觉像一次连续的镜头运动，而不是一堆各自为政的幻灯动画。涵盖矢量法则（如何退出决定如何进入，含 Z 轴缩放符号规则）、影片的电流、载体元素、因果运动、接缝门（构建期强制）、禁止闲置晃动（运动必须「表演」，不是「呼吸」）、高潮前的静止，以及持续运动的路径。路由到底层技法技能（cut-the-curve——完整目录，含瀑布入场 + 推移曲线、oversized-cursor、seam-craft）。这些规则覆盖（SUPERSEDE）泛用的/上游的运动指导。[continuity, direction, vector, momentum, seam, transition, ease, performance, idle-motion, narrative-motion, film-grammar]"
+ },
+ "6113cc3a61f9": {
+  "zh": "面向使用 Keep a Changelog + GitHub 的项目的通用发布自动化。一次确认门禁后全程自动化：版本检测、CHANGELOG 提升、PR/主干合并、打标签、GitHub Release。触发：release、version bump、publish。不要为：实现、评审、规划、配置而加载。"
+ },
+ "616b9d5006d0": {
+  "zh": "用 DataLad 和 git-annex 检索、做版本管理和发布科学数据集，并用 datalad run、rerun 和 containers-run 捕获计算来源。用于从 OpenNeuro、DANDI、datasets.datalad.org 或任何 DataLad 数据集克隆或取数；当数据集中的文件读出来是断链符号链接或小指针对象而非真实数据时；当分析需要一份机器可读的「每个输出如何产生」记录以便重放时；或当要把数据集发布到 GitHub 仓库加存储远端等 sibling 时使用。也用于为带数据的仓库在 DataLad 与纯 Git 之间做取舍。"
+ },
+ "617842bf007d": {
+  "zh": "对代码变更做面向安全的差分评审。按代码库规模调整分析深度、用 git blame 取上下文、数调用方来计算影响半径、检查被改代码的测试覆盖，并生成 markdown 报告。用于以安全视角评审 PR、提交或 diff、检查某变更是否重新引入了已修复的缺陷、追问这个变更还可能破坏什么，或找出哪些被改代码没有测试覆盖。"
+ },
+ "61cf6417a781": {
+  "zh": "当智能体正在准备或执行 OpenRig CLI/守护进程升级，且必须保住活着的座位、核实每次变更，或在覆盖本地工作之前调和受管理的插件与技能文件时使用。"
+ },
+ "61e9f8770226": {
+  "zh": "剖析 ccusage 的性能。当某个 CLI 命令变慢、要确认某项优化确实有效、把某分支与 main 对比，或阅读已捕获的 CPU profile 时使用。"
+ },
+ "61fd347cf783": {
+  "zh": "当用户问及「悬疑」「公平性」「伏笔」「红鲱鱼」「爱情节拍」「HEA」「惊悚」「滴答作响的时钟」「恐怖」「dread」「MG」「YA」「middle grade」「young adult」「科幻」「sci-fi」「奇幻」「quest」「天选之人」「历史小说」「时代语感」「时代错置」「喜剧」「幽默」「romcom」「闹剧」「讽刺」「循环梗」「连载」「单元剧」「网文连载」「类型惯例」，或想要面向特定类型的故事结构技法时使用此技能。不用于作为修订轮的伏笔检查（用 revision-continuity）。"
+ },
+ "6206acc8d65c": {
+  "zh": "在 Search 完成之后、声称任何加速或发布 ACF 之前使用。读取 dump_results CSV、提取 top-K 候选（单目标）或 Pareto 前沿（多目标）、在全新缓存上以 100+ 次试验对照无 ACF 基线重测每个候选、跑 Welch t 检验加 Cohen's d、拒绝三种经典假阳性模式（走运最小值/方差更高/N 重多重比较），并把验证过的赢家存为 best.acf。由「validate result」「extract best config」「Welch's t-test」「我的加速是真的吗」「save best ACF」「pareto front」「claim speedup」「ship config」触发。"
+ },
+ "6206c7a9e2b8": {
+  "zh": "引导用户完成 pstack 搭建、/poteto-mode，以及为某个任务挑选合适的技能、手册或原则。带着问题输入 /poteto-help。"
+ },
+ "62d8afa08883": {
+  "zh": "用于在 CUDA Linux 主机上构建 NCCL、其仓库示例，以及可选的 nccl-tests——指导环境检测、GPU 架构选择、Make 构建和安全执行。"
+ },
+ "631da913294e": {
+  "zh": "用 OpenMM 和 MDAnalysis 运行并分析分子动力学模拟。搭建蛋白/小分子体系、定义力场、运行能量最小化和生产 MD，并分析轨迹（RMSD、RMSF、接触图、自由能面）。面向结构生物学、药物结合和生物物理。"
+ },
+ "635465558efb": {
+  "zh": "构建过度建设风险高的功能。用于新行为、产品切片或集成——凡仓库复用、严格范围和明确的停止条件很重要的场合。"
+ },
+ "63c72a003b02": {
+  "zh": "当你刚经一次计划内的交接被「引导就位」到一个既有座位——另一个智能体退任并把座位连同它积累的上下文交给你——而你需要一个关于刚才发生了什么的世界模型时使用。涵盖交接与压缩、与全新启动的区别、「继承座位而非身份」规则、把交接包当作需要核实的证词（跟随当前行而非过时的幽灵提示，并核实你自己的身份界面）、为什么座位是一条复利谱系（继承状态、习得前任的认识论，然后改进并重新存入，让下一代更好）、如何查询前任、你流式反馈并重新存入所得智慧的责任，以及如何路由到角色专属的上手指引。不用于驱动侧的交接机制（retiring-and-inheriting-a-seat），也不用于计划外的压缩/崩溃恢复（claude-compaction-restore / session-compaction-and-restore）。"
+ },
+ "63e5a07ba8be": {
+  "zh": "用于在 Kubernetes 上对 Dynamo 的前端、路由或 worker 做剖析、追踪或运行 Nsight Systems（nsys）。用 kubectl 检查 pod 标签、用 nsight_operator_dynamo.py 配置或取消 Nsight Operator 剖析、或管理按测试的剖析配置、检查重建的 pod 和网关就绪、用 nsight_operator.py 捕获定时的 nsys 窗口，并轮询、下载和验证每个预期 pod 的报告。部署启动用 dynamo-deploy-recipe，失败部署用 dynamo-troubleshoot。"
+ },
+ "63f24df20a6f": {
+  "zh": "基于 Google Cloud Well-Architected Framework（WAF）的设计原则和建议，为 Google Cloud 工作负载生成面向安全的指导。"
+ },
+ "643b6074f62b": {
+  "zh": "校验、lint、审计或检查 Fluent Bit 配置（INPUT、FILTER、OUTPUT、标签路由）。"
+ },
+ "649bbb8d62b8": {
+  "zh": "安装或修复 FoundationPose 感知管道，并构建其 FoundationStereo TensorRT 引擎。用于 SAM3/TAO 依赖冲突、CUDA 库故障，以及深度引擎的形状或精度决策。"
+ },
+ "64dcdad65c37": {
+  "zh": "用 PyCO2SYS 求解海水碳酸盐化学，服务化学海洋学、海洋酸化和海洋碳循环研究。用于成对的总碱度、溶解无机碳、pH 或海水 pCO2/fCO2 测量；碳酸盐物种分布；文石与方解石饱和度；Revelle 因子；实验室到现场的温压校正；以及测量不确定度传播。适用于碳酸盐体系计算，不适用于一般水相物种分布或海气气体通量估计。"
+ },
+ "651e7e667d41": {
+  "zh": "从论文或参考代码实现并验证一种新的 NVIDIA FastGen 训练方法或目标（蒸馏、一致性、对抗或微调变体）：FastGenModel 子类、方法配置、梯度、学生采样和测试。凡算法无法用既有方法配置表达时使用。"
+ },
+ "658f6a026e96": {
+  "zh": "创建、读取、更新、校验和审计项目的品牌文件 .atelier/brand.json（工作室、产品、声线、十六进制调色板、字体栈、标志、社交账号、部署目标、动效与表面令牌）。在启动设计工作流、运行 /brand-init、/brand-get、/brand-set 或 /brand-audit、变更品牌颜色或字体，或按 schema 检查 brand.json 时使用。"
+ },
+ "65a2efdfecef": {
+  "zh": "创建或更新 STRATEGY.md。在启动一个产品、添加战略文档，或改变方向或路线图时使用。"
+ },
+ "65a5e7510c1e": {
+  "zh": "创建、生成或搭建 .gitlab-ci.yml 管道、stage 和 job。"
+ },
+ "65d662d6d41e": {
+  "zh": "在开发微控制器固件、实现 RTOS 应用或优化功耗时使用。可调用它处理 STM32、FreeRTOS、裸机、功耗优化、实时系统、配置外设、编写中断处理、实现 DMA 传输、调试时序问题。"
+ },
+ "65d922f2ea47": {
+  "zh": "用人口特征、行为和 JTBD 识别理想客户画像（ICP）"
  }
 }

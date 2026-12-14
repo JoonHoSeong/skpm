@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T01:58:51.005Z",
+  "updatedAt": "2026-12-14T01:59:49.549Z",
   "skills": [
     {
       "id": "code-reviewer",
@@ -3001,7 +3001,8 @@
       "sourcePath": "skills/amc-run-video-calibration",
       "contentHash": "6d24904b04c8860c",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "AutoMagicCalib REST API を介して、事前に記録された「cam_*.mp4」データセットを調整します。ユーザーが指定したローカル MP4 に使用します。ライブ RTSP ストリームを「amc-run-rtsp-calibration」にルーティングします。"
+      "descriptionJa": "AutoMagicCalib REST API を介して、事前に記録された「cam_*.mp4」データセットを調整します。ユーザーが指定したローカル MP4 に使用します。ライブ RTSP ストリームを「amc-run-rtsp-calibration」にルーティングします。",
+      "descriptionZh": "经 AutoMagicCalib REST API 校准预先录制的 `cam_*.mp4` 数据集。用于用户提供的本地 MP4；实时 RTSP 流请交给 `amc-run-rtsp-calibration`。"
     },
     {
       "id": "amc-setup-calibration-stack",
@@ -5498,7 +5499,8 @@
       "sourcePath": "devops-skills-plugin/skills/azure-pipelines-generator",
       "contentHash": "4cabb69fb7d45453",
       "descriptionKo": "DevOps 엔지니어(또는 실제로 코드를 배포해야 하는 모든 사람)를 위한 매우 상세한 기술 세트입니다. 검증, 생성기, 셸 스크립트 및 CLI 도구를 사용하여 작업하기 위해 애썼던 모든 플랫폼에 대한 고품질 IaC 코드를 생성합니다. 문서 소스로서도 다운로드할 가치가 있습니다.",
-      "descriptionJa": "azure-pipelines.yml、ステージ、ジョブ、ステップ、または再利用可能なテンプレートを生成/作成/スキャフォールディングします。"
+      "descriptionJa": "azure-pipelines.yml、ステージ、ジョブ、ステップ、または再利用可能なテンプレートを生成/作成/スキャフォールディングします。",
+      "descriptionZh": "生成/创建/搭建 azure-pipelines.yml、stage、job、step 或可复用模板。"
     },
     {
       "id": "azure-pipelines-validator",
@@ -6937,7 +6939,8 @@
       "sourcePath": "skills/bionemo-genmol-nim",
       "contentHash": "4ea7d3ac0a0c8a7e",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "GenMol NIM マイクロサービスを使用して、新しい薬物のような分子を生成します。 de novo 生成、足場装飾、モチーフ拡張、リード最適化、SAFE 表記、QED または LogP ランキング、ホストされた NVIDIA API 呼び出し、またはローカル Docker デプロイメントに使用します。 GenMol は、smile フィールドに通常の SMILES ではなく SAFE 表記を採用します。"
+      "descriptionJa": "GenMol NIM マイクロサービスを使用して、新しい薬物のような分子を生成します。 de novo 生成、足場装飾、モチーフ拡張、リード最適化、SAFE 表記、QED または LogP ランキング、ホストされた NVIDIA API 呼び出し、またはローカル Docker デプロイメントに使用します。 GenMol は、smile フィールドに通常の SMILES ではなく SAFE 表記を採用します。",
+      "descriptionZh": "用 GenMol NIM 微服务生成新颖的类药分子。用于从头生成、骨架装饰、基序延伸、先导优化、SAFE 记法、QED 或 LogP 排序、调用 NVIDIA 托管 API，或本地 Docker 部署。GenMol 的 smiles 字段接收的是 SAFE 记法，不是普通 SMILES。"
     },
     {
       "id": "bionemo-genomics-workflow-acceleration",
@@ -8267,7 +8270,8 @@
       "sourcePath": "pm-product-discovery/skills/brainstorm-ideas-new",
       "contentHash": "8138d9c04eaaa331",
       "descriptionKo": "초기 발견 단계에서 신제품에 대한 기능 아이디어를 브레인스토밍하세요.",
-      "descriptionJa": "早期発見における新製品の機能アイデアのブレインストーミング"
+      "descriptionJa": "早期発見における新製品の機能アイデアのブレインストーミング",
+      "descriptionZh": "在早期探索阶段为新产品头脑风暴功能点子"
     },
     {
       "id": "brainstorm-okrs",
@@ -8321,7 +8325,8 @@
       "sourcePath": "skills/brainstorming",
       "contentHash": "9b27b54ca98e8b74",
       "descriptionKo": "작성된 디자인이 존재하면 이 프롬프트를 사용하여 새로운 범용 하위 에이전트를 디스패치합니다. 도메인과 문서 경로를 입력하세요. `` 당신은 [DOMAIN, e.g. \"소프트웨어 엔지니어\", \"이벤트 pl",
-      "descriptionJa": "設計書が存在したら、このプロンプトを使用して新しい汎用サブエージェントを派遣します。ドメインとドキュメントのパスを入力します。 ``` あなたは才能のある [ドメイン] です。 「ソフトウェアエンジニア」「イベントPL」"
+      "descriptionJa": "設計書が存在したら、このプロンプトを使用して新しい汎用サブエージェントを派遣します。ドメインとドキュメントのパスを入力します。 ``` あなたは才能のある [ドメイン] です。 「ソフトウェアエンジニア」「イベントPL」",
+      "descriptionZh": "一旦书面设计存在，就用这个提示词派遣一个全新的通用子智能体。填入领域和文档路径。``` You are a talented [DOMAIN, e.g. \"software engineer\", \"event pl"
     },
     {
       "id": "brainswarm",
@@ -8455,7 +8460,8 @@
       "sourcePath": "plugins/atelier/skills/brand-memory",
       "contentHash": "9e121c067d9e41b2",
       "descriptionKo": "하나의 스키마 검증된 Brand.json으로 구동되는 8가지 디자인 자동화 기술을 갖춘 Claude Code 플러그인: CSS, Tailwind, TypeScript 및 Figma용 디자인 토큰, 소셜 카드, 파비콘 및 앱 아이콘 세트, 반응형 AVIF 및 WebP 이미지, HTML-비디오 녹화, WCAG 2.1 AA 감사, bfcache, INP, 대화 상자 및 모바일 뷰포트를 포괄하는 런타임 UX 감사.",
-      "descriptionJa": "プロジェクトのブランド ファイル .atelier/brand.json (スタジオ、製品、音声、16 進数パレット、フォント スタック、ロゴ、ソーシャル ハンドル、デプロイ ターゲット、モーション、およびサーフェス トークン) を作成、読み取り、更新、検証、監査します。デザイン ワークフローの開始時、/brand-init、/brand-get、/brand-set、/brand-audit の実行時、ブランド カラーやフォントの変更時、または brand.json をそのスキーマに対してチェックするときに使用します。"
+      "descriptionJa": "プロジェクトのブランド ファイル .atelier/brand.json (スタジオ、製品、音声、16 進数パレット、フォント スタック、ロゴ、ソーシャル ハンドル、デプロイ ターゲット、モーション、およびサーフェス トークン) を作成、読み取り、更新、検証、監査します。デザイン ワークフローの開始時、/brand-init、/brand-get、/brand-set、/brand-audit の実行時、ブランド カラーやフォントの変更時、または brand.json をそのスキーマに対してチェックするときに使用します。",
+      "descriptionZh": "创建、读取、更新、校验和审计项目的品牌文件 .atelier/brand.json（工作室、产品、声线、十六进制调色板、字体栈、标志、社交账号、部署目标、动效与表面令牌）。在启动设计工作流、运行 /brand-init、/brand-get、/brand-set 或 /brand-audit、变更品牌颜色或字体，或按 schema 检查 brand.json 时使用。"
     },
     {
       "id": "brand-positioning-audit",
@@ -10118,7 +10124,8 @@
       "sourcePath": "skills/cdf-curation-and-retrieval",
       "contentHash": "e8562b5958327330",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "NVIDIA CDF のキュレーションと検索。 Cosmos Curator のビデオおよび画像のパイプライン (分割、重複除去、シャード、注釈付け) とフィルタリング、キャプション、埋め込み。 Cosmos Dataset Search の取り込み、検索、機能の認定。 TAO データマイニングの埋め込みと近隣マッチング。使用前に法的審査が必要な、職場の従業員の行為監視を含むドメイン イベント カタログを配布します。リクエストで Cosmos Curator、Cosmos Dataset Search、CDF、またはそれらの Make および CLI サーフェスを指定する場合に使用します。モデルのトレーニング、オーケストレーション、または無関係なデータセットの質問には対応しません。"
+      "descriptionJa": "NVIDIA CDF のキュレーションと検索。 Cosmos Curator のビデオおよび画像のパイプライン (分割、重複除去、シャード、注釈付け) とフィルタリング、キャプション、埋め込み。 Cosmos Dataset Search の取り込み、検索、機能の認定。 TAO データマイニングの埋め込みと近隣マッチング。使用前に法的審査が必要な、職場の従業員の行為監視を含むドメイン イベント カタログを配布します。リクエストで Cosmos Curator、Cosmos Dataset Search、CDF、またはそれらの Make および CLI サーフェスを指定する場合に使用します。モデルのトレーニング、オーケストレーション、または無関係なデータセットの質問には対応しません。",
+      "descriptionZh": "NVIDIA CDF 策展与检索。Cosmos Curator 的视频和图像管道（切分、去重、分片、标注），带过滤、打字幕和嵌入。Cosmos Dataset Search 的摄取、搜索和能力确认。TAO 数据挖掘嵌入与近邻匹配。随附领域事件目录，包括职场员工行为监控——使用前须经法律审查。当请求点名 Cosmos Curator、Cosmos Dataset Search、CDF 或其 Make 与 CLI 界面时使用。不用于模型训练、编排或无关的数据集问题。"
     },
     {
       "id": "cdf-defect-image-generation",
@@ -10331,7 +10338,8 @@
       "sourcePath": "skills/cdf-orchestration-write-dag",
       "contentHash": "20aa511dc24b7e61",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "ユーザーが、airflow/dags/workflows/ 内の既存の DAG がカバーしていないカスタム CDF オーケストレーション パイプライン (拡張のみ、自動ラベル付けのみ、検出 + キャプションのみ、または完全な自動ラベル付けを行わない画像属性拡張など、ステージの特定の順序付けされた組み合わせ) を説明し、新しい Kubernetes DAG を要求する場合に使用します。生成されたまたは既存の DAG のモデル/コンテナ/プロンプトの選択が外部仕様ドキュメント (例: CDF `launchable.md`) と一致することを確認するためにも使用します。別の入力、エンドポイント、モデル、バリアント数などのペイロードのみの変更を含む、既存の DAG がすでにカバーしているリクエストの場合は対象外です。ユーザーが別の DAG を指定した後にまだ別の DAG を必要としている場合を除き、それらのリクエストを一致するワークフロー スキルにルーティングします。"
+      "descriptionJa": "ユーザーが、airflow/dags/workflows/ 内の既存の DAG がカバーしていないカスタム CDF オーケストレーション パイプライン (拡張のみ、自動ラベル付けのみ、検出 + キャプションのみ、または完全な自動ラベル付けを行わない画像属性拡張など、ステージの特定の順序付けされた組み合わせ) を説明し、新しい Kubernetes DAG を要求する場合に使用します。生成されたまたは既存の DAG のモデル/コンテナ/プロンプトの選択が外部仕様ドキュメント (例: CDF `launchable.md`) と一致することを確認するためにも使用します。別の入力、エンドポイント、モデル、バリアント数などのペイロードのみの変更を含む、既存の DAG がすでにカバーしているリクエストの場合は対象外です。ユーザーが別の DAG を指定した後にまだ別の DAG を必要としている場合を除き、それらのリクエストを一致するワークフロー スキルにルーティングします。",
+      "descriptionZh": "当用户描述一个自定义 CDF 编排管道——某个现有 airflow/dags/workflows/ 中的 DAG 都未覆盖的、按特定顺序组合的 stage，如只增广、只自动打标、只检测+打字幕，或不带完整自动打标的图像属性增广——并要求一个新 Kubernetes DAG 时使用。也用于核对生成或既有 DAG 的模型/容器/提示词选择是否与外部规格文档（如 CDF 的 `launchable.md`）一致。不用于既有 DAG 已覆盖的请求，包括仅改载荷的请求如不同输入、端点、模型或变体数量——那些请路由到匹配的工作流技能，除非用户在被指路之后仍想要独立 DAG。"
     },
     {
       "id": "cdf-simulation",
@@ -10509,7 +10517,8 @@
       "sourcePath": "skills/ce-brainstorm",
       "contentHash": "b3c801450f54b2eb",
       "descriptionKo": "과거의 실수와 오류를 미래의 성장과 개선을 위한 교훈과 기회로 전환하는 규율을 기반으로 구축된 잘 설계된 에이전트, 기술 및 명령의 매우 실용적인 세트입니다. 좋은 문서.",
-      "descriptionJa": "漠然としたアイデアや野心的なアイデアを検討して、適切な規模の要件のみを統合した計画を作成します。ユーザーが何を構築するかをブレインストーミングまたはスコープしたい場合に使用します。すでに指定された作業を実行するためのものではありません。名前付きの外部テクノロジーの採用を判断するには、ce-pov を使用します。"
+      "descriptionJa": "漠然としたアイデアや野心的なアイデアを検討して、適切な規模の要件のみを統合した計画を作成します。ユーザーが何を構築するかをブレインストーミングまたはスコープしたい場合に使用します。すでに指定された作業を実行するためのものではありません。名前付きの外部テクノロジーの採用を判断するには、ce-pov を使用します。",
+      "descriptionZh": "把含糊或宏大的想法探索成一份大小适中、只含需求的统一计划。当用户想就「要做什么」头脑风暴或界定范围时使用。不用于执行已经明确的任务。对是否采用某个点名的外部技术的裁定请用 ce-pov。"
     },
     {
       "id": "ce-code-review",
@@ -10986,7 +10995,8 @@
       "sourcePath": "skills/ce-optimize",
       "contentHash": "c1c8fd6c19f93b66",
       "descriptionKo": "과거의 실수와 오류를 미래의 성장과 개선을 위한 교훈과 기회로 전환하는 규율을 기반으로 구축된 잘 설계된 에이전트, 기술 및 명령의 매우 실용적인 세트입니다. 좋은 문서.",
-      "descriptionJa": "測定されたループを使用して名前付きターゲットを最適化します。ワークロードのコストを属性付けするか、バリアントをスコア付けして勝者を維持します。稼働中のシステムのメトリクスが移動する必要があり、どの変更が得られるかがまだわかっていない場合に使用します。ジョブが診断の場合は ce-debug を使用します。変更がすでにわかっている場合は ce-work を使用してください。"
+      "descriptionJa": "測定されたループを使用して名前付きターゲットを最適化します。ワークロードのコストを属性付けするか、バリアントをスコア付けして勝者を維持します。稼働中のシステムのメトリクスが移動する必要があり、どの変更が得られるかがまだわかっていない場合に使用します。ジョブが診断の場合は ce-debug を使用します。変更がすでにわかっている場合は ce-work を使用してください。",
+      "descriptionZh": "以带测量的循环优化一个指定目标：归因某个工作负载的成本，或对变体打分并保留赢家。当一个可运行系统的指标应该移动、而制胜改动尚不明确时使用。诊断的活用 ce-debug；改动已知的活用 ce-work。"
     },
     {
       "id": "ce-plan",
@@ -11196,7 +11206,8 @@
       "sourcePath": "skills/ce-proof",
       "contentHash": "4731e6404df098cb",
       "descriptionKo": "과거의 실수와 오류를 미래의 성장과 개선을 위한 교훈과 기회로 전환하는 규율을 기반으로 구축된 잘 설계된 에이전트, 기술 및 명령의 매우 실용적인 세트입니다. 좋은 문서.",
-      "descriptionJa": "Proof でマークダウンを公開、読み取り、コメント、または編集します。プルーフリンク、仕様/計画/草案の共有、または計画ワークフローからの引き継ぎの公開に使用します。校正、数学、証拠、または概念実証の意味を避けてください。"
+      "descriptionJa": "Proof でマークダウンを公開、読み取り、コメント、または編集します。プルーフリンク、仕様/計画/草案の共有、または計画ワークフローからの引き継ぎの公開に使用します。校正、数学、証拠、または概念実証の意味を避けてください。",
+      "descriptionZh": "在 Proof 上发布、阅读、评论或编辑 markdown。用于 Proof 链接、分享规格/计划/草稿，或规划工作流的发布交接；避免「校对、数学、证据、概念验证」这些含义。"
     },
     {
       "id": "ce-prototype",
@@ -11496,7 +11507,8 @@
       "sourcePath": "skills/ce-strategy",
       "contentHash": "48fbbb9da75a4d95",
       "descriptionKo": "과거의 실수와 오류를 미래의 성장과 개선을 위한 교훈과 기회로 전환하는 규율을 기반으로 구축된 잘 설계된 에이전트, 기술 및 명령의 매우 실용적인 세트입니다. 좋은 문서.",
-      "descriptionJa": "STRATEGY.mdを作成または更新します。製品を開始するとき、戦略ドキュメントを追加するとき、または方向性やロードマップを変更するときに使用します。"
+      "descriptionJa": "STRATEGY.mdを作成または更新します。製品を開始するとき、戦略ドキュメントを追加するとき、または方向性やロードマップを変更するときに使用します。",
+      "descriptionZh": "创建或更新 STRATEGY.md。在启动一个产品、添加战略文档，或改变方向或路线图时使用。"
     },
     {
       "id": "ce-sweep",
@@ -13837,7 +13849,8 @@
       "sourcePath": "skills/compileiq-validate-result",
       "contentHash": "6d011e8e9c7a84f0",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "検索が完了した後、高速化を要求したり ACF を出荷したりする前に使用してください。 dump_results CSV をロードし、上位 K 候補 (単一目的) またはパレート フロント (複数目的) を抽出し、新しいキャッシュで 100 回以上のトライアルで ACF なしのベースラインに対してそれぞれを再測定し、ウェルチの t 検定とコーエンの d を実行し、3 つの古典的な偽陽性パターン (幸運の最小値 / より高い分散 / N の複数の比較) を拒否します。検証された勝者を best.acf として保存します。 「結果の検証」、「最適な構成の抽出」、「ウェルチの t 検定」、「高速化は本物ですか」、「最適な ACF の保存」、「パレート フロント」、「高速化の要求」、「構成の出荷」でトリガーされます。"
+      "descriptionJa": "検索が完了した後、高速化を要求したり ACF を出荷したりする前に使用してください。 dump_results CSV をロードし、上位 K 候補 (単一目的) またはパレート フロント (複数目的) を抽出し、新しいキャッシュで 100 回以上のトライアルで ACF なしのベースラインに対してそれぞれを再測定し、ウェルチの t 検定とコーエンの d を実行し、3 つの古典的な偽陽性パターン (幸運の最小値 / より高い分散 / N の複数の比較) を拒否します。検証された勝者を best.acf として保存します。 「結果の検証」、「最適な構成の抽出」、「ウェルチの t 検定」、「高速化は本物ですか」、「最適な ACF の保存」、「パレート フロント」、「高速化の要求」、「構成の出荷」でトリガーされます。",
+      "descriptionZh": "在 Search 完成之后、声称任何加速或发布 ACF 之前使用。读取 dump_results CSV、提取 top-K 候选（单目标）或 Pareto 前沿（多目标）、在全新缓存上以 100+ 次试验对照无 ACF 基线重测每个候选、跑 Welch t 检验加 Cohen's d、拒绝三种经典假阳性模式（走运最小值/方差更高/N 重多重比较），并把验证过的赢家存为 best.acf。由「validate result」「extract best config」「Welch's t-test」「我的加速是真的吗」「save best ACF」「pareto front」「claim speedup」「ship config」触发。"
     },
     {
       "id": "complexity-rework",
@@ -14742,7 +14755,8 @@
       "sourcePath": "skills/copy-editing",
       "contentHash": "7822f514d0a1b259",
       "descriptionKo": "명확성과 효과를 위해 기존 마케팅 카피를 편집하고 개선합니다.",
-      "descriptionJa": "既存のマーケティング コピーを編集して改善し、明確さと影響力を高める"
+      "descriptionJa": "既存のマーケティング コピーを編集して改善し、明確さと影響力を高める",
+      "descriptionZh": "编辑并改进既有营销文案，提升清晰度与冲击力"
     },
     {
       "id": "copywriter",
@@ -15610,7 +15624,8 @@
       "sourcePath": "skills/create-subagents",
       "contentHash": "b7c4166e6b79e90c",
       "descriptionKo": "잘 정리되어 있고 읽기 쉽고 \"스킬 감사자\", 후크 생성 등과 같은 \"메타\" 스킬/에이전트에 건전하게 초점을 맞춘 균형 잡힌 \"실질적인\" 하위 에이전트, 스킬 및 명령 세트입니다. 워크플로에 적응할 수 있는 종류이며 그 반대는 아닙니다.",
-      "descriptionJa": "Claude Code サブエージェントとタスク ツールの作成、構築、使用に関する専門家によるガイダンス。サブエージェントを使用する場合、エージェント構成をセットアップする場合、エージェントの動作方法を理解する場合、またはタスク ツールを使用して特殊なエージェントを起動する場合に使用します。"
+      "descriptionJa": "Claude Code サブエージェントとタスク ツールの作成、構築、使用に関する専門家によるガイダンス。サブエージェントを使用する場合、エージェント構成をセットアップする場合、エージェントの動作方法を理解する場合、またはタスク ツールを使用して特殊なエージェントを起動する場合に使用します。",
+      "descriptionZh": "创建、构建和使用 Claude Code 子智能体与 Task 工具的专家指导。用于操作子智能体、配置智能体、理解智能体的运作方式，或用 Task 工具启动专职智能体。"
     },
     {
       "id": "create-verification-skill",
@@ -17527,7 +17542,8 @@
       "sourcePath": "skills/datalad",
       "contentHash": "87575cf7b67643dd",
       "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난.",
-      "descriptionJa": "DataLad と git-annex を使用して科学データセットを取得、バージョン付け、公開し、datalad の実行、再実行、およびコンテナーの実行で計算上の来歴を取得します。 OpenNeuro、DANDI、datasets.datalad.org、または任意の DataLad データセットからデータをクローン作成またはフェッチするときに使用します。データセット内のファイルが実際のデータではなく壊れたシンボリックリンクまたは小さなポインタとして読み取られる場合。分析で再実行できるように、各出力がどのように生成されたかについての機械可読な記録が必要な場合。または、GitHub リポジトリとストレージ リモートなどの兄弟にデータセットを公開する場合。データを運ぶリポジトリとして DataLad とプレーン Git のどちらを使用するかを決定するためにも使用します。"
+      "descriptionJa": "DataLad と git-annex を使用して科学データセットを取得、バージョン付け、公開し、datalad の実行、再実行、およびコンテナーの実行で計算上の来歴を取得します。 OpenNeuro、DANDI、datasets.datalad.org、または任意の DataLad データセットからデータをクローン作成またはフェッチするときに使用します。データセット内のファイルが実際のデータではなく壊れたシンボリックリンクまたは小さなポインタとして読み取られる場合。分析で再実行できるように、各出力がどのように生成されたかについての機械可読な記録が必要な場合。または、GitHub リポジトリとストレージ リモートなどの兄弟にデータセットを公開する場合。データを運ぶリポジトリとして DataLad とプレーン Git のどちらを使用するかを決定するためにも使用します。",
+      "descriptionZh": "用 DataLad 和 git-annex 检索、做版本管理和发布科学数据集，并用 datalad run、rerun 和 containers-run 捕获计算来源。用于从 OpenNeuro、DANDI、datasets.datalad.org 或任何 DataLad 数据集克隆或取数；当数据集中的文件读出来是断链符号链接或小指针对象而非真实数据时；当分析需要一份机器可读的「每个输出如何产生」记录以便重放时；或当要把数据集发布到 GitHub 仓库加存储远端等 sibling 时使用。也用于为带数据的仓库在 DataLad 与纯 Git 之间做取舍。"
     },
     {
       "id": "datamol",
@@ -17764,7 +17780,8 @@
       "sourcePath": ".agents/skills/deep-research",
       "contentHash": "d6237a731e090896",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
-      "descriptionJa": "Firecrawl と exa MCP を使用したマルチソースの詳細な調査。 Web を検索し、結果を統合し、出典を明示した引用レポートを提供します。ユーザーが証拠や引用を伴うトピックについての徹底的な調査を必要とする場合に使用します。"
+      "descriptionJa": "Firecrawl と exa MCP を使用したマルチソースの詳細な調査。 Web を検索し、結果を統合し、出典を明示した引用レポートを提供します。ユーザーが証拠や引用を伴うトピックについての徹底的な調査を必要とする場合に使用します。",
+      "descriptionZh": "用 firecrawl 和 exa MCP 做多来源深度研究。搜索网络、综合发现，并交付带来源归属的引用式报告。当用户想要任何主题的、有证据有引用的彻底调研时使用。"
     },
     {
       "id": "deepchem",
@@ -19048,7 +19065,8 @@
       "sourcePath": "apps/skills/core/diagram",
       "contentHash": "ea776c6306d99177",
       "descriptionKo": "후크를 통해 ExitPlanMode를 가로채는 대화형 검토 UI로, 자세한 피드백을 통해 승인하거나 거부하기 전에 계획에 주석, 삭제 및 대체 항목을 시각적으로 주석으로 표시할 수 있습니다. 이후 코드 및 차이점 검토, PR 및 렌더링된 HTML 아티팩트를 다루도록 성장했으며 피드백은 에이전트에 직접 전송되었습니다. Claude Code와 함께 여러 코딩 에이전트를 지원합니다.",
-      "descriptionJa": "@plannotator/diagrams を使用して、SVG にレンダリングされる構造化図 (.diagram.json) を設計、作成、または改訂します。レイアウト、視覚的階層、埋め込みメディア、クリック可能なパーツ、ソース参照、ピン留めされたフィードバックの改訂を選択します。"
+      "descriptionJa": "@plannotator/diagrams を使用して、SVG にレンダリングされる構造化図 (.diagram.json) を設計、作成、または改訂します。レイアウト、視覚的階層、埋め込みメディア、クリック可能なパーツ、ソース参照、ピン留めされたフィードバックの改訂を選択します。",
+      "descriptionZh": "用 @plannotator/diagrams 设计、创建或修订渲染为 SVG 的结构化图示（.diagram.json）——选择布局、视觉层级、嵌入媒体、可点击部分、来源引用，以及带固定反馈的修订。"
     },
     {
       "id": "diagram-design",
@@ -19384,7 +19402,8 @@
       "sourcePath": "plugins/differential-review/skills/differential-review",
       "contentHash": "036500a6124829f2",
       "descriptionKo": "코드 감사 및 취약성 탐지를 위한 12개 이상의 보안 중심 기술로 구성된 매우 전문적인 컬렉션입니다. CodeQL 및 Semgrep을 사용한 정적 분석, 코드 베이스 전반의 변형 분석, 수정 사항 확인 및 차등 코드 검토를 위한 기술이 포함되어 있습니다.",
-      "descriptionJa": "セキュリティを重視したコード変更の差分レビューを実行します。分析の深さをコードベースのサイズに適応させ、コンテキストに gitblame を使用し、呼び出し元をカウントして爆発範囲を計算し、変更されたコードのテスト カバレッジをチェックし、マークダウン レポートを生成します。セキュリティの脆弱性について PR、コミット、または diff をレビューする場合、変更によって以前に修正されたバグが再導入されているかどうかを確認する場合、変更によって他に何が壊れる可能性があるかを尋ねる場合、またはどの変更されたコードがそれをカバーするテストを行っていないのかを確認する場合に使用します。"
+      "descriptionJa": "セキュリティを重視したコード変更の差分レビューを実行します。分析の深さをコードベースのサイズに適応させ、コンテキストに gitblame を使用し、呼び出し元をカウントして爆発範囲を計算し、変更されたコードのテスト カバレッジをチェックし、マークダウン レポートを生成します。セキュリティの脆弱性について PR、コミット、または diff をレビューする場合、変更によって以前に修正されたバグが再導入されているかどうかを確認する場合、変更によって他に何が壊れる可能性があるかを尋ねる場合、またはどの変更されたコードがそれをカバーするテストを行っていないのかを確認する場合に使用します。",
+      "descriptionZh": "对代码变更做面向安全的差分评审。按代码库规模调整分析深度、用 git blame 取上下文、数调用方来计算影响半径、检查被改代码的测试覆盖，并生成 markdown 报告。用于以安全视角评审 PR、提交或 diff、检查某变更是否重新引入了已修复的缺陷、追问这个变更还可能破坏什么，或找出哪些被改代码没有测试覆盖。"
     },
     {
       "id": "digikey",
@@ -20778,7 +20797,8 @@
       "sourcePath": "skills/doca-eth",
       "contentHash": "ec1a99d0b52ed333",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "このスキルは、BlueField DPU または ConnectX NIC での実践的な DOCA イーサネット パケット キュー作業に使用します。ポート / リプレゼンテーション / SF で `doca_eth_rxq` または `doca_eth_txq` を起動し、4 つの `enum doca_eth_rxq_type` 値 (`_REGULAR` / `_CYCLIC` / `_MANAGED_MEMPOOL`) から選択します。 / `_SHARED_MEMPOOL`)、`_cap_*` クエリに対するバーストまたはスキャッターギャザーの長さのサイジング、`doca_eth_txq_task_send` / `_lso_send` (パケット `doca_buf`s を運ぶ - `doca_eth_frame` 構造体が存在しない) の送信、またはイーサネット呼び出しからの DOCA_ERROR_* のデバッグ。 「doca_eth_rxq」と「doca_eth_txq」は 2 つのコア コンテキストです。 1 つの `doca_ctx_start()` は両方をカバーしません。暗黙的なフレーズでトリガーします: 「RX キューは起動していますが、パケットは到着しません」、「送信タスクがライン レートで再び戻ります」、「固定 MTU イングレスのキュー タイプはどれですか」、「sudo を使用しないとデバイスのオープンに失敗します」、または「ここで L3 チェックサム オフロードが利用可能ですか」。 DOCA、フロー ルール/ステアリング プログラミング、ホスト↔DPU 制御メッセージング、または RDMA データ移動のインストールを拒否し、別の場所にルーティングします。"
+      "descriptionJa": "このスキルは、BlueField DPU または ConnectX NIC での実践的な DOCA イーサネット パケット キュー作業に使用します。ポート / リプレゼンテーション / SF で `doca_eth_rxq` または `doca_eth_txq` を起動し、4 つの `enum doca_eth_rxq_type` 値 (`_REGULAR` / `_CYCLIC` / `_MANAGED_MEMPOOL`) から選択します。 / `_SHARED_MEMPOOL`)、`_cap_*` クエリに対するバーストまたはスキャッターギャザーの長さのサイジング、`doca_eth_txq_task_send` / `_lso_send` (パケット `doca_buf`s を運ぶ - `doca_eth_frame` 構造体が存在しない) の送信、またはイーサネット呼び出しからの DOCA_ERROR_* のデバッグ。 「doca_eth_rxq」と「doca_eth_txq」は 2 つのコア コンテキストです。 1 つの `doca_ctx_start()` は両方をカバーしません。暗黙的なフレーズでトリガーします: 「RX キューは起動していますが、パケットは到着しません」、「送信タスクがライン レートで再び戻ります」、「固定 MTU イングレスのキュー タイプはどれですか」、「sudo を使用しないとデバイスのオープンに失敗します」、または「ここで L3 チェックサム オフロードが利用可能ですか」。 DOCA、フロー ルール/ステアリング プログラミング、ホスト↔DPU 制御メッセージング、または RDMA データ移動のインストールを拒否し、別の場所にルーティングします。",
+      "descriptionZh": "此技能用于在 BlueField DPU 或 ConnectX 网卡上做 DOCA 以太网包队列的实操——在端口/代表口/SF 上建立 `doca_eth_rxq` 或 `doca_eth_txq`、在 `enum doca_eth_rxq_type` 的四个值（`_REGULAR` / `_CYCLIC` / `_MANAGED_MEMPOOL` / `_SHARED_MEMPOOL`）中选择、按 `_cap_*` 查询定 burst 或分散-聚合长度、提交 `doca_eth_txq_task_send` / `_lso_send`（携带数据包的 `doca_buf`——不存在 `doca_eth_frame` 结构体），或调试以太网调用返回的 DOCA_ERROR_*。`doca_eth_rxq` 和 `doca_eth_txq` 是两个独立的 Core 上下文；一次 `doca_ctx_start()` 无法同时覆盖两者。由隐含说法触发：「我的 RX 队列建起来了但收不到包」「send 任务在线速下返回 AGAIN」「固定 MTU 的入流量该用哪种队列」「不开 sudo 设备就打不开」或「这里支不支持 L3 校验和卸载」。对安装 DOCA、流规则/引导编程、主机与 DPU 间控制消息，或 RDMA 数据搬运，应拒绝并路由到其他技能。"
     },
     {
       "id": "doca-firefly",
@@ -22285,7 +22305,8 @@
       "sourcePath": "skills/dynamo-deploy-recipe",
       "contentHash": "dcf3d433a255d2c2",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "1 つの DynamoGraphDeployment (DGD) マニフェストを Kubernetes にデプロイし、ゲートされた OpenAI 互換のスモーク テストでそれを証明します。 DGD YAML またはレシピ パスからのスタンドアロン デプロイメントと、ユーザーインタビュアーまたは仮説挑戦者からの最適化ループのハンドオフをサポートします。レシピの検索または選択 (dynamo-find-serving-recipe)、ルーター モードの構成 (dynamo-router-starter)、NIXL/RDMA トランスポートの検証 (dynamo-interconnect-check)、またはすでに障害が発生したクラスターの診断 (dynamo-troubleshoot) には使用しないでください。"
+      "descriptionJa": "1 つの DynamoGraphDeployment (DGD) マニフェストを Kubernetes にデプロイし、ゲートされた OpenAI 互換のスモーク テストでそれを証明します。 DGD YAML またはレシピ パスからのスタンドアロン デプロイメントと、ユーザーインタビュアーまたは仮説挑戦者からの最適化ループのハンドオフをサポートします。レシピの検索または選択 (dynamo-find-serving-recipe)、ルーター モードの構成 (dynamo-router-starter)、NIXL/RDMA トランスポートの検証 (dynamo-interconnect-check)、またはすでに障害が発生したクラスターの診断 (dynamo-troubleshoot) には使用しないでください。",
+      "descriptionZh": "在 Kubernetes 上部署一份 DynamoGraphDeployment（DGD）清单，并用一道门控的 OpenAI 兼容冒烟测试加以证明。支持从 DGD YAML 或配方路径的独立部署，也支持来自 user-interviewer 或 hypothesis-challenger 的优化循环交接；不用于搜索或挑选配方（dynamo-find-serving-recipe）、配置路由模式（dynamo-router-starter）、验证 NIXL/RDMA 传输（dynamo-interconnect-check），或诊断已经失败的集群（dynamo-troubleshoot）。"
     },
     {
       "id": "dynamo-find-serving-recipe",
@@ -22410,7 +22431,8 @@
       "sourcePath": "skills/dynamo-profile-with-nsight-operator",
       "contentHash": "cca8fc5b0bb2afc4",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "Kubernetes 上の Dynamo フロントエンド、ルーター、またはワーカー上で Nsight Systems (nsys) をプロファイリング、トレース、または実行するために使用します。 kubectl を使用してポッド ラベルを検査し、nsight_operator_dynamo.py を使用して Nsight Operator プロファイリングを構成および構成解除するか、テストごとのプロファイル構成を管理し、再作成されたポッドとゲートウェイの準備状況を確認し、nsight_operator.py を使用して時間指定された nsys ウィンドウをキャプチャし、予期されるすべてのポッドのレポートをポーリング、ダウンロード、検証します。起動には dynamo-deploy-recipe を使用し、失敗したデプロイメントには dynamo-troubleshoot を使用します。"
+      "descriptionJa": "Kubernetes 上の Dynamo フロントエンド、ルーター、またはワーカー上で Nsight Systems (nsys) をプロファイリング、トレース、または実行するために使用します。 kubectl を使用してポッド ラベルを検査し、nsight_operator_dynamo.py を使用して Nsight Operator プロファイリングを構成および構成解除するか、テストごとのプロファイル構成を管理し、再作成されたポッドとゲートウェイの準備状況を確認し、nsight_operator.py を使用して時間指定された nsys ウィンドウをキャプチャし、予期されるすべてのポッドのレポートをポーリング、ダウンロード、検証します。起動には dynamo-deploy-recipe を使用し、失敗したデプロイメントには dynamo-troubleshoot を使用します。",
+      "descriptionZh": "用于在 Kubernetes 上对 Dynamo 的前端、路由或 worker 做剖析、追踪或运行 Nsight Systems（nsys）。用 kubectl 检查 pod 标签、用 nsight_operator_dynamo.py 配置或取消 Nsight Operator 剖析、或管理按测试的剖析配置、检查重建的 pod 和网关就绪、用 nsight_operator.py 捕获定时的 nsys 窗口，并轮询、下载和验证每个预期 pod 的报告。部署启动用 dynamo-deploy-recipe，失败部署用 dynamo-troubleshoot。"
     },
     {
       "id": "dynamo-router-starter",
@@ -23324,7 +23346,8 @@
       "sourcePath": "plugin/skills/embedded-systems",
       "contentHash": "01ed809e2ece0b8d",
       "descriptionKo": "광범위한 특정 프레임워크에 걸쳐 풀 스택 개발을 다루는 65가지 전문 기술을 갖춘 포괄적인 Claude Code 플러그인입니다. Jira/Confluence 통합을 위한 9가지 프로젝트 워크플로 명령과 특히 프로젝트에 대한 Claude의 숨겨진 가정을 드러내는 `/common-ground` 명령을 통한 컨텍스트 엔지니어링에 대한 흥미로운 접근 방식을 제공합니다. 이것은 현명한 일입니다.",
-      "descriptionJa": "マイクロコントローラーのファームウェアを開発する場合、RTOS アプリケーションを実装する場合、または消費電力を最適化する場合に使用します。 STM32、FreeRTOS、ベアメタル、電力最適化、リアルタイム システムの呼び出し、ペリフェラルの構成、割り込みハンドラーの作成、DMA 転送の実装、タイミング問題のデバッグ。"
+      "descriptionJa": "マイクロコントローラーのファームウェアを開発する場合、RTOS アプリケーションを実装する場合、または消費電力を最適化する場合に使用します。 STM32、FreeRTOS、ベアメタル、電力最適化、リアルタイム システムの呼び出し、ペリフェラルの構成、割り込みハンドラーの作成、DMA 転送の実装、タイミング問題のデバッグ。",
+      "descriptionZh": "在开发微控制器固件、实现 RTOS 应用或优化功耗时使用。可调用它处理 STM32、FreeRTOS、裸机、功耗优化、实时系统、配置外设、编写中断处理、实现 DMA 传输、调试时序问题。"
     },
     {
       "id": "emc",
@@ -24878,7 +24901,8 @@
       "sourcePath": "skills/fastgen-add-method",
       "contentHash": "c224e9674daa157f",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "新しい NVIDIA FastGen トレーニング メソッドまたは目的 (蒸留、一貫性、敵対的または微調整バリアント) を論文または参照コードから実装して検証します: FastGenModel サブクラス、メソッド構成、勾配、スチューデント サンプリングとテスト。既存のメソッド構成ではアルゴリズムを表現できない場合は常にこれを使用します。"
+      "descriptionJa": "新しい NVIDIA FastGen トレーニング メソッドまたは目的 (蒸留、一貫性、敵対的または微調整バリアント) を論文または参照コードから実装して検証します: FastGenModel サブクラス、メソッド構成、勾配、スチューデント サンプリングとテスト。既存のメソッド構成ではアルゴリズムを表現できない場合は常にこれを使用します。",
+      "descriptionZh": "从论文或参考代码实现并验证一种新的 NVIDIA FastGen 训练方法或目标（蒸馏、一致性、对抗或微调变体）：FastGenModel 子类、方法配置、梯度、学生采样和测试。凡算法无法用既有方法配置表达时使用。"
     },
     {
       "id": "fastgen-add-modality",
@@ -25447,7 +25471,8 @@
       "sourcePath": "skills/figma",
       "contentHash": "54e5009d4c7af858",
       "descriptionKo": "비디오를 HTML로 작성하고 MP4로 렌더링: HeyGen의 영화, 설명, 캡션, 차트 및 450개 이상의 미리 만들어진 블록 출시",
-      "descriptionJa": "Figma を HyperFrames ビデオに取り込みます - レンダリングされたアセット、ブランド トークン、コンポーネント、再構築されたモーションとしてのストーリーボード フレーム (フレームはスライドではなくステートとして読み取られます)、シェーダー、およびコネクタ支援モーションです。ビデオ内で Figma のデザイン、フレーム、ロゴ、またはブランドの使用を求める場合に使用します。裸の figma.com リンクは要求しません。"
+      "descriptionJa": "Figma を HyperFrames ビデオに取り込みます - レンダリングされたアセット、ブランド トークン、コンポーネント、再構築されたモーションとしてのストーリーボード フレーム (フレームはスライドではなくステートとして読み取られます)、シェーダー、およびコネクタ支援モーションです。ビデオ内で Figma のデザイン、フレーム、ロゴ、またはブランドの使用を求める場合に使用します。裸の figma.com リンクは要求しません。",
+      "descriptionZh": "把 Figma 带进 HyperFrames 视频——渲染素材、品牌令牌、组件、把故事板帧重建为运动（把帧当作状态而非幻灯）、着色器和借助连接器的动效。当用户要求在视频中用某个 Figma 设计、帧、标志或品牌时使用；一个光秃秃的 figma.com 链接不算这个请求。"
     },
     {
       "id": "figure-it-out",
@@ -26078,7 +26103,8 @@
       "sourcePath": "devops-skills-plugin/skills/fluentbit-validator",
       "contentHash": "7948eac0fa15e186",
       "descriptionKo": "DevOps 엔지니어(또는 실제로 코드를 배포해야 하는 모든 사람)를 위한 매우 상세한 기술 세트입니다. 검증, 생성기, 셸 스크립트 및 CLI 도구를 사용하여 작업하기 위해 애썼던 모든 플랫폼에 대한 고품질 IaC 코드를 생성합니다. 문서 소스로서도 다운로드할 가치가 있습니다.",
-      "descriptionJa": "Fluent Bit 構成 (INPUT、FILTER、OUTPUT、タグ ルーティング) を検証、lint、監査、またはチェックします。"
+      "descriptionJa": "Fluent Bit 構成 (INPUT、FILTER、OUTPUT、タグ ルーティング) を検証、lint、監査、またはチェックします。",
+      "descriptionZh": "校验、lint、审计或检查 Fluent Bit 配置（INPUT、FILTER、OUTPUT、标签路由）。"
     },
     {
       "id": "fluidsim",
@@ -26337,7 +26363,8 @@
       "sourcePath": "skills/foundationpose-setup",
       "contentHash": "0bad11b8e59fdf56",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "FoundationPose 認識パイプラインをインストールまたは修復し、その FoundationStereo TensorRT エンジンを構築します。 SAM3/TAO 依存関係の競合、CUDA ライブラリの障害、深度エンジンの形状または精度の決定に使用します。"
+      "descriptionJa": "FoundationPose 認識パイプラインをインストールまたは修復し、その FoundationStereo TensorRT エンジンを構築します。 SAM3/TAO 依存関係の競合、CUDA ライブラリの障害、深度エンジンの形状または精度の決定に使用します。",
+      "descriptionZh": "安装或修复 FoundationPose 感知管道，并构建其 FoundationStereo TensorRT 引擎。用于 SAM3/TAO 依赖冲突、CUDA 库故障，以及深度引擎的形状或精度决策。"
     },
     {
       "id": "founder-intelligence",
@@ -27381,7 +27408,8 @@
       "sourcePath": "skills/genre-craft",
       "contentHash": "32dece186d0839fc",
       "descriptionKo": "스토리 바이블, 캐릭터, 세계 구축, 호, 장면 및 챕터 등 YAML 서문을 사용하여 마크다운으로 픽션을 계획하고 초안을 작성하는 기술입니다. 연속성 검사기에서 캐릭터가 사망한 후 나타나는 캐릭터, 설정 전 보상, 오래된 스토리 상태를 표시하는 종속성 없는 CLI가 포함되어 있습니다.",
-      "descriptionJa": "このスキルは、ユーザーが「ミステリー」、「フェア プレイ」、「手がかり」、「レッド ニシン」、「ロマンス ビート」、「HEA」、「スリラー」、「チクタク時計」、「ホラー」、「恐怖」、「MG」、「YA」、「中級」、「ヤング アダルト」、「サイエンス フィクション」、「サイエンス フィクション」、「ファンタジー」、「クエスト」、「選択」について尋ねるときに使用する必要があります。 1 つ、「歴史小説」、「時代の声」、「時代錯誤」、「コメディ」、「ユーモア」、「ユーモア」、「ロマンス」、「茶番劇」、「風刺」、「ランニング ギャグ」、「連載」、「エピソード」、「ウェブ連載」、「ジャンルの慣例」、またはストーリー プロジェクトにジャンル固有の構造上の工夫が必要です。リビジョンパスとしての手掛かりチェックには使用できません (リビジョン継続性を使用してください)。"
+      "descriptionJa": "このスキルは、ユーザーが「ミステリー」、「フェア プレイ」、「手がかり」、「レッド ニシン」、「ロマンス ビート」、「HEA」、「スリラー」、「チクタク時計」、「ホラー」、「恐怖」、「MG」、「YA」、「中級」、「ヤング アダルト」、「サイエンス フィクション」、「サイエンス フィクション」、「ファンタジー」、「クエスト」、「選択」について尋ねるときに使用する必要があります。 1 つ、「歴史小説」、「時代の声」、「時代錯誤」、「コメディ」、「ユーモア」、「ユーモア」、「ロマンス」、「茶番劇」、「風刺」、「ランニング ギャグ」、「連載」、「エピソード」、「ウェブ連載」、「ジャンルの慣例」、またはストーリー プロジェクトにジャンル固有の構造上の工夫が必要です。リビジョンパスとしての手掛かりチェックには使用できません (リビジョン継続性を使用してください)。",
+      "descriptionZh": "当用户问及「悬疑」「公平性」「伏笔」「红鲱鱼」「爱情节拍」「HEA」「惊悚」「滴答作响的时钟」「恐怖」「dread」「MG」「YA」「middle grade」「young adult」「科幻」「sci-fi」「奇幻」「quest」「天选之人」「历史小说」「时代语感」「时代错置」「喜剧」「幽默」「romcom」「闹剧」「讽刺」「循环梗」「连载」「单元剧」「网文连载」「类型惯例」，或想要面向特定类型的故事结构技法时使用此技能。不用于作为修订轮的伏笔检查（用 revision-continuity）。"
     },
     {
       "id": "geo-data-engineering",
@@ -28078,7 +28106,8 @@
       "sourcePath": "devops-skills-plugin/skills/gitlab-ci-generator",
       "contentHash": "bf56972171b0cb03",
       "descriptionKo": "DevOps 엔지니어(또는 실제로 코드를 배포해야 하는 모든 사람)를 위한 매우 상세한 기술 세트입니다. 검증, 생성기, 셸 스크립트 및 CLI 도구를 사용하여 작업하기 위해 애썼던 모든 플랫폼에 대한 고품질 IaC 코드를 생성합니다. 문서 소스로서도 다운로드할 가치가 있습니다.",
-      "descriptionJa": ".gitlab-ci.yml パイプライン、ステージ、ジョブを作成、生成、またはスキャフォールディングします。"
+      "descriptionJa": ".gitlab-ci.yml パイプライン、ステージ、ジョブを作成、生成、またはスキャフォールディングします。",
+      "descriptionZh": "创建、生成或搭建 .gitlab-ci.yml 管道、stage 和 job。"
     },
     {
       "id": "gitlab-ci-validator",
@@ -28510,7 +28539,8 @@
       "sourcePath": "skills/cloud/google-cloud-waf-reliability",
       "contentHash": "fb99d0cc19a01d7e",
       "descriptionKo": "Google Cloud Well-Architected 프레임워크의 설계 원칙과 권장사항을 기반으로 Google Cloud 워크로드에 대한 안정성 중심 지침을 생성합니다.",
-      "descriptionJa": "Google Cloud Well-Architected フレームワークの設計原則と推奨事項に基づいて、Google Cloud ワークロードの信頼性を重視したガイダンスを生成します。"
+      "descriptionJa": "Google Cloud Well-Architected フレームワークの設計原則と推奨事項に基づいて、Google Cloud ワークロードの信頼性を重視したガイダンスを生成します。",
+      "descriptionZh": "基于 Google Cloud Well-Architected Framework 的设计原则和建议，为 Google Cloud 工作负载生成面向可靠性的指导。"
     },
     {
       "id": "google-cloud-waf-security",
@@ -28535,7 +28565,8 @@
       "sourcePath": "skills/cloud/google-cloud-waf-security",
       "contentHash": "5a8bef294c659944",
       "descriptionKo": "Google Cloud Well-Architected Framework(WAF)의 설계 원칙과 권장사항을 기반으로 Google Cloud 워크로드에 대한 보안 중심 지침을 생성합니다.",
-      "descriptionJa": "Google Cloud Well-Architected Framework (WAF) の設計原則と推奨事項に基づいて、Google Cloud ワークロードのセキュリティに重点を置いたガイダンスを生成します。"
+      "descriptionJa": "Google Cloud Well-Architected Framework (WAF) の設計原則と推奨事項に基づいて、Google Cloud ワークロードのセキュリティに重点を置いたガイダンスを生成します。",
+      "descriptionZh": "基于 Google Cloud Well-Architected Framework（WAF）的设计原则和建议，为 Google Cloud 工作负载生成面向安全的指导。"
     },
     {
       "id": "google-cloud-waf-sustainability",
@@ -29539,7 +29570,8 @@
       "sourcePath": "codex/.codex/skills/harness-release",
       "contentHash": "95cdb27947f8589b",
       "descriptionKo": "자율적인 계획 -> 작업 -> 검토 주기를 통해 안정적인 고품질 개발을 가능하게 하는 Claude Code 개발 하네스입니다. 잘 문서화되어 있으며 출력 스타일이 포함되어 있습니다.",
-      "descriptionJa": "Keep a Changelog + GitHub を使用したプロジェクトの一般的なリリース自動化。単一の確認ゲートとエンドツーエンドの自動化: バンプ検出、CHANGELOG プロモーション、PR/メイン マージ、タグ、GitHub リリース。トリガー: リリース、バージョンアップ、公開。実装、レビュー、計画、セットアップのためにロードしないでください。"
+      "descriptionJa": "Keep a Changelog + GitHub を使用したプロジェクトの一般的なリリース自動化。単一の確認ゲートとエンドツーエンドの自動化: バンプ検出、CHANGELOG プロモーション、PR/メイン マージ、タグ、GitHub リリース。トリガー: リリース、バージョンアップ、公開。実装、レビュー、計画、セットアップのためにロードしないでください。",
+      "descriptionZh": "面向使用 Keep a Changelog + GitHub 的项目的通用发布自动化。一次确认门禁后全程自动化：版本检测、CHANGELOG 提升、PR/主干合并、打标签、GitHub Release。触发：release、version bump、publish。不要为：实现、评审、规划、配置而加载。"
     },
     {
       "id": "harness-review",
@@ -30265,7 +30297,8 @@
       "sourcePath": "skills/holoscan-install-container",
       "contentHash": "bcff7a27e5244388",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "リリースの可用性とホストの互換性を確認した後、Holoscan SDK 5.x CUDA 13 開発コンテナをインストールして検証します。"
+      "descriptionJa": "リリースの可用性とホストの互換性を確認した後、Holoscan SDK 5.x CUDA 13 開発コンテナをインストールして検証します。",
+      "descriptionZh": "在确认发布可用性和主机兼容性之后，安装并验证 Holoscan SDK 5.x 的 CUDA 13 开发容器。"
     },
     {
       "id": "holoscan-install-debian",
@@ -30804,7 +30837,8 @@
       "sourcePath": "skills/hsb-ip-packetizer",
       "contentHash": "83114b7d67d3b6a6",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "HOLOLINK_def.svh の HSB Sensor RX パケッタイザー フィールドを選択または説明します。完全な定義、検証、またはランタイム APB プログラミングには使用しないでください。"
+      "descriptionJa": "HOLOLINK_def.svh の HSB Sensor RX パケッタイザー フィールドを選択または説明します。完全な定義、検証、またはランタイム APB プログラミングには使用しないでください。",
+      "descriptionZh": "为 HOLOLINK_def.svh 选择或解释 HSB Sensor RX 打包器字段。不要用于完整定义、校验或运行时 APB 编程。"
     },
     {
       "id": "hsb-setup",
@@ -31769,7 +31803,8 @@
       "sourcePath": "pm-go-to-market/skills/ideal-customer-profile",
       "contentHash": "93ffeae7d2e1d212",
       "descriptionKo": "인구통계학적 특성, 행동, JTBD를 통해 ICP 파악",
-      "descriptionJa": "人口統計、行動、JTBD を使用して ICP を特定する"
+      "descriptionJa": "人口統計、行動、JTBD を使用して ICP を特定する",
+      "descriptionZh": "用人口特征、行为和 JTBD 识别理想客户画像（ICP）"
     },
     {
       "id": "identify-assumptions-existing",
@@ -31880,7 +31915,8 @@
       "sourcePath": ".claude/skills/implement",
       "contentHash": "e4e4730f6f8446e8",
       "descriptionKo": "LLM 토큰 사용량(예: Claude Code)을 위한 초고속 토큰 및 비용 추적기",
-      "descriptionJa": "TDD実装（RED→GREEN→REFACTOR）→検証→レビュー"
+      "descriptionJa": "TDD実装（RED→GREEN→REFACTOR）→検証→レビュー",
+      "descriptionZh": "TDD 实现（RED→GREEN→REFACTOR）→ 验证 → 评审"
     },
     {
       "id": "implement-feature",
@@ -35030,7 +35066,8 @@
       "sourcePath": "skills/kumo-custom-populations",
       "contentHash": "7aeb3c578fc12a23",
       "descriptionKo": "NVIDIA의 저장소에서 현재 컬렉션을 직접 확인하세요.",
-      "descriptionJa": "呼び出し元が指定したラベル、重み、分割を使用してトレーニングするか、ローカル Kumo API を使用して Snowflake ソース テーブルを通じて正確なエンティティ/アンカー行をスコア付けします。生成された母集団が要求された行を表さない場合に使用します。"
+      "descriptionJa": "呼び出し元が指定したラベル、重み、分割を使用してトレーニングするか、ローカル Kumo API を使用して Snowflake ソース テーブルを通じて正確なエンティティ/アンカー行をスコア付けします。生成された母集団が要求された行を表さない場合に使用します。",
+      "descriptionZh": "使用调用方提供的标签、权重和切分来训练，或经 Snowflake 源表用本地 Kumo API 对确切的实体/锚点行打分。当生成的总体不能代表所请求的行时使用。"
     },
     {
       "id": "kumo-data-science",
@@ -35152,7 +35189,8 @@
       "sourcePath": "skills/kumo-model-persistence",
       "contentHash": "a1f67b1b0fdfc888",
       "descriptionKo": "NVIDIA의 저장소에서 현재 컬렉션을 직접 확인하세요.",
-      "descriptionJa": "Snowflake レジストリを通じて Kumo モデルを公開およびリロードし、互換性のあるスコアリング入力を再構築し、Snowflake ステージを通じて実行診断と出力ファイルを保持または取得します。デフォルトで再トレーニングせずに、保存されたモデルのスコアリングとアーティファクトの保持に使用します。"
+      "descriptionJa": "Snowflake レジストリを通じて Kumo モデルを公開およびリロードし、互換性のあるスコアリング入力を再構築し、Snowflake ステージを通じて実行診断と出力ファイルを保持または取得します。デフォルトで再トレーニングせずに、保存されたモデルのスコアリングとアーティファクトの保持に使用します。",
+      "descriptionZh": "经 Snowflake registry 发布并重载 Kumo 模型、重建兼容的打分输入，并通过 Snowflake stage 保留或取回运行诊断与输出文件。用于保存模型的打分和产物留存，默认不重新训练。"
     },
     {
       "id": "kumo-model-tuning",
@@ -35784,7 +35822,8 @@
       "sourcePath": "skills/lean-build",
       "contentHash": "e32e6e30ae9e4a7a",
       "descriptionKo": "단편적인 '원시인 말투'로 소통하여 메시지 토큰을 절약하는 플러그인으로, 일종의 영리한 압축 방식입니다. 이제 메모리 시스템, 원시인 사양 키트, 원시인 에이전트를 포함한 전체 원시인 생태계가 함께 제공됩니다.",
-      "descriptionJa": "過剰構築のリスクが高い機能作業を構築します。リポジトリの再利用、厳密なスコープ、明示的な停止条件が重要となる新しい動作、製品スライス、または統合に使用します。"
+      "descriptionJa": "過剰構築のリスクが高い機能作業を構築します。リポジトリの再利用、厳密なスコープ、明示的な停止条件が重要となる新しい動作、製品スライス、または統合に使用します。",
+      "descriptionZh": "构建过度建设风险高的功能。用于新行为、产品切片或集成——凡仓库复用、严格范围和明确的停止条件很重要的场合。"
     },
     {
       "id": "lean-canvas",
@@ -37109,7 +37148,8 @@
       "sourcePath": "skills/marine-carbonate-chemistry",
       "contentHash": "6504bb0df193c530",
       "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 금융 및 글쓰기를 위한 즉시 사용 가능한 Agent Skills 모음.\" 이것이 그들의 설명입니다. 겸손하고 단순하죠. 이것이 GitHub에서 정말 최고의 스킬 저장소 중 하나라는 것을 알 수 있는 이유입니다. 박사 학위를 취득하는 것을 생각해 본 적이 있다면... 대신 이 모든 문서를 읽어보세요. 그리고 이건 AI 에이전트 같은 건가요? 정말 대단하네요.",
-      "descriptionJa": "PyCO2SYS を使用して海水の炭酸塩化学を解明し、海洋化学、海洋酸性化、海洋炭素循環研究を行います。ペアの総アルカリ度、溶存無機炭素、pH、または海水 pCO2/fCO2 測定に使用します。炭酸塩の種分化。アラゴナイトと方解石の飽和。レベル要因。実験室から現場までの温度と圧力の補正。測定の不確かさの伝播。炭酸塩系の計算に適用され、一般的な水の種分化や大気と海のガスフラックス推定には適用されません。"
+      "descriptionJa": "PyCO2SYS を使用して海水の炭酸塩化学を解明し、海洋化学、海洋酸性化、海洋炭素循環研究を行います。ペアの総アルカリ度、溶存無機炭素、pH、または海水 pCO2/fCO2 測定に使用します。炭酸塩の種分化。アラゴナイトと方解石の飽和。レベル要因。実験室から現場までの温度と圧力の補正。測定の不確かさの伝播。炭酸塩系の計算に適用され、一般的な水の種分化や大気と海のガスフラックス推定には適用されません。",
+      "descriptionZh": "用 PyCO2SYS 求解海水碳酸盐化学，服务化学海洋学、海洋酸化和海洋碳循环研究。用于成对的总碱度、溶解无机碳、pH 或海水 pCO2/fCO2 测量；碳酸盐物种分布；文石与方解石饱和度；Revelle 因子；实验室到现场的温压校正；以及测量不确定度传播。适用于碳酸盐体系计算，不适用于一般水相物种分布或海气气体通量估计。"
     },
     {
       "id": "markdown-mermaid-writing",
@@ -39382,7 +39422,8 @@
       "sourcePath": "skills/molecular-dynamics",
       "contentHash": "3bc094e1ba26fe2f",
       "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난.",
-      "descriptionJa": "OpenMM および MDAnalysis を使用して分子動力学シミュレーションを実行および分析します。タンパク質/低分子システムを設定し、力場を定義し、エネルギー最小化と生成 MD を実行し、軌道 (RMSD、RMSF、接触マップ、自由エネルギー面) を分析します。構造生物学、薬物結合、生物物理学用。"
+      "descriptionJa": "OpenMM および MDAnalysis を使用して分子動力学シミュレーションを実行および分析します。タンパク質/低分子システムを設定し、力場を定義し、エネルギー最小化と生成 MD を実行し、軌道 (RMSD、RMSF、接触マップ、自由エネルギー面) を分析します。構造生物学、薬物結合、生物物理学用。",
+      "descriptionZh": "用 OpenMM 和 MDAnalysis 运行并分析分子动力学模拟。搭建蛋白/小分子体系、定义力场、运行能量最小化和生产 MD，并分析轨迹（RMSD、RMSF、接触图、自由能面）。面向结构生物学、药物结合和生物物理。"
     },
     {
       "id": "molfeat",
@@ -39568,7 +39609,8 @@
       "sourcePath": ".agents/skills/motion-doctrine",
       "contentHash": "b243ea60d22a953c",
       "descriptionKo": "비디오를 HTML로 작성하고 MP4로 렌더링: HeyGen의 영화, 설명, 캡션, 차트 및 450개 이상의 미리 만들어진 블록 출시",
-      "descriptionJa": "ゲートウェイ — HyperFrames アニメーションまたはビデオを作成する前に、最初にロードします。マルチシーン ビデオを、個別にアニメーション化されたスライドのスタックではなく、1 つの連続したカメラの動きのように感じさせる高レベルの運動法則。ベクトル法則 (Z スケール記号規則を含む、どのように出るかによってどのように入るかが決まります)、映画の電流、キャリア要素、因果的動き、シーム ゲート (ビルド ゲートの強制)、アイドル ウォブルの禁止 (動きは呼吸ではなく実行する必要があります)、クライマックス前の静止、および持続的な動きのルートがカバーされています。低レベルのテクニック スキル (カット ザ カーブ — ウォーターフォール エントリー + ナッジ カーブ、オーバーサイズ カーソル、シーム クラフトを含む完全なカタログ) へのルートです。これらのルールは、一般/上流のモーション ガイダンスを SUPERSEDE します。 [連続性、方向性、ベクトル、勢い、継ぎ目、遷移、容易さ、パフォーマンス、アイドルモーション、ナラティブモーション、映画文法]"
+      "descriptionJa": "ゲートウェイ — HyperFrames アニメーションまたはビデオを作成する前に、最初にロードします。マルチシーン ビデオを、個別にアニメーション化されたスライドのスタックではなく、1 つの連続したカメラの動きのように感じさせる高レベルの運動法則。ベクトル法則 (Z スケール記号規則を含む、どのように出るかによってどのように入るかが決まります)、映画の電流、キャリア要素、因果的動き、シーム ゲート (ビルド ゲートの強制)、アイドル ウォブルの禁止 (動きは呼吸ではなく実行する必要があります)、クライマックス前の静止、および持続的な動きのルートがカバーされています。低レベルのテクニック スキル (カット ザ カーブ — ウォーターフォール エントリー + ナッジ カーブ、オーバーサイズ カーソル、シーム クラフトを含む完全なカタログ) へのルートです。これらのルールは、一般/上流のモーション ガイダンスを SUPERSEDE します。 [連続性、方向性、ベクトル、勢い、継ぎ目、遷移、容易さ、パフォーマンス、アイドルモーション、ナラティブモーション、映画文法]",
+      "descriptionZh": "GATEWAY——在创作任何 HyperFrames 动画或视频之前必须先加载。这条高层运动法则让多场景视频感觉像一次连续的镜头运动，而不是一堆各自为政的幻灯动画。涵盖矢量法则（如何退出决定如何进入，含 Z 轴缩放符号规则）、影片的电流、载体元素、因果运动、接缝门（构建期强制）、禁止闲置晃动（运动必须「表演」，不是「呼吸」）、高潮前的静止，以及持续运动的路径。路由到底层技法技能（cut-the-curve——完整目录，含瀑布入场 + 推移曲线、oversized-cursor、seam-craft）。这些规则覆盖（SUPERSEDE）泛用的/上游的运动指导。[continuity, direction, vector, momentum, seam, transition, ease, performance, idle-motion, narrative-motion, film-grammar]"
     },
     {
       "id": "motion-foundations",
@@ -39909,7 +39951,8 @@
       "sourcePath": "skills/nccl-build",
       "contentHash": "81039bc629329955",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "CUDA Linux ホスト上で NCCL、そのリポジトリのサンプル、およびオプションで nccl-tests をビルドするために使用します。環境の検出、GPU アーキテクチャの選択、ビルドの作成、および安全な実行をガイドします。"
+      "descriptionJa": "CUDA Linux ホスト上で NCCL、そのリポジトリのサンプル、およびオプションで nccl-tests をビルドするために使用します。環境の検出、GPU アーキテクチャの選択、ビルドの作成、および安全な実行をガイドします。",
+      "descriptionZh": "用于在 CUDA Linux 主机上构建 NCCL、其仓库示例，以及可选的 nccl-tests——指导环境检测、GPU 架构选择、Make 构建和安全执行。"
     },
     {
       "id": "nccl-docs",
@@ -40955,7 +40998,8 @@
       "sourcePath": "skills/nmrglue",
       "contentHash": "39dc06799d145c91",
       "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난.",
-      "descriptionJa": "nmrglue を使用して校正された 1 次元複素 NMR 自由誘導減衰をフェーズド スペクトル、ピーク候補、および符号付き積分領域に処理します。生の 1D NMR 処理、ppm 軸検証、アポダイゼーション、フーリエ変換、手動位相調整、ベースライン補正、または再現可能なスペクトル積分に使用します。"
+      "descriptionJa": "nmrglue を使用して校正された 1 次元複素 NMR 自由誘導減衰をフェーズド スペクトル、ピーク候補、および符号付き積分領域に処理します。生の 1D NMR 処理、ppm 軸検証、アポダイゼーション、フーリエ変換、手動位相調整、ベースライン補正、または再現可能なスペクトル積分に使用します。",
+      "descriptionZh": "用 nmrglue 处理已校准的一维复数 NMR 自由感应衰减信号，得到相位校正谱、峰候选和带符号的积分区间。用于原始 1D NMR 处理、ppm 轴核验、切趾、傅里叶变换、手动调相、基线校正，或可复现的谱积分。"
     },
     {
       "id": "no-comments",
@@ -42091,7 +42135,8 @@
       "sourcePath": "packages/daemon/specs/agents/shared/skills/core/openrig-upgrade",
       "contentHash": "a263123224c7d698",
       "descriptionKo": "Claude Code, Codex 및 Pi 터미널 세션을 지속적으로 장기 실행되는 팀으로 결합합니다. 사용자가 메시지를 전달하는 대신 에이전트는 tmux를 통해 서로 직접 메시지를 보내고 대기열 작업을 서로 수행합니다. 팀과 에이전트는 YAML 파일로 저장되며, 실행 중인 팀은 나중에 스냅샷을 만들고 복원할 수 있습니다.",
-      "descriptionJa": "エージェントがOpenRig CLI/デーモンのアップグレードを準備または実行しており、稼働中のシートを維持する必要がある場合、各変更を検証する必要がある場合、またはローカルの作業を上書きせずに管理対象のプラグインとスキルファイルを調整する必要がある場合に使用します。"
+      "descriptionJa": "エージェントがOpenRig CLI/デーモンのアップグレードを準備または実行しており、稼働中のシートを維持する必要がある場合、各変更を検証する必要がある場合、またはローカルの作業を上書きせずに管理対象のプラグインとスキルファイルを調整する必要がある場合に使用します。",
+      "descriptionZh": "当智能体正在准备或执行 OpenRig CLI/守护进程升级，且必须保住活着的座位、核实每次变更，或在覆盖本地工作之前调和受管理的插件与技能文件时使用。"
     },
     {
       "id": "openrig-user",
@@ -42671,7 +42716,8 @@
       "sourcePath": "packages/daemon/assets/plugins/openrig-core/skills/orienting-to-an-inherited-seat",
       "contentHash": "d049a6ae8c7f2b1f",
       "descriptionKo": "Claude Code, Codex 및 Pi 터미널 세션을 지속적으로 장기 실행되는 팀으로 결합합니다. 사용자가 메시지를 전달하는 대신 에이전트는 tmux를 통해 서로 직접 메시지를 보내고 대기열 작업을 서로 수행합니다. 팀과 에이전트는 YAML 파일로 저장되며, 실행 중인 팀은 나중에 스냅샷을 만들고 복원할 수 있습니다.",
-      "descriptionJa": "計画的な引き継ぎを通じて既存のシートに割り当てられたばかりの場合に使用します。別のエージェントが退職し、シートとその獲得したコンテキストを引き継ぎ、あなたに何が起こったのかを把握するための世界モデルが必要な場合です。ハンドオーバーがコンパクションや新規立ち上げとどのように異なるか、座席は引き継いでもアイデンティティは引き継がないというルール、ハンドオーバーパケットをあなたが検証する証言として扱うこと（そして古いゴーストプロンプトよりも現在の行に従うこと、およびv"
+      "descriptionJa": "計画的な引き継ぎを通じて既存のシートに割り当てられたばかりの場合に使用します。別のエージェントが退職し、シートとその獲得したコンテキストを引き継ぎ、あなたに何が起こったのかを把握するための世界モデルが必要な場合です。ハンドオーバーがコンパクションや新規立ち上げとどのように異なるか、座席は引き継いでもアイデンティティは引き継がないというルール、ハンドオーバーパケットをあなたが検証する証言として扱うこと（そして古いゴーストプロンプトよりも現在の行に従うこと、およびv",
+      "descriptionZh": "当你刚经一次计划内的交接被「引导就位」到一个既有座位——另一个智能体退任并把座位连同它积累的上下文交给你——而你需要一个关于刚才发生了什么的世界模型时使用。涵盖交接与压缩、与全新启动的区别、「继承座位而非身份」规则、把交接包当作需要核实的证词（跟随当前行而非过时的幽灵提示，并核实你自己的身份界面）、为什么座位是一条复利谱系（继承状态、习得前任的认识论，然后改进并重新存入，让下一代更好）、如何查询前任、你流式反馈并重新存入所得智慧的责任，以及如何路由到角色专属的上手指引。不用于驱动侧的交接机制（retiring-and-inheriting-a-seat），也不用于计划外的压缩/崩溃恢复（claude-compaction-restore / session-compaction-and-restore）。"
     },
     {
       "id": "orphan-provenance-record",
@@ -43773,7 +43819,8 @@
       "sourcePath": "skills/pestel-analysis",
       "contentHash": "305dd6636037e9a5",
       "descriptionKo": "정치, 경제, 사회, 기술, 환경, 법적 차원 전반에 걸쳐 외부 요인을 분석합니다.",
-      "descriptionJa": "政治的、経済的、社会的、技術的、環境的、法的な側面から外部要因を分析する"
+      "descriptionJa": "政治的、経済的、社会的、技術的、環境的、法的な側面から外部要因を分析する",
+      "descriptionZh": "从政治、经济、社会、技术、环境、法律六个维度分析外部因素"
     },
     {
       "id": "pestle-analysis",
@@ -45152,7 +45199,8 @@
       "sourcePath": "plugins/pstack/skills/poteto-help",
       "contentHash": "0d5cea63f61db794",
       "descriptionKo": "Lauren Tan의 Poteto pstack의 Claude Code 버전입니다. Cursor 기본 요소를 다른 에이전트로 변환하는 엄격한 에이전트 워크플로입니다. 여러 공급자를 지원합니다.",
-      "descriptionJa": "pstack の設定、/poteto-mode、およびタスクのスキル、プレイブック、または原則の選択について、ユーザーをガイドします。質問とともに「/poteto-help」と入力してください。"
+      "descriptionJa": "pstack の設定、/poteto-mode、およびタスクのスキル、プレイブック、または原則の選択について、ユーザーをガイドします。質問とともに「/poteto-help」と入力してください。",
+      "descriptionZh": "引导用户完成 pstack 搭建、/poteto-mode，以及为某个任务挑选合适的技能、手册或原则。带着问题输入 /poteto-help。"
     },
     {
       "id": "poteto-mode",
@@ -45824,7 +45872,8 @@
       "sourcePath": "pm-product-strategy/skills/pricing-strategy",
       "contentHash": "64f2fbe7eb8e4e46",
       "descriptionKo": "경쟁 분석 및 WTP 추정을 통한 가격 전략 설계",
-      "descriptionJa": "競合分析とWTP推定による価格設定戦略の策定"
+      "descriptionJa": "競合分析とWTP推定による価格設定戦略の策定",
+      "descriptionZh": "结合竞品分析和支付意愿（WTP）估计设计定价策略"
     },
     {
       "id": "primekg",
@@ -46902,7 +46951,8 @@
       "sourcePath": ".agents/skills/profile",
       "contentHash": "4601e8194ec091cb",
       "descriptionKo": "로컬 JSONL 로그에서 Claude Code 토큰 사용량과 비용(일별, 월별, 세션별, 5시간 블록 분석, 실시간 모니터링 모드, 모델별 비용 추정)을 분석하는 설치가 필요 없는 CLI(npx ccusage)입니다. 스크립팅을 위한 JSON 출력을 사용하여 완전히 로컬에서 실행됩니다.",
-      "descriptionJa": "ccusageのパフォーマンスをプロファイリングします。CLIコマンドが遅い場合、最適化が実際に役立ったかどうかを確認する場合、ブランチをmainと比較する場合、またはキャプチャされたCPUプロファイルを読み込む場合にこれを使用します。"
+      "descriptionJa": "ccusageのパフォーマンスをプロファイリングします。CLIコマンドが遅い場合、最適化が実際に役立ったかどうかを確認する場合、ブランチをmainと比較する場合、またはキャプチャされたCPUプロファイルを読み込む場合にこれを使用します。",
+      "descriptionZh": "剖析 ccusage 的性能。当某个 CLI 命令变慢、要确认某项优化确实有效、把某分支与 main 对比，或阅读已捕获的 CPU profile 时使用。"
     },
     {
       "id": "programmatic-seo",
@@ -56416,7 +56466,7 @@
       "sourcePath": "skills/software-design-principles",
       "contentHash": "a6fd2da8a2c06010",
       "descriptionKo": "사양 우선, 테스트 기반 에이전트 프레임워크: 인간 승인 게이트를 사용하여 결정론적 오케스트레이터에서 라이브 Lakebase Postgres 분기에 대해 빌드 루프를 실행합니다.",
-      "descriptionJa": "基礎工学の正典——SOLID、DRY、クリーンコード、レイヤードアーキテクチャ、横断的関心事、NFR。ワークフロースキル（consort、lakebase-scm-workflows）が取り込む。モジュール設計、PR レビュー、リファクタリング計画、横断的関心事のレイヤーへの割り当て、API 形状の議論のときに使用。",
+      "descriptionJa": "基礎エンジニアリングの規範 – ソリッド、ドライ、クリーンなコード、階層化されたアーキテクチャ、横断的な懸念、NFR。ワークフロー スキル (consort、lakebase-scm-workflows) によってインポートされます。モジュールの設計、PR のレビュー、リファクタリングの計画、横断的な懸念事項のレイヤーへのマッピング、または API の形状についての議論の際に使用します。",
       "descriptionZh": "基础工程准绳——SOLID、DRY、整洁代码、分层架构、横切关注点、非功能需求。由工作流技能（consort、lakebase-scm-workflows）引入。用于设计模块、评审 PR、规划重构、把横切关注点映射到各层，或讨论 API 形状。"
     },
     {
@@ -56441,7 +56491,7 @@
       "sourcePath": "packages/daemon/assets/plugins/openrig-core/skills/software-for-agents",
       "contentHash": "5dc2c14e7651220c",
       "descriptionKo": "Claude Code, Codex 및 Pi 터미널 세션을 지속적으로 장기 실행되는 팀으로 결합합니다. 사용자가 메시지를 전달하는 대신 에이전트는 tmux를 통해 서로 직접 메시지를 보내고 대기열 작업을 서로 수행합니다. 팀과 에이전트는 YAML 파일로 저장되며, 실행 중인 팀은 나중에 스냅샷을 만들고 복원할 수 있습니다.",
-      "descriptionJa": "Claude Code、Codex、Pi のターミナルセッションを永続的な長時間チームに統合。エージェントは tmux 経由で直接メッセージをやり取りし、ユーザーが中継せずに作業を互いにキューイングする。チームとエージェントは YAML で保存され、実行中のチームはスナップショットして後で復元できる。",
+      "descriptionJa": "Claude Code、Codex、Pi ターミナル セッションを永続的な長期実行チームに結合します。ユーザーがメッセージを中継するのではなく、エージェントは tmux を介して直接メッセージをやり取りし、作業をキューに入れます。チームとエージェントは YAML ファイルとして保存され、実行中のチームはスナップショットを作成して後で復元できます。",
       "descriptionZh": "将 Claude Code、Codex 和 Pi 的终端会话组合成持久化的长期运行团队。智能体之间通过 tmux 直接互发消息、互相排队任务，无需用户转达。团队和智能体保存为 YAML 文件，运行中的团队可以快照并在之后恢复。"
     },
     {
@@ -56469,7 +56519,7 @@
       "sourcePath": "plugins/building-secure-contracts/skills/solana-vulnerability-scanner",
       "contentHash": "a2f58a817b9b559e",
       "descriptionKo": "코드 감사 및 취약성 탐지를 위한 12개 이상의 보안 중심 기술로 구성된 매우 전문적인 컬렉션입니다. CodeQL 및 Semgrep을 사용한 정적 분석, 코드 베이스 전반의 변형 분석, 수정 사항 확인 및 차등 코드 검토를 위한 기술이 포함되어 있습니다.",
-      "descriptionJa": "任意 CPI、不適切な PDA 検証、署名者/所有権チェックの欠落、sysvar スプーフィングを含む 6 つの重大な脆弱性について Solana プログラムをスキャンする。Solana/Anchor プログラムの監査のときに使用。",
+      "descriptionJa": "Solana プログラムをスキャンして、任意の CPI、不適切な PDA 検証、署名者/所有権チェックの欠落、sysvar スプーフィングを含む 6 つの重大な脆弱性を検出します。 Solana/Anchor プログラムを監査するときに使用します。",
       "descriptionZh": "扫描 Solana 程序中的 6 类严重漏洞，包括任意 CPI、不当的 PDA 校验、缺失的签名者/所有权检查和 sysvar 伪造。用于审计 Solana/Anchor 程序。"
     },
     {
@@ -56494,7 +56544,7 @@
       "sourcePath": ".agents/skills/source-command-verify-setup",
       "contentHash": "c5791f006fc89240",
       "descriptionKo": "Skills 작업에 대한 놀랍도록 혁신적인 접근 방식으로, Claude가 현재 상황에서 적절한 Skill을 지능적으로 선택하고 활성화하도록 후크를 활용하는 기술이 핵심입니다. 잘 문서화되어 있으며 다양한 프로젝트와 워크플로우에 적응할 수 있습니다.",
-      "descriptionJa": "Skills の扱い方として非常に革新的なアプローチ。中心となる技法は、フックを活用して現在の文脈に応じて Claude が適切な Skill を知的に選択・起動できるようにすること。ドキュメントが充実し、さまざまなプロジェクトやワークフローに適合できる。",
+      "descriptionJa": "スキルを操作するための驚くほど革新的なアプローチ。その中心となるのは、フックを活用して、クロードが現在のコンテキストに応じて適切なスキルをインテリジェントに選択してアクティブ化できるようにする技術です。十分に文書化されており、さまざまなプロジェクトやワークフローに適応できます。",
       "descriptionZh": "一种极为创新的 Skills 使用方式，其核心是一种利用钩子确保 Claude 根据当前上下文智能选择并激活合适 Skill 的技术。文档完善，可适配不同的项目和工作流。"
     },
     {
@@ -56524,7 +56574,7 @@
       "sourcePath": "plugin/skills/spark-engineer",
       "contentHash": "3346d292fa097a06",
       "descriptionKo": "광범위한 특정 프레임워크에 걸쳐 풀 스택 개발을 다루는 65가지 전문 기술을 갖춘 포괄적인 Claude Code 플러그인입니다. Jira/Confluence 통합을 위한 9가지 프로젝트 워크플로 명령과 특히 프로젝트에 대한 Claude의 숨겨진 가정을 드러내는 `/common-ground` 명령을 통한 컨텍스트 엔지니어링에 대한 흥미로운 접근 방식을 제공합니다. 이것은 현명한 일입니다.",
-      "descriptionJa": "Apache Spark アプリケーション、分散データ処理パイプライン、大規模データワークロードにおいて Spark ジョブの作成、性能問題のデバッグ、クラスタ設定を行う場合に使用。DataFrame 変換の記述、Spark SQL クエリの最適化、RDD パイプラインの実装、shuffle 操作のチューニング、executor メモリの設定、.parquet ファイルの処理、データパーティショニングの処理、構造化ストリーミング分析の構築を呼び出す。",
+      "descriptionJa": "Spark ジョブの作成、パフォーマンスの問題のデバッグ、または Apache Spark アプリケーション、分散データ処理パイプライン、またはビッグ データ ワークロードのクラスター設定の構成を行うときに使用します。 DataFrame 変換の作成、Spark SQL クエリの最適化、RDD パイプラインの実装、シャッフル操作の調整、エグゼキューター メモリの構成、.parquet ファイルの処理、データ パーティショニングの処理、または構造化ストリーミング分析の構築を行うために呼び出します。",
       "descriptionZh": "在编写 Spark 作业、调试性能问题或为 Apache Spark 应用、分布式数据处理管道和大数据工作负载配置集群时使用。可调用它来编写 DataFrame 转换、优化 Spark SQL 查询、实现 RDD 管道、调优 shuffle 操作、配置 executor 内存、处理 .parquet 文件、处理数据分区，或构建结构化流式分析。"
     },
     {
@@ -56551,7 +56601,7 @@
       "sourcePath": "skills/spatial-statistics",
       "contentHash": "165416a050620186",
       "descriptionKo": "결과가 보고되기 전에 좌표계, 공간 유효성 검사 및 비교 가능성 검사가 필요하고 데이터가 뒷받침할 수 없는 주장의 범위를 좁히거나 거부하는 지리공간 분석 기술입니다. 기술이 비활성화된 컨트롤 암에 대한 쌍 평가를 제공합니다.",
-      "descriptionJa": "地理的パターンのクラスタリング、ホットスポット、依存、説明回帰の検定の前に必ず呼び出す——集約や通常の OLS が慣例として提案される場合でも。Moran の I、LISA、Getis-Ord Gi*、重み、面/グリッドに対する MAUP とスケール感度、残差の依存、空間ラグ/誤差/GWR/MGWR モデルをカバーする。予測評価には ML の基準を、疎なサンプルからの連続面には地球統計学を使用する。",
+      "descriptionJa": "集約や通常の OLS がルーチンとして提案されている場合でも、クラスタリング、ホットスポット、依存関係、または説明回帰の地理的パターンをテストする前に必ず呼び出してください。 Moran's I、LISA、Getis-Ord Gi*、重み、MAUP、エリア/グリッドのスケール感度、残差依存性、空間ラグ/エラー/GWR/MGWR モデルをカバーします。 ML 標準を使用して、まばらなサンプルからの連続サーフェスの予測評価と地球統計を使用します。",
       "descriptionZh": "在检验地理模式的聚类、热点、依赖或解释性回归之前务必调用——即使聚合或普通 OLS 被当作惯例提出。涵盖 Moran's I、LISA、Getis-Ord Gi*、权重、面向区域/网格的 MAUP 与尺度敏感性、残差依赖，以及空间滞后/误差/GWR/MGWR 模型。预测评估用 ML 标准，稀疏样本的连续表面用地统计。"
     },
     {
@@ -56580,7 +56630,7 @@
       "sourcePath": "plugin/skills/spec-miner",
       "contentHash": "ace307bb00f6c2ac",
       "descriptionKo": "광범위한 특정 프레임워크에 걸쳐 풀 스택 개발을 다루는 65가지 전문 기술을 갖춘 포괄적인 Claude Code 플러그인입니다. Jira/Confluence 통합을 위한 9가지 프로젝트 워크플로 명령과 특히 프로젝트에 대한 Claude의 숨겨진 가정을 드러내는 `/common-ground` 명령을 통한 컨텍스트 엔지니어링에 대한 흥미로운 접근 방식을 제공합니다. 이것은 현명한 일입니다.",
-      "descriptionJa": "既存のコードベースから仕様を抽出するリバースエンジニアリングの専門家。レガシーまたはドキュメントのないシステム、引き継いだプロジェクト、ドキュメントのない古いコードベースのときに使用。コード依存関係のマッピング、ソースからの API ドキュメント生成、文書化されていないビジネスロジックの特定、コードの動作の解明、実装からのアーキテクチャドキュメント作成のために呼び出す。トリガーフレーズ：reverse engineer、old codebase、no docs、no documentation、figure out how this works、inherited project、legacy analysis、code archaeology、undocumented features。",
+      "descriptionJa": "既存のコードベースから仕様を抽出するリバース エンジニアリングのスペシャリスト。レガシーまたは文書化されていないシステム、継承されたプロジェクト、または文書化されていない古いコードベースを操作する場合に使用します。コードの依存関係をマッピングしたり、ソースから API ドキュメントを生成したり、ドキュメント化されていないビジネス ロジックを特定したり、コードが何を行うかを把握したり、実装からアーキテクチャ ドキュメントを作成したりするために呼び出します。トリガーフレーズ: リバースエンジニアリング、古いコードベース、ドキュメントなし、ドキュメントなし、これがどのように機能するかを理解する、継承されたプロジェクト、レガシー分析、コード考古学、文書化されていない機能。",
       "descriptionZh": "从现有代码库中提取规格的逆向工程专家。用于遗留或无文档系统、接手的项目，或没有任何文档的旧代码库。可调用它来梳理代码依赖、从源码生成 API 文档、识别未成文的业务逻辑、弄清代码做了什么，或从实现创建架构文档。触发语：reverse engineer、old codebase、no docs、no documentation、figure out how this works、inherited project、legacy analysis、code archaeology、undocumented features。"
     },
     {
@@ -56611,7 +56661,7 @@
       "sourcePath": "plugins/spec-to-code-compliance/skills/spec-to-code-compliance",
       "contentHash": "a369ef112c2d0e5c",
       "descriptionKo": "코드 감사 및 취약성 탐지를 위한 12개 이상의 보안 중심 기술로 구성된 매우 전문적인 컬렉션입니다. CodeQL 및 Semgrep을 사용한 정적 분석, 코드 베이스 전반의 변형 분석, 수정 사항 확인 및 차등 코드 검토를 위한 기술이 포함되어 있습니다.",
-      "descriptionJa": "コードを、それを規定するドキュメントと照合する——どの要件が満たされているか、どれがコードと矛盾しているか、どれが欠落しているか、そしてドキュメントに触れられていないことをコードが何をしているか。実装をホワイトペーパー、プロトコル仕様、設計ドキュメントと比較するときに使用する。",
+      "descriptionJa": "コードをそれを指定するドキュメントと照合して、どの要件が満たされているか、コードが矛盾しているか、欠落しているか、ドキュメントに記載されていないコードの動作を確認します。実装をホワイトペーパー、プロトコル仕様、または設計文書と比較するときに使用します。",
       "descriptionZh": "将代码与其规定的文档相互核对——哪些要求成立、哪些与代码相矛盾、哪些缺失，以及代码做了哪些文档未提及的事。在把实现与白皮书、协议规范或设计文档进行比对时使用。"
     },
     {
@@ -56638,7 +56688,7 @@
       "sourcePath": "specflow-skill",
       "contentHash": "33bcc1a6508adb9e",
       "descriptionKo": "Gherkin 및 단계 바인딩을 사용하여 C#/.NET용 SpecFlow BDD 테스트 생성",
-      "descriptionJa": "Gherkin とステップバインディングを備えた C#/.NET 向け SpecFlow BDD テストを生成する",
+      "descriptionJa": "Gherkin とステップ バインディングを使用して C#/.NET の SpecFlow BDD テストを生成する",
       "descriptionZh": "生成带 Gherkin 和步骤绑定的 C#/.NET SpecFlow BDD 测试"
     },
     {
@@ -56663,7 +56713,7 @@
       "sourcePath": "packages/daemon/specs/agents/shared/skills/core/specification-system",
       "contentHash": "e0bafc9304d4d593",
       "descriptionKo": "Claude Code, Codex 및 Pi 터미널 세션을 지속적으로 장기 실행되는 팀으로 결합합니다. 사용자가 메시지를 전달하는 대신 에이전트는 tmux를 통해 서로 직접 메시지를 보내고 대기열 작업을 서로 수행합니다. 팀과 에이전트는 YAML 파일로 저장되며, 실행 중인 팀은 나중에 스냅샷을 만들고 복원할 수 있습니다.",
-      "descriptionJa": "Claude Code、Codex、Pi のターミナルセッションを永続的な長時間チームに統合。エージェントは tmux 経由で直接メッセージをやり取りし、ユーザーが中継せずに作業を互いにキューイングする。チームとエージェントは YAML で保存され、実行中のチームはスナップショットして後で復元できる。",
+      "descriptionJa": "Claude Code、Codex、Pi ターミナル セッションを永続的な長期実行チームに結合します。ユーザーがメッセージを中継するのではなく、エージェントは tmux を介して直接メッセージをやり取りし、作業をキューに入れます。チームとエージェントは YAML ファイルとして保存され、実行中のチームはスナップショットを作成して後で復元できます。",
       "descriptionZh": "将 Claude Code、Codex 和 Pi 的终端会话组合成持久化的长期运行团队。智能体之间通过 tmux 直接互发消息、互相排队任务，无需用户转达。团队和智能体保存为 YAML 文件，运行中的团队可以快照并在之后恢复。"
     },
     {
@@ -56703,7 +56753,7 @@
       "sourcePath": "skills/spice",
       "contentHash": "702d5068e041e10d",
       "descriptionKo": "KiCad 전자 설계 검토 기술. Stdlib 전용 Python 분석기는 회로도, PCB 레이아웃 및 Gerber를 구조화된 결과(전력 트리, ESD 적용 범위, 필터)로 구문 분석하고 EMC 사전 적합성 검사, 감지된 하위 회로의 SPICE 시뮬레이션, BOM 소싱 및 JLCPCB/PCBWay 제조 준비를 수행합니다.",
-      "descriptionJa": "KiCad 回路図解析から検出されたサブ回路の自動 SPICE シミュレーションの実行——フィルタ周波数、分圧比、オペアンプ利得、LC 共振、水晶負荷容量を検証。ngspice、LTspice、Xyce（自動検出）に対応。テストベンチを生成し、バッチモードで実行し、構造化された pass/warn/fail/info レポートを出力する。ユーザーがアナログサブ回路——RC フィルタ、LC フィルタ、分圧器、オペアンプ回路、水晶発振器——のシミュレート・検証・バリデーションを求めたときに使用。「回路をシミュレートして」「spice を実行」「シミュレーションで検証」「フィルタのカットオフを確認」「この分圧器は正しい電圧か」「このオペアンプ段の帯域は」にも対応。設計レビュー時に回路図アナライザがシミュレート可能なサブ回路を報告し SPICE シミュレータが利用可能な場合は、シミュレーションの提案を検討すること。",
+      "descriptionJa": "KiCad 回路図解析から検出されたサブ回路に対して自動 SPICE シミュレーションを実行し、フィルター周波数、分周比、オペアンプ ゲイン、LC 共振、水晶負荷容量を検証します。 ngspice、LTspice、Xyce (自動検出) をサポートします。テストベンチを生成し、バッチ モードを実行し、構造化された合格/警告/失敗/情報レポートを生成します。 RC フィルター、LC フィルター、分圧器、オペアンプ回路、水晶発振器などのアナログ サブ回路のシミュレーション、検証、検証をユーザーが要求する場合に使用します。また、「回路をシミュレートする」、「スパイスを実行する」、「シミュレーションで検証する」、「フィルタのカットオフを確認する」、「この分圧器は正しい電圧を与えているか」、「このオペアンプ段の帯域幅はどれくらいか」などについても同様です。回路図アナライザがシミュレーション可能なサブ回路をレポートし、SPICE シミュレータが利用可能な場合は、設計レビュー中にシミュレーションを提案することを検討してください。",
       "descriptionZh": "对从 KiCad 原理图分析中检测到的子电路运行自动 SPICE 仿真——校验滤波器频率、分压比、运放增益、LC 谐振和晶体负载电容。支持 ngspice、LTspice 和 Xyce（自动检测）。生成测试台、批量运行，并产出结构化的 pass/warn/fail/info 报告。当用户要求仿真、验证或校验任何模拟子电路——RC 滤波器、LC 滤波器、分压器、运放电路、晶体振荡器——时使用。也响应「仿真我的电路」「运行 spice」「用仿真验证」「检查我的滤波器截止频率」「这个分压器电压对不对」「这个运放级带宽多少」。当原理图分析器报告存在可仿真的子电路且 SPICE 仿真器可用时，可考虑在设计评审中建议仿真。"
     },
     {
@@ -56733,7 +56783,7 @@
       "sourcePath": "plugin/skills/spring-boot-engineer",
       "contentHash": "5a9a6203c7325e4b",
       "descriptionKo": "광범위한 특정 프레임워크에 걸쳐 풀 스택 개발을 다루는 65가지 전문 기술을 갖춘 포괄적인 Claude Code 플러그인입니다. Jira/Confluence 통합을 위한 9가지 프로젝트 워크플로 명령과 특히 프로젝트에 대한 Claude의 숨겨진 가정을 드러내는 `/common-ground` 명령을 통한 컨텍스트 엔지니어링에 대한 흥미로운 접근 방식을 제공합니다. 이것은 현명한 일입니다.",
-      "descriptionJa": "Spring Boot 3.x の構成生成、REST コントローラの作成、Spring Security 6 認証フローの実装、Spring Data JPA リポジトリのセットアップ、リアクティブな WebFlux エンドポイントの構成。Spring Boot 3.x アプリケーション、マイクロサービス、リアクティブ Java アプリケーションの構築のときに使用；Spring Data JPA、Spring Security 6、WebFlux、Spring Cloud 統合、Java REST API 設計、マイクロサービス Java アーキテクチャのために呼び出す。",
+      "descriptionJa": "Spring Boot 3.x 構成の生成、REST コントローラーの作成、Spring Security 6 認証フローの実装、Spring Data JPA リポジトリのセットアップ、およびリアクティブ WebFlux エンドポイントの構成を行います。 Spring Boot 3.x アプリケーション、マイクロサービス、またはリアクティブ Java アプリケーションを構築するときに使用します。 Spring Data JPA、Spring Security 6、WebFlux、Spring Cloud 統合、Java REST API 設計、またはマイクロサービス Java アーキテクチャのために呼び出します。",
       "descriptionZh": "生成 Spring Boot 3.x 配置、创建 REST 控制器、实现 Spring Security 6 认证流程、搭建 Spring Data JPA 仓库，并配置响应式 WebFlux 端点。用于构建 Spring Boot 3.x 应用、微服务或响应式 Java 应用；涉及 Spring Data JPA、Spring Security 6、WebFlux、Spring Cloud 集成、Java REST API 设计或 Java 微服务架构时调用。"
     },
     {
@@ -56758,7 +56808,7 @@
       "sourcePath": ".kiro/skills/springboot-patterns",
       "contentHash": "41900ab542d643ac",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
-      "descriptionJa": "コアエンジニアリング領域を「ほぼすべて」カバーする、最高品質でよく書かれたリソース集。この「すべて」ストアの魅力は、大半のリソースが単体でも大きな価値を持つ点にある。包括的なフレームワークとは異なり、著者固有のワークフローパターンを任意で採用ことはできるが、各リソースが（ほぼすべての）Claude Code 機能において模範的なパターンを示している（Output Styles の信者には申し訳ない）。",
+      "descriptionJa": "コアエンジニアリング領域の「ほぼすべて」をカバーする、一流のよく書かれたリソース。この「すべて」ストアの良い点は、ほとんどのリソースが独立した重要な価値を持っており、一部の包括的なフレームワークとは異なり、必要に応じて作成者独自の特定のワークフロー パターンをオプトインすることもできますが、個々のリソースが、見つけられる (ほぼ) すべてのクロード コード機能の模範的なパターンを提供していることです (出力スタイルの愛好家には申し訳ありません)。",
       "descriptionZh": "覆盖核心工程领域「几乎无所不包」的顶级优质资源合集。这个「全都有」商店的亮点在于：大多数资源本身就具有独立价值；与某些包罗万象的框架不同，虽然你可以选择采用作者特定的工作流模式，但每个资源都能在（几乎）所有 Claude Code 功能中提供典范级的模式（请 Output Styles 的爱好者见谅）。"
     },
     {
@@ -56783,7 +56833,7 @@
       "sourcePath": ".kiro/skills/springboot-security",
       "contentHash": "34ef731f764d6698",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
-      "descriptionJa": "コアエンジニアリング領域を「ほぼすべて」カバーする、最高品質でよく書かれたリソース集。この「すべて」ストアの魅力は、大半のリソースが単体でも大きな価値を持つ点にある。包括的なフレームワークとは異なり、著者固有のワークフローパターンを任意で採用ことはできるが、各リソースが（ほぼすべての）Claude Code 機能において模範的なパターンを示している（Output Styles の信者には申し訳ない）。",
+      "descriptionJa": "コアエンジニアリング領域の「ほぼすべて」をカバーする、一流のよく書かれたリソース。この「すべて」ストアの良い点は、ほとんどのリソースが独立した重要な価値を持っており、一部の包括的なフレームワークとは異なり、必要に応じて作成者独自の特定のワークフロー パターンをオプトインすることもできますが、個々のリソースが、見つけられる (ほぼ) すべてのクロード コード機能の模範的なパターンを提供していることです (出力スタイルの愛好家には申し訳ありません)。",
       "descriptionZh": "覆盖核心工程领域「几乎无所不包」的顶级优质资源合集。这个「全都有」商店的亮点在于：大多数资源本身就具有独立价值；与某些包罗万象的框架不同，虽然你可以选择采用作者特定的工作流模式，但每个资源都能在（几乎）所有 Claude Code 功能中提供典范级的模式（请 Output Styles 的爱好者见谅）。"
     },
     {
@@ -56808,7 +56858,7 @@
       "sourcePath": "docs/es/skills/springboot-tdd",
       "contentHash": "629af6e547c14984",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
-      "descriptionJa": "コアエンジニアリング領域を「ほぼすべて」カバーする、最高品質でよく書かれたリソース集。この「すべて」ストアの魅力は、大半のリソースが単体でも大きな価値を持つ点にある。包括的なフレームワークとは異なり、著者固有のワークフローパターンを任意で採用ことはできるが、各リソースが（ほぼすべての）Claude Code 機能において模範的なパターンを示している（Output Styles の信者には申し訳ない）。",
+      "descriptionJa": "コアエンジニアリング領域の「ほぼすべて」をカバーする、一流のよく書かれたリソース。この「すべて」ストアの良い点は、ほとんどのリソースが独立した重要な価値を持っており、一部の包括的なフレームワークとは異なり、必要に応じて作成者独自の特定のワークフロー パターンをオプトインすることもできますが、個々のリソースが、見つけられる (ほぼ) すべてのクロード コード機能の模範的なパターンを提供していることです (出力スタイルの愛好家には申し訳ありません)。",
       "descriptionZh": "覆盖核心工程领域「几乎无所不包」的顶级优质资源合集。这个「全都有」商店的亮点在于：大多数资源本身就具有独立价值；与某些包罗万象的框架不同，虽然你可以选择采用作者特定的工作流模式，但每个资源都能在（几乎）所有 Claude Code 功能中提供典范级的模式（请 Output Styles 的爱好者见谅）。"
     },
     {
@@ -56833,7 +56883,7 @@
       "sourcePath": "docs/es/skills/springboot-verification",
       "contentHash": "9788ea22364adb51",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
-      "descriptionJa": "コアエンジニアリング領域を「ほぼすべて」カバーする、最高品質でよく書かれたリソース集。この「すべて」ストアの魅力は、大半のリソースが単体でも大きな価値を持つ点にある。包括的なフレームワークとは異なり、著者固有のワークフローパターンを任意で採用ことはできるが、各リソースが（ほぼすべての）Claude Code 機能において模範的なパターンを示している（Output Styles の信者には申し訳ない）。",
+      "descriptionJa": "コアエンジニアリング領域の「ほぼすべて」をカバーする、一流のよく書かれたリソース。この「すべて」ストアの良い点は、ほとんどのリソースが独立した重要な価値を持っており、一部の包括的なフレームワークとは異なり、必要に応じて作成者独自の特定のワークフロー パターンをオプトインすることもできますが、個々のリソースが、見つけられる (ほぼ) すべてのクロード コード機能の模範的なパターンを提供していることです (出力スタイルの愛好家には申し訳ありません)。",
       "descriptionZh": "覆盖核心工程领域「几乎无所不包」的顶级优质资源合集。这个「全都有」商店的亮点在于：大多数资源本身就具有独立价值；与某些包罗万象的框架不同，虽然你可以选择采用作者特定的工作流模式，但每个资源都能在（几乎）所有 Claude Code 功能中提供典范级的模式（请 Output Styles 的爱好者见谅）。"
     },
     {
@@ -56858,7 +56908,7 @@
       "sourcePath": "pm-execution/skills/sprint-plan",
       "contentHash": "103bc0cbd724a759",
       "descriptionKo": "용량, 스토리 선택 및 위험 매핑을 통해 스프린트 계획",
-      "descriptionJa": "キャパシティ、ストーリー選定、リスクマッピングを備えたスプリントの計画",
+      "descriptionJa": "キャパシティ、ストーリーの選択、リスク マッピングを使用してスプリントを計画する",
       "descriptionZh": "结合容量、故事挑选和风险映射来规划冲刺"
     },
     {
@@ -56888,7 +56938,7 @@
       "sourcePath": "plugin/skills/sql-pro",
       "contentHash": "ad713dffed70be06",
       "descriptionKo": "광범위한 특정 프레임워크에 걸쳐 풀 스택 개발을 다루는 65가지 전문 기술을 갖춘 포괄적인 Claude Code 플러그인입니다. Jira/Confluence 통합을 위한 9가지 프로젝트 워크플로 명령과 특히 프로젝트에 대한 Claude의 숨겨진 가정을 드러내는 `/common-ground` 명령을 통한 컨텍스트 엔지니어링에 대한 흥미로운 접근 방식을 제공합니다. 이것은 현명한 일입니다.",
-      "descriptionJa": "SQL クエリの最適化、データベーススキーマの設計、パフォーマンス問題のトラブルシューティング。クエリが遅い理由、複雑な結合や集計の作成支援、データベースパフォーマンス問題への言及、スキーマの設計・移行を求められたときに使用。複雑なクエリ、ウィンドウ関数、CTE、インデックス戦略、クエリプラン分析、カバリングインデックス作成、再帰クエリ、EXPLAIN/ANALYZE の解釈、クエリ実行前後のベンチマーク、データベース方言間（PostgreSQL、MySQL、SQL Server、Oracle）のクエリ移行のために呼び出す。",
+      "descriptionJa": "SQL クエリを最適化し、データベース スキーマを設計し、パフォーマンスの問題をトラブルシューティングします。ユーザーがクエリが遅い理由を尋ねる場合、複雑な結合や集計の作成に助けが必要な場合、データベースのパフォーマンスの問題について言及する場合、またはスキーマの設計または移行を希望する場合に使用します。複雑なクエリ、ウィンドウ関数、CTE、インデックス戦略、クエリ プラン分析、インデックス作成のカバー、再帰クエリ、EXPLAIN/ANALYZE 解釈、クエリ ベンチマークの前後、またはデータベース言語 (PostgreSQL、MySQL、SQL Server、Oracle) 間のクエリの移行のために呼び出します。",
       "descriptionZh": "优化 SQL 查询、设计数据库模式、排查性能问题。当用户问查询为什么慢、需要编写复杂连接或聚合、提到数据库性能问题，或想设计/迁移模式时使用。可调用它处理复杂查询、窗口函数、CTE、索引策略、查询计划分析、覆盖索引创建、递归查询、EXPLAIN/ANALYZE 解读、查询前后基准测试，或跨数据库方言（PostgreSQL、MySQL、SQL Server、Oracle）迁移查询。"
     },
     {
@@ -56913,7 +56963,7 @@
       "sourcePath": "pm-data-analytics/skills/sql-queries",
       "contentHash": "58f8678dcd85a2d2",
       "descriptionKo": "주요 방언의 자연어에서 SQL 쿼리 생성",
-      "descriptionJa": "主要な方言にわたって自然言語から SQL クエリを生成する",
+      "descriptionJa": "主要な方言全体で自然言語から SQL クエリを生成",
       "descriptionZh": "跨主流方言从自然语言生成 SQL 查询"
     },
     {
@@ -56943,7 +56993,7 @@
       "sourcePath": "plugin/skills/sre-engineer",
       "contentHash": "d747d66e63c9e016",
       "descriptionKo": "광범위한 특정 프레임워크에 걸쳐 풀 스택 개발을 다루는 65가지 전문 기술을 갖춘 포괄적인 Claude Code 플러그인입니다. Jira/Confluence 통합을 위한 9가지 프로젝트 워크플로 명령과 특히 프로젝트에 대한 Claude의 숨겨진 가정을 드러내는 `/common-ground` 명령을 통한 컨텍스트 엔지니어링에 대한 흥미로운 접근 방식을 제공합니다. 이것은 현명한 일입니다.",
-      "descriptionJa": "サービスレベル目標を定義し、エラー予算ポリシーを作成し、インシデント対応手順を設計し、キャパシティモデルを構築し、本番システム向けの監視設定と自動化スクリプトを生成する。SLI/SLO の定義、エラー予算の管理、大規模で信頼性の高いシステムの構築、インシデント管理、カオスエンジニアリング、トイル削減、キャパシティプランニングのときに使用。",
+      "descriptionJa": "サービス レベル目標の定義、エラー バジェット ポリシーの作成、インシデント対応手順の設計、キャパシティ モデルの開発、運用システムの監視構成と自動化スクリプトの作成を行います。 SLI/SLO の定義、エラー バジェットの管理、大規模な信頼性の高いシステムの構築、インシデント管理、カオス エンジニアリング、労力の削減、またはキャパシティ プランニングの際に使用します。",
       "descriptionZh": "定义服务级别目标、制定错误预算策略、设计事件响应流程、构建容量模型，并为生产系统生成监控配置和自动化脚本。用于定义 SLI/SLO、管理错误预算、构建大规模可靠系统、事件管理、混沌工程、减少琐事或容量规划。"
     },
     {
@@ -56978,7 +57028,7 @@
       "sourcePath": "extensions/learning/skills/ss-learn",
       "contentHash": "350f36c901ac7392",
       "descriptionKo": "\"모델에 더 많은 토큰 제공\"과 다른 방식을 취하는 디자인 엔진: 디자인 *판단* — 전문가가 수행하지만 절대 기록하지 않는 최대 74개의 규칙(\"세련된 검정색은 #000이 아니고 #2A2A2A입니다.\", \"하나의 액센트 색상, 다른 모든 것은 회색조\") — 에이전트가 자동으로 읽는 일반 마크다운과 브랜드에 구애받지 않는 스킨 시스템, 명명된 모션 어휘 및 `/ss-*` 검토 기술을 가르칩니다. 널리 채택되었으며 입증된 효과가 있습니다(라이브 데모는 단일 속성을 통해 Toss/Raycast/Arc 전반에 걸쳐 하나의 UI를 변형합니다).",
-      "descriptionJa": "人間の承認済み UI デザインの教訓を、プライバシーを最小化したローカルの StyleSeed 候補として記録し、レビューし、プロジェクトコード・プロンプト・スクリーンショット・ブランドデータを一切送信しないオプトインの共有パッケージを準備する。承認されたデザイン修正から、再利用可能なルールを記憶・学習・一般化・レビュー・準備するよう StyleSeed に求められたときに使用。",
+      "descriptionJa": "プライバシーを最小限に抑えたローカル StyleSeed 候補者として人間が承認した UI デザイン レッスンをキャプチャし、レビューして、プロジェクト コード、プロンプト、スクリーンショット、またはブランド データを送信せずにオプトイン共有パッケージを準備します。受け入れられたデザイン修正から再利用可能なルールを記憶、学習、一般化、レビュー、または準備するようにユーザーが StyleSeed に依頼する場合に使用します。",
       "descriptionZh": "把人类批准的 UI 设计经验以隐私最小化的本地 StyleSeed 候选形式记录下来，加以评审，并准备一个可选加入的分享包——不传输项目代码、提示词、截图或品牌数据。当用户要求 StyleSeed 记住、学习、泛化、评审或从一次被接受的设计纠正中准备可复用规则时使用。"
     },
     {
@@ -57010,7 +57060,7 @@
       "sourcePath": "skills/stable-baselines3",
       "contentHash": "5dc77305c91c1828",
       "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난.",
-      "descriptionJa": "Stable Baselines3（PPO、SAC、DQN、TD3、DDPG、A2C）、Gymnasium カスタム環境、ベクトル化ロールアウト、コールバック、チェックポイント正規化による単一エージェント強化学習の訓練と評価。再現可能な RL 実験、連続制御、離散アクション、SB3-Contrib のリカレント/マスク付きポリシーに適用。",
+      "descriptionJa": "Stable Baselines3 (PPO、SAC、DQN、TD3、DDPG、A2C)、Gymnasium カスタム環境、ベクトル化されたロールアウト、コールバック、およびチェックポイント正規化を使用して、シングル エージェント強化学習をトレーニングおよび評価します。再現可能な RL 実験、継続的制御、個別アクション、および SB3-Contrib の反復ポリシーまたはマスクされたポリシーに適用されます。",
       "descriptionZh": "使用 Stable Baselines3（PPO、SAC、DQN、TD3、DDPG、A2C）、Gymnasium 自定义环境、向量化 rollout、回调函数和检查点归一化训练并评估单智能体强化学习。适用于可复现的 RL 实验、连续控制、离散动作，以及 SB3-Contrib 的循环或掩码策略。"
     },
     {
@@ -57035,7 +57085,7 @@
       "sourcePath": "pm-execution/skills/stakeholder-map",
       "contentHash": "32b040094222d2fe",
       "descriptionKo": "전력/관심 그리드 및 커뮤니케이션 계획을 통해 이해관계자 맵 구축",
-      "descriptionJa": "権力/関心グリッドとコミュニケーション計画を備えたステークホルダーマップの作成",
+      "descriptionJa": "電力/利権グリッドと通信計画を使用して利害関係者マップを作成する",
       "descriptionZh": "用权力/利益网格和沟通计划绘制干系人地图"
     },
     {
@@ -57060,7 +57110,7 @@
       "sourcePath": ".agents/skills/start",
       "contentHash": "93424d12f693b25d",
       "descriptionKo": "기본적으로 에이전트를 \"취향이 있는 것처럼 디자인\"하도록 계층화되어 설치하거나 22개의 단일 렌즈 명령으로 구동하거나 결정론적 MCP 게이트 및 CLI를 CI에 연결할 수 있도록 하는 심층적인 디자인 엔지니어링 기술입니다. 그 시그니처는 *점수를 매길 수 있고 방어할 수 있는* 비평입니다. Nielsen의 휴리스틱 × 고전적인 디자인 법칙 × 페르소나 연습, 비즈니스 영향으로 태그가 지정된 모든 결과, 안티 슬롭 규칙, 결과 레시피, 접근성 우선 검토 및 31개의 도메인 참조가 뒷받침됩니다.",
-      "descriptionJa": "エージェントをデフォルトで「審美眼を持って設計させる」深いデザインエンジニアリングスキル。そのままインストール、22 個の単一レンズコマンドでの操作、または決定論的な MCP ゲートと CLI の CI 組み込みという階層構造を持つ。特徴は点数化でき反論可能な批評——Nielsen のヒューリスティクス × 古典的な設計法則 × ペルソナウォークスルーで、各指摘にビジネス影響をタグ付け。anti-slop ルール、成果物レシピ、アクセシビリティ優先レビュー、31 のドメイン参照を備える。",
+      "descriptionJa": "デフォルトでエージェントに「好みのデザイン」をさせる深いデザイン エンジニアリング スキル。階層化されているため、インストールするだけで、22 の単眼コマンドで操作したり、決定論的な MCP ゲートと CLI を CI に接続したりできます。その特徴は、*得点可能で擁護可能な*批評です。ニールセンのヒューリスティック × 古典的なデザインの法則 × ペルソナのウォークスルー、ビジネスへの影響によってタグ付けされたすべての調査結果 — スロップ防止ルール、結果のレシピ、アクセシビリティ最優先のレビュー、および 31 のドメイン参照に裏付けられています。",
       "descriptionZh": "让智能体默认「带着审美做设计」的深度设计工程技能。分层设计：可以直接安装、用 22 个单镜头命令驱动，或把其确定性的 MCP 门禁和 CLI 接入 CI。招牌是可评分、可辩护的评审——Nielsen 启发式 × 经典设计法则 × 角色走查，每条发现都标注业务影响——并配有 anti-slop 规则、成果配方、无障碍优先评审和 31 份领域参考。"
     },
     {
@@ -57085,7 +57135,7 @@
       "sourcePath": "plugins/mycelium/skills/start",
       "contentHash": "8873346f7d6e0061",
       "descriptionKo": "빌더가 리포지토리의 네 가지 질문(문제가 무엇인지, 누가 문제를 가지고 있는지, 무엇이 가정되는지, 무엇이 잘못되었는지 보여줄 때까지)에 답할 때까지 에이전트가 코드를 작성하지 못하도록 하는 플러그인입니다. 답변은 결정 로그 옆에 에이전트가 보유하는 YAML로 리포지토리에 있습니다.",
-      "descriptionJa": "ビルダーがリポジトリ内で4つの質問（問題は何 か、誰が抱えているのか、何を仮定しているのか、何がそれを誤りだと示すのか）に答えるまで、エージェントにコードを書かせないプラグイン。回答は YAML としてリポジトリに保存され、エージェントはその遵守を求められ、意思決定ログの隣に置かれる。",
+      "descriptionJa": "ビルダーがリポジトリ内の 4 つの質問 (問題は何なのか、誰が問題を抱えているのか、何が想定されているのか、何が間違っているのか) に答えるまで、エージェントがコードを書くのを妨げるプラグイン。回答は、エージェントが保持する YAML としてリポジトリ内に存在し、意思決定ログの隣にあります。",
       "descriptionZh": "在构建者于仓库中回答四个问题（问题是什么、谁有这个问题、假设了什么、什么能证明它是错的）之前，阻止智能体编写代码的插件。答案以 YAML 形式保存在仓库中以约束智能体，旁边还有一份决策日志。"
     },
     {
@@ -57110,7 +57160,7 @@
       "sourcePath": "pm-product-strategy/skills/startup-canvas",
       "contentHash": "35139dfe9a8e513b",
       "descriptionKo": "제품 전략과 비즈니스 모델을 결합한 스타트업 캔버스 생성",
-      "descriptionJa": "プロダクト戦略とビジネスモデルを統合したスタートアップキャンバスの作成",
+      "descriptionJa": "製品戦略とビジネスモデルを組み合わせたスタートアップキャンバスを生成",
       "descriptionZh": "创建整合产品战略与商业模式的创业画布"
     },
     {
@@ -57136,7 +57186,7 @@
       "sourcePath": ".agents/skills/stata-replication",
       "contentHash": "37efb7e69c05978d",
       "descriptionKo": "LaTeX/Beamer + R을 사용하는 학계를 위한 바로 포크 가능한 Claude 코드 템플릿입니다. 다중 에이전트 검토, 품질 게이트, 적대적 QA 및 복제 프로토콜. 오케스트레이션 패턴과 훌륭한 문서를 잘 활용합니다.",
-      "descriptionJa": "エンドツーエンドの Stata 再現パイプライン——`scripts/stata/` に番号付きの `.do` ファイルを足場として生成し、`stata-mcp` MCP サーバー経由で実行し、ログと出力を `output/` に取り込み、出版品質の表（esttab）と図（graph export）を生成する。R ファーストのプロジェクト向け `/data-analysis` をミラーする。「stata replication」「set up Stata pipeline」「scaffold the .do files」「run Stata analysis」「AEA replication package in Stata」と言われたときや、プロジェクトの分析言語が R ではなく Stata のときに使用。",
+      "descriptionJa": "エンドツーエンドの Stata レプリケーション パイプライン — 番号付きの `.do` ファイルを `scripts/stata/` にスキャフォールディングし、`stata-mcp` MCP サーバー経由で実行し、ログをキャプチャして `output/` に出力し、公開可能なテーブル (esttab) と図 (グラフ エクスポート) を生成します。 R-first プロジェクトの `/data-analysis` をミラーリングします。ユーザーが「Stata レプリケーション」、「Stata パイプラインのセットアップ」、「.do ファイルのスキャフォールディング」、「Stata 分析の実行」、「Stata での AEA レプリケーション パッケージ」、またはプロジェクトの分析言語が R ではなく Stata である場合に使用します。",
       "descriptionZh": "端到端的 Stata 复现管道——在 `scripts/stata/` 脚手架出编号的 `.do` 文件，通过 `stata-mcp` MCP 服务器执行，把日志和输出捕获到 `output/`，并生成出版级表格（esttab）和图形（graph export）。为 R 优先的项目镜像了 `/data-analysis`。当用户说「stata replication」「set up Stata pipeline」「scaffold the .do files」「run Stata analysis」「AEA replication package in Stata」，或项目的分析语言是 Stata 而非 R 时使用。"
     },
     {
@@ -57180,7 +57230,7 @@
       "sourcePath": "plugins/pstack/skills/statechart",
       "contentHash": "17a05b83a46e1b96",
       "descriptionKo": "Lauren Tan의 Poteto pstack의 Claude Code 버전입니다. Cursor 기본 요소를 다른 에이전트로 변환하는 엄격한 에이전트 워크플로입니다. 여러 공급자를 지원합니다.",
-      "descriptionJa": "TLA+ モデルを TLC で、または Lean 4 の証明をチェックし、Mermaid として描画する。TLA+ では最短のバグ経路を、Lean 4 では平易な英語の補題グラフ、証明木、ギャップ、失敗ステップ、ネイティブコード、カスタム公理を報告する。/statechart のために使用。",
+      "descriptionJa": "TLC または Lean 4 プルーフで TLA+ モデルを確認し、人魚として描画します。 TLA+ の最短バグ パス、および平易な英語の補題グラフ、証明ツリー、ギャップ、失敗したステップ、ネイティブ コード、リーン 4 のカスタム公理をレポートします。/statechart に使用します。",
       "descriptionZh": "用 TLC 检查 TLA+ 模型，或检查 Lean 4 证明，并绘制成 Mermaid。对 TLA+ 报告最短的反例路径；对 Lean 4 报告直白的引理图、证明树、缺口、失败步骤、原生代码和自定义公理。用于 /statechart。"
     },
     {
@@ -57211,7 +57261,7 @@
       "sourcePath": "skills/statistical-analysis",
       "contentHash": "98720accd9edc98c",
       "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난.",
-      "descriptionJa": "研究データのためのガイド付き統計分析——検定選択、仮定チェック、効果量、検定力分析、ベイズ代替、APA 形式レポート。グループ比較、仮説検定、実験やアンケートデータの分析、統計仮定の確認、必要サンプルサイズの計算、結果の執筆を望むときは常に使用——具体的な検定名が挙がらない場合でも。t 検定、ANOVA、カイ二乗、相関、回帰、ノンパラメトリック法、ベイズ法をカバー。低レベルのモデル API には statsmodels と pymc のスキルを参照。",
+      "descriptionJa": "研究データのガイド付き統計分析 - テストの選択、仮定のチェック、効果の大きさ、検出力分析、ベイズ代替法、APA 形式のレポート。ユーザーがグループの比較、仮説のテスト、実験または調査データの分析、統計的仮定の確認、必要なサンプル サイズの計算、または結果の記録を行う場合には、たとえ特定のテスト名を指定しない場合でも使用します。 t 検定、ANOVA、カイ二乗、相関、回帰、ノンパラメトリック、ベイズ法をカバーします。低レベルのモデル API については、statsmodels と pymc スキルを参照してください。",
       "descriptionZh": "面向研究数据的引导式统计分析——检验选择、假设条件检查、效应量、功效分析、贝叶斯替代方案和 APA 格式报告。凡是想比较组别、检验假设、分析实验或调查数据、检查统计假设、计算所需样本量或撰写结果时都使用——即使从未点名具体检验。涵盖 t 检验、ANOVA、卡方、相关、回归、非参数和贝叶斯方法。底层模型 API 见 statsmodels 和 pymc 技能。"
     },
     {
@@ -57241,7 +57291,7 @@
       "sourcePath": "skills/statistical-power",
       "contentHash": "be004c71eea0e96c",
       "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난.",
-      "descriptionJa": "研究計画のためのサンプルサイズと統計的検定力の計算。「被験者/サンプル/反復は何件必要か」と尋ねられたり、事前の検定力分析、最小検出効果（MDE）、検定力曲線を求められたり、助成金、IRB プロトコル、事前登録のためにサンプルサイズの正当化が必要なときに適用。t 検定、ANOVA、比率、相関、カイ二乗、回帰の閉形式検定力に加え、複雑なデザイン向けのシミュレーション（モンテカルロ）検定力——ロジスティック/ポアソン回帰、混合モデル、クラスタランダム化試験、生存分析、交互作用——をカバー。「80% power」や効果量、アルファのみの言及で「power analysis」と明示しない依頼にも対応。研究デザインの構成（ランダム化、ブロック化、要因実験/DOE、クロスオーバー、逐次デザイン）には experimental-design を、すでに集めたデータの分析と報告には statistical-analysis を使用する。",
+      "descriptionJa": "研究計画のためのサンプルサイズと統計検出力を計算します。誰かが「どれだけの被験者/サンプル/反復が必要か」と尋ねた場合、アプリオリ検出力分析、最小検出効果 (MDE)、検出力曲線が必要な場合、または助成金、IRB プロトコル、または事前登録のサンプル サイズを正当化する必要がある場合に適用されます。 t 検定、ANOVA、比率、相関関係、カイ 2 乗、回帰の閉形式検出力に加え、ロジスティック/ポアソン回帰、混合モデル、クラスターランダム化試験、生存、交互作用などの複雑な設計のシミュレーション ベース (モンテカルロ) 検出力もカバーします。また、「電力分析」を明示せずに、効果量、アルファ、または「80% 電力」のみを言及するリクエストも処理します。研究のレイアウト (ランダム化、ブロッキング、要因/DOE、クロスオーバー、逐次計画) には実験計画法を使用します。すでに収集されたデータを分析して報告するには、統計分析を使用します。",
       "descriptionZh": "为研究规划计算样本量和统计功效。当有人问「需要多少受试者/样本/重复」、想要事前功效分析、最小可检测效应（MDE）、功效曲线，或需要为基金申请、IRB 方案或预注册论证样本量时适用。涵盖 t 检验、ANOVA、比例、相关、卡方和回归的闭式功效，以及面向复杂设计的模拟（蒙特卡洛）功效——logistic/Poisson 回归、混合模型、整群随机试验、生存分析和交互作用。也处理只提到效应量、alpha 或「80% 功效」而未明说「功效分析」的请求。研究设计的布局（随机化、区组、析因/DOE、交叉、序贯设计）请用 experimental-design；分析已收集的数据并报告请用 statistical-analysis。"
     },
     {
@@ -57275,7 +57325,7 @@
       "sourcePath": "skills/statsmodels",
       "contentHash": "4025f64927c87233",
       "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난.",
-      "descriptionJa": "OLS、GLM、離散モデルと混合モデル、ARIMA、SARIMAX を含む Python 統計モデルのフィッティングと診断。係数推論、限界効果、モデル比較、明示的な設計と不確実性チェックを備えた時系列予測に対応。計量経済学と統計モデリングに使用；APA レポート付きのガイド付き検定選択には statistical-analysis を参照。",
+      "descriptionJa": "OLS、GLM、離散モデルおよび混合モデル、ARIMA、SARIMAX などの Python 統計モデルを適合および診断します。係数推論、限界効果、モデル比較、明示的設計と不確実性チェックによる時系列予測をサポートします。計量経済学および統計モデリングに使用されます。 APA レポートによるガイド付きテストの選択については、統計分析を参照してください。",
       "descriptionZh": "拟合和诊断 Python 统计模型，包括 OLS、GLM、离散与混合模型、ARIMA 和 SARIMAX。支持系数推断、边际效应、模型比较，以及带显式设定与不确定性检查的时间序列预测。用于计量经济学和统计建模；带 APA 报告的引导式检验选择见 statistical-analysis。"
     },
     {
@@ -57307,7 +57357,7 @@
       "sourcePath": "skills/stm32/stm32f401rc-blackpill",
       "contentHash": "ee0b3eea8f5cae50",
       "descriptionKo": "STM32, ESP32, ESP8266, RP2040/RP2350, nRF52840 및 AVR을 다루는 마이크로 컨트롤러 펌웨어 개발을 위한 보드별 Claude Code 기술 모음입니다. 각 기술에는 핀 매핑, 클록 및 주변 장치 함정, PlatformIO/툴체인 설정 및 플래싱이 문서화되어 있습니다.",
-      "descriptionJa": "WeAct Studio HID ブートローダー（USB 0483:572A、フラッシュ 0x08000000-0x08003FFF、アプリは 0x08004000）を搭載した STM32F401RCT6（STM32F401RC、LQFP64、256 KB フラッシュ、64 KB RAM、84 MHz）を用いた 40 ピン「Black Pill」形式ボード向けのファームウェア開発——PC13 LED、PA0 の KEY ボタン、25 MHz HSE、USB_OTG_FS 上の USB-C、およびその周辺の PlatformIO + STM32Cube HAL セットアップ（printf デバッグ用の USB CDC 仮想 COM ポートを含む）。このボード、無印の F401RCT6 Black Pill クローン、「WeAct Studio HID Bootloader」として列挙される STM32F401/F411 ボードでの作業のときに使用：プロジェクトセットアップ、platformio.ini、0x08004000 でのリンク、HID ブートローダーまたは ROM DFU 経由のフラッシュ書き込み、ブートローダーの背後から始まるアプリ（VTOR、SysTick、クロックの引き渡し）、84 MHz と 48 MHz USB 向けのクロック/PLL 設定、USB 経由の printf/シリアルコンソール（/dev/cu や COM ポートなし）、開始しない・HAL_Delay で固まるブリンク、ブートローダーへの侵入と復旧、ボード上の何かが動作しない理由のデバッグ。",
+      "descriptionJa": "WeAct Studio HID ブートローダー (USB 0483:572A、フラッシュ) が付属する STM32F401RCT6 (STM32F401RC、LQFP64、256 KB フラッシュ、64 KB RAM、84 MHz) を搭載した 40 ピン「Black Pill」フォーマット ボードのファームウェア開発0x08000000-0x08003FFF、0x08004000 のアプリ） - PC13 LED、PA0 の KEY ボタン、25 MHz HSE、USB_OTG_FS の USB-C、およびそれらの周囲の PlatformIO + STM32Cube HAL セットアップ（printf デバッグ用の USB CDC 仮想 COM ポートを含む）。このボード、ブランドのない F401RCT6 Black Pill クローン、または「WeAct Studio HID ブートローダー」として列挙される STM32F401/F411 ボードで作業する場合に使用します: プロジェクト セットアップ、platformio.ini、0x08004000 でのリンク、HID ブートローダーまたは ROM DFU によるフラッシュ、ブートローダー (VTOR、SysTick、クロック) の背後で開始されるアプリハンドオフ)、84 MHz と 48 MHz USB のクロック/PLL 構成、USB 経由の printf/シリアル コンソール (/dev/cu または COM ポートなし)、起動しない点滅または HAL_Delay でのハングアップ、ブートローダーの入力または回復、またはボード上の何かが機能しない理由のデバッグ。",
       "descriptionZh": "面向 40 引脚「Black Pill」格式开发板的固件开发，该板搭载 STM32F401RCT6（STM32F401RC、LQFP64、256 KB 闪存、64 KB RAM、84 MHz），出厂自带 WeAct Studio HID Bootloader（USB 0483:572A，闪存 0x08000000-0x08003FFF，应用位于 0x08004000）——涵盖 PC13 LED、PA0 上的 KEY 按钮、25 MHz HSE、USB_OTG_FS 上的 USB-C，以及围绕它们的 PlatformIO + STM32Cube HAL 环境，包括用于 printf 调试的 USB CDC 虚拟串口。适用于开发这块板、无品牌的 F401RCT6 Black Pill 克隆，或任何枚举为「WeAct Studio HID Bootloader」的 STM32F401/F411 板：项目搭建、platformio.ini、0x08004000 处的链接、经 HID bootloader 或 ROM DFU 烧录、从 bootloader 之后启动的应用（VTOR、SysTick、时钟交接）、84 MHz 加 48 MHz USB 的时钟/PLL 配置、经 USB 的 printf/串口控制台（无需 /dev/cu 或 COM 口）、点不亮或卡死在 HAL_Delay 的 blink、进入或恢复 bootloader，以及排查板子某处不工作的原因。"
     },
     {
@@ -57337,7 +57387,7 @@
       "sourcePath": "skills/stm32/stm32f411-blackpill",
       "contentHash": "3ea83745b8dee79f",
       "descriptionKo": "STM32, ESP32, ESP8266, RP2040/RP2350, nRF52840 및 AVR을 다루는 마이크로 컨트롤러 펌웨어 개발을 위한 보드별 Claude Code 기술 모음입니다. 각 기술에는 핀 매핑, 클록 및 주변 장치 함정, PlatformIO/툴체인 설정 및 플래싱이 문서화되어 있습니다.",
-      "descriptionJa": "WeAct Studio「Black Pill」（STM32F411CEU6）と DFRobot DFR0864 などのクローン向けファームウェア開発——25 MHz HSE と 32.768 kHz LSE の水晶、PC13 LED、K1 ボタン、USB_OTG_FS への直結 USB-C、ROM DFU 書き込み、SPI フラッシュのフットプリント、およびそれらを囲む STM32Cube HAL + PlatformIO セットアップ。このボードまたは任意の STM32F411CE/F401CC Black Pill のときに使用：プロジェクトセットアップ、platformio.ini、96 MHz と 48 MHz USB 向けのクロック/PLL 設定、48 ピンパッケージのピンマッピング、USB CDC コンソール、LSE 水晶上の RTC、内蔵温度センサー、ADC 精度、DFU 書き込みと復旧、またはボード上の何かが動作しない理由のデバッグ。",
+      "descriptionJa": "WeAct Studio「Black Pill」(STM32F411CEU6) とそのクローン (DFRobot DFR0864 など) のファームウェア開発 - 25 MHz HSE および 32.768 kHz LSE クリスタル、PC13 LED、K1 ボタン、USB_OTG_FS に直接接続された USB-C、ROM DFU フラッシュ、SPI フラッシュ フットプリント、その周りにSTM32Cube HAL + PlatformIOのセットアップ。このボードまたは STM32F411CE/F401CC Black Pill で作業するときに使用します: プロジェクトのセットアップ、platformio.ini、96 MHz と 48 MHz USB のクロックと PLL 構成、48 ピン パッケージのピン マッピング、USB CDC コンソール、LSE クリスタルの RTC、内部温度センサー、ADC 精度、DFU フラッシュとリカバリ、またはボード上の何かが動作しない理由のデバッグ。",
       "descriptionZh": "面向 WeAct Studio「Black Pill」（STM32F411CEU6）及 DFRobot DFR0864 等克隆板的固件开发——25 MHz HSE 与 32.768 kHz LSE 晶体、PC13 LED、K1 按钮、直连 USB_OTG_FS 的 USB-C、ROM DFU 烧录、SPI 闪存焊盘，以及围绕它们的 STM32Cube HAL + PlatformIO 环境。适用于这块板或任何 STM32F411CE/F401CC Black Pill：项目搭建、platformio.ini、96 MHz 加 48 MHz USB 的时钟/PLL 配置、48 引脚封装的引脚映射、USB CDC 控制台、基于 LSE 晶体的 RTC、内部温度传感器、ADC 精度、DFU 烧录与恢复，或排查板子某处不工作的原因。"
     },
     {
@@ -57369,7 +57419,7 @@
       "sourcePath": "skills/stm32/stm32h750-weact",
       "contentHash": "5a266002c2d343da",
       "descriptionKo": "STM32, ESP32, ESP8266, RP2040/RP2350, nRF52840 및 AVR을 다루는 마이크로 컨트롤러 펌웨어 개발을 위한 보드별 Claude Code 기술 모음입니다. 각 기술에는 핀 매핑, 클록 및 주변 장치 함정, PlatformIO/툴체인 설정 및 플래싱이 문서화되어 있습니다.",
-      "descriptionJa": "WeAct Studio MiniSTM32H7xx コアボード（STM32H750VBT6）向けファームウェア開発——0.96 インチ ST7735 TFT、DVP カメラ、QSPI/SPI フラッシュ、MicroSD、USB、およびそれらを囲む STM32Cube HAL + PlatformIO セットアップ。このボードまたは任意の STM32H750/H743 WeAct コアボードのときに使用：プロジェクトセットアップ、platformio.ini、クロック/PLL 設定、ピンマッピング、ペリフェラルの初期化、LCD 性能、D-cache/DMA の問題、DFU 書き込み、またはボード上の何かが動作しない理由のデバッグ。",
+      "descriptionJa": "WeAct Studio MiniSTM32H7xx コア ボード (STM32H750VBT6) のファームウェア開発 — その 0.96 インチ ST7735 TFT、DVP カメラ、QSPI/SPI フラッシュ、MicroSD、USB、およびそれらの周りの STM32Cube HAL + PlatformIO セットアップ。このボードまたは任意の STM32H750/H743 WeAct コア ボードで作業するときに使用します: プロジェクト セットアップ、 platformio.ini、クロック/PLL 構成、ピン マッピング、ペリフェラルの起動、LCD パフォーマンス、D キャッシュ/DMA の問題、DFU フラッシュ、またはボード上の何かが動作しない理由のデバッグ。",
       "descriptionZh": "面向 WeAct Studio MiniSTM32H7xx 核心板（STM32H750VBT6）的固件开发——0.96 寸 ST7735 TFT、DVP 摄像头、QSPI/SPI 闪存、MicroSD、USB，以及围绕它们的 STM32Cube HAL + PlatformIO 环境。适用于这块板或任何 STM32H750/H743 WeAct 核心板：项目搭建、platformio.ini、时钟/PLL 配置、引脚映射、外设初始化、LCD 性能、D-cache/DMA 问题、DFU 烧录，或排查板子某处不工作的原因。"
     },
     {
@@ -57396,7 +57446,7 @@
       "sourcePath": "skills/story-init",
       "contentHash": "8d92ab8efa86b4b2",
       "descriptionKo": "스토리 바이블, 캐릭터, 세계 구축, 호, 장면 및 챕터 등 YAML 서문을 사용하여 마크다운으로 픽션을 계획하고 초안을 작성하는 기술입니다. 연속성 검사기에서 캐릭터가 사망한 후 나타나는 캐릭터, 설정 전 보상, 오래된 스토리 상태를 표시하는 종속성 없는 CLI가 포함되어 있습니다.",
-      "descriptionJa": "「新しい物語を始める」「物語プロジェクトを初期化」「物語を作る」「新しい本」「物語をセットアップ」といった依頼や、ゼロから新しいフィクション執筆プロジェクトを始めたいときにこのスキルを使用する。続編や前日譚には使用しない（series-continuity を使用）、プロジェクトが存在する前のアイデア探しにも使用しない（premise-workshop を使用）。",
+      "descriptionJa": "このスキルは、ユーザーが「新しいストーリーを開始する」、「ストーリー プロジェクトを開始する」、「ストーリーを作成する」、「新しい本」、「ストーリーをセットアップする」、または新しいフィクション執筆プロジェクトを最初から開始したい場合に使用する必要があります。続編や前編 (シリーズ継続性を使用) や、プロジェクトが存在する前にアイデアを見つけるため (前提ワークショップを使用) ではありません。",
       "descriptionZh": "当用户要求「开始新故事」「初始化故事项目」「创建故事」「新书」「搭建故事」，或想从零开始新的小说写作项目时使用此技能。不用于续作或前传（用 series-continuity），也不用于在项目诞生前寻找点子（用 premise-workshop）。"
     },
     {
@@ -57427,7 +57477,7 @@
       "sourcePath": "skills/story-maintenance",
       "contentHash": "591a9d51df6d461c",
       "descriptionKo": "스토리 바이블, 캐릭터, 세계 구축, 호, 장면 및 챕터 등 YAML 서문을 사용하여 마크다운으로 픽션을 계획하고 초안을 작성하는 기술입니다. 연속성 검사기에서 캐릭터가 사망한 후 나타나는 캐릭터, 설정 전 보상, 오래된 스토리 상태를 표시하는 종속성 없는 CLI가 포함되어 있습니다.",
-      "descriptionJa": "「検証して」「再インデックス」「レジストリを修復」「リンクをチェック」「連続性・ペーシング・伏線・声・名前のチェックを実行」「単語数を数えて」「物語プロジェクトを要約」「既存の原稿をインポート」「原稿をエクスポート」「ビルドを実行」「図を生成」「`story passes` で改稿パスの状況を記録」「story CLI を実行」といった依頼や、Story Skills の markdown プロジェクトに対する決定論的な保守を望むときにこのスキルを使用する。CLI を実行してその出力を読む；検出の判断や物語の修正には使用しない（連続性の誤りと改稿パスには revision-continuity、ペーシングには plot-structure、声と散文には voice-style、伏線とフェアプレーには genre-craft、読者へのレビュー用コピーの共有には feedback-triage を使用）。",
+      "descriptionJa": "このスキルは、ユーザーが「検証」、「インデックスの再作成」、「レジストリの修復」、「リンクのチェック」、「連続性、ペーシング、手がかり、音声、または名前のチェックの実行」、「単語のカウント」、「ストーリー プロジェクトの要約」、「既存の原稿のインポート」、「原稿のエクスポート」、「ビルドの実行」、「図の生成」、「「ストーリー パス」によるリビジョン パス ステータスの記録」、「ストーリーの実行」を要求するときに使用する必要があります。 CLI」、またはストーリー スキル マークダウン プロジェクトの決定的なメンテナンスを必要としています。 CLI を実行し、その出力を読み取ります。発見を判断したり、それを修正するためにストーリーを改訂したりするためではありません（連続性エラーと改訂パスには改訂継続性を、ペースにはプロット構造を、音声と散文には音声スタイルを、手がかりとフェアプレイにはジャンルクラフトを使用します）、またはレビューコピーを読者と共有するため（フィードバックトリアージを使用します）。",
       "descriptionZh": "当用户要求「校验」「重建索引」「修复注册表」「检查链接」「运行连续性、节奏、伏线、声线或姓名检查」「统计字数」「总结故事项目」「导入现有书稿」「导出书稿」「运行构建」「生成图示」「用 `story passes` 记录修订轮状态」「运行 story CLI」，或希望对 Story Skills 的 markdown 项目做确定性维护时使用此技能。它负责运行 CLI 并读取输出；不用于判断某个发现或修改故事来修复它（连续性错误与修订轮用 revision-continuity、节奏用 plot-structure、声线与散文用 voice-style、伏线与公平性用 genre-craft），也不用于向读者分享审阅副本（用 feedback-triage）。"
     },
     {
@@ -57455,7 +57505,7 @@
       "sourcePath": "skills/storyboard",
       "contentHash": "0abd792d269b77d5",
       "descriptionKo": "6프레임 내러티브 스토리보드로 사용자 여정 시각화",
-      "descriptionJa": "6 フレームのナラティブストーリーボードでユーザージャーニーを可視化する",
+      "descriptionJa": "6 フレームの物語ストーリーボードでユーザー ジャーニーを視覚化",
       "descriptionZh": "用 6 格叙事分镜可视化用户旅程"
     },
     {
@@ -57481,7 +57531,7 @@
       "sourcePath": ".agents/skills/strategic-compact",
       "contentHash": "22ade135b2c44b3d",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
-      "descriptionJa": "恣意的な自動圧縮ではなく、タスクのフェーズをまたいでコンテキストを保持するため、論理的な間隔で手動コンテキスト圧縮を提案する。セッションがコンテキスト上限に近づいており、タスクフェーズが圧縮の自然な場所であるときに使用。",
+      "descriptionJa": "任意の自動圧縮ではなく、タスクフェーズを通じてコン​​テキストを保持するために、論理的な間隔で手動でコンテキストを圧縮することを提案します。セッションがコンテキストの制限に近づき、タスクフェーズが圧縮するのが自然な場所である場合に使用します。",
       "descriptionZh": "在逻辑节点上建议手动压缩上下文，以跨任务阶段保留上下文，而不是任由任意的自动压缩。当会话接近上下文上限且某个任务阶段是压缩的自然位置时使用。"
     },
     {
@@ -57507,7 +57557,7 @@
       "sourcePath": "skills/style-sampling",
       "contentHash": "b3da7d4dfc76215a",
       "descriptionKo": "비디오를 HTML로 작성하고 MP4로 렌더링: HeyGen의 영화, 설명, 캡션, 차트 및 450개 이상의 미리 만들어진 블록 출시",
-      "descriptionJa": "実績ある動画スタイル——コラージュ解説、ファイナンス解説、アニメーション科学解説、3D ブランド解説、3D トゥルークライム——で新しいエピソードを、その人のトピックで作る。「an episode of」「in the style of」「sample this style」「用这个风格做一集」に使用。1 本の動画をコピーするには reverse-any-video。",
+      "descriptionJa": "実績のあるビデオ スタイル (コラージュの説明、財務の説明、アニメーションの科学の説明、3D ブランドの説明、3D の真実の犯罪) で、人物のトピックに関する新しいエピソードを作成します。 「のエピソード」、「のスタイルで」、「このスタイルのサンプル」、「用这个风格做一集」などに使用します。コピーするビデオの 1 つは、reverse-any-video です。",
       "descriptionZh": "用经过验证的视频风格——拼贴讲解、财经讲解、动画科学讲解、3D 品牌讲解、3D 真实罪案——按用户的主题制作新的一集。用于「an episode of」「in the style of」「sample this style」「用这个风格做一集」。要复制某条视频请用 reverse-any-video。"
     },
     {
@@ -57551,7 +57601,7 @@
       "sourcePath": "engine/.claude/skills/styleseed",
       "contentHash": "857a6d3526f87795",
       "descriptionKo": "\"모델에 더 많은 토큰 제공\"과 다른 방식을 취하는 디자인 엔진: 디자인 *판단* — 전문가가 수행하지만 절대 기록하지 않는 최대 74개의 규칙(\"세련된 검정색은 #000이 아니고 #2A2A2A입니다.\", \"하나의 액센트 색상, 다른 모든 것은 회색조\") — 에이전트가 자동으로 읽는 일반 마크다운과 브랜드에 구애받지 않는 스킨 시스템, 명명된 모션 어휘 및 `/ss-*` 검토 기술을 가르칩니다. 널리 채택되었으며 입증된 효과가 있습니다(라이브 데모는 단일 속성을 통해 Toss/Raycast/Arc 전반에 걸쳐 하나의 UI를 변형합니다).",
-      "descriptionJa": "StyleSeed で UI を構築・改善・検査する。プロジェクトの設計選択を保持し、セットアップ、レイアウト、トークン、レビュー、レンダリング検証、更新を単一の入口に通す。",
+      "descriptionJa": "StyleSeed を使用して UI を構築、改善、または検査します。プロジェクト設計の選択を保持し、セットアップ、レイアウト、トークン、レビュー、レンダリング検証、更新を 1 つのエントリ ポイントを通じて行います。",
       "descriptionZh": "用 StyleSeed 构建、改进或检查 UI。保留项目的设计决策，把配置、布局、设计令牌、评审、渲染验证和更新统一经过一个入口。"
     },
     {
@@ -57585,7 +57635,7 @@
       "sourcePath": "skills/subagent-driven-development",
       "contentHash": "18276f679cdfad15",
       "descriptionKo": "구현자 하위 에이전트를 디스패치할 때 이 템플릿을 사용하세요. `` 하위 에이전트(범용): 설명: \"작업 N 구현: [작업 이름]\" 모델: [모델 — 필수: SKILL.md에 따라 선택 모델 선택",
-      "descriptionJa": "実装者サブエージェントを派遣するときにこのテンプレートを使用する。``` Subagent (general-purpose):   description: \"Implement Task N: [task name]\"   model: [MODEL — REQUIRED: choose per SKILL.md Model Selecti",
+      "descriptionJa": "実装者サブエージェントをディスパッチする場合は、このテンプレートを使用します。 ``` サブエージェント (汎用): 説明: \"タスク N の実装: [タスク名]\" モデル: [モデル — 必須: SKILL.md モデル選択ごとに選択",
       "descriptionZh": "派出实现者子智能体时使用此模板。``` Subagent (general-purpose):   description: \"Implement Task N: [task name]\"   model: [MODEL — REQUIRED: choose per SKILL.md Model Selecti"
     },
     {
@@ -57616,7 +57666,7 @@
       "sourcePath": "skills/submission",
       "contentHash": "8faf1bb1133dede4",
       "descriptionKo": "스토리 바이블, 캐릭터, 세계 구축, 호, 장면 및 챕터 등 YAML 서문을 사용하여 마크다운으로 픽션을 계획하고 초안을 작성하는 기술입니다. 연속성 검사기에서 캐릭터가 사망한 후 나타나는 캐릭터, 설정 전 보상, 오래된 스토리 상태를 표시하는 종속성 없는 CLI가 포함되어 있습니다.",
-      "descriptionJa": "「クエリレターを書いて」「query」「querying」「pitch」「ブルーブ」「裏表紙のコピー」「ジャケットコピー」「コンプタイトル」「類似書籍タイトル」「エージェント向けシノプシス」「エージェントへの投稿」「投稿トラッカー」「自費出版の説明」「小売店向け説明」「クエリ準備完了」「投稿準備チェック」「短編の投稿」「雑誌への投稿」「短編市場」「同時投稿」「再版権」「短編集の刊行」といった依頼や、完成した原稿のエージェント・出版社・雑誌・アンソロジー・小売店への投稿の準備と追跡を望むときにこのスキルを使用する。複数冊のシリーズの売り込みには使用しない（series-continuity を使用）、自費出版の制作・メタデータ・書籍権利の取引にも使用しない（publishing を使用）。ブルーブ、小売店向け説明、再版権など短編市場が買う権利はここに置く。",
+      "descriptionJa": "このスキルは、ユーザーが「クエリレターを書く」、「クエリ」、「クエリする」、「ピッチ」、「宣伝文」、「裏表紙のコピー」、「ジャケットのコピー」、「カンプタイトル」、「比較可能なタイトル」、「エージェント向けのあらすじ」、「エージェントに提出する」、「提出トラッカー」、「自己出版の説明」、「小売業者の説明」、「クエリの準備ができている」、「提出の準備ができている」と要求するときに使用する必要があります。 「チェック」、「短編小説の投稿」、「雑誌の投稿」、「短編小説マーケット」、「同時投稿」、「再版権」、「短篇集の注文」、またはエージェント、出版社、雑誌、アンソロジー、または小売業者への完成原稿の提出を準備して追跡したい場合。数冊の本のシリーズを売り込んだり (シリーズの継続性を使用)、または自費出版の制作、メタデータ、または書籍の権利取引 (出版を使用) を提案するためではありません。宣伝文句、小売業者の説明、および短編小説市場が購入する権利 (再版権など) はここに残ります。",
       "descriptionZh": "当用户要求「写查询信」「query」「querying」「pitch」「简介文案」「封底文案」「护封文案」「对标书」「可比书名」「给经纪人的梗概」「投给经纪人」「投稿追踪」「自出版描述」「零售商描述」「准备查询」「投稿就绪检查」「投短篇」「杂志投稿」「短篇市场」「同时投稿」「重印版权」「出版短篇集」，或想为完成的书稿准备并追踪其投向经纪人、出版社、杂志、选集或零售商时使用此技能。不用于推介多本系列（用 series-continuity），也不用于自出版制作、元数据或图书版权交易（用 publishing）。简介、零售商描述以及短篇市场购买的权利（如重印版权）留在这里处理。"
     },
     {
@@ -57641,7 +57691,7 @@
       "sourcePath": ".agents/skills/submission-disclosures",
       "contentHash": "b21d8718a5417c62",
       "descriptionKo": "LaTeX/Beamer + R을 사용하는 학계를 위한 바로 포크 가능한 Claude 코드 템플릿입니다. 다중 에이전트 검토, 품질 게이트, 적대적 QA 및 복제 프로토콜. 오케스트레이션 패턴과 훌륭한 문서를 잘 활용합니다.",
-      "descriptionJa": "LaTeX/Beamer + R を使う研究者向けの、フォークしてすぐ使える Claude Code テンプレート。マルチエージェントレビュー、品質ゲート、敵対的 QA、再現性プロトコルを備える。オーケストレーションパターンの活用とドキュメントの質が高い。",
+      "descriptionJa": "LaTeX/Beamer + R を使用した、すぐにフォークできる学術向けの Claude Code テンプレート。マルチエージェント レビュー、品質ゲート、敵対的 QA、およびレプリケーション プロトコル。オーケストレーション パターンと優れたドキュメントをうまく利用しています。",
       "descriptionZh": "面向使用 LaTeX/Beamer + R 的研究人员的、可直接 fork 的 Claude Code 模板。包含多智能体评审、质量门禁、对抗性 QA 和复现协议。编排模式运用出色，文档也很完善。"
     },
     {
@@ -57666,7 +57716,7 @@
       "sourcePath": "plugin/skills/subscription-lifecycle",
       "contentHash": "f60a1d513822bffe",
       "descriptionKo": "Appeeky API를 통한 키워드 연구, 메타데이터 최적화, 경쟁사 분석, 크리에이티브 최적화 및 모바일 성장 전략을 위한 30개 이상의 앱 스토어 최적화 기술",
-      "descriptionJa": "Appeeky API を通じてキーワード調査、メタデータ最適化、競合分析、クリエイティブ最適化、モバイル成長戦略を行う 30 以上の App Store 最適化スキル",
+      "descriptionJa": "Appeeky API を使用したキーワード調査、メタデータの最適化、競合他社の分析、クリエイティブの最適化、モバイル成長戦略のための 30 以上の App Store 最適化スキル",
       "descriptionZh": "通过 Appeeky API 提供 30 多个 App Store 优化技能：关键词研究、元数据优化、竞品分析、创意优化和移动端增长策略。"
     },
     {
@@ -57694,7 +57744,7 @@
       "sourcePath": "plugins/building-secure-contracts/skills/substrate-vulnerability-scanner",
       "contentHash": "231c4140dc7eb81c",
       "descriptionKo": "코드 감사 및 취약성 탐지를 위한 12개 이상의 보안 중심 기술로 구성된 매우 전문적인 컬렉션입니다. CodeQL 및 Semgrep을 사용한 정적 분석, 코드 베이스 전반의 변형 분석, 수정 사항 확인 및 차등 코드 검토를 위한 기술이 포함되어 있습니다.",
-      "descriptionJa": "算術オーバーフロー、panic DoS、不正な重み、誤った origin チェックを含む 7 つの重大な脆弱性について Substrate/Polkadot パレットをスキャンする。Substrate ランタイムや FRAME パレットの監査のときに使用。",
+      "descriptionJa": "基板/ポルカドット パレットをスキャンして、算術オーバーフロー、パニック DoS、不正な重量、不良原点チェックを含む 7 つの重大な脆弱性を検出します。 Substrate ランタイムまたは FRAME パレットを監査するときに使用します。",
       "descriptionZh": "扫描 Substrate/Polkadot pallet 中的 7 类严重漏洞，包括算术溢出、panic 拒绝服务、错误的权重和不当的 origin 检查。用于审计 Substrate runtime 或 FRAME pallet。"
     },
     {
@@ -57719,7 +57769,7 @@
       "sourcePath": "pm-product-discovery/skills/summarize-interview",
       "contentHash": "33c18c9f93fdfcae",
       "descriptionKo": "JTBD 및 실행 항목으로 인터뷰 내용을 요약합니다.",
-      "descriptionJa": "JTBD とアクションアイテム付きのインタビュートランスクリプトの要約",
+      "descriptionJa": "JTBD とアクションアイテムを含むインタビュー記録を要約する",
       "descriptionZh": "用 JTBD 和行动项总结访谈记录"
     },
     {
@@ -57744,7 +57794,7 @@
       "sourcePath": "pm-execution/skills/summarize-meeting",
       "contentHash": "4912c79bce9b9b47",
       "descriptionKo": "회의 기록을 구조화된 메모와 작업으로 요약합니다.",
-      "descriptionJa": "会議のトランスクリプトを構造化されたノートとアクションに要約する",
+      "descriptionJa": "会議の記録を構造化されたメモとアクションに要約する",
       "descriptionZh": "把会议记录总结为结构化笔记和行动项"
     },
     {
@@ -57780,7 +57830,7 @@
       "sourcePath": "plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor",
       "contentHash": "2a5885c79073635c",
       "descriptionKo": "코드 감사 및 취약성 탐지를 위한 12개 이상의 보안 중심 기술로 구성된 매우 전문적인 컬렉션입니다. CodeQL 및 Semgrep을 사용한 정적 분석, 코드 베이스 전반의 변형 분석, 수정 사항 확인 및 차등 코드 검토를 위한 기술이 포함되어 있습니다.",
-      "descriptionJa": "プロジェクトの依存関係をサプライチェーンリスクについて監査する——直接依存とロックファイルの全ツリーへのバージョン一致の助言、放棄・アーカイブされたアップストリーム、npm パブリッシャーの集中、インストール時スクリプト実行。依存関係の監査、サプライチェーンやサードパーティパッケージのリスク評価、案件前の依存ツリーのレビューを求められたときに使用。",
+      "descriptionJa": "サプライ チェーンのリスクについてプロジェクトの依存関係を監査します。直接の依存関係と完全なロックファイル ツリー、放棄またはアーカイブされたアップストリーム、npm パブリッシャーの集中、インストール時のスクリプト実行についてのバージョンに一致するアドバイザリです。依存関係の監査、サプライ チェーンまたはサードパーティのパッケージのリスクの評価、またはエンゲージメントの前に依存関係ツリーのレビューを求められた場合に使用します。",
       "descriptionZh": "审计项目依赖的供应链风险：对直接依赖和整个 lockfile 树做版本匹配的安全通告、上游项目是否被弃置或归档、npm 发布者集中度，以及安装期脚本执行。当被要求审计依赖、评估供应链或第三方包风险，或在项目开始前审查依赖树时使用。"
     },
     {
@@ -57806,7 +57856,7 @@
       "sourcePath": "skills/surgical-patch",
       "contentHash": "208164ff09cd7a77",
       "descriptionKo": "단편화된 \"원시인의 말\"(일종의 영리한 압축 형식)로 통신하여 메시지 토큰을 보존하는 플러그인입니다. 이제 메모리 시스템, 원시인 사양 키트, 원시인 에이전트를 포함한 전체 원시인 생태계가 함께 제공됩니다.",
-      "descriptionJa": "バグ修正と小さな挙動変更を、責任を負う最も狭いレイヤーで行う。リグレッションの証明、周囲の挙動の維持、タスクに関連するテストが重要なときに使用。",
+      "descriptionJa": "最も狭い責任レイヤーでバグと小さな動作の変更を修正します。回帰証明、周囲の動作の保持、タスク関連のテストが重要な場合に使用します。",
       "descriptionZh": "在最小责任层修复缺陷和小幅行为变更。当回归证明、保持周边行为和任务相关测试很重要时使用。"
     },
     {
@@ -57831,7 +57881,7 @@
       "sourcePath": "skills/swarm",
       "contentHash": "aa314b3db241d37a",
       "descriptionKo": "코드가 작성되기 전에 소프트웨어를 설계하기 위한 에이전트 기술을 갖춘 Claude Code 플러그인: 브레인스토밍 보드, 하위 에이전트에 의해 분할되고 실행되는 계획, 작업 HTML 모형, 개발 워크벤치 및 계층형 끌어오기 요청 검토. 모든 문서는 저장소 외부의 인어 다이어그램이 포함된 번들 로컬 뷰어에서 실시간으로 렌더링됩니다.",
-      "descriptionJa": "コードを書く前にソフトウェアを設計するための Claude Code プラグイン（エージェントスキル集）：ブレストボード、スライスに分割してサブエージェントが実行する計画、動く HTML モックアップ、開発ワークベンチ、多層の PR レビュー。すべての文書はリポジトリ外のバンドル済みローカルビューアで Mermaid 図付きのままライブレンダリングされる。",
+      "descriptionJa": "コードを記述する前にソフトウェアを設計するためのエージェント スキルを備えた Claude Code プラグイン: ブレーンストーミング ボード、スライスに分割されてサブエージェントによって実行される計画、作業用 HTML モックアップ、開発ワークベンチ、階層化されたプル リクエスト レビュー。すべてのドキュメントは、リポジトリの外にあるマーメイド図を含むバンドルされたローカル ビューアでライブ レンダリングされます。",
       "descriptionZh": "在写代码之前先设计软件的 Claude Code 插件（智能体技能集）：头脑风暴板、切分成片并由子智能体执行的计划、可运行的 HTML 原型、开发工作台以及分层 PR 评审。所有文档都在仓库之外的内置本地查看器中实时渲染，并带有 Mermaid 图表。"
     },
     {
@@ -57856,7 +57906,7 @@
       "sourcePath": "plugins/pstack/skills/swarm",
       "contentHash": "531412ab527df10f",
       "descriptionKo": "Lauren Tan의 Poteto pstack의 Claude Code 버전입니다. Cursor 기본 요소를 다른 에이전트로 변환하는 엄격한 에이전트 워크플로입니다. 여러 공급자를 지원합니다.",
-      "descriptionJa": "Lauren Tan の Poteto による pstack の Claude Code 版。Cursor プリミティブを他のエージェント向けに変換した厳格なエージェントワークフロー。複数のプロバイダに対応。",
+      "descriptionJa": "Lauren Tan の Poteto の PSTack の Claude コード バージョン。他のエージェントに変換されるカーソル プリミティブを使用した厳密なエージェント ワークフロー。複数のプロバイダーをサポートします。",
       "descriptionZh": "Lauren Tan 的 Poteto 所著 pstack 的 Claude Code 版本。将 Cursor 原语移植到其他智能体的严谨工作流。支持多个提供商。"
     },
     {
@@ -57887,7 +57937,7 @@
       "sourcePath": "skills/companions/swarm-board",
       "contentHash": "f8340df35ad617f6",
       "descriptionKo": "코드가 작성되기 전에 소프트웨어를 설계하기 위한 에이전트 기술을 갖춘 Claude Code 플러그인: 브레인스토밍 보드, 하위 에이전트에 의해 분할되고 실행되는 계획, 작업 HTML 모형, 개발 워크벤치 및 계층형 끌어오기 요청 검토. 모든 문서는 저장소 외부의 인어 다이어그램이 포함된 번들 로컬 뷰어에서 실시간으로 렌더링됩니다.",
-      "descriptionJa": "エージェントがプロジェクトの swarm board 上で共同作業するときに使用：計画、タスク swarm または brainswarm のオーケストレーターあるいはメンバー（その brief が実行を指名する）、またはボード上の実行を開始・読取・中断・終了する必要があるとき。ボード上の実行の状態以外は何も生み出さない。ドキュメント（aiview）には使用しない。",
+      "descriptionJa": "エージェントがプロジェクトのスウォーム ボード (計画、タスク スウォーム、またはブレインスウォーム) でオーケストレーターまたは簡単に実行に名前を付けるメンバーとして一緒に実行する場合、またはボード上の実行を開いたり、読んだり、中断したり、閉じたりする必要がある場合に使用します。ボード上のランの状態のみを生成します。書類用ではありません（aiview）。",
       "descriptionZh": "当多个智能体在项目的 swarm board 上共同运行时使用：作为计划、任务群（task swarm）或 brainswarm 的编排者，或其简报中指明了某次运行的成员，或当需要开启、读取、中断或结束板上的运行时。除板上的运行状态外不产出任何东西。不用于文档（aiview）。"
     },
     {
@@ -57914,7 +57964,7 @@
       "sourcePath": "skills/swe-devops-standards",
       "contentHash": "1bb42b35e19d0f9b",
       "descriptionKo": "결과가 보고되기 전에 좌표계, 공간 유효성 검사 및 비교 가능성 검사가 필요하고 데이터가 뒷받침할 수 없는 주장의 범위를 좁히거나 거부하는 지리공간 분석 기술입니다. 기술이 비활성화된 컨트롤 암에 대한 쌍 평가를 제공합니다.",
-      "descriptionJa": "地理空間・GeoAI コードのレビュー・修復・納品のために必ず呼び出す——契約遵守、セキュリティ、エラー処理、トランザクション、テスト、スクリプト、関数、ノートブック、パッケージ、CI/CD、リポジトリ変更を含み、デプロイが求められていない場合でも。ETL などの本番コードにはドメインスキルと併用する。CRS/データ不変条件、依存関係、クロスプラットフォーム再現性、自動化、出荷をカバー。コードやリポジトリ成果物を求めない無関係なソフトウェアや分析には発火しない。",
+      "descriptionJa": "デプロイが要求されていない場合でも、契約コンプライアンス、セキュリティ、エラー処理、トランザクション、テスト、スクリプト、関数、ノートブック、パッケージ、CI/CD、リポジトリの変更などの地理空間コードまたは GeoAI コードをレビュー、修復、または配信するために常に呼び出します。 ETL およびその他の実稼働コード用のドメイン スキルと組み合わせます。 CRS/データの不変条件、依存関係、クロスプラットフォームの再現性、自動化、および出荷をカバーします。無関係なソフトウェアや、コードやリポジトリ アーティファクトを要求しない分析に対してトリガーしないでください。",
       "descriptionZh": "凡要评审、修复或交付地理空间或 GeoAI 代码时务必调用，包括契约合规、安全、错误处理、事务、测试、脚本、函数、笔记本、包、CI/CD 和仓库变更，即使未被要求部署。ETL 等生产代码请与领域技能搭配使用。涵盖 CRS/数据不变量、依赖、跨平台可复现、自动化和发布。对不涉及代码或仓库产物的无关软件或分析不触发。"
     },
     {
@@ -57939,7 +57989,7 @@
       "sourcePath": ".kiro/skills/swift-actor-persistence",
       "contentHash": "d62b1c7090a44392",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
-      "descriptionJa": "コアエンジニアリング領域を「ほぼすべて」カバーする、最高品質でよく書かれたリソース集。この「すべて」ストアの魅力は、大半のリソースが単体でも大きな価値を持つ点にある。包括的なフレームワークとは異なり、著者固有のワークフローパターンを任意で採用ことはできるが、各リソースが（ほぼすべての）Claude Code 機能において模範的なパターンを示している（Output Styles の信者には申し訳ない）。",
+      "descriptionJa": "コアエンジニアリング領域の「ほぼすべて」をカバーする、一流のよく書かれたリソース。この「すべて」ストアの良い点は、ほとんどのリソースが独立した重要な価値を持っており、一部の包括的なフレームワークとは異なり、必要に応じて作成者独自の特定のワークフロー パターンをオプトインすることもできますが、個々のリソースが、見つけられる (ほぼ) すべてのクロード コード機能の模範的なパターンを提供していることです (出力スタイルの愛好家には申し訳ありません)。",
       "descriptionZh": "覆盖核心工程领域「几乎无所不包」的顶级优质资源合集。这个「全都有」商店的亮点在于：大多数资源本身就具有独立价值；与某些包罗万象的框架不同，虽然你可以选择采用作者特定的工作流模式，但每个资源都能在（几乎）所有 Claude Code 功能中提供典范级的模式（请 Output Styles 的爱好者见谅）。"
     },
     {
@@ -57969,7 +58019,7 @@
       "sourcePath": "plugin/skills/swift-expert",
       "contentHash": "5b98eb0514d3d157",
       "descriptionKo": "광범위한 특정 프레임워크에 걸쳐 풀 스택 개발을 다루는 65가지 전문 기술을 갖춘 포괄적인 Claude Code 플러그인입니다. Jira/Confluence 통합을 위한 9가지 프로젝트 워크플로 명령과 특히 프로젝트에 대한 Claude의 숨겨진 가정을 드러내는 `/common-ground` 명령을 통한 컨텍스트 엔지니어링에 대한 흥미로운 접근 방식을 제공합니다. 이것은 현명한 일입니다.",
-      "descriptionJa": "iOS/macOS/watchOS/tvOS アプリケーションの構築、SwiftUI ビューと状態管理の実装、プロトコル指向アーキテクチャの設計、async/await 並行処理の対応、スレッド安全性のためのアクターの実装、Swift 固有の問題のデバッグ。Swift 5.9+、SwiftUI、async/await 並行処理を用いた iOS/macOS アプリケーションの構築のときに使用。プロトコル指向プログラミング、SwiftUI 状態管理、アクター、サーバーサイド Swift、UIKit 統合、Combine、Vapor のために呼び出す。",
+      "descriptionJa": "iOS/macOS/watchOS/tvOS アプリケーションを構築し、SwiftUI ビューと状態管理を実装し、プロトコル指向のアーキテクチャを設計し、非同期/待機同時実行を処理し、スレッド セーフのためのアクターを実装し、Swift 固有の問題をデバッグします。 Swift 5.9 以降、SwiftUI、または async/await 同時実行を使用して iOS/macOS アプリケーションを構築する場合に使用します。プロトコル指向プログラミング、SwiftUI 状態管理、アクター、サーバー側 Swift、UIKit 統合、Combine、または Vapor のために呼び出します。",
       "descriptionZh": "构建 iOS/macOS/watchOS/tvOS 应用，实现 SwiftUI 视图与状态管理，设计面向协议的架构，处理 async/await 并发，实现 Actor 保证线程安全，并调试 Swift 特有问题。用于用 Swift 5.9+、SwiftUI 或 async/await 并发构建 iOS/macOS 应用。涉及面向协议编程、SwiftUI 状态管理、Actor、服务端 Swift、UIKit 集成、Combine 或 Vapor 时调用。"
     },
     {
@@ -57994,7 +58044,7 @@
       "sourcePath": ".kiro/skills/swift-protocol-di-testing",
       "contentHash": "9aa168a0a93156ef",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
-      "descriptionJa": "コアエンジニアリング領域を「ほぼすべて」カバーする、最高品質でよく書かれたリソース集。この「すべて」ストアの魅力は、大半のリソースが単体でも大きな価値を持つ点にある。包括的なフレームワークとは異なり、著者固有のワークフローパターンを任意で採用ことはできるが、各リソースが（ほぼすべての）Claude Code 機能において模範的なパターンを示している（Output Styles の信者には申し訳ない）。",
+      "descriptionJa": "コアエンジニアリング領域の「ほぼすべて」をカバーする、一流のよく書かれたリソース。この「すべて」ストアの良い点は、ほとんどのリソースが独立した重要な価値を持っており、一部の包括的なフレームワークとは異なり、必要に応じて作成者独自の特定のワークフロー パターンをオプトインすることもできますが、個々のリソースが、見つけられる (ほぼ) すべてのクロード コード機能の模範的なパターンを提供していることです (出力スタイルの愛好家には申し訳ありません)。",
       "descriptionZh": "覆盖核心工程领域「几乎无所不包」的顶级优质资源合集。这个「全都有」商店的亮点在于：大多数资源本身就具有独立价值；与某些包罗万象的框架不同，虽然你可以选择采用作者特定的工作流模式，但每个资源都能在（几乎）所有 Claude Code 功能中提供典范级的模式（请 Output Styles 的爱好者见谅）。"
     },
     {
@@ -58019,7 +58069,7 @@
       "sourcePath": "pm-product-strategy/skills/swot-analysis",
       "contentHash": "19e90f89a7ce04e2",
       "descriptionKo": "사분면별로 실행 가능한 권장사항이 포함된 SWOT 분석",
-      "descriptionJa": "各象限に実行可能な推奨事項を伴う SWOT 分析",
+      "descriptionJa": "象限ごとの実用的な推奨事項を含む SWOT 分析",
       "descriptionZh": "每个象限都附带可执行建议的 SWOT 分析"
     },
     {
@@ -58044,7 +58094,7 @@
       "sourcePath": ".agents/skills/syllabus",
       "contentHash": "d7100e9c445c6e4d",
       "descriptionKo": "LaTeX/Beamer + R을 사용하는 학계를 위한 바로 포크 가능한 Claude 코드 템플릿입니다. 다중 에이전트 검토, 품질 게이트, 적대적 QA 및 복제 프로토콜. 오케스트레이션 패턴과 훌륭한 문서를 잘 활용합니다.",
-      "descriptionJa": "LaTeX/Beamer + R を使う研究者向けの、フォークしてすぐ使える Claude Code テンプレート。マルチエージェントレビュー、品質ゲート、敵対的 QA、再現性プロトコルを備える。オーケストレーションパターンの活用とドキュメントの質が高い。",
+      "descriptionJa": "LaTeX/Beamer + R を使用した、すぐにフォークできる学術向けの Claude Code テンプレート。マルチエージェント レビュー、品質ゲート、敵対的 QA、およびレプリケーション プロトコル。オーケストレーション パターンと優れたドキュメントをうまく利用しています。",
       "descriptionZh": "面向使用 LaTeX/Beamer + R 的研究人员的、可直接 fork 的 Claude Code 模板。包含多智能体评审、质量门禁、对抗性 QA 和复现协议。编排模式运用出色，文档也很完善。"
     },
     {
@@ -58076,7 +58126,7 @@
       "sourcePath": "skills/sympy",
       "contentHash": "c17e6c14dd3b7714",
       "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난.",
-      "descriptionJa": "SymPy による厳密な記号数学——代数、微積分、方程式求解、記号線形代数、物理、lambdify または LaTeX コード生成。タスクが記号的結果、明示的な仮定、厳密な算術を必要とするときに使用；純粋に数値的なワークロードには NumPy または SciPy を使用する。",
+      "descriptionJa": "SymPy を使用して、代数、微積分、方程式解法、シンボリック線形代数、物理学、lambdify または LaTeX コード生成のための正確なシンボリック数学を実行します。タスクで記号的な結果、明示的な仮定、または正確な算術が必要な場合に使用します。純粋に数値的なワークロードには NumPy または SciPy を使用してください。",
       "descriptionZh": "使用 SymPy 执行精确符号数学——代数、微积分、方程求解、符号线性代数、物理，以及 lambdify 或 LaTeX 代码生成。当任务需要符号结果、显式假设或精确算术时使用；纯数值计算请用 NumPy 或 SciPy。"
     },
     {
@@ -58101,7 +58151,7 @@
       "sourcePath": "skills/sync",
       "contentHash": "756e9411a885b32c",
       "descriptionKo": "양방향 위키링크를 사용하여 엔터티 유형(배우/사람/팀/주제…) Zettelkasten 그래프를 구축하고 Confluence, Google Docs, GitHub 및 Docling 지원 파일을 수집하여 Obsidian Vault를 구조화된 두 번째 두뇌로 바꾸는 Claude Code 플러그인입니다. Vault 콘텐츠나 경로를 명시적으로 전송하지 않는 양심적인 옵트아웃 오류 보고를 통해 로컬 마크다운에서만 작동합니다.",
-      "descriptionJa": "8 つのスキルを通じて Obsidian ボールトを構造化されたセカンドブレインへと変える Claude Code プラグイン。エンティティ種別（実行者/人/チーム/トピック…）の Zettelkasten グラフを双方向 wikilink で構築し、Confluence、Google Docs、GitHub、docling 対応ファイルを取り込む。ローカルの markdown 上でのみ動作し、ボールトの内容やパスを一切送信しない、 慎重でオプトアウト可能なエラー報告を備える。",
+      "descriptionJa": "Claude Code プラグインは、8 つのスキルを介して Obsidian ボールトを構造化された第 2 の脳に変え、双方向のウィキリンクを備えたエンティティ タイプ (アクター/人物/チーム/トピックなど) の Zettelkasten グラフを構築し、Confluence、Google ドキュメント、GitHub、ドックリング対応ファイルを取り込みます。ローカルのマークダウンでのみ動作し、ボールトのコンテンツやパスを明示的に送信しない良心的なオプトアウト エラー レポートを使用します。",
       "descriptionZh": "通过 8 个技能把 Obsidian 仓库变成结构化第二大脑的 Claude Code 插件。构建按实体类型（行为者/人物/团队/主题…）分类、带双向 wikilink 的 Zettelkasten 图谱，并可摄入 Confluence、Google Docs、GitHub 及 docling 支持的文件。仅在本地 markdown 上运行，错误报告审慎且可退出，明确绝不传输仓库内容或路径。"
     },
     {
@@ -58126,7 +58176,7 @@
       "sourcePath": ".agents/skills/sync-architecture",
       "contentHash": "9fa000155906c85c",
       "descriptionKo": "Claude Code의 전문 하위 에이전트를 사용하여 대규모 문제를 집중적이고 점진적인 임무로 변환하는 원칙에 입각한 사양 기반 워크플로우입니다. SDLC의 특정 부분을 위해 설계된 슬래시 명령, 하위 에이전트 및 특수 워크플로가 포함됩니다.",
-      "descriptionJa": "Claude Code の専門サブエージェントを使い、大きな問題を焦点を絞った段階的なミッションへと変換する、原則に基づく仕様駆動ワークフロー。スラッシュコマンド、サブエージェント、SDLC の特定部分向け専門ワークフローを含む。",
+      "descriptionJa": "Claude Code の特殊なサブエージェントを使用して、大規模な問題を焦点を絞った段階的なミッションに変換する、原則に基づいた仕様主導のワークフロー。スラッシュ コマンド、サブ エージェント、SDLC の特定の部分向けに設計された特殊なワークフローが含まれています。",
       "descriptionZh": "基于原则的规范驱动工作流，利用 Claude Code 的专用子智能体把大问题转化为聚焦的增量任务。包含斜杠命令、子智能体，以及为 SDLC 特定环节设计的专门工作流。"
     },
     {
@@ -58154,7 +58204,8 @@
       "source": "superpowers",
       "sourcePath": "skills/systematic-debugging",
       "contentHash": "60e7465ae62f622e",
-      "descriptionKo": "// 조건 기반 대기 유틸리티의 완전한 구현 // 보낸 사람: 레이스 테스트 인프라 개선(2025-10-03) // 컨텍스트: 임의의 시간 초과 가져오기 유형을 대체하여 15개의 불안정한 테스트를 수정했습니다."
+      "descriptionKo": "// 조건 기반 대기 유틸리티의 완전한 구현 // 보낸 사람: 레이스 테스트 인프라 개선(2025-10-03) // 컨텍스트: 임의의 시간 초과 가져오기 유형을 대체하여 15개의 불안정한 테스트를 수정했습니다.",
+      "descriptionJa": "// 条件ベースの待機ユーティリティの完全な実装 // 出典: レース テスト インフラストラクチャの改善 (2025-10-03) // コンテキスト: 任意のタイムアウトのインポート タイプを置き換えることにより、15 個の不安定なテストを修正"
     },
     {
       "id": "systematic-debugging-2",
@@ -58178,7 +58229,7 @@
       "sourcePath": "claude/skills/systematic-debugging",
       "contentHash": "539ef4bdd9f3e3aa",
       "descriptionKo": "개발자급 Claude Code + Codex 구성: 비용 계층 하위 에이전트, 워크플로 명령, 가드레일 후크, MCP 패리티 및 설치 가능한 플러그인/마켓플레이스.",
-      "descriptionJa": "開発者向けの Claude Code + Codex 構成：コスト段階別サブエージェント、ワークフローコマンド、ガードレールフック、MCP 互換、およびインストール可能なプラグイン/マーケットプレイス。",
+      "descriptionJa": "開発者グレードの Claude Code + Codex 構成: コスト階層型サブエージェント、ワークフロー コマンド、ガードレール フック、MCP パリティ、およびインストール可能なプラグイン/マーケットプレイス。",
       "descriptionZh": "开发者级的 Claude Code + Codex 配置：按成本分级的子智能体、工作流命令、护栏钩子、MCP 对等能力，以及可安装的插件/市场。"
     },
     {
@@ -58209,7 +58260,7 @@
       "sourcePath": "packages/daemon/specs/agents/shared/skills/process/systematic-debugging",
       "contentHash": "8bae957cd52c1550",
       "descriptionKo": "Claude Code, Codex 및 Pi 터미널 세션을 지속적으로 장기 실행되는 팀으로 결합합니다. 사용자가 메시지를 전달하는 대신 에이전트는 tmux를 통해 서로 직접 메시지를 보내고 대기열 작업을 서로 수행합니다. 팀과 에이전트는 YAML 파일로 저장되며, 실행 중인 팀은 나중에 스냅샷을 만들고 복원할 수 있습니다.",
-      "descriptionJa": "バグ、テスト失敗、予期しない挙動に遭遇したとき、修正案を提示する前に使用する",
+      "descriptionJa": "バグ、テストの失敗、または予期しない動作が発生した場合に、修正を提案する前に使用します。",
       "descriptionZh": "在遇到任何缺陷、测试失败或意外行为时，在提出修复方案之前使用"
     },
     {
@@ -58253,7 +58304,7 @@
       "sourcePath": "plugins/trailmark/skills/taint-trace",
       "contentHash": "16f9ee27e7fe121b",
       "descriptionKo": "코드 감사 및 취약성 탐지를 위한 12개 이상의 보안 중심 기술로 구성된 매우 전문적인 컬렉션입니다. CodeQL 및 Semgrep을 사용한 정적 분석, 코드 베이스 전반의 변형 분석, 수정 사항 확인 및 차등 코드 검토를 위한 기술이 포함되어 있습니다.",
-      "descriptionJa": "Trailmark グラフを用いてネイティブのソース、シンク、サニタイザー、伝播、型モデルを修復することでテイント分析のカバー率と精度を改善し、その上で既存のテイント解析器を実行する。分析がフローを見逃す、フレームワークのバインディングを解決できない、不正確なモデルから誤検知を出すときに使用。",
+      "descriptionJa": "Trailmark グラフを使用してネイティブのソース、シンク、サニタイザー、伝播、型モデルを修復し、既存のテイント アナライザーを実行することで、テイント分析の範囲と精度を向上させます。分析でフローが欠落している場合、フレームワーク バインディングを解決できない場合、または不正確なモデルから誤検知が生成される場合に使用します。",
       "descriptionZh": "通过用 Trailmark 图修复原生的 source、sink、净化器、传播和类型模型，提升污点分析的覆盖率与精度，然后运行既有的污点分析器。当分析漏掉数据流、无法解析框架绑定，或因模型不精确产生误报时使用。"
     },
     {
@@ -58281,7 +58332,7 @@
       "sourcePath": "skills/tam-sam-som-calculator",
       "contentHash": "f055ba0efba95a23",
       "descriptionKo": "실제 데이터와 인용을 통한 프로젝트 시장 규모",
-      "descriptionJa": "実世界のデータと引用を用いた市場規模の予測",
+      "descriptionJa": "実世界のデータと引用を使用して市場規模を予測する",
       "descriptionZh": "用真实世界数据和引注预测市场规模"
     },
     {
@@ -58310,7 +58361,7 @@
       "sourcePath": "skills/tamarind",
       "contentHash": "275eb04213e37247",
       "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난.",
-      "descriptionJa": "Tamarind Bio プラットフォーム上のオープンソース分子設計・構造生物学ツールコレクションへのアクセスを、REST API または MCP サーバー経由で提供する——ローカル GPU は不要。Tamarind は構造予測（AlphaFold、Boltz、Chai、ESMFold）、タンパク質・バインダー・de novo 設計（RFdiffusion、ProteinMPNN、BoltzGen）、抗体・ナノボディの設計と開発可能性、タンパク質-リガンドドッキング（DiffDock、Autodock Vina）、結合親和性予測、MSA 生成、分子動力学などの人気オープンソースモデルをバンドルしている。Tamarind や tamarind.bio に言及されたとき、これらのオープンソースツールをクラウドで実行したいとき、app.tamarind.bio/api や x-api-key ヘッダーに言及されたとき、構造的・生物物理学的特性評価のためにシーケンスのバッチを提出する必要があるときに使用。",
+      "descriptionJa": "REST API または MCP サーバーを介して、Tamarind Bio プラットフォーム上のオープンソースの分子設計および構造生物学ツールのコレクションへのアクセスを提供します。ローカル GPU は必要ありません。 Tamarind には、構造予測 (AlphaFold、Boltz、Chai、ESMFold)、タンパク質、バインダー、およびデノボ設計 (RFdiffusion、ProteinMPNN、BoltzGen)、抗体およびナノボディの設計と開発可能性、タンパク質-リガンドのドッキング (DiffDock、Autodock Vina)、結合親和性予測、MSA 生成、および分子動力学のための人気のあるオープンソース モデルがバンドルされています。ユーザーが Tamarind または tamarind.bio について言及する場合、これらのオープンソース ツールのいずれかをクラウドで実行する場合、app.tamarind.bio/api または x-api-key ヘッダーを参照する場合、または構造的または生物物理学的特性評価のために配列のバッチを送信する必要がある場合に使用します。",
       "descriptionZh": "通过 REST API 或 MCP 服务器访问 Tamarind Bio 平台上的开源分子设计与结构生物学工具合集——无需本地 GPU。Tamarind 打包了常用的开源模型：结构预测（AlphaFold、Boltz、Chai、ESMFold）、蛋白质/结合剂/从头设计（RFdiffusion、ProteinMPNN、BoltzGen）、抗体与纳米抗体的设计及可开发性、蛋白-配体对接（DiffDock、Autodock Vina）、结合亲和力预测、MSA 生成和分子动力学。当用户提到 Tamarind 或 tamarind.bio、想在云端运行这些开源工具、引用 app.tamarind.bio/api 或 x-api-key 请求头，或需要提交批量序列做结构与生物物理表征时使用。"
     },
     {
@@ -58338,7 +58389,7 @@
       "sourcePath": ".agents/skills/tdd",
       "contentHash": "0b81b20da2f34d87",
       "descriptionKo": "Claude Code의 전문 하위 에이전트를 사용하여 대규모 문제를 집중적이고 점진적인 임무로 변환하는 원칙에 입각한 사양 기반 워크플로우입니다. SDLC의 특정 부분을 위해 설계된 슬래시 명령, 하위 에이전트 및 특수 워크플로가 포함됩니다.",
-      "descriptionJa": "テスティングプレイブック——バグ修正はテストファースト、それ以外はテストアフター（強制的なレッドから）、常に継ぎ目のインターフェースを通して。テストファーストでのバグ修正、protect ステップがコードの存在後にタスクのテストを書くとき、「red-green-refactor」への言及、統合テストを望むときに使用。",
+      "descriptionJa": "プレイブックのテスト — バグ修正の場合は最初にテストし、その他すべてについては (強制レッドを使用して) テスト後、常に Seam のインターフェイスを通じて実行します。テストを先にバグを修正する場合、コードが存在した後に保護ステップでタスクのテストを作成する場合、ユーザーが「red-green-refactor」について言及した場合、または統合テストが必要な場合に使用します。",
       "descriptionZh": "测试手册——缺陷修复先写测试，其余一律后写测试（强制先见红），且总是穿过接缝的接口。用于：先写测试地修 bug、protect 阶段在代码存在后补写任务测试、用户提到「red-green-refactor」，或需要集成测试时。"
     },
     {
@@ -58363,7 +58414,7 @@
       "sourcePath": "plugins/pstack/skills/tdd",
       "contentHash": "89bd8aaf2a0c8390",
       "descriptionKo": "Lauren Tan의 Poteto pstack의 Claude Code 버전입니다. Cursor 기본 요소를 다른 에이전트로 변환하는 엄격한 에이전트 워크플로입니다. 여러 공급자를 지원합니다.",
-      "descriptionJa": "Lauren Tan の Poteto による pstack の Claude Code 版。Cursor プリミティブを他のエージェント向けに変換した厳格なエージェントワークフロー。複数のプロバイダに対応。",
+      "descriptionJa": "Lauren Tan の Poteto の PSTack の Claude コード バージョン。他のエージェントに変換されるカーソル プリミティブを使用した厳密なエージェント ワークフロー。複数のプロバイダーをサポートします。",
       "descriptionZh": "Lauren Tan 的 Poteto 所著 pstack 的 Claude Code 版本。将 Cursor 原语移植到其他智能体的严谨工作流。支持多个提供商。"
     },
     {
@@ -58388,7 +58439,7 @@
       "sourcePath": ".agents/skills/tdd",
       "contentHash": "6300de09d49408fe",
       "descriptionKo": "로컬 JSONL 로그에서 Claude Code 토큰 사용량과 비용(일별, 월별, 세션별, 5시간 블록 분석, 실시간 모니터링 모드, 모델별 비용 추정)을 분석하는 설치가 필요 없는 CLI(npx ccusage)입니다. 스크립팅을 위한 JSON 출력을 사용하여 완전히 로컬에서 실행됩니다.",
-      "descriptionJa": "ローカルの JSONL ログから Claude Code のトークン使用量とコストを分析する、インストール不要の CLI（npx ccusage）——日次、月次、セッション別、5 時間ブロック別の内訳、ライブ監視モード、モデル別コスト推定。完全にローカルで動作し、スクリプト用の JSON 出力も提供する。",
+      "descriptionJa": "ローカル JSONL ログからクロード コード トークンの使用量とコストを分析するゼロインストール CLI (npx ccusage)。日次、月次、セッションごと、5 時間ブロックの内訳、ライブ監視モード、モデルごとのコスト見積もり。スクリプト用の JSON 出力を使用して完全にローカルで実行されます。",
       "descriptionZh": "无需安装的 CLI（npx ccusage），从本地 JSONL 日志分析 Claude Code 的 token 用量和成本——按日、按月、按会话、按 5 小时区块细分，带实时监控模式和按模型的成本估算。完全本地运行，并提供用于脚本的 JSON 输出。"
     },
     {
@@ -58414,7 +58465,7 @@
       "sourcePath": ".agents/skills/tdd-workflow",
       "contentHash": "dec660ef9bc93132",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
-      "descriptionJa": "新しい機能の作成、バグ修正、コードのリファクタリングのときにこのスキルを使用する。ユニット、統合、E2E テストを含む 80% 以上のカバレッジでテスト駆動開発を強制する。",
+      "descriptionJa": "このスキルは、新しい機能の作成、バグの修正、コードのリファクタリングを行うときに使用します。単体テスト、統合テスト、E2E テストを含む 80% 以上をカバーするテスト駆動開発を強制します。",
       "descriptionZh": "在编写新功能、修复缺陷或重构代码时使用此技能。强制执行测试驱动开发，要求含单元、集成和 E2E 测试在内的 80% 以上覆盖率。"
     },
     {
@@ -58439,7 +58490,7 @@
       "sourcePath": "plugins/pstack/skills/teach",
       "contentHash": "ad376077a9690cd4",
       "descriptionKo": "Lauren Tan의 Poteto pstack의 Claude Code 버전입니다. Cursor 기본 요소를 다른 에이전트로 변환하는 엄격한 에이전트 워크플로입니다. 여러 공급자를 지원합니다.",
-      "descriptionJa": "Lauren Tan の Poteto による pstack の Claude Code 版。Cursor プリミティブを他のエージェント向けに変換した厳格なエージェントワークフロー。複数のプロバイダに対応。",
+      "descriptionJa": "Lauren Tan の Poteto の PSTack の Claude コード バージョン。他のエージェントに変換されるカーソル プリミティブを使用した厳密なエージェント ワークフロー。複数のプロバイダーをサポートします。",
       "descriptionZh": "Lauren Tan 的 Poteto 所著 pstack 的 Claude Code 版本。将 Cursor 原语移植到其他智能体的严谨工作流。支持多个提供商。"
     },
     {
@@ -58464,7 +58515,7 @@
       "sourcePath": ".agents/skills/teach-from-paper",
       "contentHash": "2c5af2371a5fdf89",
       "descriptionKo": "LaTeX/Beamer + R을 사용하는 학계를 위한 바로 포크 가능한 Claude 코드 템플릿입니다. 다중 에이전트 검토, 품질 게이트, 적대적 QA 및 복제 프로토콜. 오케스트레이션 패턴과 훌륭한 문서를 잘 활용합니다.",
-      "descriptionJa": "LaTeX/Beamer + R を使う研究者向けの、フォークしてすぐ使える Claude Code テンプレート。マルチエージェントレビュー、品質ゲート、敵対的 QA、再現性プロトコルを備える。オーケストレーションパターンの活用とドキュメントの質が高い。",
+      "descriptionJa": "LaTeX/Beamer + R を使用した、すぐにフォークできる学術向けの Claude Code テンプレート。マルチエージェント レビュー、品質ゲート、敵対的 QA、およびレプリケーション プロトコル。オーケストレーション パターンと優れたドキュメントをうまく利用しています。",
       "descriptionZh": "面向使用 LaTeX/Beamer + R 的研究人员的、可直接 fork 的 Claude Code 模板。包含多智能体评审、质量门禁、对抗性 QA 和复现协议。编排模式运用出色，文档也很完善。"
     },
     {
@@ -58489,7 +58540,7 @@
       "sourcePath": "plugins/mycelium/skills/team-shape",
       "contentHash": "22ab06fa16131263",
       "descriptionKo": "빌더가 리포지토리의 네 가지 질문(문제가 무엇인지, 누가 문제를 가지고 있는지, 무엇이 가정되는지, 무엇이 잘못되었는지 보여줄 때까지)에 답할 때까지 에이전트가 코드를 작성하지 못하도록 하는 플러그인입니다. 답변은 결정 로그 옆에 에이전트가 보유하는 YAML로 리포지토리에 있습니다.",
-      "descriptionJa": "ビルダーがリポジトリ内で4つの質問（問題は何 か、誰が抱えているのか、何を仮定しているのか、何がそれを誤りだと示すのか）に答えるまで、エージェントにコードを書かせないプラグイン。回答は YAML としてリポジトリに保存され、エージェントはその遵守を求められ、意思決定ログの隣に置かれる。",
+      "descriptionJa": "ビルダーがリポジトリ内の 4 つの質問 (問題は何なのか、誰が問題を抱えているのか、何が想定されているのか、何が間違っているのか) に答えるまで、エージェントがコードを書くのを妨げるプラグイン。回答は、エージェントが保持する YAML としてリポジトリ内に存在し、意思決定ログの隣にあります。",
       "descriptionZh": "在构建者于仓库中回答四个问题（问题是什么、谁有这个问题、假设了什么、什么能证明它是错的）之前，阻止智能体编写代码的插件。答案以 YAML 形式保存在仓库中以约束智能体，旁边还有一份决策日志。"
     },
     {
@@ -58514,7 +58565,7 @@
       "sourcePath": "skills/project/technical-writing",
       "contentHash": "9963d03ee1285f2c",
       "descriptionKo": "코드가 작성되기 전에 소프트웨어를 설계하기 위한 에이전트 기술을 갖춘 Claude Code 플러그인: 브레인스토밍 보드, 하위 에이전트에 의해 분할되고 실행되는 계획, 작업 HTML 모형, 개발 워크벤치 및 계층형 끌어오기 요청 검토. 모든 문서는 저장소 외부의 인어 다이어그램이 포함된 번들 로컬 뷰어에서 실시간으로 렌더링됩니다.",
-      "descriptionJa": "コードを書く前にソフトウェアを設計するための Claude Code プラグイン（エージェントスキル集）：ブレストボード、スライスに分割してサブエージェントが実行する計画、動く HTML モックアップ、開発ワークベンチ、多層の PR レビュー。すべての文書はリポジトリ外のバンドル済みローカルビューアで Mermaid 図付きのままライブレンダリングされる。",
+      "descriptionJa": "コードを記述する前にソフトウェアを設計するためのエージェント スキルを備えた Claude Code プラグイン: ブレーンストーミング ボード、スライスに分割されてサブエージェントによって実行される計画、作業用 HTML モックアップ、開発ワークベンチ、階層化されたプル リクエスト レビュー。すべてのドキュメントは、リポジトリの外にあるマーメイド図を含むバンドルされたローカル ビューアでライブ レンダリングされます。",
       "descriptionZh": "在写代码之前先设计软件的 Claude Code 插件（智能体技能集）：头脑风暴板、切分成片并由子智能体执行的计划、可运行的 HTML 原型、开发工作台以及分层 PR 评审。所有文档都在仓库之外的内置本地查看器中实时渲染，并带有 Mermaid 图表。"
     },
     {
@@ -58539,7 +58590,7 @@
       "sourcePath": "plugins/pstack/skills/technical-writing",
       "contentHash": "be53fec02aafa5c6",
       "descriptionKo": "Lauren Tan의 Poteto pstack의 Claude Code 버전입니다. Cursor 기본 요소를 다른 에이전트로 변환하는 엄격한 에이전트 워크플로입니다. 여러 공급자를 지원합니다.",
-      "descriptionJa": "Lauren Tan の Poteto による pstack の Claude Code 版。Cursor プリミティブを他のエージェント向けに変換した厳格なエージェントワークフロー。複数のプロバイダに対応。",
+      "descriptionJa": "Lauren Tan の Poteto の PSTack の Claude コード バージョン。他のエージェントに変換されるカーソル プリミティブを使用した厳密なエージェント ワークフロー。複数のプロバイダーをサポートします。",
       "descriptionZh": "Lauren Tan 的 Poteto 所著 pstack 的 Claude Code 版本。将 Cursor 原语移植到其他智能体的严谨工作流。支持多个提供商。"
     },
     {
@@ -58567,7 +58618,7 @@
       "sourcePath": "skills/tellurium",
       "contentHash": "86bdbe490b6e7f9a",
       "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난.",
-      "descriptionJa": "Tellurium と libRoadRunner を用いて SBML または Antimony の生化学速度論モデルをシミュレートし、モデルの単位を検査し、決定論的なパラメータ撹乱を比較し、SBML と SED-ML の COMBINE アーカイブをエクスポート・再生する。反応ネットワークの時間経過、速度論パラメータ、濃度ダイナミクス、再現可能なシミュレーション実験に使用；定常状態の制約ベース代謝フラックス分析は cobrapy に属する。",
+      "descriptionJa": "テルルと libRoadRunner を使用して SBML またはアンチモンからの生化学反応速度論モデルをシミュレートし、モデル単位をチェックし、決定論的なパラメーターの摂動を比較し、SBML と SED-ML COMBINE アーカイブをエクスポートして再生します。反応ネットワークの時間経過、速度論的パラメーター、濃度ダイナミクス、および再現可能なシミュレーション実験に使用します。定常状態制約に基づく代謝フラックス解析はコブラピーに属します。",
       "descriptionZh": "使用 Tellurium 和 libRoadRunner 模拟 SBML 或 Antimony 的生化动力学模型，检查模型单位，比较确定性的参数扰动，并导出和回放 SBML 与 SED-ML COMBINE 归档。用于反应网络时间进程、动力学参数、浓度动态和可复现的模拟实验；稳态的约束式代谢通量分析属于 cobrapy。"
     },
     {
@@ -58591,7 +58642,8 @@
       "source": "anthropics-skills",
       "sourcePath": "template",
       "contentHash": "619080fb158d282e",
-      "descriptionKo": "스킬에 대한 설명과 클로드가 언제 사용해야 하는지 설명으로 대체합니다."
+      "descriptionKo": "스킬에 대한 설명과 클로드가 언제 사용해야 하는지 설명으로 대체합니다.",
+      "descriptionJa": "スキルの説明とクロードがそれを使用するタイミングに置き換えます。"
     },
     {
       "id": "tenant-scaling",
@@ -58615,7 +58667,7 @@
       "sourcePath": "skills/qdrant-scaling/scaling-data-volume/tenant-scaling",
       "contentHash": "5b287ea62650585d",
       "descriptionKo": "Python, TypeScript, Rust, Go, .NET 및 Java 전반에 걸쳐 확장, 성능 ​​최적화, 검색 품질, 모니터링, 배포, 모델 마이그레이션, 버전 업그레이드 및 SDK 사용을 다루는 Qdrant 벡터 검색을 위한 에이전트 기술",
-      "descriptionJa": "Qdrant ベクトル検索用エージェントスキル。スケーリング、性能最適化、検索品質、モニタリング、デプロイ、モデル移行、バージョンアップグレード、および Python/TypeScript/Rust/Go/.NET/Java 全体の SDK 利用をカバー",
+      "descriptionJa": "Qdrant ベクトル検索のエージェント スキル。スケーリング、パフォーマンスの最適化、検索品質、モニタリング、デプロイメント、モデルの移行、バージョン アップグレード、Python、TypeScript、Rust、Go、.NET、Java にわたる SDK の使用法をカバーします。",
       "descriptionZh": "Qdrant 向量搜索的智能体技能，涵盖扩缩容、性能优化、搜索质量、监控、部署、模型迁移、版本升级，以及 Python/TypeScript/Rust/Go/.NET/Java 的 SDK 使用。"
     },
     {
@@ -58645,7 +58697,7 @@
       "sourcePath": "plugin/skills/terraform-engineer",
       "contentHash": "1171ffd55f790c4e",
       "descriptionKo": "광범위한 특정 프레임워크에 걸쳐 풀 스택 개발을 다루는 65가지 전문 기술을 갖춘 포괄적인 Claude Code 플러그인입니다. Jira/Confluence 통합을 위한 9가지 프로젝트 워크플로 명령과 특히 프로젝트에 대한 Claude의 숨겨진 가정을 드러내는 `/common-ground` 명령을 통한 컨텍스트 엔지니어링에 대한 흥미로운 접근 방식을 제공합니다. 이것은 현명한 일입니다.",
-      "descriptionJa": "AWS、Azure、GCP にわたる Terraform による IaC 実装のときに使用。モジュール開発（再利用可能モジュールの作成、モジュールバージョン管理）、状態管理（バックエンド移行、既存リソースのインポート、状態競合の解決）、プロバイダ設定、マルチ環境ワークフロー、インフラテストのために呼び出す。",
+      "descriptionJa": "AWS、Azure、または GCP 全体で Terraform を使用してインフラストラクチャをコードとして実装する場合に使用します。モジュール開発 (再利用可能なモジュールの作成、モジュールのバージョン管理)、状態管理 (バックエンドの移行、既存のリソースのインポート、状態の競合の解決)、プロバイダーの構成、複数環境のワークフロー、およびインフラストラクチャのテストのために呼び出します。",
       "descriptionZh": "在使用 Terraform 于 AWS、Azure 或 GCP 上实现基础设施即代码时使用。可调用它处理模块开发（创建可复用模块、管理模块版本）、状态管理（迁移后端、导入既有资源、解决状态冲突）、提供商配置、多环境工作流和基础设施测试。"
     },
     {
@@ -58678,7 +58730,7 @@
       "sourcePath": "devops-skills-plugin/skills/terraform-generator",
       "contentHash": "d7903f627825f468",
       "descriptionKo": "DevOps 엔지니어(또는 실제로 코드를 배포해야 하는 모든 사람)를 위한 매우 상세한 기술 세트입니다. 검증, 생성기, 셸 스크립트 및 CLI 도구를 사용하여 작업하기 위해 애썼던 모든 플랫폼에 대한 고품질 IaC 코드를 생성합니다. 문서 소스로서도 다운로드할 가치가 있습니다.",
-      "descriptionJa": "Terraform .tf HCL の作成・生成・記述・足場作成——リソース、モジュール、プロバイダ、変数、出力。",
+      "descriptionJa": "Terraform .tf HCL (リソース、モジュール、プロバイダー、変数、出力) を作成、生成、書き込み、またはスキャフォールディングします。",
       "descriptionZh": "创建、生成、编写或搭建 Terraform .tf HCL——资源、模块、提供商、变量、输出。"
     },
     {
@@ -58712,7 +58764,7 @@
       "sourcePath": "devops-skills-plugin/skills/terraform-validator",
       "contentHash": "8beaefb0bec4f9d7",
       "descriptionKo": "DevOps 엔지니어(또는 실제로 코드를 배포해야 하는 모든 사람)를 위한 매우 상세한 기술 세트입니다. 검증, 생성기, 셸 스크립트 및 CLI 도구를 사용하여 작업하기 위해 애썼던 모든 플랫폼에 대한 고품질 IaC 코드를 생성합니다. 문서 소스로서도 다운로드할 가치가 있습니다.",
-      "descriptionJa": "Terraform/.tf/HCL ファイルの検証・リント・監査・計画；tflint、checkov、terraform validate を実行する。",
+      "descriptionJa": "Terraform/.tf/HCL ファイルを検証、lint、監査、または計画します。 tflint、checkov、terraform validate を実行します。",
       "descriptionZh": "校验、lint、审计或规划 Terraform/.tf/HCL 文件；运行 tflint、checkov、terraform validate。"
     },
     {
@@ -58739,7 +58791,7 @@
       "sourcePath": "devops-skills-plugin/skills/terragrunt-generator",
       "contentHash": "d183bbff7c0f0d0b",
       "descriptionKo": "DevOps 엔지니어(또는 실제로 코드를 배포해야 하는 모든 사람)를 위한 매우 상세한 기술 세트입니다. 검증, 생성기, 셸 스크립트 및 CLI 도구를 사용하여 작업하기 위해 애썼던 모든 플랫폼에 대한 고품질 IaC 코드를 생성합니다. 문서 소스로서도 다운로드할 가치가 있습니다.",
-      "descriptionJa": "Terragrunt HCL ファイルの生成・作成・足場作成——root.hcl、terragrunt.hcl、子モジュール、スタック、マルチ環境レイアウト。",
+      "descriptionJa": "Terragrunt HCL ファイル (root.hcl、terragrunt.hcl、子モジュール、スタック、マルチ環境レイアウト) を生成/作成/足場します。",
       "descriptionZh": "生成/创建/搭建 Terragrunt HCL 文件——root.hcl、terragrunt.hcl、子模块、栈和多环境布局。"
     },
     {
@@ -58770,7 +58822,7 @@
       "sourcePath": "devops-skills-plugin/skills/terragrunt-validator",
       "contentHash": "900acf0bd6e9c4d5",
       "descriptionKo": "DevOps 엔지니어(또는 실제로 코드를 배포해야 하는 모든 사람)를 위한 매우 상세한 기술 세트입니다. 검증, 생성기, 셸 스크립트 및 CLI 도구를 사용하여 작업하기 위해 애썼던 모든 플랫폼에 대한 고품질 IaC 코드를 생성합니다. 문서 소스로서도 다운로드할 가치가 있습니다.",
-      "descriptionJa": "Terragrunt の .hcl/terragrunt.hcl ファイル、スタック、モジュール、コンプライアンスの検証・リント・監査・チェック。",
+      "descriptionJa": "Terragrunt .hcl/terragrunt.hcl ファイル、スタック、モジュール、コンプライアンスを検証、lint、監査、またはチェックします。",
       "descriptionZh": "校验、lint、审计或检查 Terragrunt 的 .hcl/terragrunt.hcl 文件、栈、模块和合规性。"
     },
     {
@@ -58797,7 +58849,7 @@
       "sourcePath": "skills/terrain-hydrology",
       "contentHash": "32260f6e38143d1a",
       "descriptionKo": "결과가 보고되기 전에 좌표계, 공간 유효성 검사 및 비교 가능성 검사가 필요하고 데이터가 뒷받침할 수 없는 주장의 범위를 좁히거나 거부하는 지리공간 분석 기술입니다. 기술이 비활성화된 컨트롤 암에 대한 쌍 평가를 제공합니다.",
-      "descriptionJa": "標高からの地形、排水、視域、可視性分析では、DEM や適切なサーフェスが選ばれる前でも常に呼び出す。DTM と DSM の選択、傾斜、アスペクト、曲率、シェードレスリーフ、条件付け、流向/蓄流、河川、流域、集水域をカバーする。LiDAR や写真測量点から標高サーフェスを作成する必要がある場合にのみ point-cloud-lidar を先に使用する。",
+      "descriptionJa": "DEM または正しいサーフェスが選択される前であっても、地形、排水、可視領域、または標高からの可視性解析を常に呼び出してください。 DTM と DSM の選択、勾配、アスペクト、曲率、陰影起伏、調整、流れの方向/蓄積、小川、流域、集水域をカバーします。 LiDAR または写真測量ポイントから標高サーフェスを作成する必要がある場合にのみ、point-cloud-lidar を最初に使用します。",
       "descriptionZh": "只要涉及基于高程的地形、排水、视域或可见性分析，即使尚未选定 DEM 或正确表面也应始终调用。涵盖 DTM 与 DSM 的选择、坡度、坡向、曲率、阴影渲染、条件化处理、流向/汇流、河流、流域和集水区。仅当必须从 LiDAR 或摄影测量点创建高程表面时，才优先使用 point-cloud-lidar。"
     },
     {
@@ -58824,7 +58876,7 @@
       "sourcePath": ".agents/skills/test-collaboration",
       "contentHash": "3472393cbf7a20af",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
-      "descriptionJa": "プロジェクトのテスト資産の棚卸しとガバナンス。要件、ビジネスルール、リスク、バグ、境界横断コントラクトを、リポジトリの既存テストレジストリまたは TESTS.md の安定した TEST-ID と実行可能なエビデンスに接続する。テスト棚卸し、テストギャップ分析、ユニット/統合/コントラクト/E2E/スモークの分類、バグとテストのリグレッション保護、コンシューマ/プロバイダ契約テスト、テスト必要性レビュー、納品前エビデンスレビューに使用。",
+      "descriptionJa": "プロジェクトのテスト資産を一覧表示し、管理します。要件、ビジネス ルール、リスク、バグ、境界を越えた契約を、リポジトリの既存のテスト レジストリまたは TESTS.md 内の安定した TEST-ID および実行可能証拠に関連付けます。テストインベントリ、テストギャップ分析、ユニット/統合/契約/E2E/スモーク分類、バグからテストへの回帰保護、消費者/プロバイダーの契約テスト、テストの必要性のレビュー、および納品前の証拠のレビューに使用します。",
       "descriptionZh": "盘点并治理项目的测试资产。把需求、业务规则、风险、缺陷和跨边界契约连接到仓库既有测试注册表或 TESTS.md 中稳定的 TEST-ID 与可执行证据。用于测试盘点、测试缺口分析、单元/集成/契约/E2E/冒烟分类、缺陷到测试的回归保护、消费者/提供者契约测试、测试必要性评审和交付前证据评审。"
     },
     {
@@ -58849,7 +58901,7 @@
       "sourcePath": "skills/test-driven-development",
       "contentHash": "8e8772822d25e4df",
       "descriptionKo": "구현 코드를 작성하기 전에 기능이나 버그 수정을 구현할 때 사용합니다.",
-      "descriptionJa": "機能やバグ修正を実装する際に、実装コードを書く前に使用する",
+      "descriptionJa": "実装コードを記述する前に、機能またはバグ修正を実装するときに使用します。",
       "descriptionZh": "在实现任何功能或缺陷修复时，于编写实现代码之前使用"
     },
     {
@@ -58876,7 +58928,7 @@
       "sourcePath": "packages/daemon/specs/agents/shared/skills/process/test-driven-development",
       "contentHash": "dc68812d02397470",
       "descriptionKo": "Claude Code, Codex 및 Pi 터미널 세션을 지속적으로 장기 실행되는 팀으로 결합합니다. 사용자가 메시지를 전달하는 대신 에이전트는 tmux를 통해 서로 직접 메시지를 보내고 대기열 작업을 서로 수행합니다. 팀과 에이전트는 YAML 파일로 저장되며, 실행 중인 팀은 나중에 스냅샷을 만들고 복원할 수 있습니다.",
-      "descriptionJa": "機能やバグ修正を実装する際に、実装コードを書く前に使用する",
+      "descriptionJa": "実装コードを記述する前に、機能またはバグ修正を実装するときに使用します。",
       "descriptionZh": "在实现任何功能或缺陷修复时，于编写实现代码之前使用"
     },
     {
@@ -58901,7 +58953,7 @@
       "sourcePath": ".claude/skills/test-driven-development",
       "contentHash": "ad3bce864bdbb762",
       "descriptionKo": "Ralph Orchestrator는 자율 작업 완료를 위해 간단하지만 효과적인 \"Ralph Wiggum\" 기술을 구현하여 작업이 완료로 표시되거나 제한에 도달할 때까지 프롬프트 파일에 대해 AI 에이전트를 지속적으로 실행합니다. 이 구현은 AI 기반 개발을 위한 강력하고 잘 테스트되었으며 기능이 완전한 오케스트레이션 시스템을 제공합니다. Anthropic Ralph 플러그인 문서에서도 인용되었습니다.",
-      "descriptionJa": "Ralph Orchestrator は、自律的なタスク完了のためのシンプルだが効果的な「Ralph Wiggum」技法を実装し、タスクが完了とマークされるか上限に達するまで、プロンプトファイルに対して AI エージェントを連続的に実行する。この実装は、AI 駆動開発のための堅牢で十分にテストされ、機能完備なオーケストレーションシステムを提供する。Anthropic の Ralph プラグインドキュメントでも言及されている。",
+      "descriptionJa": "Ralph Orchestrator は、タスクが完了としてマークされるか制限に達するまで、プロンプト ファイルに対して AI エージェントを継続的に実行する、自律的なタスク完了のためのシンプルだが効果的な「Ralph Wiggum」テクニックを実装しています。この実装は、AI 主導の開発のための、堅牢で十分にテストされた機能を備えたオーケストレーション システムを提供します。 Anthropic Ralph プラグインのドキュメントでも引用されています。",
       "descriptionZh": "Ralph Orchestrator 实现了简单而有效的「Ralph Wiggum」技术来自主完成任务：持续针对一个提示文件运行 AI 智能体，直到任务被标记为完成或达到上限。该实现提供了一套健壮、经过充分测试且功能完整的编排系统，用于 AI 驱动的开发。Anthropic 的 Ralph 插件文档中也引用了它。"
     },
     {
@@ -58938,7 +58990,7 @@
       "sourcePath": "test-framework-migration-skill",
       "contentHash": "07be7648adc5e07e",
       "descriptionKo": "Selenium, Playwright, Puppeteer 및 Cypress 간 테스트 마이그레이션",
-      "descriptionJa": "Selenium、Playwright、Puppeteer、Cypress 間でテストを移行する",
+      "descriptionJa": "Selenium、Playwright、Puppeteer、Cypress の間でテストを移行する",
       "descriptionZh": "在 Selenium、Playwright、Puppeteer 和 Cypress 之间迁移测试"
     },
     {
@@ -58973,7 +59025,7 @@
       "sourcePath": "plugin/skills/test-master",
       "contentHash": "0a1e9bbf3d9ca257",
       "descriptionKo": "광범위한 특정 프레임워크에 걸쳐 풀 스택 개발을 다루는 65가지 전문 기술을 갖춘 포괄적인 Claude Code 플러그인입니다. Jira/Confluence 통합을 위한 9가지 프로젝트 워크플로 명령과 특히 프로젝트에 대한 Claude의 숨겨진 가정을 드러내는 `/common-ground` 명령을 통한 컨텍스트 엔지니어링에 대한 흥미로운 접근 방식을 제공합니다. 이것은 현명한 일입니다.",
-      "descriptionJa": "テストファイルの生成、モッキング戦略の作成、コードカバレッジの分析、テストアーキテクチャの設計、機能・性能・セキュリティテストの各領域にわたるテスト計画と欠陥レポートの作成。ユニット、統合、E2E テストの執筆；テスト戦略や自動化フレームワークの作成；カバレッジギャップの分析；k6 や Artillery による性能テスト；OWASP 手法によるセキュリティテスト；不安定なテストのデバッグ；または QA、リグレッション、テスト自動化、品質ゲート、シフトレフトテスト、テスト保守の作業のときに使用。",
+      "descriptionJa": "テスト ファイルの生成、モック戦略の作成、コード カバレッジの分析、テスト アーキテクチャの設計、機能、パフォーマンス、セキュリティのテスト分野にわたるテスト計画と欠陥レポートの作成を行います。単体テスト、統合テスト、または E2E テストを作成するときに使用します。テスト戦略または自動化フレームワークの作成。カバレッジギャップを分析する。 k6 または Artillery によるパフォーマンス テスト。 OWASP メソッドを使用したセキュリティ テスト。不安定なテストのデバッグ。または、QA、回帰、テスト自動化、品質ゲート、シフトレフトテスト、またはテストメンテナンスに取り組んでいます。",
       "descriptionZh": "生成测试文件、创建模拟策略、分析代码覆盖率、设计测试架构，并产出覆盖功能、性能与安全测试领域的测试计划和缺陷报告。用于编写单元、集成或 E2E 测试；创建测试策略或自动化框架；分析覆盖缺口；用 k6 或 Artillery 做性能测试；用 OWASP 方法做安全测试；调试不稳定测试；或从事 QA、回归、测试自动化、质量门禁、左移测试或测试维护。"
     },
     {
@@ -58998,7 +59050,7 @@
       "sourcePath": "pm-execution/skills/test-scenarios",
       "contentHash": "2474d54ea8b0f430",
       "descriptionKo": "사용자 스토리를 통해 포괄적인 테스트 시나리오 생성",
-      "descriptionJa": "ユーザーストーリーから包括的なテストシナリオを作成する",
+      "descriptionJa": "ユーザーストーリーから包括的なテストシナリオを作成",
       "descriptionZh": "从用户故事创建全面的测试场景"
     },
     {
@@ -59026,7 +59078,7 @@
       "sourcePath": ".agents/skills/test-value",
       "contentHash": "92b06ca8808c6672",
       "descriptionKo": "대화형 아키텍처, 워크플로, 시퀀스, 데이터 흐름 및 라이프사이클 다이어그램을 독립형 HTML로 생성하는 Claude Code용 에이전트 기술입니다. 형식화된 JSON, 로컬 렌더러 및 전달 확인은 소스 연결 노드 세부 정보, 경로 추적, 테마 및 내보내기를 지원합니다.",
-      "descriptionJa": "遅い・不安定・冗長・壊れやすいテストの監査、実装中のテスト選定、コミットや PR 前のテスト変更レビューのときに、テストの価値とフィードバックコストを改善する。通常の実装や pre-commit での使用は、影響する挙動に範囲を限定し、リポジトリ全体の監査に広げない。",
+      "descriptionJa": "遅い、不安定な、冗長な、または脆弱なテストを監査する際のテスト値とフィードバック コストを改善します。実装中にテストを選択する。または、コミットまたは PR の前にテストの変更をレビューします。リポジトリ全体の監査ではなく、影響を受ける動作に範囲を限定した通常の実装とコミット前の使用を維持します。",
       "descriptionZh": "在审计缓慢、不稳定、冗余或脆弱的测试时；在实现过程中挑选测试时；或在提交或 PR 前评审测试变更时，改善测试价值与反馈成本。常规实现和 pre-commit 场景的范围应限定在受影响行为，不要扩大为全仓审计。"
     },
     {
@@ -59054,7 +59106,7 @@
       "sourcePath": "testcafe-skill",
       "contentHash": "5496fb59d8d6b260",
       "descriptionKo": "JavaScript 또는 TypeScript로 TestCafe 자동화 테스트 생성",
-      "descriptionJa": "JavaScript または TypeScript で TestCafe 自動化テストを生成する",
+      "descriptionJa": "JavaScript または TypeScript で TestCafe 自動テストを生成する",
       "descriptionZh": "生成 JavaScript 或 TypeScript 的 TestCafe 自动化测试"
     },
     {
@@ -59079,7 +59131,7 @@
       "sourcePath": "testimonial-collector",
       "contentHash": "d98b5f2f0a79fd8a",
       "descriptionKo": "콜드 아웃리치, 홈페이지 감사, 소셜 카드 등을 위한 17가지 마케팅 프레임워크",
-      "descriptionJa": "コールドアウトリーチ、ホームページ監査、ソーシャルカードなど向けの 17 のマーケティングフレームワーク",
+      "descriptionJa": "コールドアウトリーチ、ホームページ監査、ソーシャルカードなどのための 17 のマーケティングフレームワーク",
       "descriptionZh": "用于冷启动外联、首页审计、社交卡片等的 17 个营销框架。"
     },
     {
@@ -59106,7 +59158,7 @@
       "sourcePath": ".agents/skills/testing",
       "contentHash": "017f1917fec51885",
       "descriptionKo": "로컬 JSONL 로그에서 Claude Code 토큰 사용량과 비용(일별, 월별, 세션별, 5시간 블록 분석, 실시간 모니터링 모드, 모델별 비용 추정)을 분석하는 설치가 필요 없는 CLI(npx ccusage)입니다. 스크립팅을 위한 JSON 출력을 사용하여 완전히 로컬에서 실행됩니다.",
-      "descriptionJa": "ccusage の Rust と Node テストを導く。cargo テスト、Node テストファイル、CLI スナップショット、Claude モデル料金、LiteLLM 互換性、フィクスチャベースのテストの追加や修正のときに使用。",
+      "descriptionJa": "Rust と Node のテストに関するガイド。カーゴ テスト、ノード テスト ファイル、CLI スナップショット、クロード モデルの価格設定、LiteLLM の互換性、またはフィクスチャに基づくテストを追加または修正するときに使用します。",
       "descriptionZh": "指导 ccusage 的 Rust 与 Node 测试。在添加或修复 cargo 测试、Node 测试文件、CLI 快照、Claude 模型定价、LiteLLM 兼容性或基于固件的测试时使用。"
     },
     {
@@ -59140,7 +59192,7 @@
       "sourcePath": "plugins/testing-handbook-skills/skills/testing-handbook-generator",
       "contentHash": "57e5c681bffd46eb",
       "descriptionKo": "코드 감사 및 취약성 탐지를 위한 12개 이상의 보안 중심 기술로 구성된 매우 전문적인 컬렉션입니다. CodeQL 및 Semgrep을 사용한 정적 분석, 코드 베이스 전반의 변형 분석, 수정 사항 확인 및 차등 코드 검토를 위한 기술이 포함되어 있습니다.",
-      "descriptionJa": "Trail of Bits Testing Handbook（appsec.guide）から Claude Code スキルを生成する——ハンドブックのページを分析し、各スキルタイプが要求する構造の SKILL.md を出力する。ハンドブックの内容からスキルを作成・更新するとき、またはユーザーがテスティングハンドブックや appsec.guide に言及したときに使用。セキュリティテストの質問への回答には使用しない——生成されたスキルがそれを担う。",
+      "descriptionJa": "Trail of Bits テスト ハンドブック (appsec.guide) からクロード コード スキルを生成し、ハンドブック ページを分析し、各スキル タイプに必要な構造を持つ SKILL.md ファイルを生成します。ハンドブックのコンテンツからスキルを作成または更新する場合、またはユーザーがテスト ハンドブックまたは appssec.guide に名前を付ける場合に使用します。セキュリティ テストの質問に答えるためのものではありません。生成されたスキルはそれらの質問をカバーします。",
       "descriptionZh": "从 Trail of Bits Testing Handbook（appsec.guide）生成 Claude Code 技能——分析手册页面，并输出每种技能类型所需结构的 SKILL.md 文件。用于从手册内容创建或刷新技能，或当用户提到 testing handbook 或 appsec.guide 时。不用于回答安全测试问题——生成的技能已覆盖那些内容。"
     },
     {
@@ -59167,7 +59219,7 @@
       "sourcePath": "testng-skill",
       "contentHash": "8737428fc61c58ce",
       "descriptionKo": "데이터 공급자 및 병렬 실행을 사용하여 Java에서 TestNG 테스트 생성",
-      "descriptionJa": "データプロバイダと並列実行を備えた Java 用 TestNG テストを生成する",
+      "descriptionJa": "データプロバイダーと並列実行を使用して Java で TestNG テストを生成する",
       "descriptionZh": "生成带数据提供器和并行执行的 Java TestNG 测试"
     },
     {
@@ -59194,7 +59246,7 @@
       "sourcePath": "testunit-skill",
       "contentHash": "e37af25ba0fb134a",
       "descriptionKo": "Ruby에서 Test::Unit xUnit 스타일 테스트 생성",
-      "descriptionJa": "Ruby で Test::Unit の xUnit スタイルテストを生成する",
+      "descriptionJa": "Ruby で Test::Unit xUnit スタイルのテストを生成する",
       "descriptionZh": "生成 Ruby 的 Test::Unit xUnit 风格测试"
     },
     {
@@ -59225,7 +59277,7 @@
       "sourcePath": "plugin/skills/the-fool",
       "contentHash": "5fead6ddc0c4ad43",
       "descriptionKo": "광범위한 특정 프레임워크에 걸쳐 풀 스택 개발을 다루는 65가지 전문 기술을 갖춘 포괄적인 Claude Code 플러그인입니다. Jira/Confluence 통합을 위한 9가지 프로젝트 워크플로 명령과 특히 프로젝트에 대한 Claude의 숨겨진 가정을 드러내는 `/common-ground` 명령을 통한 컨텍스트 엔지니어링에 대한 흥미로운 접근 방식을 제공합니다. 이것은 현명한 일입니다.",
-      "descriptionJa": "構造化された批判的推論でアイデア、計画、決定、提案に挑むときに使用。悪魔の代弁者、プリモーテム、レッドチーム、またはエビデンスと仮定の監査のために呼び出す。",
+      "descriptionJa": "構造化された批判的推論を使用して、アイデア、計画、決定、または提案に異議を唱えるときに使用します。悪魔の代弁者を演じたり、事前検死チームを運営したり、証拠や仮定を監査したりするために呼び出します。",
       "descriptionZh": "在用结构化批判性思维挑战想法、计划、决策或提案时使用。可调用它扮演魔鬼代言人、运行事前验尸、做红队推演，或审计证据与假设。"
     },
     {
