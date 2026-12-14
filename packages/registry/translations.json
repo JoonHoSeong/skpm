@@ -2848,5 +2848,155 @@
  },
  "502116738e4b": {
   "zh": "经用户主导的实时浏览器反馈打磨可用的功能。当一个功能在发布前需要聚焦的 UX 打磨时使用。"
+ },
+ "504b1683a106": {
+  "zh": "在实现完成、所有测试通过、需要决定如何整合这项工作时使用"
+ },
+ "504fec0a5500": {
+  "zh": "用 Richard Lawrence 的 9 种拆分模式把史诗拆成故事"
+ },
+ "507b9874400d": {
+  "zh": "搭建并审计分析埋点和度量管道"
+ },
+ "507fde4c06d2": {
+  "zh": "生成基于 Chrome 的 PHP Laravel Dusk 浏览器测试"
+ },
+ "50b7f5c173e4": {
+  "zh": "创建 Earth2Studio 预报模型（按时间步进的 forecast）封装。不要用于诊断模型、数据源或安装。"
+ },
+ "50f8d0bb7014": {
+  "zh": "在 cc-safety-net 仓库中，当 `bun run lint:comments` 或 `bun run check` 报告一条评论、一条过期的评论白名单条目，或一个它解析不了的文件时使用；以及在该仓库写代码评论之前。把每条评论表达的内容移入代码、测试或 PR 描述，而不是删掉了事。"
+ },
+ "51107dd2440d": {
+  "zh": "用于经 flash.sh 或 l4t_initrd_flash.sh，以 RCM 模式把提升后的 BSP 镜像烧入 Jetson DUT。不要用于 BSP 定制、镜像提升或载板派生。"
+ },
+ "5163305f2ff0": {
+  "zh": "让 Claude Code 输出更有格调的领域的又一份贡献：这组技能以自包含 HTML + SVG 的形式产出各种编辑部风格图示。虽然我从未想过会听到这几个词连在一起，但按作者的话说：「不要 Mermaid slop。」"
+ },
+ "516e93e7b23e": {
+  "zh": "扫描已配置的反馈来源（Slack、GitHub Issues；邮件为实验性）中的新条目：在源头确认收到、分析录音、验证修复已合并到主干，并产出一份可直接交给 `lfg` 的计划。仅在用户要求执行扫描或其配置时，或由编排技能运行一个已配置的扫描时使用；支持面向定时任务的 mode:non-interactive。"
+ },
+ "52347210703b": {
+  "zh": "生成一个项目本地的验证技能，让它像用户一样驱动你的应用——任何语言、框架或平台。用于 /create-verification-skill、「给这个仓库做一个控制技能」「给这个仓库做一个驱动技能」，或当项目没有任何脚本化方式来证明 UI/CLI/服务行为时。"
+ },
+ "525319c53f89": {
+  "zh": "凡在回答任何创建、比较、设计或评审面向用户的地图的请求之前务必调用，即使请求很简略或欠 specification。涵盖出版地图、分级统计图（choropleth）、地图系列与小倍数图、可比的多日期面板、比例/双变量/流向地图、栅格渲染和交互式 Web 地图。包括分类、配色、图例、投影、无障碍和大数据聚合。不用于其他分析内部的临时诊断图。"
+ },
+ "52bdacd16988": {
+  "zh": "指导经 uv 或 pip 安装 Earth2Studio、选择模型 extras，并配置环境。不用于编写推理代码、选择模型，或 PhysicsNeMo 的问题。"
+ },
+ "52f4a8907b77": {
+  "zh": "通过 cuPotential 的 OpenMM 表达式 API 构建并校验自定义对势，包括 WCA、LJ 融合、软核相互作用和动态全局参数。审查各路径对炼金术估计器和解析能量-参数导数的支持情况。"
+ },
+ "5309caf937ca": {
+  "zh": "使用 Genomic Intelligence 托管的 Transformer DNA 语言模型，直接从 DNA 序列预测调控特征、基因结构和表达——无需本地 GPU 或模型权重。通过 REST API 和托管 MCP 服务器（免密钥公开 demo）提供六项任务：启动子区域、剪接供体/受体位点、增强子活性、染色质状态、序列到表达（log TPM）和从头基因注释，外加一个「先找基因再预测表达」的复合工作流。当用户有基因符号、基因组区域或 DNA/FASTA 序列并想要这些预测、提到 Genomic Intelligence、genomicintelligence.ai、api.genomicintelligence.ai 或 mcp.genomicintelligence.ai 时使用。"
+ },
+ "5330668c900b": {
+  "zh": "在写逻辑之前应用：挑选核心类型和数据结构、安排脚手架与功能工作的先后、追问有哪些并发参与者共享什么。把数据结构做对，下游代码就会变得显而易见。"
+ },
+ "534f2b7886ce": {
+  "zh": "经 kane-cli 从自然语言目标生成并运行浏览器测试"
+ },
+ "5416971a964f": {
+  "zh": "一个让 Claude 成为常驻 D&D 5e 城主（DM）的插件：真随机骰子、战斗与状态追踪、2014/2024 两套规则、带强制剧情节拍的 PDF 模组导入、能在上下文压缩后存活的战役状态，以及可选的电视/手机显示伴侣用于线下游玩。"
+ },
+ "542fe0538894": {
+  "zh": "审计 GitHub Actions 工作流中 AI 智能体集成的安全漏洞，包括 Claude Code Action、Gemini CLI、OpenAI Codex 和 GitHub AI Inference。检测攻击者可控输入到达 CI/CD 管道中 AI 智能体的攻击向量，包括环境变量中转模式、直接表达式注入、危险的沙箱配置和通配符用户白名单。用于评审调用 AI 编码智能体的工作流文件、审计 CI/CD 管道面对提示注入的风险，或评估 agentic action 配置。"
+ },
+ "546330914bc0": {
+  "zh": "斜切扫过画面和部件，露出标题。HyperFrames 块，1920×1080，12 秒，11 个变量。"
+ },
+ "54e2b0b129a7": {
+  "zh": "在动手改之前诊断模糊的失败。用于原因不明、间歇性行为、性能回归，或需要按证据排序假设的调查。"
+ },
+ "55221e256a09": {
+  "zh": "在引入新内部 API 而旧调用方仍然存在时应用。在同一波次内迁移调用方并删除旧 API，而不是保留兼容层。"
+ },
+ "55280a3d9e0e": {
+  "zh": "在 Orin/Thor 自定义载板上配置 Jetson UPHY 通道分配（uphy0/uphy1-config）。不要用于 pinmux 或纯 PCIe 修改。"
+ },
+ "5528e8afe205": {
+  "zh": "基于 Google Cloud Well-Architected Framework 性能优化支柱的设计原则和建议，为 Google Cloud 工作负载生成面向性能的指导。"
+ },
+ "5561fcadfc6b": {
+  "zh": "当用户想就某个战略决策、取舍或约束获得高判断力的商业建议，并需要经由具体的创始人/经营者视角给出明确推荐时使用。不用于励志打气、泛泛的创业金句，或没有真实决策在手的宽泛商业教育。"
+ },
+ "55de9b6fc621": {
+  "zh": "在装有 DOCA 的主机上使用 doca_telemetry_utils 命令行：发现诊断计数器模式、在计数器名称与二进制 Data ID 之间互译，并在提交 DOCA Telemetry 导出器配置之前检查每台设备的计数器支持。当遥测计数器在导出器与采集器之间消失时使用此技能：「我的导出器发着但采集器什么都没看到」「这个指标在下游被悄悄丢弃」「这台 BlueField 暴露了哪些计数器」「把这个 0x… 翻译回计数器名」「这里的 node / pcie_index / depth 是什么意思」或「这个计数器在这台设备上支持吗」，即使没有点名该工具。导出器或采集器代码请交给 doca-telemetry-exporter / doca-telemetry，DTS 部署交给 doca-dts，DOCA 安装或修复交给 doca-setup。"
+ },
+ "55e1023c0783": {
+  "zh": "创建、编辑和分析 PowerPoint 演示文稿，支持版式、模板、图表和自动化幻灯生成"
+ },
+ "55fdb6f690e5": {
+  "zh": "从电子元器件规格书 PDF 中提取结构化规格——引脚定义、电气特性、外设、拓扑和特性。按项目缓存提取结果，供原理图和 PCB 分析器消费。是 `kicad`、`emc`、`spice` 和 `thermal` 各分析器的主要消费基础设施。当用户要求从元器件规格书提取、核实或读取规格时；当分析器需要经过核实的 IC 知识（EN 引脚阈值、PG 是否存在、USB 外设速度）时；或当评审提到规格书覆盖、提取质量或按 MPN 的规格时使用。也由「提取这份规格书」「MPN X 的规格是什么」「核实规格书提取」「查零件 Y 的引脚功能」触发。"
+ },
+ "561efadc7c59": {
+  "zh": "为基于浏览器的 JS 测试生成 Karma 测试运行器配置"
+ },
+ "569e288ffde8": {
+  "zh": "压缩式代码评审——每条发现一行，含位置、问题和修法。用于 /caveman-review、「review this PR」或「review the diff」。"
+ },
+ "56d3f396b557": {
+  "zh": "为当前分支或 PR 影响的页面运行浏览器测试。当被要求为当前变更运行或检查浏览器测试时使用。"
+ },
+ "574019acae50": {
+  "zh": "面向 AI 智能体的凭据网关。用 OAuth2 或 API Key 登录一次。每个智能体都保持已认证状态——无头运行、不用 SaaS，智能体永远看不到你的凭据。"
+ },
+ "5766dbbdcec5": {
+  "zh": "把工作流 HDF5 录制转换为 LeRobot 数据集，用于训练或浏览器检查。仅用于转换；不用于回放、增广或原始数据修复。"
+ },
+ "57a17ed60f03": {
+  "zh": "一场拷问式研讨：用既有的领域模型挑战你的计划、打磨术语，并在决策成形时就地更新文档（CONTEXT.md、ADR）。把你确实还答不上来的罕见问题记为带占位符的未决问题，让构建继续推进而不是停滞。当用户想用自己的项目语言和已记录的决策压力测试一份计划时使用。"
+ },
+ "57dbc1a6cc1b": {
+  "zh": "为基因级差异表达准备 bulk RNA-seq 的 FASTQ、Salmon、STAR 或 featureCounts 输出。涵盖 nf-core/rnaseq 和独立定量、生物学重复、链特异性、参考来源、经验证的计数组装，以及向 PyDESeq2 的交接。用于 FASTQ 到计数的分析、nf-core/rnaseq 配置、STAR/Salmon 定量，或为 DESeq2 构建计数矩阵。单细胞数据请用 scanpy；仅做统计拟合请用 pydeseq2。"
+ },
+ "583b645d4d83": {
+  "zh": "在 Kubernetes 或 OSMO 上运行 CDF 视频数据增广 Airflow 工作流，创建 Cosmos 的视频到视频变体，并对源视频和生成视频自动打标。用于 VDA 载荷编写、预检、执行、监控、输出验证或结果取回。OSMO 需要外部端点。独立的增广或自动打标配置属于各自的组件技能。不用于检索驱动的 CDF 管道或图像到视频的事件生成。"
+ },
+ "58496e45bc05": {
+  "zh": "把自由文本的科学标签解析为本体术语 ID，并用 EBI 本体查询服务（OLS4）校验既有 CURIE。也在 Bioregistry 查前缀、经 Identifiers.org 解析紧凑标识符、用 ZOOMA 映射实验室速记，并生成 Ontobee 术语页面。凡需要产生或核对本体标识符时使用——为组织、细胞类型、疾病、表型、实验方法、化学物质、物种、性别或发育阶段字段做注释；为 GEO、ENA、BioSamples、CELLxGENE、HCA 或 ISA-Tab 提交准备元数据；审计一张术语 ID 元数据表；检查某个术语是否已弃用及替代者是什么；或裁定 HPO 与 HP 之争。触发词包括「ontology term」「ontology ID」「CURIE」「controlled vocabulary」「UBERON」「CL:」「MONDO」「HPO」「EFO」「ChEBI」「NCBITaxon」「GO term」「PATO」「Zooma」「Bioregistry」「Identifiers.org」「Ontobee」「给这个组织/细胞类型/疾病加注释」，以及任何要求产生或核对形如 PREFIX:0001234 标识符的请求。"
+ },
+ "584f80c329de": {
+  "zh": "在评审或塑造难以追踪的代码时应用。数一数问题与答案之间的层数，以及读者头脑中的隐藏状态；合并只有一个调用方的包装函数，缩小可变状态的作用域。"
+ },
+ "588e5b393e95": {
+  "zh": "在 Lakebase 配对的项目上启动并运行 Consort 的规格先行、测试驱动工作流——搭建新项目（或随附的 StockFlow 示例）或恢复既有项目，然后驱动设计 → 构建 → 部署，在人类门禁处暂停。当用户想启动 Consort、在 Lakebase（Databricks 的无服务器 Postgres）上对事务型应用功能做规划/设计/构建/部署，或说「run consort」时使用。不用于 ETL/分析。"
+ },
+ "58aaf09f0648": {
+  "zh": "在用在线的 RSL-RL 或 RLinf 训练、评估或导出工作流策略时使用，包括 RL 检查点与工作流的交接。"
+ },
+ "59523618cb77": {
+  "zh": "用于编写或校验 Cosmos Data Factory（CDF）增广 YAML 配置，或运行远程的 Cosmos Transfer（含 Cosmos3 WSM 控制）、Cosmos Predict、图像编辑或图像到视频推理。"
+ },
+ "59532739f499": {
+  "zh": "在实现新模块或更改其职责时，建立或维护业务模块的本地智能体说明、领域上下文链接和接口所有权。复用项目级规则和既有 ECC 工作流；普通的 bug 修复、样式调整和只读设计讨论不会启动模块文档的搭建。"
+ },
+ "5993276c3528": {
+  "zh": "经 ODMDATA + 内核设备树 overlay 为 Jetson Thor 或 Orin 自定义载板做每个控制器的 PCIe 启用/禁用/通道数/链路速率。不要用于 UPHY 通道分配或 endpoint 模式启动。"
+ },
+ "599ebc133e97": {
+  "zh": "搭建并运行 cargo-fuzz——Cargo 生态 Rust 项目的标准模糊测试工具。涵盖 cargo fuzz init、nightly 工具链要求、fuzz_target! 脚手架、Arbitrary 派生的结构化输入、净化器选项、cargo fuzz coverage，以及复现崩溃产物。用于模糊测试 Rust crate、编写 fuzz_target!、测试 Rust 中的 unsafe 块或 FFI，或分诊 cargo fuzz 崩溃。"
+ },
+ "59e9b231c208": {
+  "zh": "经 TensorRT Edge-LLM 部署的 OpenAI 兼容聊天端点，用 NeMo Evaluator 测量数据集准确率（MMLU 和其他 NeMo Evaluator 基准）。用于「基准测准确率」「在这个检查点上跑 MMLU/GSM8K/IFEval」、把量化、投机解码或引擎配置的变更与基线分数对比，或用最低分数门禁一项变更。不用于仅启动服务器（edge-llm-serve）、测延迟或吞吐（edge-llm-benchmark-performance），或在结果不符后定位是哪几层出了偏差（edge-llm-few-layer-test、edge-llm-accuracy-debugging）。"
+ },
+ "59fd090bdf84": {
+  "zh": "用单位经济评估各渠道，并给出扩量/测试/砍掉的建议"
+ },
+ "5a21b265b509": {
+  "zh": "验证 NVIDIA FastGen 集成与训练质量：与参考实现做数值对齐、带种子的并排媒体、梯度和可训练性检查、检查点往返和仓库测试。凡对正确性、对齐或质量的断言需要证据时使用。"
+ },
+ "5a539ff1bdb2": {
+  "zh": "把本地项目或托管 Web 应用（包括已发布的 Claude Artifact URL）做成可从 macOS Dock 启动的 .app。当用户想要可点击的 Dock 应用、本地应用包、图标、App It 安装、托管 URL 或 Artifact 包装器，或可复现的桌面启动器时使用。默认使用原生 Swift WebKit、随附模板，并验证构建、启动、端口、退出、温重启动和清理。"
+ },
+ "5a610beb0e0d": {
+  "zh": "面向 30 引脚 NodeMCU ESP8266 开发板的固件开发——NodeMCU DevKit V1.0 / Amica（CP2102）和 LoLin NodeMCU V3（CH340G），基于 Ai-Thinker 的 ESP-12E 或 ESP-12F 模块（ESP8266EX，4 MB 闪存），使用 PlatformIO 和 Arduino ESP8266 内核（`board = nodemcuv2`）。适用于 NodeMCU、ESP-12E、ESP-12F 或 ESP8266 devkit：项目搭建、platformio.ini、D0-D10 与 GPIO 编号的对应、哪些引脚安全哪些会破坏启动、GPIO15/GPIO0/GPIO2 strapping、A0 分压与 1 V ADC、软件 I2C 与软件 PWM、analogWrite 量程、LittleFS 与闪存布局、OTA、深度睡眠与缺失的 GPIO16-RST 连接、Wi-Fi、堆耗尽、看门狗与软件 WDT 复位、异常解码、经 CP2102/CH340 烧录，或排查板子不启动、打印乱码或自己重启的原因。"
+ },
+ "5a7311b12f5a": {
+  "zh": "为研究设计计算统计功效、所需样本量和最小可检测效应（MDE），然后写出可直接注册的功效章节。处理双臂 RCT（含聚类/ICC 和不均衡分配）、多臂校正，以及面向非标准设计（DiD/事件研究、IV、面板）的基于模拟的功效选项。当用户说「power analysis」「power calculation」「MDE」「minimum detectable effect」「我的样本要多大」「我的研究功效够吗」「RCT 的功效」，或 /preregister 需要为实验补一段功效说明时使用。产出功效/MDE 表、功效曲线，以及可粘贴进预注册的方法学段落。"
+ },
+ "5a79d2b33ceb": {
+  "zh": "用 Matplotlib 创建和定制科学图形。用于对图形元素的细粒度控制、新颖图型和科学工作流。导出为 PNG/PDF/SVG 以供发表。快速统计图请用 seaborn；交互图请用 plotly；面向发表、带期刊风格的多面板图请用 scientific-visualization。"
  }
 }
