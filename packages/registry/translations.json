@@ -3898,5 +3898,155 @@
  },
  "a1c4613833c5": {
   "zh": "检索并分析 Cancer Dependency Map（DepMap）发布数据，包括 CRISPR Chronos 基因效应、癌症模型注释、组学生物标志物和 PRISM 药物敏感性。支持癌症选择性依赖、共必需性和候选合成致死分析，带版本感知的标识符和统计检查。"
+ },
+ "a1ce176374ed": {
+  "zh": "从经过校验的 HOLOLINK_def.svh 文件创建或解释固定格式的 HSB FPGA_top.sv 包装器。不要用于 def 生成或校验。"
+ },
+ "a1d2a28c93cc": {
+  "zh": "基于 Google Cloud Well-Architected Framework（WAF）为 Google Cloud 工作负载生成成本优化指导。"
+ },
+ "a1ebea6d97ce": {
+  "zh": "用 LaTeX 创建研究海报，使用 beamerposter、tikzposter 或 baposter。用于会议海报、学术展示、多栏科学版式、图形整合、字体排印、编译和 PDF 预检。"
+ },
+ "a1f1dfa39fb9": {
+  "zh": "创建 Earth2Studio 诊断模型封装，用于单步数据变换，包括简单派生诊断、打包的 AutoModel 诊断，以及生成式或扩散诊断。不要用于预报式时间步进模型、数据源或安装。"
+ },
+ "a20065efc66b": {
+  "zh": "定义轻量验证实验来检验假设"
+ },
+ "a262124b98d3": {
+  "zh": "创建向 Claude 暴露工具、资源和提示词的模型上下文协议（MCP）服务器。用于构建自定义集成、API、数据源，或任何 Claude 应经 MCP 协议与之交互的服务器。支持 TypeScript 和 Python 两种实现。"
+ },
+ "a2e1e032edde": {
+  "zh": "在 GitHub Actions、Jenkins、GitLab CI 和 Azure DevOps 上生成测试的 CI/CD 管道"
+ },
+ "a2fe7f6238ae": {
+  "zh": "设计并实现生产级 ML 管道基础设施：用 MLflow 或 Weights & Biases 配置实验追踪、为训练编排创建 Kubeflow 或 Airflow DAG、用 Feast 构建特征库模式、部署模型注册表，并自动化再训练和验证工作流。用于构建 ML 管道、编排训练工作流、自动化模型生命周期、实现特征库、管理实验追踪系统、搭建 DVC 做数据版本化、调优超参数，或配置 Kubeflow、Airflow、MLflow、Prefect 等 MLOps 工具。"
+ },
+ "a37c373c357f": {
+  "zh": "从真实的帖子、文章、发布说明、文档或站点文案构建一份源自真实材料的写作风格画像，然后在内容、外联和社交工作流中复用这份画像。当用户想要声线一致、又没有千篇一律的 AI 写作腔时使用。"
+ },
+ "a3e0e9338c3f": {
+  "zh": "用影响 × 风险矩阵和实验为假设排定优先级"
+ },
+ "a451bff938d3": {
+  "zh": "编辑既有的工作流 Scene 或任务契约。用于资产、布局、相机、随机化、任务文本或成功规则；不要用于创建新工作流。"
+ },
+ "a453ca48a5b2": {
+  "zh": "把标题转成 URL slug。当被要求给标题做 slugify 或生成 URL slug 时使用。"
+ },
+ "a47f4a59648a": {
+  "zh": "集中裁决 PR 反馈、应用有效修复，并在发布已验证后完成评审会话。用于处理已经留在 PR 上的反馈、为调用方准备本地修复，或完成一批已保存的反馈。评审尚不存在反馈的代码请用 ce-code-review。"
+ },
+ "a4ce8606e720": {
+  "zh": "通过分析日志、指标和诊断信息调查 Google Cloud 网络问题。"
+ },
+ "a52261ccdac8": {
+  "zh": "用覆盖问题到发布的 8 节模板创建 PRD"
+ },
+ "a54facef3110": {
+  "zh": "为 X、LinkedIn、TikTok、YouTube、新闻简报和多平台再利用活动创建平台原生内容系统。当用户想要社交帖文、串推、脚本、内容日历，或把一个来源素材干净地适配到多个平台时使用。"
+ },
+ "a5728d8f86f3": {
+  "zh": "当你即将围绕一个目标运行两个或更多子智能体、工作流车道或委托的 CLI 执行器时使用。给每条车道一个角色、一个锁定的模型档位、一组不相交的文件范围、一份有界的简报和一个封顶的返回，并在启动前就定好合并与验证步骤。不用于拥有 .research、.paper、Zotero、Obsidian 或 NotebookLM 工作流的研究域路由——那些请用 research-hub-multi-ai。"
+ },
+ "a5cbd8cfe2dc": {
+  "zh": "指导在 Gemini Enterprise Agent Platform 上使用 Gemini Interactions API。"
+ },
+ "a63b30de60a9": {
+  "zh": "在评审或编辑文案以确保符合 Every 风格指南时使用此技能。它提供逐行系统评审语法、标点、机制和风格指南合规的流程。"
+ },
+ "a6420a3730d9": {
+  "zh": "拟定有证据边界的科学问题、候选假设、对立解释、因果或相关主张、可区分的预测、测量，以及可直接预注册的分析计划。用于把观察或初步发现变成透明、可检验的研究计划，而不把假设当作事实。"
+ },
+ "a6675b5e30f4": {
+  "zh": "经 OpenAI 兼容服务器用 AIPerf 对 TensorRT Edge-LLM 的服务性能做基准（TTFT、token 间延迟、请求延迟、输出吞吐、并发扩展）。用于「benchmark performance」「测 TTFT/ITL/每秒 token 数」、对输入输出长度做 prefill 或 decode 扫描、in-flight-batching 并发扩展，或比较两个部署（量化、投机解码、引擎配置、另一个运行时）。不用于仅启动服务器（edge-llm-serve）、给数据集准确率打分（edge-llm-benchmark-accuracy），或剖析核函数。"
+ },
+ "a67865910190": {
+  "zh": "在收集数据之前设计实验和研究——选择设计、随机化、区组化，并安排处理组合，使结果可解释。每当有人规划研究、问如何把受试者/样本分配到组、提到随机化、区组化、分层、对照、析因或部分析因设计、实验设计（DOE）、多因素筛选、响应面优化、交叉/重复测量/裂区设计、整群/分组随机化、拉丁方、板布局、批次/运行顺序效应、重复与伪重复，或序贯/自适应/组序贯设计时使用。即使是不正式的说法也触发：「这个实验该怎么设置」「怎么避免混杂」「测这 6 个因素最好怎么办」或「把这些小鼠分到各组」。设计选定后要算样本量或功效请用 statistical-power；分析已收集的数据请用 statistical-analysis。"
+ },
+ "a76ca12545ca": {
+  "zh": "分析 A/B 测试结果，附统计显著性和建议"
+ },
+ "a7c3f5182453": {
+  "zh": "把 DHDNA 框架作为探索性量规，应用于所提供文本中的推理和写作模式。用于明确请求 DHDNA、认知风格反思、思维模式画像，或文本推理的比较。分数描述的是样本中的证据，不是经过验证的心理特质或个人身份。"
+ },
+ "a863b8940694": {
+  "zh": "用 Node/TypeScript SDK 构建 MCP 服务器——工具、资源、提示词、Zod 校验、stdio 与 Streamable HTTP 之选。最新 API 请查 Context7 或官方 MCP 文档。在构建或调试 MCP 服务器——工具、资源、提示词、校验或传输选择——时使用。"
+ },
+ "a881033e0e0e": {
+  "zh": "用 Trail of Bits 的 9 类框架做系统的代码成熟度评估。分析代码库的算术安全、审计实践、访问控制、复杂度、去中心化、文档、MEV 风险、底层代码和测试，然后产出带证据评级和按优先级排序路线图的记分卡。用于评估或给智能合约或区块链代码库的成熟度打分、产出成熟度记分卡或评估，或对照量规判断此类项目有多成熟、测试多充分、文档多完善。"
+ },
+ "a89d05a28e19": {
+  "zh": "按项目、模型、git 分支和任务细分本地支出。追踪套餐配额，并识别 token 浪费，包括未使用的 MCP 服务器、冗长的 CLAUDE.md、重复的文件读取等。"
+ },
+ "a8b5a440c054": {
+  "zh": "当用户在做 DOCA GPUNetIO 的实操编程时使用此技能——把 NVIDIA GPU 上的 CUDA 核函数经 doca_gpu_eth_rxq / doca_gpu_eth_txq 接到 doca-eth 队列、建立每 CUDA 设备的 doca_gpu 上下文、设计排空 GPU 可见队列的持久 CUDA 核函数、运行双重能力检查（DOCA cap 查询加 cudaGetDeviceProperties）、经 doca_buf_arr_create 注册 cudaMalloc 池，或调试 GPUNetIO API 返回的 DOCA_ERROR_*。即使用户没有明确提「DOCA GPUNetIO」或「持久核函数」也会触发——典型隐含说法：「CUDA 核函数直接从网卡读包」「BlueField 上的 GPU 发起网络」「doca_gpu_create 时 DOCA_ERROR_DRIVER」「nvidia_peermem 没加载」「每包一核太慢」或「GPU 核函数发包」。对一般 CUDA 编程、DOCA 以太网队列启动、DOCA DPA，或 DOCA 安装，应拒绝并路由到其他技能。\n"
+ },
+ "a8bc481f14c6": {
+  "zh": "用 LaminDB 管理生物数据集和模型，包括产物注册、谱系追踪、模式校验、Bionty 本体注释、查询/搜索、集合、分支、存储和工作流集成。用于可复现的生物数据策展或 LaminDB 湖仓。"
+ },
+ "a8f0ac09f6c9": {
+  "zh": "面向 AI 智能体指令文件的确定性质量评分器——8 维评分，支持多格式（SKILL.md、CLAUDE.md、.cursorrules、AGENTS.md），带反刷分检测，零依赖"
+ },
+ "a92643567f25": {
+  "zh": "创建和修改 NeMo AutoModel 的训练与评估配方，包括 YAML 结构、构建器和执行流程。"
+ },
+ "a95eaed0ec51": {
+  "zh": "端到端运营 TestMu AI HyperExecute：YAML、CLI 运行、调试和 CI 接线"
+ },
+ "a9e408ba50ee": {
+  "zh": "全面的 PDF 操作工具包：提取文本和表格、创建新 PDF、合并/拆分文档和处理表单"
+ },
+ "aa33560da73d": {
+  "zh": "在设计 GraphQL 模式、实现 Apollo Federation 或构建实时订阅时使用。可调用它处理模式设计、带 DataLoader 的解析器、查询优化和联邦指令。"
+ },
+ "aa836c06db3f": {
+  "zh": "应用药物化学过滤器做化合物分诊，使用成药性规则（Lipinski、Veber、CNS）、结构警示目录（PAINS、NIBR、ChEMBL）、复杂度指标，以及用于库过滤的 medchem 查询语言。"
+ },
+ "aaf59c197869": {
+  "zh": "在构建 C# 应用、.NET 10+ 的 ASP.NET Core API 或 Blazor Web 应用时使用。用最小 API 或控制器路由构建 REST API、用 Entity Framework Core 配置数据库访问、实现异步模式和取消，并搭建带状态管理的 Blazor 组件。涉及 C#、.NET、ASP.NET Core、Blazor、Entity Framework、EF Core、Minimal API、MAUI、SignalR 时调用。"
+ },
+ "ab15bc2260d7": {
+  "zh": "当你需要依据 bsp_sources/ 下的变更重建 BSP overlay——DT、OOT 模块或内核——时使用。触发：build bsp、rebuild dtb、rebuild kernel。"
+ },
+ "ab1ea6bf7349": {
+  "zh": "用 NNGroup 框架跨触点绘制客户体验地图"
+ },
+ "ab5937ebc6ce": {
+  "zh": "玻璃碎片穿过雾气飞入，拼贴成标题。HyperFrames 块，1920×1080，12.16 秒，19 个变量。"
+ },
+ "ab95fd808bf5": {
+  "zh": "用 Histolab 提取并预处理全切片组织学图像瓦片。用于 WSI 检查、组织掩膜、随机/网格/按评分的瓦片提取、H&E 染色归一化，以及瓦片数据集准备。多重成像或深度学习推理管道请用 pathml。"
+ },
+ "aba5adb0e9e7": {
+  "zh": "依照共享的设计、格式、文档和测试约定，实现、重构或评审 NVIDIA FastGen 库代码。用于源码改动和代码评审；仅配置或运行既有工作流不需要此技能。"
+ },
+ "ac3deab600df": {
+  "zh": "解释 Cypress E2E 与组件测试，并回答关于 Cypress 用法和行为的问题。"
+ },
+ "ac557fb2c289": {
+  "zh": "把一个任务路由到正确的 cuPhoton 组件、CLI 组、Python 入口、指南页、示例目录和安装 extra，并说明哪些需要 GPU、各部件按什么顺序串联。用于「X 该用哪个 cuPhoton 部件」「cuPhoton 能做 Y 吗」「我该装什么」或「示例在哪」。不用于运行工作流、编写管道代码，或不涉及 cuPhoton 的问题。"
+ },
+ "ac78a922a0d4": {
+  "zh": "运行可复现的 CellProfiler 显微镜管道，用于细胞核分割、细胞计数和逐对象荧光测量。支持图像/通道清单、无头批量执行、分割叠加，以及 2D 荧光实验的测量质控。"
+ },
+ "aca8b107ecd4": {
+  "zh": "Megatron-LM 的 lint 和格式化。涵盖运行 autoformat.sh、工具（ruff、black、isort、pylint、mypy）和代码风格规则。"
+ },
+ "ad8f4d97b1df": {
+  "zh": "回顾本仓库中的一次智能体会话——默认当前这次，或用户点名的任何跨 harness 范围——找出仓库环境中是什么持续让智能体费力或犯错，只保留证据表明值得做的修复。落地经批准的环境修复，其余交给其归属者。用于对智能体在本仓库工作方式的回顾、事后复盘或痛点清扫。保留某个已解决问题的教训用 ce-compound；产品代码中的 bug 用 ce-debug。"
+ },
+ "adadc3fad924": {
+  "zh": "用你没有做出的选择对一个发现做压力测试。枚举一个称职的分析者本可走出的离散岔路（度量定义、样本过滤、对照组、聚类层级、加权、函数形式），运行规格网格，报告分布而非点估计——然后用具名的、可计算的敏感性统计量攻击识别假设。当用户说「这稳健吗」「挑战这个结果」「specification curve」「multiverse」「这有多敏感」「如果我换个度量呢」「给我的估计做压力测试」，或在某个结果将成为头条主张之前使用。它不是文字或代码的评审者——它挑战的是主张本身。"
+ },
+ "adc30562a602": {
+  "zh": "去除含糊、公司腔或 AI 味的语言，换成清晰、具体、有人味的措辞"
+ },
+ "ae38e21666d3": {
+  "zh": "当用户要求「写分支故事」「互动小说」「自选冒险」「规划分支」「选择图」「加一个选择」「游戏书」「Twine」「Ink」「起草一条分支」「分支在哪里汇合」「加一个结局」「不可达章节」「路径连续性」「按路径不同的状态」，或想规划、起草或修订一个章节携带 `choices` 的故事项目时使用此技能。不用于把完成的线性书变成 Ink 或 Twine 互动版（用 adaptation）。"
+ },
+ "ae394b4fbb6f": {
+  "zh": "去除文本中 AI 生成写作的痕迹，使其听起来更自然、更像人"
  }
 }
