@@ -17,6 +17,8 @@ export default function Home() {
     name: s.name,
     description: s.description,
     descriptionKo: s.descriptionKo,
+    descriptionJa: s.descriptionJa,
+    descriptionZh: s.descriptionZh,
     longDescription: s.longDescription,
     tags: s.tags,
     version: s.version,

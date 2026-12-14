@@ -37,9 +37,12 @@ jobs:
       - name: Fix collection skill names
         run: node packages/registry/scripts/fix-collection-names.mjs
 
-      - name: Translate descriptions to Korean
+      - name: Translate descriptions (ko/ja/zh)
         continue-on-error: true
-        run: node packages/registry/scripts/translate.mjs --backend google --limit 300
+        run: |
+          node packages/registry/scripts/translate.mjs --target ko --backend google --limit 300 || true
+          node packages/registry/scripts/translate.mjs --target ja --backend google --limit 300 || true
+          node packages/registry/scripts/translate.mjs --target zh --backend google --limit 300 || true
 
       - name: Validate registry
         run: pnpm --filter @skpm/registry test
