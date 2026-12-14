@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T02:09:03.382Z",
+  "updatedAt": "2026-12-14T02:09:20.449Z",
   "skills": [
     {
       "id": "code-reviewer",
@@ -58878,7 +58878,8 @@
       "sourcePath": "skills/systematic-debugging",
       "contentHash": "60e7465ae62f622e",
       "descriptionKo": "// 조건 기반 대기 유틸리티의 완전한 구현 // 보낸 사람: 레이스 테스트 인프라 개선(2025-10-03) // 컨텍스트: 임의의 시간 초과 가져오기 유형을 대체하여 15개의 불안정한 테스트를 수정했습니다.",
-      "descriptionJa": "// 条件ベースの待機ユーティリティの完全な実装 // 出典: レース テスト インフラストラクチャの改善 (2025-10-03) // コンテキスト: 任意のタイムアウトのインポート タイプを置き換えることにより、15 個の不安定なテストを修正"
+      "descriptionJa": "// 条件ベースの待機ユーティリティの完全な実装 // 出典: レース テスト インフラストラクチャの改善 (2025-10-03) // コンテキスト: 任意のタイムアウトのインポート タイプを置き換えることにより、15 個の不安定なテストを修正",
+      "descriptionZh": "// 基于条件的等待工具函数的完整实现 // 来源：Lace 测试基础设施改进（2025-10-03） // 上下文：通过替换任意超时修复了 15 个不稳定测试 import type"
     },
     {
       "id": "systematic-debugging-2",
@@ -59316,7 +59317,8 @@
       "sourcePath": "template",
       "contentHash": "619080fb158d282e",
       "descriptionKo": "스킬에 대한 설명과 클로드가 언제 사용해야 하는지 설명으로 대체합니다.",
-      "descriptionJa": "スキルの説明とクロードがそれを使用するタイミングに置き換えます。"
+      "descriptionJa": "スキルの説明とクロードがそれを使用するタイミングに置き換えます。",
+      "descriptionZh": "请替换为对技能及其使用时机的描述。"
     },
     {
       "id": "tenant-scaling",
@@ -60050,7 +60052,8 @@
       "sourcePath": "skills/theme-factory",
       "contentHash": "43ccc684ed8fc617",
       "descriptionKo": "Apache 라이센스 버전 2.0, 2004년 1월 http://www.apache.org/licenses/ 사용, 복제 및 배포에 대한 약관 및 조건 1. 정의",
-      "descriptionJa": "Apache ライセンス バージョン 2.0、2004 年 1 月 http://www.apache.org/licenses/ 使用、複製、および配布の条件 1. Defini"
+      "descriptionJa": "Apache ライセンス バージョン 2.0、2004 年 1 月 http://www.apache.org/licenses/ 使用、複製、および配布の条件 1. Defini",
+      "descriptionZh": "Apache 许可证                          2.0 版，2004 年 1 月                         http://www.apache.org/licenses/    使用、复制和分发的条款与条件    1. 定"
     },
     {
       "id": "theory-fidelity",
