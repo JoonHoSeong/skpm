@@ -3448,5 +3448,155 @@
  },
  "7d0a12f130df": {
   "zh": "生成 JavaScript 或 TypeScript 的 Cypress E2E 与组件测试"
+ },
+ "7d29f4dcbbc7": {
+  "zh": "当两个或更多共享同一前提的修复都倒在了同一道关卡上时应用。把那个前提写下来，并在写出下一个依赖它的修复之前直接检验它。"
+ },
+ "7d73b4a7d8a0": {
+  "zh": "用一份 REGRESSION.md 台账治理大仓库中的跨模块回归：记录每个模块的下游消费者和可执行的验收命令。变更之后，运行被改模块和每个受影响的下游命令，并以观测到的退出码作为项目交付政策下的回归证据。用于模块回归、回归台账、影响审计、下游验证，以及「改了 A 可能弄坏 B」的变更。"
+ },
+ "7db8f23ac3c6": {
+  "zh": "经 NVIDIA NIM 运行 RFDiffusion 蛋白主链设计。用于从头蛋白主链、motif 支架、结合剂设计、热点残基、contigs 语法、扩散步数、调用 NVIDIA 托管 API、本地 Docker 部署，以及供 ProteinMPNN 序列设计用的 PDB 主链输出。"
+ },
+ "7e3c60cdad55": {
+  "zh": "设计云架构、制定迁移计划、生成成本优化建议，并在 AWS、Azure 和 GCP 上产出灾备策略。用于设计云架构、规划迁移或优化多云部署。涉及 Well-Architected Framework、成本优化、灾难恢复、着陆区、安全架构、无服务器设计时调用。"
+ },
+ "7e4c24b453bd": {
+  "zh": "在 DigiKey 搜索电子元器件并下载规格书——原型下单的首要来源，也是拉取规格书的首选 API 方式。按关键词或 MPN 找料件、查价格/库存、经 API 下载规格书、分析参数。同步并维护本地规格书目录——从原理图提取元器件、下载缺失的规格书并保持更新。也支持批量 MPN 清单播种（`--mpn-list`），用于没有 KiCad 项目的批量工作流。当用户问到电子元器件、料件规格、规格书、价格、库存、封装，或需要下载规格书时使用——即使没有提「DigiKey」。也用于「同步规格书」「给我的板子/项目下载规格书」，或提到规格书目录时。DigiKey 是原型开发默认的分销商。BOM 工作流见 bom 技能。"
+ },
+ "7e6252c33de6": {
+  "zh": "经带来源门控的目录扫描为一个模型、硬件、GPU 预算和工作负载寻找服务配方，并在 ./recipe-dossier/ 或 $EXP_ROOT/analysis/recipe-dossier/ 下写一份本地不可变档案；或在没有工具和写入的前提下回答离线的配方评级政策问题。用于基线选择或候选搜寻。不用于部署 DGD（dynamo-deploy-recipe）、配置路由模式（dynamo-router-starter）、检查 NIXL/RDMA 传输（dynamo-interconnect-check），或诊断 CrashLoopBackOff、pod、PVC 或端点失败（dynamo-troubleshoot）。"
+ },
+ "7ea1b2daec11": {
+  "zh": "为 .NET 生成 C# 的 MSTest 测试"
+ },
+ "7ea5e4a9954b": {
+  "zh": "Jetson / IGX BSP 定制的入口技能。问一份一页式点选问卷，并把预填的答案传给下游的搭建技能。"
+ },
+ "7ecb9156328d": {
+  "zh": "VP/CPO 上任转型的 30-60-90 天诊断手册"
+ },
+ "7f02916f1543": {
+  "zh": "在 Holoscan Sensor Bridge 硬件上执行 QA 测试计划。读取用户提供的测试文档、按用户的配置过滤测试、判定哪些测试可自动运行、带通过/失败判定地执行它们，并产出结构化的测试结果报告。"
+ },
+ "7f298991c1c0": {
+  "zh": "带用户从零到第一次成功的 mirrord 会话——检查系统要求、经 CLI、VS Code 或 IntelliJ 安装 mirrord、对 Kubernetes 目标运行第一次会话，并验证连接。当用户初次接触 mirrord、想安装它、需要帮忙跑第一次会话，或想针对自己的 Kubernetes 集群调试或测试本地进程时使用。"
+ },
+ "7f450c03f341": {
+  "zh": "在用户的分子体系上，把 cuPotential 与原生 OpenMM 做基准对比，同时核对精度并匹配仿真设置。用于测量加速比、启动开销、性能回归，或诊断意外变慢的 cuPotential 仿真。"
+ },
+ "7f8a742fe7c4": {
+  "zh": "把用户希望在未来会话中保留的纠正、偏好或约定保存到 PLUR，并检索、更正或删除已保存的内容。当用户说出要保留的东西，或要求记住、回忆或忘记什么时使用。"
+ },
+ "7fc3d1e2f645": {
+  "zh": "经 arcgis-mcp-bridge 自动化受控的本地 ArcGIS Pro 和 ArcPy 工作流：检查 .aprx 项目和文件地理数据库，在路径与变更防护下运行地理处理、投影、栅格、网络、空间统计、编辑、符号化和布局导出。当用户明确提到 ArcGIS Pro、ArcPy、.aprx、.gdb、Esri 地理处理、muend/arcgis-mcp-bridge、它的 health_check、PathGuard 或确认门禁，或草图转 GIS 提取时使用。不用于 ArcGIS Online 或 Enterprise 管理、QGIS 或 PyQGIS、通用开源 GIS，或对已打开的 ArcGIS Pro 会话做实时 GUI 控制。"
+ },
+ "80572f9ec0ef": {
+  "zh": "从远端存储创建并校验 Earth2Studio 数据源封装（DataSource、ForecastSource、DataFrameSource、ForecastFrameSource）。不用于用既有数据源取数、模型推理或安装任务。"
+ },
+ "8092688d4039": {
+  "zh": "用 Pacer 把长时间自主运行和子智能体/工作流智能体的扇出，对上 Claude Code 的速率限制，使撞上限制的代价变成一次可恢复的暂停（检查点、等待、恢复——包括另一个登录接管时），而不是整场运行报废。在长自主工作之前与期间、在扇出大量子智能体时，以及当用户问还剩多少用量、限制何时重置或「我会撞上限吗」时使用。在本机读取 Pacer：其本地 API 开启时经 API 读取，关闭时直接读其数据；没有 Pacer 则跳过门控，工作照常进行。"
+ },
+ "81079fdcebbe": {
+  "zh": "在 NVIDIA 网卡/DPU 上做 DOCA Flow 包引导，并链接进 C 应用：匹配/动作管道、端口、代表口、转发、hairpin、计数器。由包引导、分类器、规则匹配、代表口、hairpin 或五元组到队列的问题触发，即使没有点名「DOCA Flow」。也涵盖硬件编程前的管道校验、Flow/DOCA 版本匹配，以及 Flow API 错误。第一个应用：跟随本地捆绑流程（doca-setup、doca-programming-guide、doca-flow、doca-public-knowledge-map）。第 1 阶段拉取 nvcr.io/nvidia/doca/doca（NGC 目录标签，绝不臆造）；第 2 阶段需要一块真实的网卡。然后在容器内 ls samples；绝不凭空输出 main.c、Dockerfile 或手打的 -l 旗标。纯软件的主机管道、裸 DPDK `rte_flow`、内核 TC、OVS、BFB 启动和 DPU OS 安装请路由到别处。DPU OS 安装具有破坏性，且总是需要明确确认。"
+ },
+ "810ce3f4d4bc": {
+  "zh": "识别价值、可用性、可行性、商业可行性四个维度上的风险假设"
+ },
+ "8176ae5faff3": {
+  "zh": "优化注册后的新手引导和用户激活，缩短达到价值的时间"
+ },
+ "81be8e81a7da": {
+  "zh": "通过禁用未使用的子系统（覆盖 MB1 BCT、MB2 BCT、内核预留内存和 SWIOTLB）回收 DRAM。用于无头或无相机的 Jetson 部署；不用于 CPU/GPU 频率调优。"
+ },
+ "81d12f65d97f": {
+  "zh": "选择、安装、验证、更新或移除 TensorRT Edge-LLM，并把本仓库的智能体技能安装进 Claude Code 或 Codex。检查修订版本、CPU 架构、GPU 或 SoC、JetPack/DriveOS、CUDA、TensorRT 和 Python，在改动任何东西之前拒绝不受支持的组合，然后恰好选择一条路径——已发布的 wheel、本地 wheel、面向 ONNX 工作流的 C++ 源码，或面向实验性检查点直连构建器与服务器的 Python 源码——并用每路径门禁加以证明。当被要求安装、搭建、从源码构建、交叉编译、pip install tensorrt-edgellm、升级已装包或就地构建、卸载、修复 CMake 或 wheel 加载失败，或安装/更新/移除 edge-llm 技能时使用。不用于运行模型（用 edge-llm-serve 或 edge-llm-convert-model）、编写或挑选测试（edge-llm-e2e-test、edge-llm-cpp-test）、准确率调试（edge-llm-few-layer-test、edge-llm-accuracy-debugging），或版本间迁移（edge-llm-version-migration）。"
+ },
+ "81da86b2f773": {
+  "zh": "一份 5.5 万字的邮件营销指南，封装成 AI 技能"
+ },
+ "81e2d73db766": {
+  "zh": "提供关于向 Google Cloud 服务和 API 进行认证与授权的专家指导，涵盖人类用户、服务身份、应用默认凭据（ADC），以及 b..."
+ },
+ "81e9935919f8": {
+  "zh": "在设计 REST 或 GraphQL API、创建 OpenAPI 规范，或规划 API 架构时使用。可调用它处理资源建模、版本化策略、分页模式和错误处理标准。"
+ },
+ "82012f649cc6": {
+  "zh": "创建、生成或编写 Dockerfile 和多阶段 Docker 镜像。把应用容器化。"
+ },
+ "82cc98b31b25": {
+  "zh": "面向生产 API 的 REST API 设计模式，包括资源命名、状态码、分页、过滤、错误响应、版本化和速率限制。在设计或评审 REST 端点、资源名、状态码、分页或版本化时使用。"
+ },
+ "8354b4e70122": {
+  "zh": "Megatron-LM 的测试体系。涵盖测试布局、recipe YAML 结构、添加与运行单元和功能测试、golden 值、标记过滤器和 CI 一致性。"
+ },
+ "835ee4d1986e": {
+  "zh": "用于把电路从其他框架（如 Qiskit）移植进 CUDA-Q 核函数，同时保持源算法和验证的保真度。"
+ },
+ "836f6dd86a30": {
+  "zh": "查找并运行 Firecrawl Alexandria 工具，处理结构化数据"
+ },
+ "837af9927875": {
+  "zh": "Next.js 16+ 与 Turbopack——增量打包、文件系统缓存、开发速度，以及何时该用 Turbopack 而非 webpack。"
+ },
+ "838856867a3e": {
+  "zh": "与 Pi——这个极简的终端编码 harness——一起构建并运营它。用于安装 Pi、配置提供商/模型/设置/环境变量、创建 Pi 的技能/扩展/包/主题/提示词模板、经 SDK 嵌入 Pi、通过 RPC 或 JSON 事件流集成、解析会话、经 llama.cpp 路由器运行本地模型、开发自定义 Pi 提供商和 TUI 组件，或使用 pi-subagents（委托/编排）、pi-mcp-adapter（MCP 服务器）、pi-interview（交互表单）和 pi-web-access（网络搜索、抓取、视频理解）等生态包。"
+ },
+ "83cac70b4a81": {
+  "zh": "创建带安全边界的草稿结构，并对临床病例、诊断、试验、安全和汇总研究报告运行本地确定性检查。仅使用合成、去标识化或汇总的输入和经验证的源事实清单；每个输出都需要有资质人员的评审。"
+ },
+ "83f1e832798c": {
+  "zh": "用于编写或调试 cuEquivariance 的 JAX 多项式、irrep 字典、Flax NNX 层，或 CPU/CUDA 执行与布局。"
+ },
+ "841ceae1aebc": {
+  "zh": "把预先下载的 Jetson 参考文档（开发者指南、设计指南、pinmux、原理图）绑定进活动配置档的 documents 区块。在文档已暂存到磁盘之后使用；不用于下载。"
+ },
+ "842d6f1fe0c9": {
+  "zh": "经 MCP 协议与 Atlassian 产品集成，管理项目追踪和文档。用于用 JQL 过滤器查询 Jira issue、用自定义字段创建和更新工单、用 CQL 搜索或编辑 Confluence 页面、管理冲刺和待办、配置 MCP 服务器认证、同步文档，或调试 Atlassian API 集成。"
+ },
+ "8444c03a1371": {
+  "zh": "经邮件、短信、推送和聊天的多渠道通知"
+ },
+ "84797d438b36": {
+  "zh": "当用户在装有 DOCA 的主机上做 DOCA Telemetry Exporter 的实操编程时使用此技能——定义 doca_telemetry_exporter_schema 和事件类型、创建来源、选择发布界面（类型化事件 / 不透明事件 / 指标计数器-量表-直方图 API / OTLP 日志 / NetFlow）、走完先模式后来源的生命周期，或调试导出器 API 的 DOCA_ERROR_* 失败。即使用户没有明确提「DOCA Telemetry Exporter」或「doca_telemetry_exporter_*」也会触发——典型隐含说法：「从我的 DOCA 应用发布计数器」「上报事件时 BAD_STATE」「消费者/DTS 什么都没看到但我的上报成功了」「怎么导出 NetFlow/IPFIX 记录」或「该链接导出器还是遥测服务」。对接收侧的 DOCA Telemetry Service（DTS）、经 doca_log 的纯 stdout 日志，或经 doca-comch 把实时事件订阅回应用，应拒绝并路由到其他技能。"
+ },
+ "84ef48a1c293": {
+  "zh": "把一个新的扩散或流模型，或一个任务变体（如 I2V、编辑或因果生成），以 FastGenNetwork 适配器的形式集成进 NVIDIA FastGen：带预处理器、配置、方法能力、参考对齐和可训练性。凡某个模型家族或检查点尚不被支持时使用。"
+ },
+ "8563bd5ab674": {
+  "zh": "头脑风暴与竞品差异化的定位点子"
+ },
+ "85699f1569eb": {
+  "zh": "建分支、提交、推送，并打开一个 PR 或一叠 PR。在打开任何 PR 之前使用——无论用户是否主动要求，或任务是否需要。"
+ },
+ "857bc6a9cc9d": {
+  "zh": "把 Arbor 假设树精炼法应用于带可重复评估器的研究产物，包括模型训练、智能体 harness、数据合成和基准优化。使用持久假设、隔离实验、证据传播和留出候选对比，面向多实验研究运行。包含一个标准库状态管理器，以及 RUC-NLPIR Arbor CLI 的使用指导。"
+ },
+ "85a711849841": {
+  "zh": "当用户需要在 BlueField-2 硅片（BF-3 上缺席）上经 doca_sha 获得 SHA-1、SHA-256 或 SHA-512 摘要加速时使用此技能——为分块输入在一次性 `doca_sha_task_hash` 与增量 `doca_sha_task_partial_hash` 之间做选择、查 `doca_sha_cap_*` 获取每算法的摘要长度上限和输入对齐要求，或解读 DOCA_ERROR_* 状态（如续跑部分哈希时的 BAD_STATE）。也由隐含请求触发：「在网卡上加速 SHA-256」「跨分块做流式摘要」「摘要输出长度不匹配」或「这张卡上有没有 SHA-512」。对密码哈希理论（抗碰撞性、SHA-3 选择）、AES-GCM / Compress / DMA 库，或 SDK 安装与 BFB 启动，应拒绝并路由给正确的归属者。"
+ },
+ "85d7bca36567": {
+  "zh": "对 PR/提交进行涵盖安全、性能与可读性视角的系统性代码评审。"
+ },
+ "85f205a45a3f": {
+  "zh": "分别从 PM、设计师、工程师的视角头脑风暴产品点子"
+ },
+ "860a5cba1dae": {
+  "zh": "开展系统综述、范围综述和叙事综述，使用 PubMed、arXiv、bioRxiv、Semantic Scholar 及其他合适的来源。用于研究综合、可复现的文献检索、筛选、引用核查，或准备 Markdown 与 PDF 格式的综述。追踪检索覆盖、记录与研究之辨，以及证据局限；支持 meta 分析规划，但不提供 meta 分析引擎。"
+ },
+ "863ee634c901": {
+  "zh": "在所辖框架——ICH Q2(R2) 与 Q14、USP <1220>/<1225>/<1226>、ICH M10 生物分析、CLSI EP 或 ISO/IEC 17025——下规划、执行并记录分析程序的验证、确认和方法转移。用于 HPLC、LC-MS/MS、GC、CE、ICP-MS、溶出、qNMR、qPCR、NIR，以及配体结合或细胞实验——只要问题是「该程序是否适合其预期用途」。触发语包括「method validation」「analytical method validation」「AMV」「validation protocol」「acceptance criteria」「linearity」「reportable range」「accuracy and precision」「repeatability」「intermediate precision」「recovery」「LOD」「LOQ」「detection limit」「quantitation limit」「specificity」「robustness」「method transfer」「method comparison」「Deming」「Passing-Bablok」「Bland-Altman」「equivalence testing」「OOS investigation」「ICH Q2」「Q2(R2)」「Q14」「USP 1225」「ICH M10」「incurred sample reanalysis」「ISR」「CLSI EP」，以及任何要求证明某个实验方法有效性的请求。"
+ },
+ "866c39b409ed": {
+  "zh": "可选的仓库级评审。扫描代码库找出值得深化的机会、以可视化 HTML 报告呈现，然后对你选中的那一个进行拷问并交给 /create-task。依据 CONTEXT.md 中的领域语言、docs/adr/ 中的决策和 docs/seams/ 中的接缝。任务期的深化改在 create-task 的规划扫描里做；当用户想要一次刻意的仓库级评审、想改进架构、找重构机会、合并紧耦合模块，或让代码库更可测试、更利于 AI 导航时使用。"
+ },
+ "867aa8f0428b": {
+  "zh": "生成/创建/搭建 Jenkinsfile——声明式、脚本式、共享库、CI/CD 管道。"
+ },
+ "874ab508f3a8": {
+  "zh": "生成 5 个有创意、高性价比的营销点子，并说明理由"
+ },
+ "875fac248a9d": {
+  "zh": "经 OpenRouter 用 Nano Banana 2 创建和评审信息图。用于带提供数据的统计摘要、时间线、对比、流程和视觉解释，可选配 Sonar 调研。支持十种版式、八种风格预设、参考图和无障碍配色起点。"
  }
 }
