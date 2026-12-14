@@ -278,5 +278,165 @@
  "16a833a2c397": {
   "ja": "あらゆる Obsidian ボールトまたは `.md` ファイルのフォルダ上で、Claude に markdown のセカンドブレインを与えるスタンドアロン MCP サーバー。trigram 検索、書き込み時の自動 wikilink、本格的なグラフ分析（Louvain コミュニティ、PageRank、最短経路、D3 可視化）を備える。ネットワーク呼び出しやテレメトリなしで完全にローカルで動作し、「LLM wiki」パターンを生産レベルにする。",
   "zh": "一个独立的 MCP 服务器，让 Claude 在任何 Obsidian 仓库或 `.md` 文件夹上拥有 markdown 第二大脑。具备 trigram 搜索、写入时自动 wikilink，以及真正的图分析（Louvain 社区、PageRank、最短路径、D3 可视化）。完全本地运行，无网络调用或遥测，把「LLM wiki」模式产品化。"
+ },
+ "17afc23c73b9": {
+  "ja": "数式、書式設定、データ分析、可視化に対応した Excel スプレッドシートの作成・編集・分析",
+  "zh": "创建、编辑和分析 Excel 电子表格，支持公式、格式化、数据分析和可视化"
+ },
+ "17ea351e1c4f": {
+  "ja": "WCAG のチェックでは見落とされるランタイムの UX 問題を URL またはローカル HTML ファイルについて監査する。bfcache の阻害要因、view transitions、speculation rules、INP とメインスレッドの匂い、dialog、popover、z-index とモーションの問題、モバイルビューポートのバグ（100vh、セーフエリア、タップターゲット、スクロールハイジャック）。CI 向けの静的パス；--dynamic で Chromium の INP、bfcache、フォーカスのプローブを追加。critical または serious で終了コード 1。",
+  "zh": "审计 URL 或本地 HTML 文件中 WCAG 检查会漏掉的运行时 UX 问题。包括 bfcache 阻碍因素、view transitions、speculation rules、INP 与主线程坏味道、dialog、popover、z-index 与动效问题，以及移动端视口 bug（100vh、安全区、点击目标、滚动劫持）。面向 CI 的静态检查；--dynamic 增加 Chromium 的 INP、bfcache 和焦点探针。出现 critical 或 serious 时以退出码 1 结束。"
+ },
+ "18560b9d3374": {
+  "ja": "直近の Obsidian wiki ログエントリの、境界付き・抽出的・構造的に冪等なロールアップを作成する。デフォルトでドライランのプレビュー、オプションで 1 回のトランザクション適用。子ページを変更せずにログを手動圧縮するために使用。トリガー：ログを折る、fold を実行、wiki-fold を実行、ログロールアップ、ログエントリをまとめる、fold をコミット。",
+  "zh": "对最近的 Obsidian wiki 日志条目创建有界的、提取式的、结构幂等的汇总。默认先做 dry-run 预览，可选执行一次事务提交。用于在不修改子页面的情况下手动压缩日志。触发词：fold 日志、运行 fold、运行 wiki-fold、日志 rollup、汇总日志条目、提交 fold。"
+ },
+ "1896498fd3c7": {
+  "ja": "構造化された Lean 4 証明を執筆・レビューし、Mathlib の慣習に従って Lean ライブラリを設計する。Lean での定理証明、Lean 4 での数学や仕様の形式化、Lean ライブラリへの新しい型や定義の追加、Lean 証明の可読性・保守性レビュー、長いタクティック証明の補題へのリファクタリング、Lean 開発における sorry プレースホルダの埋め、Lean プロジェクトの CI やリンタの構築、遅い証明や maxHeartbeats タイムアウトの診断、カスタムタクティク・マクロ・リンタの作成のときに使用する。",
+  "zh": "编写和评审结构化的 Lean 4 证明，并按 Mathlib 惯例设计 Lean 库。用于在 Lean 中证明定理、在 Lean 4 中形式化数学或规范、在 Lean 库中定义新类型或定义、评审 Lean 证明的可读性与可维护性、把长策略证明重构为引理、填补 Lean 开发中的 sorry 占位符、为 Lean 项目搭建 CI 或 linter、诊断慢证明或 maxHeartbeats 超时，以及编写自定义策略、宏或 linter。"
+ },
+ "1b3967f068ad": {
+  "ja": "「シミュレートされたベータ読書」「リーダーパネル」「ペルソナ読書」「ベータリーダーに見せる前のファーストリード」「ジャンル読者ならどう反応するか」「読者は読み続けるか」「プレベータ読書」「モックベータリーダー」といった依頼や、人間の読者に見せる前の章範囲に対する構造化されたペルソナ読書を望むときにこのスキルを使用する。実際の読者フィードバックには使わない（feedback-triage を使用）、有料のセンシティビティ/真正性チェックには使わない（editorial-review を使用）、エージェント自身の行編集にも使わない（line-editing を使用）。",
+  "zh": "当用户要求「模拟 beta 阅读」「读者小组」「画像试读」「在 beta 读者之前先读一遍」「类型读者会怎么反应」「读者会不会继续读下去」「pre-beta 试读」「模拟 beta 读者」，或希望在真人读者看到之前对章节区间做结构化画像试读时使用此技能。不用于真实读者反馈（用 feedback-triage）、付费的敏感度/真实性审读（用 editorial-review），或智能体自己的逐行编辑（用 line-editing）。"
+ },
+ "1b9b7f16a9a1": {
+  "ja": "セクションごとの語数、競合スコアリング、キーワード配置のガイダンス、ページタイプ別テンプレートを備えた競合志向の SEO コンテンツブリーフを生成する。新規ページ用ブリーフと既存ページ改善用ブリーフの両方に対応。「content brief」「write a brief」「content outline」「blog brief」「service page brief」「brief for」「writing brief」「content plan」「outline for」と言われたときに使用。",
+  "zh": "生成面向竞争的 SEO 内容简报，包含分节字数、竞品评分、关键词布局指引和按页面类型的模板。支持新页面简报和改进现有页面简报。当用户说「content brief」「write a brief」「content outline」「blog brief」「service page brief」「brief for」「writing brief」「content plan」或「outline for」时使用。"
+ },
+ "1c7700b05658": {
+  "ja": "コンテキスト閾値（約 85%）近くにいる座席上のエージェントが、計画的な座席交代の時を迎えたときに使用——圧縮による劣化に任せるのではなく、計画的に退任し、パケットから準備された新しい後継者へ席を譲る。引き継ぎパケット、追記専用の系譜台帳（在任期間ごとに 1 行）、物理的座席の連続性、do-not-over-inherit の枠組み、任意のウォームハンドオフウィンドウ、wake-v0（退任した前任者への相談）をカバー。計画外の圧縮/クラッシュ復旧（session-compaction-and-restore / claude-compaction-restore）には使用せず、座席拘束プリミティブの仕組み（seat-continuity-and-handover）にも使用しない。",
+  "zh": "当你是一个坐在上下文阈值（约 85%）附近的在座智能体，且到了计划中的换届时使用——与其让压缩把你劣化，不如体面地退任，把座位交给由交接包准备好的新继任者。涵盖交接包、只追加的谱系账本（每个任期一行）、物理座位连续性、do-not-over-inherit 框架、可选的温交接窗口，以及 wake-v0（咨询已退休的前任）。不用于计划外的压缩/崩溃恢复（session-compaction-and-restore / claude-compaction-restore），也不是座位绑定原语的机制说明（seat-continuity-and-handover）。"
+ },
+ "1d00d89c53b5": {
+  "ja": "pandas 統合を備えた Seaborn の統計可視化を作成する。分布、関係、カテゴリ比較、回帰表示、ペアプロット、ヒートマップ。明示的な集計、不確実性、欠損データ処理を備えた関数インターフェースとオブジェクトインターフェースの両方に対応。静的な探索的プロットに最適；インタラクティブな図には plotly、出版品質のスタイリングには scientific-visualization を使用する。",
+  "zh": "创建与 pandas 集成的 Seaborn 统计可视化，涵盖分布、关系、类别比较、回归展示、成对图和热力图。支持函数与对象两种接口，并显式处理聚合、不确定性和缺失数据。最适合静态探索性图；交互式图形用 plotly，出版级样式用 scientific-visualization。"
+ },
+ "1d34a3ddb3dc": {
+  "ja": "カスタム WordPress テーマとプラグインの開発、Gutenberg ブロックとブロックパターンの作成・登録、WooCommerce ストアの設定、WordPress REST API エンドポイントの実装、セキュリティ強化（nonces、サニタイズ、エスケープ、権限チェック）、キャッシングとクエリチューニングによる性能最適化を行う。WordPress テーマの構築、プラグインの作成、Gutenberg ブロックのカスタマイズ、WooCommerce の拡張、ACF の利用、WordPress REST API の使用、フックとフィルタの適用、WordPress の性能とセキュリティの改善のときに使用する。",
+  "zh": "开发自定义 WordPress 主题和插件，创建并注册 Gutenberg 区块与区块模式，配置 WooCommerce 商店，实现 WordPress REST API 端点，应用安全加固（nonce、净化、转义、权限检查），并通过缓存和查询调优优化性能。用于构建 WordPress 主题、编写插件、定制 Gutenberg 区块、扩展 WooCommerce、使用 ACF、调用 WordPress REST API、应用钩子和过滤器，或提升 WordPress 性能与安全。"
+ },
+ "1eaf71f5e5f4": {
+  "ja": "WeAct Studio HID ブートローダー（USB 0483:572A、フラッシュ 0x08000000-0x08003FFF、アプリは 0x08004000）を搭載した STM32F401RCT6（STM32F401RC、LQFP64、256 KB フラッシュ、64 KB RAM、84 MHz）を用いた 40 ピン「Black Pill」形式ボード向けのファームウェア開発——PC13 LED、PA0 の KEY ボタン、25 MHz HSE、USB_OTG_FS 上の USB-C、およびその周辺の PlatformIO + STM32Cube HAL セットアップ（printf デバッグ用の USB CDC 仮想 COM ポートを含む）。このボード、無印の F401RCT6 Black Pill クローン、「WeAct Studio HID Bootloader」として列挙される STM32F401/F411 ボードでの作業のときに使用：プロジェクトセットアップ、platformio.ini、0x08004000 でのリンク、HID ブートローダーまたは ROM DFU 経由のフラッシュ書き込み、ブートローダーの背後から始まるアプリ（VTOR、SysTick、クロックの引き渡し）、84 MHz と 48 MHz USB 向けのクロック/PLL 設定、USB 経由の printf/シリアルコンソール（/dev/cu や COM ポートなし）、開始しない・HAL_Delay で固まるブリンク、ブートローダーへの侵入と復旧、ボード上の何かが動作しない理由のデバッグ。",
+  "zh": "面向 40 引脚「Black Pill」格式开发板的固件开发，该板搭载 STM32F401RCT6（STM32F401RC、LQFP64、256 KB 闪存、64 KB RAM、84 MHz），出厂自带 WeAct Studio HID Bootloader（USB 0483:572A，闪存 0x08000000-0x08003FFF，应用位于 0x08004000）——涵盖 PC13 LED、PA0 上的 KEY 按钮、25 MHz HSE、USB_OTG_FS 上的 USB-C，以及围绕它们的 PlatformIO + STM32Cube HAL 环境，包括用于 printf 调试的 USB CDC 虚拟串口。适用于开发这块板、无品牌的 F401RCT6 Black Pill 克隆，或任何枚举为「WeAct Studio HID Bootloader」的 STM32F401/F411 板：项目搭建、platformio.ini、0x08004000 处的链接、经 HID bootloader 或 ROM DFU 烧录、从 bootloader 之后启动的应用（VTOR、SysTick、时钟交接）、84 MHz 加 48 MHz USB 的时钟/PLL 配置、经 USB 的 printf/串口控制台（无需 /dev/cu 或 COM 口）、点不亮或卡死在 HAL_Delay 的 blink、进入或恢复 bootloader，以及排查板子某处不工作的原因。"
+ },
+ "1ec9de1a1ceb": {
+  "ja": "Qdrant のデータボリュームのスケーリング判断をガイドする。「データが 1 ノードに収まらない」「データが多すぎる」「ストレージを増やしたい」「垂直スケーリングか水平スケーリングか」「テナントのスケーリング」「時間窓のローテーション」「データ増加が容量を超える」といった質問のときに使用。",
+  "zh": "指导 Qdrant 数据量的扩容决策。当有人问「数据在一个节点放不下」「数据太多」「需要更多存储」「纵向还是横向扩展」「租户扩容」「时间窗口轮转」或「数据增长超出容量」时使用。"
+ },
+ "1f5c2ba688e8": {
+  "ja": "ワイヤーフレームのポータルが弾け、タイトルが現れ、その文字が別のフレーズへと入れ替わる。HyperFrames ブロック、1920×1080、8 秒、変数 9 個。",
+  "zh": "线框门户炸开，标题浮现，随后其字母切换为另一句话。HyperFrames 块，1920×1080，8 秒，9 个变量。"
+ },
+ "1f7b461d80af": {
+  "ja": "Jest 互換 API と ESM を備えた JS/TS 用の Vitest テストを生成する",
+  "zh": "生成具有 Jest 兼容 API 和 ESM 的 JS/TS Vitest 测试"
+ },
+ "20c4fea74f85": {
+  "ja": "PromQL クエリ、メトリック式、アラートルール、レコーディングルール、Prometheus ダッシュボードの生成・作成・記述",
+  "zh": "生成/创建/编写 PromQL 查询、指标表达式、告警规则、记录规则和 Prometheus 仪表盘"
+ },
+ "20d6b2856b59": {
+  "ja": "CodeQL、Semgrep、その他のスキャナーなど静的解析ツールが出力する SARIF ファイルを解析・処理する。「parse sarif」「read scan results」「aggregate findings」「deduplicate alerts」「process sarif output」でトリガーされる。SARIF データのフィルタリング、重複排除、形式変換、CI/CD 統合を扱う。スキャンの実行は行わない——それには Semgrep または CodeQL のスキルを使用する。",
+  "zh": "解析和处理来自 CodeQL、Semgrep 等静态分析工具的 SARIF 文件。由「parse sarif」「read scan results」「aggregate findings」「deduplicate alerts」「process sarif output」触发。处理 SARIF 数据的过滤、去重、格式转换和 CI/CD 集成。不负责运行扫描——那请使用 Semgrep 或 CodeQL 技能。"
+ },
+ "20ebca07fb12": {
+  "ja": "EHR、シグナル、画像、医療コードを対象とした PyHealth 臨床機械学習パイプラインの構築と検証。PyHealth データセット読み込み、MIMIC-III/IV、eICU、OMOP 予測タスク、患者単位の評価、死亡率/再入院/在院日数モデリング、投薬推奨、睡眠段階、Trainer チェックポイント、ICD/ATC/NDC/RxNorm マッピングに使用する。",
+  "zh": "构建和验证面向 EHR、信号、影像和医疗代码的 PyHealth 临床机器学习管道。用于 PyHealth 数据集加载、MIMIC-III/IV、eICU 或 OMOP 预测任务、患者级评估、死亡率/再入院/住院时长建模、用药推荐、睡眠分期、Trainer 检查点，以及 ICD/ATC/NDC/RxNorm 映射。"
+ },
+ "212f12981951": {
+  "ja": "AI を活用した製品レコメンデーションのドキュメント作成",
+  "zh": "编写 AI 驱动的产品推荐文档"
+ },
+ "21b225017a3e": {
+  "ja": "最後のメッセージ、または指定されたファイル・リンク・文章を、人が一度読めば分かる平易な言語で説明する。ユーザーが内容を追えなかったために wtf を呼び出したときに使用。コードの仕組みや理由の調査には ce-explain を、散文の書き直しには ce-noslop を使用する。",
+  "zh": "用让人一遍就能读懂的平实语言解释上一条消息，或指定的文件、链接、段落。当用户因为没看懂而调用 wtf 时使用。调查代码如何或为何工作用 ce-explain，重写散文用 ce-noslop。"
+ },
+ "21d49e7563f8": {
+  "ja": "3C 構造を備えた INVERT 準拠のユーザーストーリーを作成する",
+  "zh": "创建符合 INVEST 标准、采用 3C 结构的用户故事"
+ },
+ "2204d2df4480": {
+  "ja": "音声抽出、フォーマット変換（mp4、webm）、Whisper 文字起こしによる動画ファイルの処理。動画変換、音声抽出、文字起こし、mp4、webm、ffmpeg、whisper 文字起こしが言及されたときに使用。",
+  "zh": "处理视频文件：音频提取、格式转换（mp4、webm）和 Whisper 转写。当用户提到视频转换、音频提取、转写、mp4、webm、ffmpeg 或 whisper 转写时使用。"
+ },
+ "224f0bac1d96": {
+  "ja": "分子をきめ細かく制御するためのケモインフォマティクスツールキット。SMILES/SDF 解析、記述子（MW、LogP、TPSA）、フィンガープリント、部分構造検索、2D/3D 生成、類似性、反応。より簡単なインターフェースでの標準ワークフローには datamol（RDKit のラッパー）を使用。高度な制御、カスタムサニタイズ、特殊なアルゴリズムには rdkit を使用。",
+  "zh": "用于细粒度分子控制的化学信息学工具包。SMILES/SDF 解析、描述符（MW、LogP、TPSA）、分子指纹、子结构搜索、2D/3D 生成、相似性、反应。更简单接口的标准工作流请用 datamol（RDKit 的封装）；需要高级控制、自定义净化或专门算法时用 rdkit。"
+ },
+ "232688fdf77f": {
+  "ja": "指定されたページまたはエンティティの Schema.org JSON-LD の検出・検証・生成。構造化データやリッチリザルトのマークアップが求められたときにのみ使用する。",
+  "zh": "为指定页面或实体检测、验证或生成 Schema.org JSON-LD。仅在被要求处理结构化数据或富结果标记时使用。"
+ },
+ "233001822560": {
+  "ja": "コードを、それを規定するドキュメントと照合する——どの要件が満たされているか、どれがコードと矛盾しているか、どれが欠落しているか、そしてドキュメントに触れられていないことをコードが何をしているか。実装をホワイトペーパー、プロトコル仕様、設計ドキュメントと比較するときに使用する。",
+  "zh": "将代码与其规定的文档相互核对——哪些要求成立、哪些与代码相矛盾、哪些缺失，以及代码做了哪些文档未提及的事。在把实现与白皮书、协议规范或设计文档进行比对时使用。"
+ },
+ "246461b17d90": {
+  "ja": "1 つの UI ピースについて、実際に異なる複数バージョンを、ライブピッカー付きの使い捨ての自己完結 HTML ファイル 1 つとして構築し、コードを書く前にユーザーに方向性を選ばせる。コードベースには一切触れない。タスクが新しい UI を追加するときは create-task / extend-task から使用し、ユーザーが UI オプションの探索、プロトタイピング、バリアント比較を望むときはスタンドアロンで使用する。",
+  "zh": "为同一块 UI 构建多个真正不同的版本，打包成一个带实时选择器的一次性自包含 HTML 文件，让用户在写任何代码之前先选定方向。绝不触碰代码库。当任务要新增 UI 时从 create-task / extend-task 调用；当用户想探索 UI 方案、做原型或比较变体时可单独使用。"
+ },
+ "249f15205e14": {
+  "ja": "長時間実行のエージェントがプロダクトとしての成果を見失った可能性があるとき、コンテキストが圧縮されたとき、作業が大きな境界を越えたとき、次の重要なアクションの前に新鮮なパスベースのトレースが必要なときに使用。新規セッションのオリエンテーション、アイドル状態の座席の起こし、チェックポイントには使用しない。",
+  "zh": "适用于：长时间运行的智能体可能已丢失产品目标、上下文被压缩、工作跨越了重大边界，或在下一个关键动作之前需要一份全新的基于路径的追溯时。不用于新会话的定向介绍、唤醒空闲座位或检查点。"
+ },
+ "24b131d059ca": {
+  "ja": "エンドツーエンドの Stata 再現パイプライン——`scripts/stata/` に番号付きの `.do` ファイルを足場として生成し、`stata-mcp` MCP サーバー経由で実行し、ログと出力を `output/` に取り込み、出版品質の表（esttab）と図（graph export）を生成する。R ファーストのプロジェクト向け `/data-analysis` をミラーする。「stata replication」「set up Stata pipeline」「scaffold the .do files」「run Stata analysis」「AEA replication package in Stata」と言われたときや、プロジェクトの分析言語が R ではなく Stata のときに使用。",
+  "zh": "端到端的 Stata 复现管道——在 `scripts/stata/` 脚手架出编号的 `.do` 文件，通过 `stata-mcp` MCP 服务器执行，把日志和输出捕获到 `output/`，并生成出版级表格（esttab）和图形（graph export）。为 R 优先的项目镜像了 `/data-analysis`。当用户说「stata replication」「set up Stata pipeline」「scaffold the .do files」「run Stata analysis」「AEA replication package in Stata」，或项目的分析语言是 Stata 而非 R 时使用。"
+ },
+ "25f69d636071": {
+  "ja": "セキュリティ脆弱性を特定し、深刻度評価付きの構造化監査レポートを生成し、実行可能な修復ガイダンスを提供する。セキュリティ監査の実施、脆弱性の観点からのレビュー、インフラセキュリティの分析のときに使用。SAST スキャン、ペネトレーションテスト、DevSecOps の実践、クラウドセキュリティレビュー、依存関係監査、シークレットスキャン、コンプライアンスチェックのために呼び出す。脆弱性レポート、優先順位付けされた推奨事項、コンプライアンスチェックリストを出力する。",
+  "zh": "识别安全漏洞，生成带严重程度分级的结构化审计报告，并提供可执行的修复指引。用于开展安全审计、以漏洞视角评审代码或分析基础设施安全。可调用它执行 SAST 扫描、渗透测试、DevSecOps 实践、云安全评审、依赖审计、机密扫描或合规检查。产出漏洞报告、按优先级排序的建议以及合规清单。"
+ },
+ "27c16975d9b1": {
+  "ja": "NSF、NIH、DOE、DARPA、台湾 NSTC に対応した研究提案の準備とレビューを支援する。機会ごとの要件、研究目的（aims）、審査基準、予算、広範な影響、様式、再投稿を含む。研究者自身による助成金開発、コンプライアンスマトリクス、提案書の批評に使用。",
+  "zh": "支持 NSF、NIH、DOE、DARPA 和台湾 NSTC 的研究提案撰写与评审，包括各资助机会的特定要求、研究目标（aims）、评审标准、预算、更广泛影响、表单和重新提交。用于研究者自著的基金申请开发、合规矩阵和提案批评。"
+ },
+ "287d800df8e0": {
+  "ja": "完全な SEO 記事を書くときに使用する。アンチ AI スロップの完全なルールセット（禁止語彙、禁止フレーズ、禁止構造パターン）とボイスルールを含む。必要に応じてエージェント自身が SERP を調査する——キーワードデータのエクスポートは不要。",
+  "zh": "在撰写完整 SEO 文章时使用。包含完整的反 AI slop 规则集（禁用词汇、禁用短语、禁用结构模式）和语气规则。需要时由智能体自行调研 SERP——无需关键词数据导出。"
+ },
+ "28873374edab": {
+  "ja": "DataForSEO MCP サーバー経由のライブ SEO データ：SERP 分析、キーワードリサーチ（ボリューム、難易度、意図、トレンド）、バックリンクプロファイル、オンページ分析、競合・コンテンツ分析、ビジネスリスティング、AI 可視性（LLM 言及トラッキング）、ドメイン分析。DataForSEO 拡張機能のインストールが必要。「dataforseo」「live SERP」「keyword volume」「backlink data」「AI visibility check」「real search data」と言われたときに使用。",
+  "zh": "通过 DataForSEO MCP 服务器获取实时 SEO 数据：SERP 分析、关键词研究（搜索量、难度、意图、趋势）、外链概况、页面分析、竞品与内容分析、商家信息、AI 可见度（LLM 提及追踪）和域名分析。需要安装 DataForSEO 扩展。当用户说「dataforseo」「live SERP」「keyword volume」「backlink data」「AI visibility check」或「real search data」时使用。"
+ },
+ "292e9c9a7528": {
+  "ja": "AI エージェントスキル用のセキュリティスキャナー。脆弱性、悪意あるパターン、セキュリティリスクを検出する。",
+  "zh": "面向 AI 智能体技能的安全扫描器。检测漏洞、恶意模式和安全风险。"
+ },
+ "2930e2a4382b": {
+  "ja": "現在のワークスペースからの分離を必要とする機能作業を始めるとき、または実装計画を実行する前に使用——ネイティブツールまたは git worktree フォールバックによって分離されたワークスペースの存在を保証する。",
+  "zh": "在开始需要与当前工作区隔离的功能开发时，或在执行实现计划之前使用——通过原生工具或 git worktree 回退确保存在隔离的工作区"
+ },
+ "2953bbd5fed4": {
+  "ja": "JavaScript または TypeScript で TestCafe 自動化テストを生成する",
+  "zh": "生成 JavaScript 或 TypeScript 的 TestCafe 自动化测试"
+ },
+ "29aa0711b641": {
+  "ja": "サービスレベル目標を定義し、エラー予算ポリシーを作成し、インシデント対応手順を設計し、キャパシティモデルを構築し、本番システム向けの監視設定と自動化スクリプトを生成する。SLI/SLO の定義、エラー予算の管理、大規模で信頼性の高いシステムの構築、インシデント管理、カオスエンジニアリング、トイル削減、キャパシティプランニングのときに使用。",
+  "zh": "定义服务级别目标、制定错误预算策略、设计事件响应流程、构建容量模型，并为生产系统生成监控配置和自动化脚本。用于定义 SLI/SLO、管理错误预算、构建大规模可靠系统、事件管理、混沌工程、减少琐事或容量规划。"
+ },
+ "29c52e62307a": {
+  "ja": "複数ステップのタスクに関する仕様や要件があるとき、コードに手を付ける前に使用する",
+  "zh": "当你手头有多步任务的规范或需求时，在动代码之前使用"
+ },
+ "2a61ddf7a633": {
+  "ja": "ツイート投稿、スレッド作成、タイムライン読み取り、検索、アナリティクスのための X/Twitter API 統合。OAuth 認証パターン、レート制限、プラットフォームネイティブのコンテンツ投稿をカバーする。ユーザーが X をプログラム的に操作したいときに使用。",
+  "zh": "面向发推、发串、读取时间线、搜索和分析的 X/Twitter API 集成。涵盖 OAuth 认证模式、速率限制和平台原生内容发布。当用户想以编程方式与 X 交互时使用。"
+ },
+ "2a701929d069": {
+  "ja": "SEO ドリフト監視：SEO 上重要な要素のベースラインを取得し、変化を検出し、時間の経過に伴う退行を追跡する。SEO のための git：オンページ SEO のベースライン、差分、変更追跡。「SEO drift」「baseline」「track changes」「did anything break」「SEO regression」「compare SEO」「before and after」「monitor SEO changes」「deployment check」と言われたときに使用。",
+  "zh": "SEO 漂移监控：捕获 SEO 关键元素的基线、检测变化并跟踪随时间出现的回退。相当于 SEO 的 git：为页面 SEO 提供基线、diff 和变更追踪。当用户说「SEO drift」「baseline」「track changes」「did anything break」「SEO regression」「compare SEO」「before and after」「monitor SEO changes」或「deployment check」时使用。"
+ },
+ "2b3fab0714c0": {
+  "ja": "セキュリティ脆弱性、バグパターン、コードパターンを検出するカスタム Semgrep ルールの作成。Semgrep ルールを書くときやカスタム静的解析検知を構築するときに使用。",
+  "zh": "编写用于检测安全漏洞、缺陷模式和代码模式的自定义 Semgrep 规则。在编写 Semgrep 规则或构建自定义静态分析检测时使用。"
+ },
+ "2c481b2bb9ce": {
+  "ja": "エージェントがプロジェクトの swarm board 上で共同作業するときに使用：計画、タスク swarm または brainswarm のオーケストレーターあるいはメンバー（その brief が実行を指名する）、またはボード上の実行を開始・読取・中断・終了する必要があるとき。ボード上の実行の状態以外は何も生み出さない。ドキュメント（aiview）には使用しない。",
+  "zh": "当多个智能体在项目的 swarm board 上共同运行时使用：作为计划、任务群（task swarm）或 brainswarm 的编排者，或其简报中指明了某次运行的成员，或当需要开启、读取、中断或结束板上的运行时。除板上的运行状态外不产出任何东西。不用于文档（aiview）。"
+ },
+ "2ce9aef2fc85": {
+  "ja": "Apex コードの執筆とデバッグ、Lightning Web Components の構築、SOQL クエリの最適化、トリガー、バッチジョブ、プラットフォームイベント、Salesforce プラットフォーム上の統合の実装。Salesforce アプリケーションの開発、CRM ワークフローのカスタマイズ、governor limit の管理、バルク処理、Salesforce DX と CI/CD パイプラインの構築のときに使用。",
+  "zh": "编写和调试 Apex 代码、构建 Lightning Web Components、优化 SOQL 查询，以及在 Salesforce 平台上实现触发器、批处理作业、平台事件和集成。用于开发 Salesforce 应用、定制 CRM 工作流、管理 governor 限制、批量处理，或搭建 Salesforce DX 和 CI/CD 管道。"
  }
 }
