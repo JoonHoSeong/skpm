@@ -4828,5 +4828,338 @@
  },
  "e7f5a4377150": {
   "zh": "在 Jetson 上安装、修复、复用、检查或验证原生 NVIDIA Video Codec SDK 或 PyNvVideoCodec 的就绪状态时使用，包括用官方示例做一帧编解码冒烟测试，以及解读这些就绪结果（含 CPU 缓冲和设备内存采样模式）能与不能确立什么。"
+ },
+ "e812bd5ae57e": {
+  "zh": "在无人监督的情况下，依据既有评估改进一个技能。每轮只改一处 SKILL.md，且只有当留出任务也提升时才保留该改动。当用户想让智能体自己爬坡提升技能的评估分数，或在同分下削减 token 成本时使用。"
+ },
+ "e84afad342c3": {
+  "zh": "在不同坐标约定之间转换基因组区间、归一化并比较变异表示，并在装配或 contig 命名不匹配破坏分析之前检测出来。凡坐标跨越格式、工具或装配边界时使用——在 BED、GFF/GTF、VCF、SAM/BAM、WIG、PSL、genePred、Picard interval_list 或区域字符串之间转换；调和 0-based 半开区间与 1-based 闭区间；左对齐或修剪 indel；检查两条变异记录是否描述同一变化；把基因组位置映射到转录本、CDS 或蛋白位置；审计 BED/GTF/VCF 的约定违规；或诊断 GRCh37 vs hg19 vs GRCh38 vs T2T、chr 前缀和 liftover 问题。触发语包括「off by one」「0-based」「1-based」「half-open」「coordinate system」「left-align」「normalize variant」「bcftools norm」「chr prefix」「wrong genome build」「liftover」「REF mismatch」和「HGVS」。"
+ },
+ "e85bf5339e4c": {
+  "zh": "一个 Claude Code 插件，提供自主 AI 文案写手：把 Ralph 循环与市场调研智能体的定制知识库集成。智能体做调研，Ralph 写文案，你继续睡觉。无论你是否实践 Ralph 驱动开发（RDD），我认为这些项目都是对通用智能体模式的有趣而富有创意的探索。"
+ },
+ "e87f82ae60f2": {
+  "zh": "用此技能在不依赖源码树的情况下定位权威的 NVIDIA DOCA 信息：某个库/服务/工具的 docs.nvidia.com 页面、已安装哪些 DOCA 库及版本、磁盘或 GitHub 上的示例、/opt/mellanox/doca 下的路径，或一个 404/更名的文档 URL。仅当对话已点名 DOCA、BlueField、ConnectX 或 /opt/mellanox 时才由隐含说法激活。不要为没有任何这些语境的泛泛「装了什么版本」或「示例在哪」的问题激活。它也是本捆绑包之外产品（DPF、SNAP 及其他 DOCA 微服务、BFB/BSP 镜像构建、Network Operator）的入口：将其声明为超出范围并路由到官方文档。对实操编程、环境准备、API 教程，或硬件/固件变更，应拒绝——那些属于 doca-programming-guide、doca-setup、各库技能和 doca-hardware-safety。\n"
+ },
+ "e8ae2f67595e": {
+  "zh": "用 OpenAI 兼容的视觉模型对工作流 HDF5 片段打分或过滤。用于视觉成功标签；不要用于回放、策略评估，或没有帧的录制。"
+ },
+ "e92f206d935a": {
+  "zh": "测量 Jetson DRAM/NvMap 用量，并用实时审计数据验证内存回收的前后对比。"
+ },
+ "e9378d2a52cb": {
+  "zh": "在编写有状态逻辑，或代码大量分支、跨文件重复某种形状假设时应用。"
+ },
+ "e96c22596095": {
+  "zh": "当把 DOCA SHA Offload Engine（一个 OpenSSL ENGINE）接入既有 OpenSSL 管道时使用此技能，以便把一次性 SHA-1、SHA-256 或 SHA-512（EVP_Digest）卸载到 DOCA SHA 硬件，而无需针对 doca-sha 重写。涵盖引擎加载机制（`openssl engine dynamic`、`set_pci_addr` ctrl、`-engine_impl`）、证明卸载生效的 SHA-224 负测试、卸载胜过 CPU SHA 的消息尺寸窗口，以及引擎对库的选择。即使用户没有说「DOCA SHA Offload Engine」或「OpenSSL ENGINE」也会触发——典型隐含说法：「加速 BlueField 上的 openssl SHA」「不改代码就卸载 SHA」「openssl 用的是加速器还是回退软件」「证明 DOCA SHA 真的跑了」「openssl dgst 出了哈希但我不确定卸载了」。对新 SHA 管道（用 doca-sha）、MD5 / SHA-3 / SHA-224 / HMAC-SHA 卸载、经链式 `EVP_DigestUpdate` 的增量哈希，或 OpenSSL PROVIDER 编写，应拒绝并路由到其他技能。"
+ },
+ "e9f1820965bd": {
+  "zh": "在 Kubernetes 上用 CDF Orchestration 的 SMT 缺陷图像生成（DIG）DAG 生成合成 PCB 检测图像。该 DAG 在仿真中渲染元件、把渲染转为逼真的 golden 图像（sim2real），并用 AnomalyGen 添加焊桥、焊料过多或缺件等纹理缺陷。仿真还可渲染偏移、立碑和侧翻姿态缺陷。用它构建 DIG 载荷、选择管道模式（full、simulation、sim2real 或 defect-only）、检查 GPU 就绪、跟踪运行，并把每张缺陷图与其 golden 和仿真来源匹配。不用于单独运行 Simulation、Augmentation 或 AnomalyGen。"
+ },
+ "e9f3d3105e08": {
+  "zh": "为 NVIDIA FastGen 加载器准备、注册或修复数据集：类条件 ZIP、图像/提示词/潜变量/视频/音频/相机数据的 WebDataset 分片，以及 KD 对或轨迹；然后验证解码后的批次。对已准备好数据的实验配置，请用 fastgen-configure。"
+ },
+ "e9f43281e8cd": {
+  "zh": "生成 PHP 的 PHPUnit 测试，带数据提供器和 mocking"
+ },
+ "ea95fe84b2c2": {
+  "zh": "搭建 BSP 源码工作区：Linux_for_Tegra overlay 追踪器、bsp_sources、Crosstool-NG 工具链。在 jetson-init-image 之后使用；不用于获取输入。"
+ },
+ "eaf0c32cea75": {
+  "zh": "三个原始人技能及其命令的快速参考卡。触发：/caveman-help 或「caveman help」。"
+ },
+ "eb2d50510de4": {
+  "zh": "创建 Dockerfile、配置 CI/CD 管道、编写 Kubernetes 清单，并生成 Terraform/Pulumi 基础设施模板。处理部署自动化、GitOps 配置、事件响应手册和内部开发者平台工具。用于搭建 CI/CD 管道、容器化应用、以代码管理基础设施、部署到 Kubernetes 集群、配置云平台、自动化发布，或响应生产事件。涉及 pipelines、Docker、Kubernetes、GitOps、Terraform、GitHub Actions、on-call 或平台工程时调用。"
+ },
+ "eb4e923e26b8": {
+  "zh": "为多作者、多机器项目起草共同作者/协作者交接简报——总结自上次简报以来的变更（git delta）、每个产物（书稿、分析、幻灯片）的当前状态、未决问题、如何本地复现，以及受限数据的访问步骤。当用户说「coauthor brief」「handoff brief」「让我的共同作者跟上进度」「上周以来改了什么」「让协作者上手」「给 [名字] 写份交接」，或在把仓库发给共同作者之前使用。不是 commit 也不是检查点——它是 `meta-governance.md` 只能部分覆盖的跨机器、跨人的总结。"
+ },
+ "eb5dca1a5c52": {
+  "zh": "一条作为 Claude Code 技能和插件运行的求职管道。它扫描公司招聘门户、按结构化 A-H 报告对照你的简历给每个职位打分、定制 ATS 可读的简历和求职信 PDF、起草外联，并在本地追踪申请。它负责起草；你负责提交。"
+ },
+ "eb5de4d2cfac": {
+  "zh": "在用 App Router、服务器组件或服务器动作构建 Next.js 15+ 应用时使用。可调用它配置路由处理器、实现中间件、搭建 API 路由、添加流式 SSR、编写 generateMetadata 做 SEO、搭建 loading.tsx/error.tsx 边界，或部署到 Vercel。触发：Next.js、Next.js 15、Next.js 16、App Router、RSC、use server、Server Components、Server Actions、React Server Components、generateMetadata、loading.tsx、Next.js deployment、Vercel、Next.js performance。"
+ },
+ "eb9c2ae689f0": {
+  "zh": "基于 diff 自动生成符合 Conventional Commits 规范的提交信息。"
+ },
+ "ec3e79416847": {
+  "zh": "在部署或管理 Kubernetes 工作负载时使用。可调用它创建部署清单、配置 pod 安全策略、设置服务账户、定义网络隔离规则、调试 pod 崩溃、分析资源限制、检查容器日志，或调整工作负载规模。用于 Helm chart、RBAC 策略、NetworkPolicy、存储配置、性能优化、GitOps 管道和多集群管理。"
+ },
+ "eca3ef9a7dfb": {
+  "zh": "设计混沌实验、创建故障注入框架，并为分布式系统主持游戏日演练——产出运行手册、实验清单、回滚程序和事后复盘模板。用于设计混沌实验、实现故障注入框架，或开展游戏日演练。涉及 chaos experiments、resilience testing、blast radius control、game days、antifragile systems、fault injection、Chaos Monkey、Litmus Chaos 时调用。"
+ },
+ "ed27439e5488": {
+  "zh": "为 SaaS 产品生成营销策略和活动点子"
+ },
+ "ee3e89cf1e91": {
+  "zh": "当用户要求「敏感度读者」「真实性读者」「文化评审」「这种刻画可以吗」「我小说里的真实人物」「诽谤」「我能用歌词吗」「题词许可」「permissions」「引用许可」「fair use」「AI 披露」「我需要披露用了 AI 吗」「发给我的编辑」「编辑轮」「给编辑的 Word 文件」「编辑审阅副本」「共同作者」「合作写书」「共享世界」「备份我的书」「这有没有Echo我的来源」「相似度检查」「检查与我早期作品的重叠」，或想围绕故事项目开展人工编辑、伦理、许可或协作工作流时使用此技能。不用于合同或权利销售（用 publishing），也不用于读者反馈轮和面向读者的审阅副本，包括 GitHub 审阅副本的设置（用 feedback-triage）。"
+ },
+ "eecd542bf75c": {
+  "zh": "基于 Google Cloud Well-Architected Framework 卓越运营支柱的设计原则和建议，为 Google Cloud 工作负载生成面向运营的指导。"
+ },
+ "eefa8b127f16": {
+  "zh": "把真正含糊或多阶段的地理空间工作跨专家技能路由，同时强制统一的 CRS、有效性、泄漏、单位、验证和可复现规则。用于横跨获取、影像、建模、分析和地图交付多个阶段的请求，或明确的端到端管道。绝不因某个参数不清就仅为单一领域调用。代码实现/评审、后端或平台选择，以及生产就绪评审是直接交给专家的任务。不要把此技能作为一个专家之上的额外层。"
+ },
+ "ef0c72211280": {
+  "zh": "当你需要从主机 PC 上的 Linux_for_Tegra 根目录打印 Jetson BSP 信息（L4T 版本、板配置、rootfs 状态）时使用。这是一个示例技能。"
+ },
+ "ef3c4303447d": {
+  "zh": "安装、验证或升级 cuDNN 后端和 Python 或 C++ 前端。检查既有的 PyTorch、JAX 和 NVIDIA NGC 安装、选择包 extras，并诊断 cuDNN 库冲突。"
+ },
+ "ef4b3efbf5e6": {
+  "zh": "审计代码中的单位和十进制缩放缺陷，并为其标注记录每个值单位的量纲注释。当有人要求审计或评审代码的单位混淆、小数或缩放不匹配、WAD/RAY 尺度错误或错误的代币小数位、为代码库标注单位，或对 DeFi 协议、链下代码或其他算术密集代码库做量纲分析时使用。它能抓住把不同单位或尺度的值混在一起的公式。"
+ },
+ "ef6644149b55": {
+  "zh": "经 OpenRouter Image API（Gemini、Seedream、Recraft、GPT-Image、Riverflow）用 AI 模型生成或编辑图像。用于照片、插画、艺术作品、概念图、视觉素材、标志，以及从参考图做图像编辑或合成。流程图、电路图、通路和其他技术图示请改用 scientific-schematics 技能。"
+ },
+ "f0535182fe86": {
+  "zh": "发掘你自己都不知道的电子书点子。这是发散/生成式的发现（「这里有什么？」），喂入电子书概念发展。这是真正的智力协作，而非 facilitat"
+ },
+ "f09ebeee9bd7": {
+  "zh": "为连接到 NVIDIA devkit 的 HSB 板烧写 FPGA。支持 HSB Lattice 板（FPGA 版本 2407、2412、2507、2510）和 Leopard Imaging VB1940「all-in-one」相机（FPGA 版本 2507、2510）。使用按发行版区分的 YAML 清单和按板型区分的编程命令。Lattice 和 VB1940 的命令绝不可混用。"
+ },
+ "f0e1a217a83d": {
+  "zh": "用 goroutine 和 channel 实现并发 Go 模式、用 gRPC 或 REST 设计和构建微服务、用 pprof 优化 Go 应用性能，并以泛型、接口和健壮的错误处理强制惯用 Go。用于构建需要并发编程、微服务架构或高性能系统的 Go 应用。涉及 goroutine、channel、Go 泛型、gRPC 集成、CLI 工具、基准测试或表驱动测试时调用。"
+ },
+ "f12185758a45": {
+  "zh": "在实现开始前，为非工程师的 vibecoder 生成计划简报 HTML。搜索 harness-mem（仅限项目）中相关的过往决策、模式和 Plans 存档条目，然后渲染一份单文件 HTML 产物，总结理解、选项、风险、验收标准和置信度。当用户要求规划预览、批准前面向非工程师的摘要，或说「plan brief」「planning preview」「計画概要」「計画レビュー」时使用。不要为：实际实现、代码评审、发布工作而加载。"
+ },
+ "f12e574dfc6b": {
+  "zh": "生成 JavaScript 的 NightwatchJS E2E 测试，配 Selenium WebDriver"
+ },
+ "f14b1127fef2": {
+  "zh": "用于 CUDA C++ 工作。当被要求「写一个……的内核」时使用。在 CCCL 已提供或可以组合出某功能时，不要手写 CUDA 内核：求和/最值/argmax 归约、前缀和、排序、top-k、直方图、流压缩、按段或按键归约、搜索、合并或逐元素变换。用于任何触及 NVIDIA CCCL（Thrust、CUB、libcu++ / cuda::std）的工作：编写、移植、评审、优化、调试、融合 pass、流、确定性浮点结果、cuda::std 并行算法，以及 libcu++ 运行时 API（cuda::stream、cuda::launch）。当 Thrust/CUB 代码返回错误结果、变慢，或在 CUDA 13 / CCCL 3.x 升级后编译失败时使用。不用于 Python（CuPy、PyTorch、cuda.compute），也不用于 cuBLAS 或 cuDNN 等其他 CUDA 库。"
+ },
+ "f1881b314baa": {
+  "zh": "在 BlueField、Arm/x86 主机或 Kubernetes pod 上运营 NVIDIA DOCA Management Service：DOCA 3.5 起的本地 `dms-cli`（每条 YANG 路径一个命令，无服务器），以及 `dmsd` + `dmspe` 服务：选择部署和认证方式、配置 `-allowed_users` 和 `dmsgroup`、使用 gNMI Get/Set、运行受支持的 gNOI 工作流，以及调试前端/后端故障。即使没有「DMS」，由「经 gRPC 管理远程 BlueField」「从编排器 gNOI 重启」或机群管理请求触发。安全须知：重启、OS 安装、恢复出厂和受管文件删除具有破坏性，需要绑定目标的明确确认；绝不投机调用。对安装和库/API 构建问题请路由到别处，遥测流式传输和聚合请路由到 doca-dts（DOCA Telemetry Service）。"
+ },
+ "f1a01f6b82d6": {
+  "zh": "NGS 分析工具包。BAM 转 bigWig、QC（相关性、PCA、指纹）、热力图/轮廓（TSS、峰值），面向 ChIP-seq、RNA-seq、ATAC-seq 可视化。"
+ },
+ "f1d3d353ddae": {
+  "zh": "在 ClaudeBar 中按架构先行设计、TDD、丰富领域模型和 Swift 6.2 模式实现功能的指南。使用此技能的场景：(1) 为应用添加新功能 (2) 创建符合用户心智模型的领域模型 (3) 构建直接消费领域模型的 SwiftUI 视图 (4) 用户问「怎么实现 X」或「加功能 Y」(5) 实现任何横跨模块（DataSources、Providers、Quotas）和 App 的功能"
+ },
+ "f1fc6c1862c8": {
+  "zh": "注意：分子和靶点输入以及你的 NGC_API_KEY 会在每次调用时传输到外部 NVIDIA 托管 API 端点。机密或专有数据请使用本地 NIM 容器。用 NVIDIA BioNeMo NIM 运行完整的计算药物发现管道：用 GenMol 生成类药分子、用 DiffDock 对接到蛋白靶点，再用 Boltz2 预测结合亲和力。每当用户想生成并筛选小分子候选药物、执行 hit 发现、针对蛋白靶点优化先导，或做结合分子生成、对接和亲和力预测的虚拟筛选时使用此技能。触发词：drug discovery pipeline、hit discovery、lead optimization、virtual screening、molecule generation、molecular docking、binding affinity、GenMol、DiffDock、Boltz2、SMILES、SAFE notation、NIM microservice。这是一条组合三个 BioNeMo NIM 的多步管道。"
+ },
+ "f203781db5da": {
+  "zh": "校验、lint、审计或扫描 Dockerfile 的安全与最佳实践。"
+ },
+ "f223613e6c9d": {
+  "zh": "当用户想调用只读的 doca_caps CLI 询问 DOCA 在这台主机上看到什么时使用此技能——列出 DOCA 设备和 PCIe 地址、列出代表口设备、询问当前 OS 上有哪些 DOCA 库可用、检查每设备每库的能力、把输出限定到特定 PCIe 地址，或捕获无副作用的能力快照用于调试或安装冒烟测试。即使用户没有明确提「doca_caps」或「capabilities print tool」也会触发——典型隐含说法：「DOCA 在这台机器上到底看到什么」「我的 BlueField PF 对 DOCA 可见吗」「我的 RHEL 主机上有 Flow 吗」「枚举 pf0 的 VF 代表口」「doca_caps: command not found」或「RDMA 输出为空，工具坏了吗」。对 DOCA 安装（doca-setup 负责；绝不要逐步带做）、库内部能力矩阵（Flow 管道创建、RDMA verbs 特性）、流式遥测 / DTS，或修改随附二进制，应拒绝并路由到其他技能。"
+ },
+ "f2738327ecdc": {
+  "zh": "诊断并修复缓慢的 Qdrant 索引和数据摄取。当有人报告「上传很慢」「索引没完没了」「优化器卡住」「HNSW 构建时间太长」或「数据传了但搜索很差」时使用。也在优化器状态显示错误、段无法合并，或出现索引阈值疑问时使用。"
+ },
+ "f2838590392f": {
+  "zh": "用 llvm-cov、lcov 或 fuzzer 自身的覆盖输出，测量并解读一次模糊测试活动实际到达了什么。涵盖新活动的基线化、阅读覆盖报告，以及把未覆盖区域转化为 harness、种子或字典工作。当 fuzzer 见顶、判断 harness 是否有效、更改 harness 之后，或追问为什么某些代码从未到达时使用。"
+ },
+ "f28657168ad3": {
+  "zh": "此技能从财务报表数据计算关键财务比率和指标，用于投资分析"
+ },
+ "f288054dcf1e": {
+  "zh": "经隔离 worktree 内的 cursor-companion.sh，把单个写入任务委托给 Cursor Composer，然后由 Lead 评审 diff 并 cherry-pick。当用户调用 cursor:do、说委托给 cursor、让 composer 来写、用 cursor 重构，或把文件编辑交给 Composer 时使用。不要为：规划、仅代码评审、只读调查，或多任务团队运行而加载（改用 breezing --cursor 或 cursor:ask）。"
+ },
+ "f2c4d0d81746": {
+  "zh": "优化 PostgreSQL 和 MySQL 系统的数据库查询并提升性能。用于调查慢查询、分析执行计划或优化数据库性能。涉及索引设计、查询改写、配置调优、分区策略、锁争用解决时调用。"
+ },
+ "f2db8eadcf41": {
+  "zh": "经 ShellCheck 校验、lint、审计或修复 bash/shell/.sh 脚本。"
+ },
+ "f2e8f1266cf1": {
+  "zh": "分析编译二进制中的 DWARF 调试信息。用于用 dwarfdump/llvm-dwarfdump 或 readelf 检查 .debug_* 节、DIE 树或 DW_TAG_/DW_AT_ 条目、用 llvm-dwarfdump --verify 验证调试信息、回答 DWARF 标准问题，或编写解析 DWARF 的代码（libdwarf、pyelftools、gimli）。"
+ },
+ "f31a3978eb36": {
+  "zh": "校验、lint、审计或评审 azure-pipelines.yml——语法、安全、最佳实践。"
+ },
+ "f340632fb69a": {
+  "zh": "用 OpenPIV 执行粒子图像测速（PIV）分析。用于从 PIV 图像对提取速度场、分析流体动力学或流动可视化实验、互相关询问窗、验证并替换伪 PIV 矢量，或从测得的速度场计算涡量、应变率和湍流统计。"
+ },
+ "f35047c212a5": {
+  "zh": "面向 React/TypeScript 应用的前端开发指南。现代模式包括 Suspense、懒加载、useSuspenseQuery、以 features 目录组织文件、MUI v7 样式、TanStack Router、性能优化和 TypeScript 最佳实践。用于创建组件、页面、功能、取数、样式、路由，或处理前端代码。"
+ },
+ "f3542b54f405": {
+  "zh": "在用 FastAPI 和 Pydantic V2 构建高性能异步 Python API 时使用。可调用它创建 REST 端点、定义 Pydantic 模型、实现认证流程、搭建异步 SQLAlchemy 数据库操作、添加 JWT 认证、构建 WebSocket 端点，或生成 OpenAPI 文档。触发词：FastAPI、Pydantic、async Python、Python API、REST API Python、SQLAlchemy async、JWT authentication、OpenAPI、Swagger Python。"
+ },
+ "f375d546ae3a": {
+  "zh": "以角色专属视角评审需求、计划或规格。当用户想改进既有规划文档时使用。"
+ },
+ "f380e93841db": {
+  "zh": "通过检查当前仓库生成高质量的项目 CLAUDE.md 和 AGENTS.md。当仓库没有智能体配置、要为新项目做引导，或用户要求「为这个仓库配置 Claude/Codex」「写一个 CLAUDE.md」时使用。检测语言、构建/测试命令和结构，然后基于实际存在的内容起草配置。"
+ },
+ "f3dc470e576c": {
+  "zh": "帮助用户为团队/企业环境安装和配置 mirrord Operator。当用户问及 operator 设置、Helm 安装、云 API 密钥或许可证配置、气隙/离线许可、启用功能（队列拆分、数据库分支、预览环境、多集群）、内部 registry、OpenShift/GKE Autopilot、RBAC，或多用户 mirrord 部署时使用。当 AI 智能体在无许可证的集群上碰到 Team 或 Enterprise 功能、需要向用户提供试用时也使用（智能体发起的试用；试用为企业级）。"
+ },
+ "f3ddee064d14": {
+  "zh": "把活动的 Jetson 目标平台指针切换到既有的配置档 YAML。在 customize/build/flash 之前用于更换目标；不用于编写配置档——那请用 jetson-init-target。"
+ },
+ "f3ef0e1c14ee": {
+  "zh": "当你想为一个已有排名的关键词赢得精选摘要时使用。智能体会检查当前的摘要格式、分析你的内容，并重写相关段落以匹配 Google 想要的样子。"
+ },
+ "f4381bc00b37": {
+  "zh": "补齐缺失的 Linux 前置条件，并审计 Cosmos Data Factory（CDF）Orchestration 检出及其 Kubernetes 或 OSMO 环境是否已就绪于安装控制器并运行所有打包的 DAG。用于前置条件、预设置、Kubernetes、GPU、RWX/NFS、凭据、控制器就绪度和快速上手检查。不用于部署控制器（用 cdf-orchestration-setup，它会先调用本审计）、编写载荷或运行工作流。"
+ },
+ "f43cdecb537f": {
+  "zh": "分析用户请求的 Screenpipe 历史窗口，检测重复的研究工作流、匹配既有科学技能，并为评审暂存新技能草稿或组合配方。要求 Screenpipe HTTP API 可达，通常在 localhost:3030。检测和嵌入推理在本地运行；所选 LLM 收到的是脱敏的应用/标题聚类摘要和匹配的技能描述。仅在用户明确要求分析其近期工作并提议技能时使用。"
+ },
+ "f4494abc0c25": {
+  "zh": "通过遍历 BSP 根目录和源码树，在活动配置档旁构建按目标的 knowledge-base markdown。在 init-image / init-source 之后使用；不用于编辑配置档字段。"
+ },
+ "f4f30992e560": {
+  "zh": "通过系统地评估基础指标，从纯文本漏洞描述产出 CVSS v4.0 向量串。用于给漏洞打分、生成 CVSS 向量或估算严重程度。"
+ },
+ "f4f7a438408a": {
+  "zh": "使用作者的 Voice DNA 文档，以约 80% 的声线准确率产出初稿。你是协作写作伙伴，不是接单员。- **要评估，不要照单全收** — 评估任务的清晰度、r"
+ },
+ "f51578bf3c3e": {
+  "zh": "比较两个源码快照（git 提交、标签或目录）的 Trailmark 代码图，以呈现与安全相关的结构变化。检测文本 diff 会漏掉的新攻击路径、复杂度迁移、影响半径增长、污点传播变化和权限边界修改。用于比较提交或标签之间的代码、分析结构演化、检测攻击面增长、评审两次审计快照之间改了什么，或寻找文本 diff 漏掉的安全相关变化。"
+ },
+ "f545cf4e5d6f": {
+  "zh": "用 9 节产品战略画布创建产品战略"
+ },
+ "f638c1d0b261": {
+  "zh": "通过把仓库、安装表面、跨 harness、验证、安全和提交观察整理成本地提案，为评审准备一份 ECC 技能贡献。用于准备待评审的技能贡献。"
+ },
+ "f651de2486f9": {
+  "zh": "与 Gemini Enterprise Agent Platform Skill Registry 交互，创建并搜索可用技能。"
+ },
+ "f682cf242899": {
+  "zh": "在 NVIDIA 硬件上 GPU 加速科学 Python，并验证结果正确且更快。用于 CUDA/GPU 优化；CPU 密集的 NumPy、SciPy、pandas、scikit-learn、NetworkX、scikit-image、向量搜索、图像处理、图、仿真或文件 I/O 工作负载；CuPy、cuDF、cuML、cuGraph、cuVS、cuCIM、KvikIO、Warp、Newton、Numba-CUDA 或 RAFT 的问题；以及剖析、内存传输、内核或多 GPU 瓶颈。当大型数据并行 Python 代码缓慢、GPU 加速是可行选项时也使用，即使用户没有点名 CUDA。"
+ },
+ "f68bf25d3653": {
+  "zh": "图驱动的变异测试分诊。用 Trailmark 解析代码库、运行变异测试和 necessist，然后利用存活变异体、不必要的测试语句和调用图数据，识别误报、缺失的测试覆盖和模糊测试目标。用于分诊存活变异体、分析变异测试结果、识别测试缺口、从弱测试寻找模糊测试目标、运行变异框架（包括 circomvent 和 cairo-mutants），或使用 necessist。"
+ },
+ "f716e9c1e097": {
+  "zh": "每当用户在 BlueField DPU 或 ConnectX 网卡上做 DOCA 实操编程、需要每个按库上下文所依托的基础原语时使用此技能——走完 doca_ctx 生命周期、发现 doca_dev / doca_devinfo 并在信任某特性前用 doca_*_cap_* 门控、接好 doca_mmap / doca_buf_inventory / doca_buf 以实现跨库零拷贝 I/O、驱动 doca_pe 获取完成项，或理解 DOCA Log 的两层模型（--sdk-log-level 与应用侧）。即使用户没有说「DOCA Common」也会触发——典型隐含说法：「我的任务提交了但没有完成」「doca_ctx_start 返回 DOCA_ERROR_BAD_STATE」「--sdk-log-level 对我的 DOCA_LOG_DBG 行不起作用」「在 doca_dma 和 doca_rdma 之间共享 buf」或「崩溃点离肇事行很远」。对调试失败的 DOCA 调用（doca-debug）、孤立的按库问题（请同时加载 doca-flow / doca-rdma / doca-eth）、安装 DOCA（doca-setup），或查文档（doca-public-knowledge-map），应拒绝。\n"
+ },
+ "f75759d26896": {
+  "zh": "诊断上下文塞满与工程问题的区别，并指导记忆与检索设计"
+ },
+ "f7758e4527b2": {
+  "zh": "提交当前工作——运行质量、一致性和 passport 门禁，必要时从 main 建分支、暂存指定文件，并写一条主语陈述「现在什么是真的」的提交。仅在带 --pr 或用户要求时才推送并打开 PR；绝不合并——只有用户明确说要合并时才合并。仅在明确的提交意图上使用——用户说「commit」「let's commit this」「open a PR」或以 `/commit` 开头。不要对含糊的收尾话术（「我们做完了」「收个尾」）自动调用——那些需要先明确确认。绝不 force-push 或跳过钩子。"
+ },
+ "f79653d1f8a2": {
+  "zh": "为管理 Qdrant Managed Cloud 选择和接线界面：Console、Cloud MCP、qcloud CLI、Cloud API、Terraform 或 Pulumi，外加认证、管理密钥和 CI 用法。当有人说「我该用哪个 Cloud 界面」「qcloud 还是 Terraform」「自动化集群创建」「连接 Cloud MCP」「在 CI 里跑 qcloud」「给管道的管理密钥」「让智能体管理 Qdrant Cloud」或「集群上的 Terraform 漂移」时使用。"
+ },
+ "f79915ad6d4e": {
+  "zh": "当 TPOT 是瓶颈时，为 Jetson vLLM 服务器添加 EAGLE-3 或草稿模型投机解码。"
+ },
+ "f7a76707ae22": {
+  "zh": "优雅地沟通产品或功能的弃用"
+ },
+ "f7f3c02c18d3": {
+  "zh": "AI 智能体 ETHOS.md 的入口：一份关于智能体为何存在、绝不可做什么、成功何样的持久快照。把请求路由到探索并捕获意图（ethos-explore），或撰写/编辑文件（ethos-write）。它拥有每个 ethos 子流程遵循的标准。当用户问「帮我写 ETHOS.md」「我的智能体有 ETHOS.md 吗」「更新我的智能体的 ETHOS.md」，或你需要在 ethos 子流程之间做选择时使用。"
+ },
+ "f82dbc5290e5": {
+  "zh": "配置监控系统、实现结构化日志管道、创建 Prometheus/Grafana 仪表盘、定义告警规则，并接入分布式追踪。实现 Prometheus/Grafana 栈、执行负载测试、进行应用剖析，并规划基础设施容量。用于搭建应用监控、为服务添加可观测性、用日志/指标/追踪调试生产问题、用 k6 或 Artillery 跑负载测试、剖析 CPU/内存瓶颈，或预测容量需求。"
+ },
+ "f83016f3aabe": {
+  "zh": "在查询引擎中构建第一条原生、单 GPU 的 cuDF 路径，或完成其初始适配器。用于 libcudf C++ 或 cuDF Java 实现、缓冲区所有权、worker 就绪度和 CPU/参照对比，包括识别缺失的 POC 输入。不含独立的数据帧分析、cuDF 主线变更、生产集成，以及分布式或多 GPU 执行。随附的维护者评估使用 CPU 模拟和源码评审；它们不运行 CUDA。"
+ },
+ "f8c568537659": {
+  "zh": "在 FITS 目标与参考对上运行 cuPhoton 的瞬变检测链，从适配器配置和 CPU 输入检查到启动和目录。用于差分成像候选、瞬变链示例、selections 文件，以及 catalog.parquet 和 summary.json 里有什么。不用于单次读取、仅重投影、分类器训练，或解释误差棒的术语。"
+ },
+ "f8d448ac8980": {
+  "zh": "配置 mewt 或 muton 活动、分析存活变异体，并调查由测试缺口暴露的缺陷。用于搭建变异测试、评审活动结果、识别等价变异体，或从存活变异中寻找缺陷。"
+ },
+ "f91ace1c28e5": {
+  "zh": "校验、准备或运行公开的 CodonFM Encodon 掩码密码子变异打分，并评审其打分工作流的兼容性。仅在用户明确请求 CodonFM 或 Encodon，或该语境已在对话中确立时使用。不要在缺少该语境的泛泛变异打分请求中选择此技能；先询问变异体和预期分析。"
+ },
+ "f99dfb70b27c": {
+  "zh": "面向 Claude 的工作流自动化系统，带一组实用的插件、智能体和技能。自动化任务到生产的工作流、PR 管理、代码清理、性能调查、漂移检测和多智能体代码评审。包含用于 lint 智能体配置的 [agnix](https://github.com/avifenesh/agnix)。建立在数千行代码和数千个测试之上。用确定性检测（正则、AST）辅以 LLM 判断以保证效率。已在许多生产系统上使用。"
+ },
+ "f9a5f34476b2": {
+  "zh": "准备载荷、运行并监控自动驾驶数据集生成 Airflow 工作流，并检查驾驶片段检索和 Cosmos3-Nano 变体的结果。已有片段且无需检索请用 cdf-video-data-augmentation；种子图的事件或异常生成请用 cdf-event-video-generation。"
+ },
+ "f9b60c59f6f7": {
+  "zh": "为 SaaS 产品定义定价、打包和变现策略"
+ },
+ "f9ce0b917106": {
+  "zh": "从 Medical AI 推理运行或证据包导出经过净化的元数据、参数、可复现细节、质量指标和可选评审产物到 MLflow。用于推理之后，包括 NV-Generate 运行；不用于实时训练追踪、模型注册或临床用途。"
+ },
+ "fa502f8438da": {
+  "zh": "一串倒角长方体骑乘行进波，作为内容轮播。HyperFrames 块，1920×1080，6.666666666666667 秒，40 个变量。"
+ },
+ "fa7b7fb9f18e": {
+  "zh": "管理 ClaudeBar 的 GitHub Actions CI/CD 管道：构建、测试和发布工作流。使用此技能的场景：(1) 为 CI/CD 设置 secrets（证书、API key、Sparkle key、Codecov）(2) 创建新发布——基于 tag 或手动 workflow_dispatch (3) 触发或解释 build.yml、tests.yml 或 release.yml 工作流 (4) 调试发布失败（签名、公证、appcast）(5) 管理 Sparkle 自动更新的 beta 与 stable 渠道 (6) 用户说「release a new version」「push a tag」「set up CI secrets」「why did the release fail」"
+ },
+ "fac0a18fce31": {
+  "zh": "用 LibAFL——模块化 Rust 模糊测试库——构建自定义 fuzzer。涵盖把观察者、反馈器、变异器、调度器和执行器组合成 fuzzer，以适配标准工具不适用的目标。用于编写定制 fuzzer 或变异器、模糊测试非标准目标或架构、实现模糊测试研究想法，或当 libFuzzer 和 AFL++ 缺少你需要的控制力时。"
+ },
+ "fadcb7a0d620": {
+  "zh": "当用户要求部署、安装、重装、重新部署、升级或连接 CDF Orchestration Airflow 控制器时使用。它拥有端到端的部署序列，并先运行 cdf-orchestration-preflight 审计。涵盖 make setup、控制器镜像构建、Helm 安装、控制器连接、端口转发和安装后验证。不用于独立的前置条件审计或修复、K3s 环境、编写 DAG，或运行工作流载荷。"
+ },
+ "fafadfd5397d": {
+  "zh": "以证据为依据，解释某样东西为何是现在的形状、或一段工作窗口内发生了什么。当用户要求解释时使用。要判断或建议请用 ce-pov。"
+ },
+ "fb0eefa50cc0": {
+  "zh": "在带标签的 CSV 上微调预训练的 KERMT 编码器。验证检查点和数据、准备特征，并运行容器化训练。使用本地检查点，或可选地用已配置的 HF_TOKEN 下载固定的 Hugging Face 模型包。把模型包、准备好的数据、日志和已训模型写到用户选择的主机目录。"
+ },
+ "fb3e376e442e": {
+  "zh": "查询任意 GRCh38 单核苷酸变异的预计算 AlphaGenome Atlas 效应（AVI 分数含 Phred 和 18 个 SHAP 特征归因，外加 RNA-seq、DNase、ATAC、ChIP-TF、ChIP-histone、CAGE、PRO-cap、剪接、多聚腺苷酸化和接触图轨道的原始与分位数分数）、按需用人源和小鼠的 AlphaGenome 模型给变异打分或扫描窗口（变异打分、in silico 诱变、REF 对 ALT 轨道预测），并构建 Atlas 网站深链。当用户提到 AlphaGenome、AlphaGenome Atlas、AVI 或 AlphaGenome Variant Impact、DeepMind 变异效应预测，或想对来自 VCF、可信集或区域的 SNV 的非编码、调控、剪接、增强子、启动子或染色质可及性效应做优先级排序或机理解读时使用。仅供研究使用；不是临床工具。"
+ },
+ "fb9e24a47ee3": {
+  "zh": "经 Context7 MCP 使用最新的库和框架文档，而不是训练数据。在安装问题、API 参考、代码示例，或用户点名某个框架（如 React、Next.js、Prisma）时激活。"
+ },
+ "fbf48d6742de": {
+  "zh": "在规划新文章时使用。智能体会用 Google 搜索关键词、阅读前 10 名结果、判定意图、找出内容缺口，并产出带结构、大纲和页面元素的写手可用作坊简报。无需任何关键词工具。"
+ },
+ "fc001f8e30f2": {
+  "zh": "端到端执行一份计划或具体的工作提示。用于依据计划文档、规格路径或明确的构建请求进行实现；开放式缺陷请用 ce-debug。当外层编排器只需要实现和本地验证、不需要发布尾巴时使用。"
+ },
+ "fc144a6827c2": {
+  "zh": "帮助用户创建和管理 mirrord 预览环境——把一个修改过的服务作为隔离 pod 运行在共享 Kubernetes 集群中，按环境键和 HTTP/队列流量过滤限定范围，使团队能对照真实流量验证和评审变更而不影响线上服务。当开发者想临时跑「mirrord preview」、经链接分享预览（mirrord-share-ingress），或用 metalbear-co/mirrord-preview GitHub Action 把预览环境接入 CI（如按 PR 的预览、最小权限集群访问）时使用。"
+ },
+ "fc2292d3581f": {
+  "zh": "在 Kumo notebook 和 SDK 脚本中提供图形可视化、按要求展示或导出关系，并在模型迭代期间检查 Markdown schema。"
+ },
+ "fc280dfed6ec": {
+  "zh": "在用户提供的语料上从零预训练一个全新的 KERMT 模型。从语料构建新词表、按默认值实例化模型架构，并在 kermt 容器内启动 pretrain_ddp.py（长运行用 detached）。与 kermt-continue-pretrain 不同，不加载起始检查点——模型是随机初始化的。"
+ },
+ "fc41f46d33c3": {
+  "zh": "当以 Hunt/Thomas（《程序员修炼之道》）和 Joel Spolsky（Joel on Software）的风格撰写技术内容时使用此技能。适用于创作需要清晰、引人入胜、可执行的技术随笔、文档、教程或讲解内容。"
+ },
+ "fc47499ddbef": {
+  "zh": "当用户要求「创建角色」「更新角色」「添加角色」「构建家谱」「角色关系」「角色时间线」「角色弧线」「角色档案」「关系图」「给角色起名」，或需要管理故事项目中的角色时使用此技能。不用于记录或检查角色声线（用 voice-style）、重写对白让声音有区分（用 line-editing），或主题弧线的谎言、真相和弧线类型（用 theme-craft）。"
+ },
+ "fca4d2da5896": {
+  "zh": "帮助 DevOps 工程师端到端配置 mirrord Operator 的 Kafka 队列拆分功能。生成 MirrordSplitConfig 和 MirrordPropertyList 的 Kubernetes CRD YAML（当前资源；MirrordKafkaTopicsConsumer + MirrordKafkaClientConfig 已弃用但仍受支持）、配套的 mirrord.json split_queues 配置段（含 message_filter 和 jq_filter），以及 Helm values 指导。当用户提到用 mirrord 做 Kafka 拆分、MirrordSplitConfig、MirrordPropertyList、MirrordKafkaClientConfig、MirrordKafkaTopicsConsumer、Kafka 队列/主题拆分、为 Kafka 配置 mirrord、Kafka Streams 拆分、MSK IAM 鉴权，或排查 Kafka 拆分会话时使用。也由带 queue_type Kafka 的 split_queues，或把 mirrord 连接到 Kafka 集群触发。这是 mirrord 的 Team/Enterprise 功能。"
+ },
+ "fcaea7c5d17d": {
+  "zh": "结构化 PRD 流程：问题 → 画像 → 方案 → 指标 → 故事（2-4 天）"
+ },
+ "fcd31601cd4c": {
+  "zh": "当你需要在 Jetson/Tegra（Orin、Thor）目标上添加、移除、编辑、列出 nvpmodel 功耗模式或更改其开机默认时使用。触发：edit power mode、tune frequency caps。"
+ },
+ "fd7f01ecf5ba": {
+  "zh": "指导 ccusage monorepo 开发。在编辑 workspace 包、npm 启动器或原生打包、依赖或共享配置时，以及运行 `just` 的 build、typecheck、test、format 或 check 配方时使用。"
+ },
+ "fd88937b4e37": {
+  "zh": "当用户在主机 + BlueField 配对上做 DOCA Comch 的实操时使用此技能——建立主机与 DPU 间的 PCIe 控制平面消息、选择服务器（DPU）对客户端（主机）角色、选择慢路径 send-task / recv-callback 或快路径 producer / consumer、查询 max-msg-size 或 max-clients 能力、注册连接回调，或调试 Comch API 返回的 DOCA_ERROR_*。即使用户没有明确提「DOCA Comch」或「Comm Channel」（DOCA 2.5 更名）也会触发——典型隐含说法：「从主机经 PCIe 发一条控制消息到 BlueField」「DPU 看不到主机代表口」「server_create 时 DOCA_ERROR_NOT_PERMITTED」「task_send submit 时 DOCA_ERROR_AGAIN」「连接回调从不触发」或「从主机驱动向 DPU 代理流式传输大块数据」。对安装 DOCA 本身、BFB / 固件启动、非 Comch 的 DOCA 库，或大规模部署 Comch 应用，应拒绝并路由到其他技能。"
+ },
+ "fd94f78d0788": {
+  "zh": "面向 Confluence 页面的内部抓取模块。经 Atlassian MCP 获取内容（优先）、经带 Basic Auth 的 REST API（回退），或经 Claude in Chrome 做浏览器 DOM 提取（最后手段），并返回 Markdown。由 /bedrock:learn 和 /bedrock:sync 使用——不供用户直接调用。"
+ },
+ "fde81a7f287e": {
+  "zh": "为企业级 TypeScript 后端应用创建和配置 NestJS 模块、控制器、服务、DTO、守卫和拦截器。用于构建 NestJS REST API 或 GraphQL 服务、实现依赖注入、搭建模块化架构、添加 JWT/Passport 认证、集成 TypeORM 或 Prisma，或处理 .module.ts、.controller.ts 和 .service.ts 文件。涉及 NestJS 项目中的守卫、拦截器、管道、校验、Swagger 文档和单元/E2E 测试时调用。"
+ },
+ "fde9b5041f14": {
+  "zh": "通过在 cswap 账户之间轮换默认登录、在 5 小时限额前切到还有余量的账户，并监督被限额停掉的会话，让 Mac 上的每个 Claude Code 会话保持运行。当被要求管理/轮换/控制账户节奏、在重启后恢复轮换，或某个会话报告用量耗尽时使用。"
+ },
+ "fe2ba6629df2": {
+  "zh": "与官方 LabArchives ELN 类 REST API 和 Inventory API v1 集成。支持区域端点选择、签名请求构造、用户授权和 UID 流程、本地 LA 容器验证，以及经验证的 LabArchives 集成工作流。"
+ },
+ "fee5bf0ae339": {
+  "zh": "当你在可逆的工作上忍不住想问「我该做 X 吗？」时应用。"
+ },
+ "ff56378f4e9d": {
+  "zh": "在能用 Clang 编译的 C/C++ 代码上搭建并运行 libFuzzer——LLVM 内置的覆盖率引导模糊测试器。涵盖 harness 结构、-fsanitize=fuzzer 构建、语料与字典管理、净化器集成，以及活动分诊。用于编写或调试 LLVMFuzzerTestOneInput harness、开始对 C/C++ 库做模糊测试、在 libFuzzer 与 AFL++ 之间做选择，或弄清为什么一次 libFuzzer 运行一无所获。"
+ },
+ "ff9affb77a73": {
+  "zh": "指导用 Google Gen AI SDK 在 Agent Platform 上使用 Gemini API。"
+ },
+ "ffe34a068d9a": {
+  "zh": "完整战略会议：定位 → 框定 → 探索 → 路线图（2-4 周）"
  }
 }
