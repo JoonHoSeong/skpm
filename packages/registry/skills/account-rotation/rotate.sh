@@ -98,10 +98,11 @@ load_conf() {
   local -A def=([EARLY]=2 [STAGGER]=9000 [MIN_SWITCH_GAP]=300 [BRIDGE_MIN_PTS]=6
     [BRIDGE_MIN_MINUTES]=20 [BURN_UNKNOWN]=40 [EXPIRE_WINDOW]=2700 [EXPIRE_MIN_PTS]=8
     [WEEK_ROOM_MIN]=1 [RESERVE_WEEK_MAX]=97 [STALE_AFTER]=2100 [STALE_BURN]=8 [NO5_TRUST]=900
-    [NO5_STALE]=600 [LIVE_ERR]=10 [LIVE_LAG]=90 [LIVE_FRESH]=60 [LIVE_TOP]=990)
+    [NO5_STALE]=600 [LIVE_ERR]=10 [LIVE_LAG]=90 [LIVE_FRESH]=60 [LIVE_TOP]=990 [RESERVE_5H_MAX]=99
+    [PREFER_UNTIL]=0 [WEEK_EDF]=0 [EDF_MARGIN]=3600 [LOGIN_LEAD]=3600)
   local k bad=""
   for k in "${!def[@]}"; do printf -v "$k" %s "${def[$k]}"; done
-  WEEK_MAX=auto; EXCLUDE=""; RESERVE_SLOT=""
+  WEEK_MAX=auto; EXCLUDE=""; NEVER=""; RESERVE_SLOT=""; PREFER_SLOT=""
   # A WEEK_MAX_<slot> deleted from the conf must stop applying, not linger
   # from an earlier read.
   unset "${!WEEK_MAX_@}" "${!WEEK_RELEASE_@}"
@@ -186,6 +187,21 @@ need7() {  # [minutes, default BRIDGE_MIN_MINUTES]
 # least $1.
 bar() { local n=$(( ($2 * BRIDGE_MIN_MINUTES + 59) / 60 )); [ "$n" -lt "$1" ] && n=$1; echo "$n"; }
 excluded() { case " $EXCLUDE " in *" $1 "*) return 0;; esac; return 1; }
+# NEVER: slots that must never be the active login, by any path: no rule, no
+# reserve, no spend-first, no repair switches onto one, and switch_to refuses
+# it. If the login lands on one anyway (a /login), the controller leaves it as
+# soon as another account qualifies. Owner, 2026-12-11: the Team seat "will be
+# for non-claude code usage entirely". EXCLUDE only keeps a slot from being
+# chosen as a target.
+never() { case " $NEVER " in *" $1 "*) return 0;; esac; return 1; }
+# A slot whose stored login ends within LOGIN_LEAD (or has ended): not a
+# target, and the login leaves it while another account qualifies. A login has
+# a fixed lifetime and only a fresh sign-in renews it; the warnings 3 days and
+# 1 day ahead cannot stop a switch landing on it, or the Mac sitting on it,
+# when it lapses (2026-12-14: account 3 became the active account 12 h before
+# its login ended).
+login_ending() { local le=${LEXP[$1]:-}; [ -n "$le" ] && [ "$le" != - ] && [ "$le" -le "$LOGIN_LEAD" ]; }
+login_desc() { local le=${LEXP[$1]:-0}; if [ "$le" -le 0 ]; then echo "login ended"; else echo "login ends in $(fmt_left "$le")"; fi; }
 
 ts() { date -u +%H:%M:%S; }
 say() { if [ "$DRY" = 1 ]; then echo "$(ts) $*"; else echo "$(ts) $*" >>"$LOG"; fi; }
@@ -314,6 +330,9 @@ safe7() {
     if (m < 1) m = 1; m = (m == int(m)) ? m : int(m) + 1; print 100 - m }'
 }
 switch_at() { echo $(( $(safe5 "$1") - EARLY )); }
+# The reserve's 5h ceiling as a bridge: its switch point, or RESERVE_5H_MAX if
+# lower, so the work it is kept for still has its window.
+rsv_at() { local a; a=$(switch_at "$1"); [ "$RESERVE_5H_MAX" -lt "$a" ] && a=$RESERVE_5H_MAX; echo "$a"; }
 active_slot() { cswap status 2>/dev/null | awk 'NR == 1 { if (match($0, /Account-[0-9]+/)) print substr($0, RSTART + 8, RLENGTH - 8) }'; }
 fmt_left() {
   local s=$1; [ "$s" = - ] && { echo -; return; }
@@ -334,11 +353,25 @@ win_desc() {
 # fresh 5 h window), so it ranks as now + 5 h. Ties go to the sooner 7d reset,
 # then to the most 5h room. Lower key = better; the parts are fixed-width so
 # one integer compares all three.
+#
+# WEEK_EDF=1 ranks by the 7d reset first, the 5h window second: with mostly
+# accounts that have no 5h window (Ultra), the room that is lost soonest is the
+# week's (owner, 2026-12-11: "prioritized for when they reset").
 rank_key() {  # id room
   local l5 l7; l5=$(left5 "$1"); l7=$(left7 "$1")
   [ "$l5" = - ] && l5=18000; [ "$l5" -gt 18000 ] && l5=18000
   [ "$l7" = - ] && l7=604800; [ "$l7" -gt 604800 ] && l7=604800
+  if [ "${WEEK_EDF:-0}" = 1 ]; then echo $(( l7 * 1000000000 + l5 * 10000 + 1000 - $2 )); return; fi
   echo $(( l5 * 100000000000 + l7 * 10000 + 1000 - $2 ))
+}
+# Under WEEK_EDF, does a move to slot $1 agree with it: its week resets no later
+# than the active's (within EDF_MARGIN)? The stagger and 5h-expiring rules use
+# it, or each would hand the login to an account resetting later, and the
+# earliest-reset rule would take it back five minutes on.
+edf_ok() {
+  [ "${WEEK_EDF:-0}" = 1 ] || return 0
+  local l; l=$(left7 "${ID[$1]:-}"); [ "$l" = - ] && l=604800
+  [ "$l" -le $(( myl7 + EDF_MARGIN )) ]
 }
 # The stagger rule's idle pick: soonest 7d reset, then lowest 7d, then room.
 idle_key() {  # id room
@@ -379,6 +412,7 @@ note_left() {
 last_switch=$left_at; last_set=""
 switch_to() {
   local slot=$1 why=$2 out
+  if never "$slot"; then say "ERROR refusing to switch onto slot $slot (NEVER): $why"; return; fi
   if [ "$DRY" = 1 ]; then say "WOULD SWITCH → $slot (${ID[$slot]}) [$why]"; return; fi
   out=$(cswap switch "$slot" 2>&1 | tail -1 | sed -E 's/[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+/<email>/g')
   sleep 3
@@ -557,7 +591,7 @@ while :; do
   fi
   if foreign_credential; then
     foreign_now=1; known=${last_set:-$left_to}
-    if [ -n "$known" ] && [ "$known" != "$act" ] && [ -n "${ID[$known]:-}" ]; then
+    if [ -n "$known" ] && [ "$known" != "$act" ] && [ -n "${ID[$known]:-}" ] && ! never "$known"; then
       if [ "$DRY" = 1 ]; then
         say "WOULD REPAIR → $known: the marker says $act, but the live credential is not its"
       elif [ -z "${REPAIR_STOPPED[$known]:-}" ] && [ $(( now - repair_at )) -ge 300 ]; then
@@ -703,6 +737,13 @@ while :; do
   # well under an hour and then a second switch, two cache rewrites for nothing.
   n7s=$(need7 $(( STAGGER / 60 )))
   need=$(bar "$BRIDGE_MIN_PTS" "$burn"); xneed=$(bar "$EXPIRE_MIN_PTS" "$burn")
+  # The reserve in effect. While a spend-first window (PREFER_SLOT until
+  # PREFER_UNTIL) is live for the same slot, that slot is not the reserve: its
+  # room is to be used up first. It becomes the reserve again by itself when
+  # the window ends, with no conf edit at the reset.
+  RSV=$RESERVE_SLOT
+  if [ -n "$PREFER_SLOT" ] && [ "$now" -lt "$PREFER_UNTIL" ] && [ "$PREFER_SLOT" = "$RESERVE_SLOT" ]; then RSV=""; fi
+  [ -n "$RSV" ] && never "$RSV" && RSV=""
 
   if [ "$DRY" = 1 ] || [ $(( now - last_status )) -ge 600 ]; then
     line="status: on $act"
@@ -712,6 +753,9 @@ while :; do
       else h5="5h $(eff5 "$sid")% (sw $(switch_at "$sid")) left $(fmt_left "$(left5 "$sid")")"; fi
       if [ "$s" = "$act" ] && [ -n "$wk10" ]; then lim7="live $(tenths "$wk10")%, lim $(tenths "$wklim10")"
       else lim7="lim $(wkmax "$s")"; fi
+      [ "$s" = "${RSV:-}" ] && lim7+="; reserve to 5h ${RESERVE_5H_MAX} 7d ${RESERVE_WEEK_MAX}"
+      never "$s" && lim7+="; never"
+      [ "$s" = "${PREFER_SLOT:-}" ] && [ "$now" -lt "$PREFER_UNTIL" ] && lim7+="; spend first until $(date -u -r "$PREFER_UNTIL" '+%a %H:%MZ')"
       line+=" | $s: $h5 7d $(eff7 "$sid")% ($lim7) left $(fmt_left "$(left7 "$sid")") [${STAT[$sid]} $(( ${AGE[$sid]:-0} / 60 ))m]"
     done
     line+=" | burn ${burn}%/h ($burn_src): a target needs ${need} points, expiring ${xneed}; 7d burn ${burn7:-?}%/h ($burn7_src): a target needs ${n7} points of 7d room"
@@ -750,12 +794,19 @@ while :; do
     # readings present, 7d below its ceiling, `need` points of 5h room, not
     # the slot just left) and one ranking (rank_key).
     best=""; bestkey=""; idle=""; idlekey=""; exp=""; expkey=""; others=""; qual=""
+    myl7=$(left7 "$actid"); [ "$myl7" = - ] && myl7=604800
     for s in "${SLOTS[@]}"; do
       [ "$s" = "$act" ] && continue
       sid=${ID[$s]}; v=$(eff5 "$sid"); w=$(eff7 "$sid"); l5=$(left5 "$sid")
       room=-; [ "$v" != - ] && room=$(( $(switch_at "$sid") - v ))
       why=""
-      if excluded "$s"; then why=excluded
+      if never "$s"; then why="never: not for Claude Code"
+      elif login_ending "$s"; then why=$(login_desc "$s")
+      elif excluded "$s"; then why=excluded
+      # The reserve is a bridge, never a normal target: an account kept for
+      # other work (2026-12-09: a Team seat with a quarter of an Ultra's
+      # allowance) had full room and would otherwise be picked first.
+      elif [ "$s" = "${RSV:-}" ]; then why="reserve: a bridge only"
       elif [ "${STAT[$sid]:-?}" != ok ]; then why=${STAT[$sid]:-?}
       # A missing figure is never 0% and room.
       elif [ "$v" = - ] || [ "$w" = - ]; then why="no reading"
@@ -790,20 +841,23 @@ while :; do
     done
     others=${others% | }
     hb_targets=$qual
-    # The reserve: only when the active account is at its 5h limit and no
-    # normal account has room. Never chosen by the stagger or expiring rules.
+    # The reserve: only when the active account is at its 5h or 7d limit and
+    # no normal account has room, and only up to its own caps: RESERVE_5H_MAX
+    # (or its switch point, if lower) and RESERVE_WEEK_MAX. Never chosen by the
+    # stagger or expiring rules, and left as soon as a normal account has room.
     rsv=""
-    if [ -n "$RESERVE_SLOT" ] && [ -n "${ID[$RESERVE_SLOT]:-}" ] && [ -z "$best" ] && [ "$RESERVE_SLOT" != "$act" ]; then
-      rsid=${ID[$RESERVE_SLOT]}; rv=$(eff5 "$rsid"); rw=$(eff7 "$rsid")
+    if [ -n "$RSV" ] && [ -n "${ID[$RSV]:-}" ] && [ -z "$best" ] && [ "$RSV" != "$act" ]; then
+      rsid=${ID[$RSV]}; rv=$(eff5 "$rsid"); rw=$(eff7 "$rsid")
       if [ "$rv" != - ] && [ "$rw" != - ] && [ "${STAT[$rsid]}" = ok ] \
-         && [ $(( $(switch_at "$rsid") - rv )) -ge "$need" ] && [ "$rw" -lt "$RESERVE_WEEK_MAX" ] \
-         && ! just_left "$RESERVE_SLOT"; then
-        rsv=$RESERVE_SLOT
+         && [ $(( $(rsv_at "$rsid") - rv )) -ge "$need" ] && [ "$rw" -lt "$RESERVE_WEEK_MAX" ] \
+         && ! just_left "$RSV"; then
+        rsv=$RSV
       fi
     fi
-    # On the reserve past its cap with nowhere to go: the owner decides, loudly, once.
-    if [ -n "$RESERVE_SLOT" ] && [ "$act" = "$RESERVE_SLOT" ] && [ "$mywk" -ge "$RESERVE_WEEK_MAX" ] && [ -z "$best" ]; then
-      [ "$rsv_err" = 0 ] && say "ERROR reserve $act at 7d ${mywk}% (cap ${RESERVE_WEEK_MAX}%) and nowhere with room — the owner's call"
+    # On the reserve past a cap with nowhere to go: the owner decides, loudly, once.
+    if [ -n "$RSV" ] && [ "$act" = "$RSV" ] && [ -z "$best" ] \
+       && { [ "$mywk" -ge "$RESERVE_WEEK_MAX" ] || [ "$mine" -ge "$RESERVE_5H_MAX" ]; }; then
+      [ "$rsv_err" = 0 ] && say "ERROR reserve $act at 5h ${mine}%, 7d ${mywk}% (caps ${RESERVE_5H_MAX}% / ${RESERVE_WEEK_MAX}%) and nowhere with room — the owner's call"
       rsv_err=1
     else
       rsv_err=0
@@ -814,7 +868,9 @@ while :; do
     # session) for one move (2026-10-21: 10:45Z to it, 10:51Z off it). Inside
     # EXPIRE_WINDOW the stagger rule yields to its expiring room, so keep it.
     pick=$best; pickv=${bestv:-}; pickroom=${bestroom:-}
-    if [ -n "$best" ] && [ -n "$idle" ] && [ "$idle" != "$best" ]; then
+    # Not under WEEK_EDF: the idle account resets later, and the earliest-reset
+    # rule would move straight back.
+    if [ "${WEEK_EDF:-0}" != 1 ] && [ -n "$best" ] && [ -n "$idle" ] && [ "$idle" != "$best" ]; then
       bl=$(left5 "${ID[$best]}")
       if [ "$bl" != - ] && [ "$bl" -gt "$EXPIRE_WINDOW" ] && [ "$bl" -le "$STAGGER" ]; then
         pick=$idle; pickv=$(eff5 "${ID[$idle]}"); pickroom=$(( $(switch_at "${ID[$idle]}") - pickv ))
@@ -828,7 +884,27 @@ while :; do
     # Same margin as the safe limit: the burn until the reset plus one poll.
     b0=$(( burn < 0 ? 0 : burn )); outlasts=0
     if [ "$myleft" != - ] && [ $(( mine * 3600 + b0 * (myleft + 300) )) -lt 360000 ]; then outlasts=1; fi
-    if [ "$outlasts" = 1 ] && [ "$mine" -ge $(( at - 3 )) ]; then
+    # Spend first (owner, 2026-12-09: "finish out using quota on the team
+    # account ... as the team account resets friday"): PREFER_SLOT gets the
+    # login whenever it qualifies as a target, until the epoch PREFER_UNTIL
+    # (its reset). While on it, only its limits move the login away. Stagger
+    # and expiring would hand an idle account the login, and this rule would
+    # take it straight back.
+    pref_live=0; on_pref=0
+    if [ -n "$PREFER_SLOT" ] && [ "$now" -lt "$PREFER_UNTIL" ] && [ -n "${ID[$PREFER_SLOT]:-}" ] && ! never "$PREFER_SLOT"; then
+      pref_live=1; [ "$act" = "$PREFER_SLOT" ] && on_pref=1
+    fi
+    # Off the reserve as soon as a normal account has room, whatever the
+    # reserve's own figures: it is kept for other work (owner, 2026-12-09).
+    if [ -n "$RSV" ] && [ "$act" = "$RSV" ] && [ -n "$best" ]; then
+      switch_to "$pick" "off the reserve: $pick at ${pickv}% (room ${pickroom}, $(win_desc "${ID[$pick]}")); reserve $act at ${mine}%, 7d ${mywk}%"
+    elif login_ending "$act" && [ -n "$best" ]; then
+      switch_to "$pick" "off an ending login: $act's $(login_desc "$act"); $pick at ${pickv}% (room ${pickroom}, $(win_desc "${ID[$pick]}"))"
+    elif never "$act" && [ -n "$best" ]; then
+      switch_to "$pick" "off a NEVER slot: $pick at ${pickv}% (room ${pickroom}, $(win_desc "${ID[$pick]}")); $act is not for Claude Code"
+    elif [ "$pref_live" = 1 ] && [ "$on_pref" = 0 ] && [[ " $qual " == *" ${ID[$PREFER_SLOT]} "* ]]; then
+      switch_to "$PREFER_SLOT" "spend first: $PREFER_SLOT at $(eff5 "${ID[$PREFER_SLOT]}")%, 7d $(eff7 "${ID[$PREFER_SLOT]}")%, until $(date -u -r "$PREFER_UNTIL" '+%a %H:%MZ'); $act at ${mine}%, 7d ${mywk}%"
+    elif [ "$outlasts" = 1 ] && [ "$mine" -ge $(( at - 3 )) ]; then
       [ "$DRY" = 1 ] && say "no switch: $act at ${mine}% rides out its reset in $(fmt_left "$myleft") (at ${burn}%/h it cannot reach 100% first)"
     # Limit: no "GAP below the active" test any more. Any target with room
     # for BRIDGE_MIN_MINUTES of burn beats pausing every session; a nearly full
@@ -836,15 +912,25 @@ while :; do
     elif [ "$mine" -ge "$at" ] && [ -n "$best" ]; then
       kind=limit; [ "$pickroom" -lt 20 ] && kind=bridge
       switch_to "$pick" "$kind: $act at ${mine}% (switch point ${at}%, 7d ${mywk}%, 5h resets in $(fmt_left "$myleft")), $pick at ${pickv}% (room ${pickroom} ≥ ${need} for ${BRIDGE_MIN_MINUTES} min at ${burn}%/h, $(win_desc "${ID[$pick]}"))"
-    elif [ "$mine" -ge "$at" ] && [ -n "$rsv" ]; then
-      switch_to "$rsv" "reserve: $act at ${mine}% and nothing else has room; $rsv at $(eff5 "${ID[$rsv]}")% (7d $(eff7 "${ID[$rsv]}")% of ${RESERVE_WEEK_MAX})"
+    elif { [ "$mine" -ge "$at" ] || week_due; } && [ -n "$rsv" ]; then
+      switch_to "$rsv" "reserve: $act at ${mine}% (7d ${mywk_show}) and nothing else has room; $rsv at $(eff5 "${ID[$rsv]}")% of ${RESERVE_5H_MAX} (7d $(eff7 "${ID[$rsv]}")% of ${RESERVE_WEEK_MAX})"
     # The 7-day gets its own test: sharing the 5h rule's "GAP points lower"
     # blocked it whenever the active 5h was low, so a 7d could run out unseen.
     elif week_due && [ -n "$best" ]; then
       switch_to "$pick" "7-day: $act at ${mywk_show} on its 7d, $pick at ${pickv}% (room ${pickroom}, $(win_desc "${ID[$pick]}"))"
-    elif [ -n "$exp" ] && [ "$myexp" = 0 ]; then
+    # Earliest weekly reset first (WEEK_EDF, owner 2026-12-11): the week whose
+    # room is lost soonest is used first, so every account's week is spent
+    # before its reset rather than one sitting idle. Under WEEK_EDF the best
+    # target is the qualifying account with the soonest 7d reset; move to it
+    # when its week resets more than EDF_MARGIN before the active's. That is at
+    # most one switch per reset: once on the earliest, nothing ranks ahead of
+    # it until it resets or fills.
+    elif [ "${WEEK_EDF:-0}" = 1 ] && [ -n "$best" ] && [ "$(left7 "${ID[$best]}")" != - ] \
+         && [ $(( $(left7 "${ID[$best]}") + EDF_MARGIN )) -lt "$myl7" ]; then
+      switch_to "$best" "earliest reset: $best's week resets in $(fmt_left "$(left7 "${ID[$best]}")") (7d $(eff7 "${ID[$best]}")%), $act's in $(fmt_left "$myl7") (7d ${mywk}%)"
+    elif [ -n "$exp" ] && [ "$myexp" = 0 ] && [ "$on_pref" = 0 ] && edf_ok "$exp"; then
       switch_to "$exp" "expiring: $exp has ${exproom} points of room (at ${expv}%) that reset in $(fmt_left "$expleft"); $act at ${mine}% resets in $(fmt_left "$myleft")"
-    elif [ -n "$idle" ] && [ "$myleft" != - ] && [ "$myleft" -le "$STAGGER" ] && [ "$myexp" = 0 ]; then
+    elif [ -n "$idle" ] && [ "$myleft" != - ] && [ "$myleft" -le "$STAGGER" ] && [ "$myexp" = 0 ] && [ "$on_pref" = 0 ] && edf_ok "$idle"; then
       switch_to "$idle" "stagger: $idle is idle (7d $(eff7 "${ID[$idle]}")%, 7d resets in $(fmt_left "$(left7 "${ID[$idle]}")")), $act has $(( myleft / 60 ))m left"
     # A hold starts within 3 points of the switch point and ends only well below
     # it (8), on a switch or a reset: the switch point moves with the burn, and
