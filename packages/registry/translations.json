@@ -3598,5 +3598,155 @@
  },
  "875fac248a9d": {
   "zh": "经 OpenRouter 用 Nano Banana 2 创建和评审信息图。用于带提供数据的统计摘要、时间线、对比、流程和视觉解释，可选配 Sonar 调研。支持十种版式、八种风格预设、参考图和无障碍配色起点。"
+ },
+ "8768d88b8369": {
+  "zh": "支持经审计的本地 Geniml 基因组区间工作流：校验 BED 与 universe 契约、规划 Region2Vec 或 scEmbed 运行、检查模型/分词器兼容性，并评估共识 universe。"
+ },
+ "87f8c6452350": {
+  "zh": "把一份已验证的 ML 请求翻译成 KumoAI 图配置、PQL（预测查询语言）和 Kumo Predict SDK 代码的参考。通常由 kumo-data-science 技能在其接入检查通过后加载，而非直接调用。触发词：kumo graph、PQL、predictive query、kumo.Table、kumo.Graph、kumo.Trainer、kumo sdk。"
+ },
+ "8826f3b7fe52": {
+  "zh": "当用户要求资源感知的规划，或在明显资源敏感的本地工作负载之前，检测主机清单和有效的 CPU、内存、磁盘、调度器、容器与加速器限制。产出脱敏的 JSON 快照和保守的规划辅助工具，不做压力测试，也不假设可见的主机硬件可用。"
+ },
+ "8880a686afff": {
+  "zh": "以 JTBD 格式创建带验收标准的 job story"
+ },
+ "8889b9348e90": {
+  "zh": "用于把一个 CT DICOM 序列文件夹转换为带仿射证据的 HU NIfTI 体数据。不用于多帧 DICOM 或临床用途。"
+ },
+ "88b4851c1e66": {
+  "zh": "一个激活 Fable 式智能体行为的 Claude 技能：显式的多阶段规划、子智能体委托和自我验证。"
+ },
+ "88da78c3d45c": {
+  "zh": "扫描 Algorand 智能合约中的 11 类常见漏洞，包括改钥攻击、未检查的交易手续费、缺失的字段校验和访问控制问题。用于审计 Algorand 项目（TEAL/PyTeal）。"
+ },
+ "891b51094c41": {
+  "zh": "为 Grafana Loki 生成 LogQL 查询、日志流选择器、指标查询和告警规则。"
+ },
+ "895a7968921c": {
+  "zh": "当操作员正驱动 DOCA ngauge 工具——通过探测网卡硬件计数器并以 HDF5 格式存储采集数据，在单节点上分析、可视化和调试网络性能时使用此技能。即使用户没有说「DOCA ngauge」也会触发——隐含说法包括「探测网卡硬件计数器」「采集 HDF5 性能数据」「绘制 ngauge 输出」「在 BlueField/ConnectX 上采样计数器」「测量单节点网络性能」「用硬件计数器调试网络性能」「运行 ngauge YAML 配置」「解析 ngauge HDF5 输出」。对 DOCA 安装/启动交给 doca-setup、版本问题交给 doca-version、硬件/固件状态变更交给 doca-hardware-safety、裸包收发交给 doca-eth、主机-DPU 消息交给 doca-comch，应拒绝并路由。"
+ },
+ "8989814ba700": {
+  "zh": "撰写能带来转化的 B2B 冷邮件和跟进序列"
+ },
+ "89c1253b9068": {
+  "zh": "把一个核心点子扩展成多个不同的广告切入角度，供创意测试"
+ },
+ "8a1f90256e82": {
+  "zh": "把本地 Dynamo 前端（dynamo.frontend HTTP + 分词器 + KV 路由）针对 mock worker（dynamo.mocker）做基准与剖析——启动和拆除本地拓扑（start.sh、stop.sh）并带飞行前本地端点检查（smoke.sh）、驱动 aiperf 压测（run_aiperf.sh）、离线后处理保存的 aiperf JSONL 和折叠的 perf/BCC 栈产物（extract_throughput.py、analyze_folded.py），可选地运行特权（sudo）主机 CPU/IRQ 隔离（isolate.sh、unisolate.sh）或 on-CPU/off-CPU 内核剖析（profile_oncpu.sh、capture_offcpu.sh）。用于前端的吞吐/延迟 A/B 测试和瓶颈剖析；不用于 Kubernetes 上的 Nsight GPU 剖析（dynamo-profile-with-nsight-operator）、部署生产 GPU 配方（dynamo-deploy-recipe）、配置或比较路由模式（dynamo-router-starter），或诊断崩溃的集群 pod（dynamo-troubleshoot）。"
+ },
+ "8a39c077da40": {
+  "zh": "用 BioIR 的优化组件原生实现一个上游预训练模型，含检查点转换和数值验证。用于给 BioIR 添加新模型或架构；被要求时也包含数据管道集成。"
+ },
+ "8afa603ee903": {
+  "zh": "当用户要求「做行编辑」「帮我润色文字」「打磨这一章」「收紧散文」「改进句子」「文字编辑」「校对」「过一遍校对」「检查语法标点」「对白标点」「让每个声音有区分」「大家听起来都一样」「朗读一遍」「朗读轮」「文本转语音」，或想对已起草的章节做一次保留作者声线的句级质量轮时使用此技能。不用于创建风格表、记录角色声线或检查声线一致性（用 voice-style）。"
+ },
+ "8b300e11e01f": {
+  "zh": "在为地理空间影像推荐、训练或审计神经方法之前调用，包括视觉 Transformer、U-Net/DeepLab/SegFormer、目标检测、像素分类、建筑/道路提取，以及对地观测基础模型的微调。也用于神经方法的芯片切分有效性、IoU/准确率主张、数据增广、不平衡损失、空间验证或滑动窗口推理。非神经方法请用 remote-sensing-analysis；交付物是时间变化时用 change-detection。"
+ },
+ "8bb84168a9da": {
+  "zh": "你是主导者。你持有判断力，工人持有键盘。循环很短：派新工人、观察、验证、汇报；它一次只跑一个简报，直到队列清空或人类暂停"
+ },
+ "8bfdfe7039d7": {
+  "zh": "当用户在主机侧做 DOCA PCC 实操，把自定义可编程拥塞控制算法装载到 BlueField DPU 时使用此技能——创建每端口的 `doca_pcc` 上下文、把 `dpacc` 编译的 `doca_pcc_app` 装载到承载 RoCE 端口的 `doca_dev` 上、为其参数化、走完三轴能力发现（DOCA cap 查询 + 支持 DPA 的 BlueField + 固件自定义 PCC 槽位启用），或调试 `doca_pcc_*` 返回的 `DOCA_ERROR_*`。即使没有明确的「DOCA PCC」说法也会触发——隐含形式包括「把我的拥塞控制装到 BF 端口上」「算法装载时 DOCA_ERROR_NOT_PERMITTED」「挂接自定义算法时 DOCA_ERROR_DRIVER」「我的自定义速率更新没影响到 RoCE 流量」或「装载成功但线上没有变化」。对 DPA 侧算法本体设计、`pcc_counters` CLI、ConnectX 固件中的默认工厂 PCC，或搭建 RDMA / RoCE 流量，应拒绝并路由到其他技能。"
+ },
+ "8c0156ae4bf6": {
+  "zh": "用于从一个 DICOM 文件中提取选定元数据，并标记标准标签中 PHI 的存在。不用于匿名化或临床用途。"
+ },
+ "8c0f863890fe": {
+  "zh": "用于经经典 RShim/BFB 路径做 BlueField-3（BF3）首日平台启动：从主机经 RShim 用 bfb-install 向 DPU 推送 BlueField 捆绑包（BFB）、主机到 DPU 的 TMFIFO 管理通道（tmfifo_net0、192.168.100.x 约定）、RShim 守护进程状态与 console-over-rshim、经 mlxconfig 的 DPU 模式选择（DPU/embedded-function 与 separated-host/NIC 模式）、BFB 后恢复、六状态 BlueField 状态分类器，以及验证安装（cat /etc/mlnx-release 加版本检查）。即使用户没有说「BF3」也会触发——典型说法有 {push a BFB to my BlueField-3}、{bfb-install exited 0 but the DPU never came back} 或 {ping 192.168.100.2 works but ssh fails}。BFB 重刷、mlxconfig set、模式变更和固件烧写具有破坏性：需要绑定目标的明确确认，并加载 doca-hardware-safety。应用启动、容器部署、环境安装、BF4 的 BMC-Redfish 路径和自定义 BFB/BSP 镜像构建请路由到别处。\n"
+ },
+ "8c1852e558ce": {
+  "zh": "用于在转换或推理之前，对一个 DICOM 序列文件夹做仅头的预检。不用于去标识化或临床放行。"
+ },
+ "8c619fd91506": {
+  "zh": "指导 Qdrant 查询延迟优化。当有人问「搜索很慢」「怎么降延迟」「p99 太高」「尾延迟」「单条查询太慢」「怎么让搜索更快」或「延迟尖峰」时使用。"
+ },
+ "8cd85fa51815": {
+  "zh": "用于仓库、对象存储或本地文件中关系数据上的 KumoAI 图和预测模型：检查、可视化或导出图的 schema 与关系；训练模型、用已训模型给数据打分、解释其预测、诊断其训练、发布、重载或留存模型，在自定义标签或行上训练或打分，或调优它。涵盖流失、倾向、欺诈、推荐、预测和链接预测。对新模型，它会检查请求是否点名了数据、结果和时间窗口，确认推断出的表和任务，然后生成一个 notebook 或脚本；只在被要求时运行它，在 notebook 里或作为主机作业。在任何通用 jobs 或 workspace 技能之前，若涉及运行 Kumo notebook 或对由它发布的模型打分的作业、计划、运行或集群——创建、排期、暂停、提交或调试——也用它。"
+ },
+ "8d124710b2a9": {
+  "zh": "帮助用户和 AI 智能体用 `mirrord replay` CLI，把 mirrord 会话已经收到过的 HTTP 请求再次发给本地应用，而不是再经集群触发一次。当用户在迭代位于其他服务之后的处理器、在断点上调试一个失败的请求、要求重放/重发/重试某个请求，或你需要拿一个会话已收到的请求来检验代码改动时使用。"
+ },
+ "8d19a452c822": {
+  "zh": "查询 NCATS Translator ARAX 生产 API，获取有界的、带类型的、来源丰富的单跳和端点锚定两跳生物医学知识图谱关系。用于 Biolink 约束的 RTX-KG2 查找、显式选定提供者的 ARAX 联邦、分离的实体归一化、带限定词的图遍历，以及 TRAPI 边绑定、文献和知识来源信息的检查。不用于推理、排序、开放式寻路、临床指导或敏感查询。"
+ },
+ "8d2fd60719b6": {
+  "zh": "HAR：多角度代码、计划、范围评审。安全/质量检查。触发：review、code review、plan review、scope analysis。不要为：实现、新功能、bugfix、配置、发布而加载。"
+ },
+ "8d447861f528": {
+  "zh": "在构建、调试或扩展把 AI 系统与外部工具和数据源连接的 MCP 服务器或客户端时使用。可调用它实现工具处理器、配置资源提供者、搭建 stdio/HTTP/SSE 传输层、用 Zod 或 Pydantic 校验模式、调试协议合规问题，或用 TypeScript 或 Python SDK 搭建完整的 MCP 服务器/客户端项目。"
+ },
+ "8e42bc86dd0c": {
+  "zh": "在 Claude Code 中生成会前准备简报。调研与会者、拉取 vault 上下文、构建议程、提出犀利的问题。当用户说「prep for this meeting」「I have a call with」「meeting tomorrow with」或「prep brief for [name/company]」时使用。"
+ },
+ "8e45cefd5415": {
+  "zh": "从 cuPhoton 计算误差棒：把方差平面穿过对齐、减法和测量过程传递，修正相关噪声，并读取瞬态链的误差预算。当用户要通量或位置误差、相关因子、uq_valid 或 _err_ 列的含义，或问误差棒是否正确时使用。不用于启动该链或一般统计。"
+ },
+ "8e77eda39225": {
+  "zh": "用 GXL Paperclip CLI 和 Python SDK 搜索并阅读生物医学论文、FDA/PMDA/EMA 文件、临床试验和蛋白记录。支持按来源限定的搜索、全文 grep、元数据 SQL、map/reduce 提取、图形分析、可选的仓储与主张核验，以及行级锚定的引用。当任务点名 GXL paperclip、要求安装或鉴权它，或要求经 Paperclip 做文献检索和证据提取时使用。"
+ },
+ "8e8a9dbe46c3": {
+  "zh": "用 ColabFold MSA-Search NIM 为蛋白序列生成多序列比对（MSA）。用于同源搜索、UniRef30/ColabFold env 搜索、A3M 或 FASTA 比对、复合物的配对 MSA 搜索、PDB70 结构模板、调用 NVIDIA 托管 API，或本地 Docker 部署。本地部署时，用 aria2c 并行下载数据库并经 NIM_MODEL_NAME 启动（推荐的默认快速路径，约 14 分钟，对比内置下载器的 80 分钟以上）；普通 docker run 走的是慢速内置下载器。"
+ },
+ "8e98b82bceb7": {
+  "zh": "系统地验证疑似安全缺陷以排除误报，为每一个给出 TRUE POSITIVE 或 FALSE POSITIVE 判定并附书面证据。当被问及某个具体发现是否真实、可利用，还是误报，或要求验证/核实一个疑似漏洞时使用——不用于搜寻或发现新 bug。"
+ },
+ "8e9eded301f0": {
+  "zh": "当你自己在当前会话中作为实现者执行一份实现计划时使用——你的人类伙伴选择了内联执行，或没有可用的子智能体工具"
+ },
+ "8ee5c3186327": {
+  "zh": "Modal 是一个按需运行 Python 的无服务器云平台，包括按需 GPU。用于部署或服务 AI/ML 模型、运行 GPU 加速工作负载（训练、微调、推理）、提供 Web 端点、调度批处理作业，或用 Modal SDK 把 Python 代码扩展到云端容器。"
+ },
+ "8f06f82a5e7b": {
+  "zh": "为大规模内容生成构建 SEO 驱动的页面模板"
+ },
+ "8f1f0731c457": {
+  "zh": "把新模型架构接入 NeMo AutoModel 的指南，包括架构发现、实现模式、注册和验证。"
+ },
+ "8f4dff00763a": {
+  "zh": "写一条只压缩意图的约定式提交信息。用于「write a commit」「commit message」、/commit 或 /caveman-commit。"
+ },
+ "905991643ee1": {
+  "zh": "把 OpenMM 模拟适配到 cuPotential、运行 NVT 或 NPT，并在保留所给力场和模拟设置的前提下保存或恢复检查点。用于 nv_openmm_plugin 力替换、模拟搭建、参数修改和重启问题。"
+ },
+ "908d03f71679": {
+  "zh": "面向组件所有的 CDF Simulation 请求的指导——无论直接提交还是经 Airflow 触发的 DIG Flow Catalog 提示——涵盖黄金 THT 板、THT 引脚几何变体、好/干净的 SMT 图像、结构性姿态缺陷和焊点纹理缺陷，起点是一块板 USD。把一条匹配的提示变成一次经过校验的 `cdf.CDFJob` 构建及其编译后的 JobOrder 载荷；它自己绝不执行渲染。要求调用方提供板 USD 和输出根目录，交互式请求缺失时会追问，可选细节用固定的、有文档记录的默认值解决。"
+ },
+ "9090a99da8a2": {
+  "zh": "在重写或翻新一个表现不佳的既有页面时使用。智能体会抓取 URL、分析现有内容、调研 SERP，并用完整的反 AI slop 规则集重写——无需任何数据导出。"
+ },
+ "90c0abfec16b": {
+  "zh": "用 ROI 和战略价值评分评估功能"
+ },
+ "90e49beb1229": {
+  "zh": "面向缺陷和失败行为的诊断循环。当被要求调试或修复失败或缓慢的行为时使用。"
+ },
+ "90efcfb72b39": {
+  "zh": "系统地探索和测试一个 Web 应用，寻找缺陷、UX 问题和其他问题。当被要求「dogfood」「QA」「探索性测试」「找问题」「bug hunt」「测试这个应用/站点/平台」，或评审 Web 应用的质量时使用。产出结构化报告，附完整复现证据——逐步骤截图、复现视频，以及每个问题的详细复现步骤——使发现可以直接交给责任团队。"
+ },
+ "90fe3fe37e1a": {
+  "zh": "提升任何营销页面或表单的转化率，包括首页、落地页和联系表单"
+ },
+ "911dc6faf778": {
+  "zh": "创建、编辑和分析 Word 文档，支持修订追踪、批注、格式保留和文本提取"
+ },
+ "917753b5d9c7": {
+  "zh": "在 NeMo AutoModel 中选择和配置分布式训练策略的指南，包括 FSDP2、Megatron FSDP、DDP 和并行度设置。"
+ },
+ "923013963975": {
+  "zh": "一个 Claude Code 技能，通过结构化的隐喻驱动流程为产品、SaaS 工具、品牌和项目命名——命名简报、隐喻探索、候选生成、反 slop 过滤、加权评估量规，以及域名/账号名/包名的可用性检查。这是一个真正不同（且富有创意）的路径，产出的名字植根于意义，而不是无引导的模型随手抓来的随机科技音节糊状物。"
+ },
+ "931bb6e2f907": {
+  "zh": "跨 vLLM、llama.cpp 和 Ollama 对 Jetson 的 LLM/VLM 服务性能做基准测试，输出结构化 JSON。"
+ },
+ "935bd523d8fd": {
+  "zh": "此技能提供一套高级财务建模套件：DCF 分析、敏感性测试、蒙特卡洛模拟和情景规划，用于投资决策"
+ },
+ "937216ccbe02": {
+  "zh": "把一个 PR 拆成多个 PR，以减少所需的 CODEOWNERS 评审组数量。"
+ },
+ "93dc3ee0b6bb": {
+  "zh": "当品牌需要通过结构化的多会话访谈来发现或阐明其身份时使用。跨 8 个模块，用阶梯法、5 Whys 和投射技术覆盖使命、定位、受众、个性、声线、叙事，以及创始人与品牌的张力。产出可恢复的会话、落盘持久化的状态，以及一份主品牌手册（90_SYNTHESIS.md）。"
  }
 }
