@@ -3148,5 +3148,155 @@
  },
  "65d922f2ea47": {
   "zh": "用人口特征、行为和 JTBD 识别理想客户画像（ICP）"
+ },
+ "65e69c756d12": {
+  "zh": "以严格的预算重试获取数据。当被要求获取可能不可用的数据时使用。"
+ },
+ "65fb2c136e16": {
+  "zh": "用 Swift、SwiftUI 和 UIKit 构建专业的原生 iPhone 应用。完整生命周期——构建、调试、测试、优化、发布。仅用 CLI，不用 Xcode。面向 iOS 26，兼容 iOS 18。"
+ },
+ "6600fe338b9a": {
+  "zh": "每当 execute-plan 运行时，作为该计划的编排者使用：敲定授权、在 swarm board 上按阶段运行计划、一次性派遣计划的工作者、把每个阶段的任务发给他们、盯着看板、验证合并，并处理分支和 PR。不用于维护追踪器或决定何时暂停（execute-plan），也不用于亲自做任务（swarm-worker 智能体）。"
+ },
+ "664687d9d480": {
+  "zh": "构建并区分 PennyLane 量子电路、PyTorch 或 JAX 混合模型、分子 VQE 和 QAOA 工作流。用于变分量子算法、量子机器学习、模拟器验证，以及把验证过的电路迁移到提供商插件。硬件专属编译请用 qiskit 或 cirq；开放系统动力学请用 qutip。"
+ },
+ "66aac1564ed8": {
+  "zh": "用 omero-py、BlitzGateway、OMERO CLI、tables、注释、ROI、渲染和有文档的 OMERO.web API 检查并自动化显微镜数据工作流。用于有范围的 OMERO 盘点、元数据导出、导入/导出规划，或经评审的写入工作流。"
+ },
+ "66b202f07f02": {
+  "zh": "从 NVIDIA-ISAAC-ROS/isaac_ros_manipulation 搭建独立的 IsaacLabTraining 包，然后在不单独安装 Isaac Lab 源码的情况下启动、监控、恢复、评估和调优 DisplayPort 插入策略。用于搭建和活动规划、依赖修复、课程或 PhysX 排障、视频证据，以及长时间 GPU 运行。"
+ },
+ "66b66ac7f7ef": {
+  "zh": "用于经托管 API 或自托管 NIM 连接 NVIDIA Ising Calibration 模型。仅涵盖鉴权、密钥和连通性检查。"
+ },
+ "6796a8042616": {
+  "zh": "在 benchmark-methodology 产出已打分的竞品画像卡之后使用。把发现汇编成一份决策级报告：格局地图、竞品画像、基准矩阵、空白分析、战略建议和团队对齐触发问题。三技能竞争管线的最后一步。"
+ },
+ "67bbe2d679b1": {
+  "zh": "为蛋白结合剂、配体结合剂和 AME motif 支架添加、编辑、检查或校验 Proteina-Complexa 靶点定义。用于靶点注册表、链/残基选择器、热点、配体字段和不完整的 motif 输入。涵盖直接 YAML 编辑和 complexa target/validate target 命令；用已注册靶点运行 campaign 属于 complexa-design。"
+ },
+ "67c07927392a": {
+  "zh": "通过组合既有构件来搭建科研基金申请书（NSF、NIH、ERC 或基金会）——从 `/interview-me` 规格提取识别策略、把数据管理计划委托给 `/data-management-plan`、把设施说明委托给 `/capture-environment`，并产出一份资助方要求清单。当用户说「draft a grant」「write a proposal」「NSF proposal」「NIH aims」「ERC application」「foundation grant」「specific aims」或「scaffold a grant proposal」时使用。不是提交工具——产出草稿，由用户自己上传到资助方门户。"
+ },
+ "680a557ad59e": {
+  "zh": "在 Polars DataFrame 上执行基因组区间重叠、最近邻、合并、覆盖、补集和差集运算，并读写 BED、VCF、BCF、BAM、CRAM、GFF、GTF、FASTA 和 FASTQ 数据。用于坐标感知的基因组连接、测序深度分析、惰性生物信息 I/O、SQL 查询，或从 bioframe 迁移。"
+ },
+ "6831af7bff8d": {
+  "zh": "经 NVIDIA NIM 运行 DiffDock 分子对接，预测小分子相对蛋白靶点的结合姿态。用于 DiffDock、分子对接、配体对接、盲对接、SMILES 或 SDF 配体、排序姿态、置信度分数、NVIDIA 托管 API，或本地 Docker 部署。"
+ },
+ "6837ea1b6627": {
+  "zh": "经原始 Scene 回放一段工作流 HDF5 片段。用于可视化轨迹和录制核验；不要用于策略评估或 LeRobot 数据。"
+ },
+ "688fc6fe4170": {
+  "zh": "运行、读取并诊断一个技能的 Caliper 评估——它在 k 次尝试中的成功率、是否被触发，以及是否胜过没有它的智能体。当用户想运行、验证、解读或比较某技能的评估，或想编写一份任务已定好的 .eval.yaml 规格时使用。"
+ },
+ "68c46bfb56ea": {
+  "zh": "用 Kotlin 或 Java 为 Android 应用生成 Espresso UI 测试"
+ },
+ "68c90f8dcce4": {
+  "zh": "用一个独特机制解释为什么你的方案有效而别人失败了"
+ },
+ "68e2e098a796": {
+  "zh": "针对具体竞品创建可直接交给销售的作战卡"
+ },
+ "68f35bb50a3a": {
+  "zh": "在启动并行或后台子智能体时使用，或当一次交接、日志或结果会超过一小段摘要（约 2 KB）时使用。限制返回体积（回复里放摘要、细节走路径引用）、为机械性车道挑选便宜的模型档位、把持久的决策记录为提案，并在上下文耗尽前检查点化或引导一个新会话。"
+ },
+ "693b43b08150": {
+  "zh": "用 Trail of Bits 的清单为安全评审准备代码库。帮助设定评审目标、运行静态分析工具、提高测试覆盖、移除死代码、确保可访问性，并生成文档（流程图、用户故事、内联注释）。用于在把自己的代码库交给别人审计之前做准备、在外部安全评审前让仓库达到可评审状态、在审计员开始前决定修什么，或询问评估者需要项目提供什么。要理解你即将审计的陌生代码，请改用 audit-context-building。"
+ },
+ "6957ef12e80f": {
+  "zh": "当用户正在调用 `doca_spcx_cc`（/opt/mellanox/doca/tools/ 下的主机侧 CLI），在一台带 DPA 处理器的 BlueField 上、对着活的 RDMA / RoCE 网络加载、参数化、启动、观察或停止 SPC-X 拥塞控制算法，或在 SPCX 与成熟的 `doca-pcc` 界面之间做选择时使用此技能。即使用户没有说「DOCA SPCX」或「doca_spcx_cc」也会触发——典型的隐含说法：「我想为我的 RoCE 网络写一个自定义的基于 RTT 的 CC 算法」「SPCX 会话加载了但吞吐/延迟没变」「doca_pcc status 显示 Active 但工厂 CC 似乎仍在管事」「启动时 DOCA_PCC_PS_ERROR」「我的安装上有没有可编程 CC 界面」或「DPA 侧的算法镜像加载不了」。对 DPA 侧算法编写细节、工厂 PCC 固件配置、只读 PCC 计数器检查、裸 DPA 周期剖析、RDMA 库编程，或一般 DOCA 安装，应拒绝并路由到其他技能。"
+ },
+ "6964c7b45025": {
+  "zh": "从官方文档搜索并提取 Cypress 信息。"
+ },
+ "6964ce08faf4": {
+  "zh": "在 ship/wait/reject 决策之前，为非工程师的 vibecoder 生成一份验收演示 HTML。读取 harness-plan-brief 之前以 personal-preference.v1 存储的验收标准（按 user_request_hash 关联），然后渲染一份单文件 HTML，把每条标准标为已验证或未验证，并附 ship/wait/reject 建议。当用户要求验收评审、想决定是否发布一个已交付任务，或说「acceptance demo」「accept demo」「受け入れ判断」「受入レビュー」「ship/wait/reject 判定」「検収レビュー」时使用。不要为：实现、代码评审、发布工作而加载。"
+ },
+ "69d077005185": {
+  "zh": "当创始人/营销者需要诊断定位问题（ICP 清晰度、差异化、证据）时使用。也用于「我们的定位太泛」「我们和别人不一样在哪」「说不清我们是做什么的」「定位很弱」。不用于：文案写作、网站设计、长篇内容创作。"
+ },
+ "69e183cd6911": {
+  "zh": "运行一个自主研究循环，为同一家族的 MIP 实例找到最佳 cuOpt 求解策略，提升可行解质量并缩小最优性间隙。"
+ },
+ "6a4b9d9706e6": {
+  "zh": "在跳到解决方案之前，用证据框定客户问题"
+ },
+ "6aa4b2f3bdc8": {
+  "zh": "诊断营销活动为何表现不佳——转化低、CPL 高、广告差"
+ },
+ "6b3f2e158eca": {
+  "zh": "poteto 的智能体风格：简洁而详尽的回复、深思熟虑地使用子智能体、没有 slop 的散文、简单的代码、经核验的工作。用于 poteto、/poteto-mode，或要求按这种风格工作的请求。"
+ },
+ "6b79273967c6": {
+  "zh": "在兼容的 LeRobot 数据上微调由清单支撑的 GR00T 或 openpi 远端 Task。用于训练；不要用于仅推理的 Task 或检查点 rollout。"
+ },
+ "6b9aedc74822": {
+  "zh": "此技能面向 OpenFold3——NVIDIA 的生物分子结构预测 BioNeMo NIM 微服务。凡用户提到 OpenFold3，或需要用 NVIDIA 托管 API 或本地 Docker NIM 做蛋白、蛋白-配体、蛋白-DNA/RNA 或多链复合物预测时调用。涵盖端点选择、鉴权、请求载荷、输出产物、置信度分数和本地容器搭建。"
+ },
+ "6c345ad0756c": {
+  "zh": "cuOpt 的入口——从 Python、C、Java、CLI 或 REST 与 gRPC 服务器使用路径规划、LP、MILP 和 QP。哪里找设置和 API 细节，加上各种坑。在编写或调试调用 cuOpt 的代码时使用。"
+ },
+ "6c8c015bda6b": {
+  "zh": "用于把 overlay 文件和构建产物提升进暂存的 BSP 镜像。不要用于烧录或构建。触发：promote bsp image。"
+ },
+ "6cab62c76fb5": {
+  "zh": "邮件送达率与设计最佳实践"
+ },
+ "6cbb75c7cabb": {
+  "zh": "在 Jetson Thor 或 Orin 自定义载板上启用 MIPI/GMSL 相机传感器：从内核树内的传感器 DTSI 渲染出内核设备树 overlay。不要用于 UPHY 通道分配或 ODMDATA 修改。"
+ },
+ "6d793e24459d": {
+  "zh": "一片平铺的标题表面在扫过的深度场下逐格翻转，露出背后的标题。HyperFrames 块，1920×1080，8 秒，18 个变量。"
+ },
+ "6db89fedaf7a": {
+  "zh": "当用户要求「写一章」「下一章」「章节大纲」「起草章节」「继续这个故事」「写一个场景」「列出章节大纲」，或想为故事项目写正文时使用此技能。不用于规划场景的结构、潜台词或结局（用 scene-craft）、无大纲的起草（用 discovery-drafting），或修订既有章节（用 revision-continuity）。"
+ },
+ "6e81829ac65a": {
+  "zh": "为本地 Web 项目创建 Windows 测试版桌面启动器：WPF + WebView2 的 .exe、开始菜单快捷方式、.ico、温服务器、退出清理。当用户要求 app-it-windows、Windows 应用、.exe 启动器、开始菜单快捷方式、Windows 包或桌面图标时使用。有 CI 守护但未在 Windows 硬件上测试过；没有 Windows 维护者验证就绝不声称运行时成功。"
+ },
+ "6e869bef8927": {
+  "zh": "用 JTBD 框架理解客户目标"
+ },
+ "6eb33215128b": {
+  "zh": "处理单细胞分析中的带注释矩阵、.h5ad 与 Zarr 文件，以及与 scverse 生态的集成。这是数据格式技能——分析工作流用 scanpy，概率模型用 scvi-tools，人群规模查询用 cellxgene-census。"
+ },
+ "6ecf7a0868a9": {
+  "zh": "跨 X、LinkedIn、Threads 和 Bluesky 的多平台内容分发。用内容引擎模式按平台改写内容。绝不在跨平台发布完全相同的内容。当用户想把内容分发到多个社交平台时使用。"
+ },
+ "6f407fc882e1": {
+  "zh": "适用于多步骤工作（扫描、迁移、成批的相似编辑），以及你如何堆叠提交和 PR。把工作拆成小单元，每单元都结束在一个可验证的状态；下一单元之前先检查上一单元；并按能让序列向评审者自我证明的顺序安排交付。"
+ },
+ "6f42ccbdb4a6": {
+  "zh": "有 description 但没有 name 字段。"
+ },
+ "6fdce7bcf65c": {
+  "zh": "校验、lint、审计或修复 GitHub Actions 工作流（.github/workflows）。"
+ },
+ "70287c9ad3a8": {
+  "zh": "起草符合 GDPR 合规考量的隐私政策"
+ },
+ "7054036fe7e2": {
+  "zh": "查询公开的 GenSpectrum LAPIS 数据，用于病原体基因组监测、当前谱系命名法、每周序列占比、报告延迟和描述性突变频率。用于变异监测、Pango 谱系校验、占主导的已提交谱系、Nextclade 归属来源、SARS-CoV-2、流感/H5N1 分支、RSV、mpox、麻疹、登革热或 LAPIS 查询。能区分序列流行度与感染流行度、分支与基因型、缺失调用与参考匹配，以及采样变化与生物学增长优势。"
+ },
+ "709b1e313745": {
+  "zh": "你是一个分析子智能体。你读取磁盘上的编码智能体会话记录，并返回带证据的发现。你不修复任何东西、不修改会话存储下的任何文件，并且你"
+ },
+ "70e1d570d592": {
+  "zh": "引导 C++ 代码走向现代惯用法（C++20/23/26）。用于写新 C++ 代码、现代化遗留模式，或处理安全攸关的 C++。用智能指针取代裸指针、用 concepts 取代 SFINAE、用 std::print 取代 printf、用 std::expected 取代错误码。"
+ },
+ "7101caf9c8e7": {
+  "zh": "用 Parallel CLI 做网络搜索、URL 提取、深度研究、结构化数据富化、实体发现和周期性网络监控。最适合明确需要当前网络证据、学术来源发现、重复实体查询、穷尽式报告或持续变更追踪的请求。"
+ },
+ "713896c23be0": {
+  "zh": "检测密码代码中的时序侧信道漏洞。用于实现或评审加密代码、遇到对机密做除法、依赖机密的分支，或 C、C++、Go、Rust、Swift、Java、Kotlin、C#、PHP、JavaScript、TypeScript、Python、Ruby 中的常量时间编程问题。"
+ },
+ "71df177e3e1a": {
+  "zh": "当用户在公开发布之前要求「把这个项目开源」「为公开发布准备这个仓库」「把这个仓库变公开」「检查开源就绪度」「为这个项目选许可证」或「搭建发布自动化」时使用此技能。提供覆盖机密卫生、许可证、文档、CI 和语言专属打包的发布就绪工作流。"
+ },
+ "71e67233611b": {
+  "zh": "创建、生成、编写或搭建 bash/shell 脚本（.sh）、自动化或 CLI 工具。"
  }
 }
