@@ -531,8 +531,6 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
   const [limit, setLimit] = useState(PAGE);
   const [selected, setSelected] = useState<Map<string, SkillCard>>(new Map());
   const [showGenerator, setShowGenerator] = useState(false);
-  // 한국어 기본 표시 (사전 번역된 descriptionKo, 없으면 영어 원문)
-  const [ko, setKo] = useState(true);
   // AI 검색이 추출한 키워드 (검색창 입력과 별개로 OR 매칭)
   const [aiKeywords, setAiKeywords] = useState<string[]>([]);
   // 카드 클릭 시 열리는 상세 모달
@@ -654,22 +652,6 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
             </span>
           )}
         </p>
-        {/* 한국어 / 원문 토글 */}
-        <div className="mt-2 flex items-center gap-2">
-          <button
-            onClick={() => setKo(!ko)}
-            className={`rounded-md px-2.5 py-1 text-xs font-medium transition ${
-              ko
-                ? "bg-violet-600 text-white"
-                : "bg-violet-100 text-violet-700 hover:bg-violet-200 dark:bg-violet-950 dark:text-violet-300 dark:hover:bg-violet-900"
-            }`}
-          >
-            {ko ? tr("lang.translated") : tr("lang.original")}
-          </button>
-          <span className="text-[10px] text-zinc-400">
-{ko ? tr("lang.translatedHint") : tr("lang.originalHint")}
-          </span>
-        </div>
       </div>
 
       {/* 카드 그리드 */}
@@ -704,7 +686,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
                 <Checkbox checked={selected.has(s.id)} onChange={() => toggleSelect(s)} />
               </div>
               <p className="mt-2 line-clamp-2 flex-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
-                {ko ? localizedDescription(s, locale) : s.description}
+                {localizedDescription(s, locale)}
               </p>
               <div className="mt-3 flex flex-wrap items-center gap-1">
                 {s.targets.map((t) => (

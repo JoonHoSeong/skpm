@@ -66,10 +66,6 @@ const ko: Dict = {
   "search.card.copied": "복사됨 ✓",
   "card.select": "선택",
   "card.deselect": "선택 해제",
-  "lang.translated": "🇰🇷 한국어 보기",
-  "lang.original": "🌐 영어 원문 보기",
-  "lang.translatedHint": "수집 시점에 사전 번역된 요약을 바로 표시합니다. 미번역 스킬은 영어 원문이 표시됩니다.",
-  "lang.originalHint": "GitHub 원문 기준 영어 설명을 표시합니다.",
 
   "ai.title": "AI 검색",
   "ai.subtitle": "(등록한 LLM → 없으면 Chrome 내장 AI)",
@@ -191,10 +187,6 @@ const en: Dict = {
   "search.card.copied": "Copied ✓",
   "card.select": "Select",
   "card.deselect": "Deselect",
-  "lang.translated": "🌐 Translated summary",
-  "lang.original": "📄 English original",
-  "lang.translatedHint": "Shows pre-translated summaries collected at sync time. Untranslated skills fall back to English.",
-  "lang.originalHint": "Shows the English description from the source repository.",
 
   "ai.title": "AI Search",
   "ai.subtitle": "(your LLM → falls back to Chrome built-in AI)",
@@ -316,10 +308,6 @@ const ja: Dict = {
   "search.card.copied": "コピー済み ✓",
   "card.select": "選択",
   "card.deselect": "選択解除",
-  "lang.translated": "🌐 翻訳サマリー表示",
-  "lang.original": "📄 英語原文表示",
-  "lang.translatedHint": "収集時に事前翻訳された要約をすぐ表示します。未翻訳のスキルは英語原文にフォールバックします。",
-  "lang.originalHint": "GitHub の原文にある英語説明を表示します。",
 
   "ai.title": "AI 検索",
   "ai.subtitle": "（登録した LLM → なければ Chrome 内蔵 AI）",
@@ -441,10 +429,6 @@ const zh: Dict = {
   "search.card.copied": "已复制 ✓",
   "card.select": "选择",
   "card.deselect": "取消选择",
-  "lang.translated": "🌐 显示翻译摘要",
-  "lang.original": "📄 显示英文原文",
-  "lang.translatedHint": "立即显示收集时预翻译的摘要。未翻译的技能回退为英文。",
-  "lang.originalHint": "显示源仓库的英文说明。",
 
   "ai.title": "AI 搜索",
   "ai.subtitle": "（你注册的 LLM → 否则使用 Chrome 内置 AI）",
