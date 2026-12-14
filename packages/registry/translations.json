@@ -2398,5 +2398,155 @@
  },
  "2d4d5a5492a6": {
   "zh": "依据项目的证据和约束评判所提供的议题。用于评估是否外部采用某个方案、对文档的整体看法，或对提供的一组方法的评判。用于神谕小组：咨询其他模型并调和它们的意见。理解用 ce-explain，评审发现用 ce-doc-review。"
+ },
+ "2da77d0c37dc": {
+  "zh": "适用于任何非平凡的工作，而不仅是批量工作：编辑、迁移、分析、检查。构建一个能做它或证明它的工具（codemod、脚本、生成器，或供你的子智能体遵循的技能）来代替手工劳动。工具是评审者可以重跑的产物。"
+ },
+ "2db28cc7b22b": {
+  "zh": "引导用户走一个结构化的文档共创工作流。当用户想写文档、提案、技术规格、决策文档或类似的结构化内容时使用。此工作流帮助用户高效转移上下文、通过迭代打磨内容，并验证文档对读者有效。当用户提到写文档、创建提案、起草规格或类似文档任务时触发。"
+ },
+ "2dca8cca74dd": {
+  "zh": "通过内核设备树 overlay 启用/禁用 Jetson 的 USB2/USB3 SS 端口。不要用于 UPHY 通道分配或 ODMDATA 修改。"
+ },
+ "2de60729953e": {
+  "zh": "在浏览器中提供并可视化检查已转换的 LeRobot 数据集。用于视频和状态/动作时间线；不要用于原始工作流 HDF5 或不完整的转换输出。"
+ },
+ "2e262fac19c1": {
+  "zh": "为落地页、首页和广告撰写与重写营销文案"
+ },
+ "2e2b95e7fcd5": {
+  "zh": "运行 RFD4-Proteina NIM 进行蛋白质结构与序列联合设计、条件生成和奖励引导搜索，使用 NVIDIA 托管 API 或自托管 NIM。不用于较旧的 RFdiffusion contigs API。"
+ },
+ "2e6eaef0ff52": {
+  "zh": "解释或实现 cuDNN Frontend C++ 的并行计划编译、图序列化、缓存计划加载和无设备提前编译。把 C++ 示例改造成应用代码，带显式的计划选择、张量绑定和错误处理。"
+ },
+ "2e7c57a750ad": {
+  "zh": "面向 LGT8F328P-LQFP32 MiniEVB 的固件开发——那块 Nano 风格 30 引脚的「紫色 nano」板，丝印为 LGTBF32BP（也以 BTE21-15A、WAVGAT、LGT8F328P Nano V3.0 出售），基于 Logic Green / Prodesign 的 LGT8F328P——一颗与 AVR 指令兼容的 LGT8XM 芯片，带 32 MHz 内部 RC 而无晶振、12 位 ADC、D4 上的 8 位 DAC、四个定时器、80 mA 驱动引脚、以 SWD 取代 ICSP，以及用程序闪存模拟的 EEPROM。适用于这块板、任何 LGT8F328P/LGT8F328D/LGT8FX8P 板，或从 Arduino Nano / ATmega328P 移植的 sketch：带 lgt8fx 内核的 PlatformIO 配置、platformio.ini、f_cpu/f_osc/clock_source 以及为什么时序会差 2 倍、引脚映射与 LQFP32 键合焊盘、analogRead 的分辨率与基准错误、analogWrite 打到 DAC 上、上传后 EEPROM 消失、80 mA 输出、经 CH340/CH9340/HT42B534 上传失败、SWD 恢复，或排查板子某处不工作的原因。"
+ },
+ "2ee34c7d3c20": {
+  "zh": "以 MITRE 问题框定法引领：向内审视、向外审视、重新框定"
+ },
+ "2f142698651a": {
+  "zh": "用 LoRA、仅头部或全量微调，在带标签的编码序列或编码变异体数据上微调公开的 CodonFM Encodon 检查点。当用户明确要求为回归或分类微调 CodonFM 或 Encodon 时使用。仅支持通用的 public-v1 Encodon 工作流；拒绝 Decodon、MissenseDataset、missense_synom_agg 和生成式工作流。"
+ },
+ "2f6b27686c7f": {
+  "zh": "构建取消流程、挽留优惠和失败支付挽回"
+ },
+ "2feffbb20522": {
+  "zh": "面向 GPS/GNSS 轨迹的移动与轨迹分析：清洗、停留/行程检测、路网地图匹配、速度/方向、流量聚合和起讫点构建。用于车队、人员流动、动物追踪、AIS 或运动轨迹。由 GPS 点、GPX、轨迹、停留检测、地图匹配或每个移动对象的时间戳位置触发。也用于个人轨迹的隐私、聚合、去标识化或发布。假设性路线、等时圈或无观测轨迹的静态 OD 成本请用 network-accessibility-analysis。"
+ },
+ "3009c0c1ec9d": {
+  "zh": "在连接的 devkit 上发现并运行 Holoscan Sensor Bridge 示例应用。按用户的平台、HSB 软件版本、板型和传感器过滤可用应用。支持定时执行、失败分析、代码修改建议和迭代重跑。"
+ },
+ "30175877bccf": {
+  "zh": "帮助用户搭建和使用 mirrord Beyond——它让本地进程对接 Kubernetes 之外的工作负载（文档中「Beyond Kubernetes」一节；CLI、仪表盘和配置称其为 serverless 工作负载和 `serverless/` 目标）。两条线。ECS 配置，面向平台团队——把既有的 Amazon ECS 服务（Fargate 或 EC2）接入 MetalBear Cloud 的 sessions-manager：把 serverless agent API 密钥存入 AWS Secrets Manager、把 mirrord 远端引导合并进任务定义、部署并验证。开发者会话——用 `mirrord login` 登录，编写带 `serverless/` 目标的 `mirrord-up.yaml`，然后对该 ECS 服务运行 `mirrord up`（或用 IDE）。当用户提到 mirrord Beyond、Beyond Kubernetes、配 mirrord 的 ECS 或 Fargate、serverless 目标、sessions-manager、MetalBear Cloud、serverless agent API 密钥、MIRRORD_REMOTE_SERVICE，或任一侧的报错时使用。也简要覆盖 Operator 托管模式。"
+ },
+ "30685bf1956f": {
+  "zh": "一个有记忆的 AI 智能体的必备习惯——会话首尾动作、学习触发器、验证、安全，以及把原始回忆变成复利智能的运营纪律。安装后按关键词匹配。"
+ },
+ "30a0675eba1b": {
+  "zh": "对 Caveman 的学习报告采取行动——查看按排名排序的 token 消耗点、逐项征得同意地应用降本修复，并报告这些修复带来了什么。当被要求降低智能体的 token 成本、询问 caveman 节省了多少、修剪臃肿的 CLAUDE.md，或把反复粘贴的上下文卸载进 cavemem 时使用。"
+ },
+ "30acee977342": {
+  "zh": "诊断并指导 Qdrant 的横向扩容决策。当有人问「纵向还是横向？」「要几个节点？」「要几个分片？」「怎么加节点」「重新分片」「数据放不下」「需要更多容量」「改副本因子」「减少副本」或「移除多余副本」时使用。也在数据增长超过当前部署能力时使用。"
+ },
+ "30bf99b19945": {
+  "zh": "作为插件安装的实时 Claude Code 可观测性仪表盘：它注册覆盖整个会话生命周期的钩子（工具调用、子智能体启停、任务和权限事件），并把它们流式推送到一个由 Docker 化 SQLite 服务器支撑的本地 React UI，带过滤、父子智能体层级、完整会话回放和按模型统计的 token 数据。"
+ },
+ "30ca7efabb50": {
+  "zh": "当需要以 David Heinemeier Hansson（DHH）的独特风格写作时使用此技能。适用于撰写博客、技术文章、商业内容、宣言，或任何需要清晰、有力、有态度的散文。"
+ },
+ "30d5b406736e": {
+  "zh": "把 CLAUDE.md 或待办清单之类的记忆文件压缩成原始人格式以节省输入 token，并保留一份可读的备份。把文件文本发送到已配置的模型提供商。触发：/caveman-compress。"
+ },
+ "311a9f517a1e": {
+  "zh": "从命令行搜索和探索 Burp Suite 项目文件（.burp）。用于用正则在响应头或响应体中搜索、提取安全审计发现、导出代理历史或站点地图数据，或分析 Burp 项目中捕获的 HTTP 流量。"
+ },
+ "32024bafd86d": {
+  "zh": "用推理脚本或 ComfyUI 节点生成并检查 NVIDIA FastGen 的教师或蒸馏学生输出：配置、检查点、提示词、条件媒体、种子和采样设置。用它准备或执行采样；评估既有的对齐或质量证据请用 fastgen-validate。"
+ },
+ "32080c4cef46": {
+  "zh": "把本仓库的技能编写标准当作流程来应用。凡对 skills/** 之下文件的更改或判断——SKILL.md、参考文档、人设提示词、随附脚本的说明——都使用它：创建技能、编辑技能、评审技能变更，或处理关于某个技能的（人类或机器人）评审反馈。不用于 src/、tests/ 或 scripts/ 的代码。"
+ },
+ "3250d0712fd3": {
+  "zh": "创建并优化弹窗、模态框和滑入组件以提高转化"
+ },
+ "32783c38c4f0": {
+  "zh": "临床 ASR 飞轮第 1 阶段。在启动一个循环时使用：NVCF+MW 披露、NVIDIA_API_KEY 检查、依赖安装、TTS+ASR 冒烟测试。"
+ },
+ "327d71e102f4": {
+  "zh": "当出现产品、UX 或功能范围上的取舍时应用。优先用户愉悦而非实现便利；宁可发布更少但打磨完善的功能，也不发布更多粗糙的功能。"
+ },
+ "32e6330adf08": {
+  "zh": "Skills 的官方公开仓库"
+ },
+ "32e78b8287e0": {
+  "zh": "在撰写内容之前，从领域专家那里提取第一方专业知识时使用。产出一份包含反共识观点、具体例子和意外结果的知识文档——这些是 AI 编造不出来的。"
+ },
+ "332a09eb2179": {
+  "zh": "临床 ASR 飞轮第 4 阶段。当优先 KER 高于 0.3 时使用：在 Parakeet TDT v2 上运行标准 NeMo SFT，以及离线的第 N+1 轮重评估。不用于通用词增强（用 /finetune-asr）。"
+ },
+ "3330d13cd75a": {
+  "zh": "用 Exa 搜索科学与技术网页内容，并批量从 URL 提取页面或 PDF 文本。支持带出版物类别和学术领域过滤器的学术发现。适用于要求搜索网络、查找当前研究、抓取页面或用 Exa 提取文章的请求。"
+ },
+ "336be1d124ef": {
+  "zh": "在保持行为不变的前提下，为清晰、复用、质量和效率简化代码，并修剪没有价值的测试和注释。在实现之后、评审之前使用，或用于审计仓库任何部分的测试或注释；找 bug 请用 ce-debug。"
+ },
+ "337e18a2d090": {
+  "zh": "把一个请求一杆打到底、全程无需人工，穿过正确的 Compound Engineering 技能。代码变更的终点是一个打开的 PR，中途不停顿地推送。仅在用户明确要求自主端到端工作或直接调用 lfg 时使用。需要用户逐步评审的工作请用 ce-plan、ce-work、ce-debug 或 ce-commit-push-pr。"
+ },
+ "33ad99b82959": {
+  "zh": "ECC 的开发约定和模式。JavaScript 项目，使用约定式提交。"
+ },
+ "33b13ed7ff4c": {
+  "zh": "一个聚焦、厂商中立的技能，编写、修复并*验证* OpenTelemetry Collector 配置——把 Collector 真正的坑（memory_limiter/batch 顺序、核心与 contrib 组件、拉取与推送导出器、已弃用的导出器、能通过校验却从未接线的管道）编码为编写工作流和诊断清单。它的突出之处是诚实加验证循环：它总是以运行 `otelcol validate` 收尾，并交付经 CI 检查的前后示例配置，而不是交回一个未经验证的文件。"
+ },
+ "33bad6193551": {
+  "zh": "在构建 Django Web 应用或使用 Django REST Framework 的 REST API 时使用。在处理 settings.py、models.py、manage.py 或任何 Django 项目文件时调用。创建带正确索引的 Django 模型、用 select_related/prefetch_related 优化 ORM 查询、构建 DRF 序列化器和视图集，并配置 JWT 认证。触发词：Django、DRF、Django REST Framework、Django ORM、Django model、serializer、viewset、Python web。"
+ },
+ "34237ee5b041": {
+  "zh": "设计从点击到转化再到预约通话的最优漏斗"
+ },
+ "342b148fd197": {
+  "zh": "用 PHP 生成 Codeception 的验收、功能与单元测试"
+ },
+ "3471cb47e941": {
+  "zh": "9 个优先级框架的参考指南，附模板"
+ },
+ "34dc91ac5904": {
+  "zh": "当需要在 Jetson/Tegra（Orin、Thor）目标上添加、移除、编辑、列出 nvfancontrol 风扇档位或更改其开机默认时使用。触发：edit fan profile、tune fan curve。"
+ },
+ "34e70657bb74": {
+  "zh": "对 .tex、.qmd 或 .md 文本做只读审计，查找 AI 腔调的痕迹——模板化过渡句（「Moreover」「Furthermore」「It is important to note that」）、AI 陈词滥调（「delve」「navigate the complexities」「tapestry」「robust framework」）、破折号滥用、对称的段落形状、三连排比滥用、含糊其辞的堆叠、「not only X but also Y」句式和公式化开头。产出报告；不重写。当用户说「humanize」「这读起来像 AI 吗？」「检查 AI 痕迹」「去掉这份草稿的 AI 味」「移除 AI 声线」「审一下我散文里的谄媚腔」，或在期刊投稿/发布工作论文之前使用。"
+ },
+ "3518d1269344": {
+  "zh": "用来自 SARIF 静态分析结果的外部审计发现、weAudit 注释文件和带版本门控的 Trailmark 0.4.x 二进制分析图导出，扩充 Trailmark 代码图。按文件和行号重叠把发现映射到图节点、创建按严重程度分级的子图，并支持把发现与预分析数据（影响半径、污点等）交叉引用。用于把 SARIF 结果投影到代码图上、叠加 weAudit 注释、导入二进制图发现、把 Semgrep、CodeQL 或二进制分析发现与调用图数据交叉引用，或在代码结构语境中可视化审计发现。"
+ },
+ "353cff709130": {
+  "zh": "在批准或 CI 之前，静态审查 MCP 配置中的可变包引用，不执行发现的 MCP 服务器。用于评审 .mcp.json、Cursor、VS Code、Claude、Windsurf 或其他仓库级 MCP 配置。"
+ },
+ "361d50c7cfa2": {
+  "zh": "通过工作流的遥操作 Task 录制演示到工作流 HDF5。用于键盘、领航臂、VR 或总线输入；不要用于策略评估或自主的基于规则的 Task。"
+ },
+ "367a9e64f12f": {
+  "zh": "当用户正在运行 DOCA Perftest（doca_perftest）时使用此技能——这是测量 RDMA verbs、点对点或跨集群带宽、消息速率和延迟的 RDMA 基准，可选 DOCA Verbs 后端（-r dv）或 GPUNetIO 引擎（--engine gpunetio）。即使用户没有说「DOCA Perftest」也会触发——隐含说法包括「怎么用 DOCA 基准测试 RDMA 写带宽」「跑 ib_write_bw 但要跨 8 个节点」「perftest 说设备忙」「客户端和服务器的延迟数字对不上」「通过 SSH 启动服务器」或「按 JSON 场景跑 all-to-all 的 RDMA 测试」。对 DOCA 安装（doca-setup）、DOCA Bench（doca-bench）和应用级吞吐，应拒绝并路由到其他技能。"
+ },
+ "36a7c25a28c6": {
+  "zh": "用 Claude Code 创建并迭代 SVG 标志。把一份项目简报变成可并排比较的多个不同概念，然后引导打磨、检查 favicon 的可辨识度，并导出生产就绪的 PNG。"
+ },
+ "37264dfd6099": {
+  "zh": "把产品或服务变成一个有说服力、高转化的报价方案"
+ },
+ "37961ff0a8de": {
+  "zh": "当开发小组开始或交接实现、QA 或设计工作时使用。"
+ },
+ "37bb4f327946": {
+  "zh": "为当前目标解压 Jetson Linux + sample-rootfs 压缩包并运行 apply_binaries.sh，然后把 bsp_image 记录进配置档。在 jetson-init-target 之后使用；不用于源码树搭建。"
+ },
+ "37ce1c1b4d6b": {
+  "zh": "使用 Adaptyv Bio Foundry API 和 Python SDK 设计蛋白表征实验、估算成本、提交序列、监控实验室进度并获取结果。适用于 Adaptyv Foundry 及其靶点目录、结合筛选和亲和实验、热稳定性、表达、荧光、表位配对和酶活性工作流，包括使用 adaptyv 或 FoundryClient 的代码。"
+ },
+ "37ecb058844a": {
+  "zh": "经 Docker Compose 从 NGC 发布镜像启动 AutoMagicCalib 微服务和 Web UI。当用户说「deploy auto calibration」「launch auto calibration」「launch AMC」「start MS+UI」或「set up auto-magic-calib」时使用。需要 NGC API 密钥。"
  }
 }
