@@ -1948,5 +1948,155 @@
  },
  "0a1ac6d8da4d": {
   "zh": "一个智能体操作手册：通过单独安装的第一方 Proteina-Complexa CLI 评估既有 PDB 目录。用于重新折叠或给设计打分、计算界面 pAE、i_pLDDT、scRMSD、motif RMSD 或可设计性、运行 complexa 分析，或评估第三方的 BindCraft、AlphaProteo、RFdiffusion 输出。由 SKILL.md 选择并调用评估配置；随附的可执行文件只检查本地就绪状态并写入运行清单。"
+ },
+ "0a44be2da247": {
+  "zh": "生成带 spy 和异步支持的 JavaScript Jasmine BDD 测试"
+ },
+ "0a75de6bf1d8": {
+  "zh": "使用现代 C++20/23 特性、模板元编程和高性能系统技术编写、优化和调试 C++ 应用。用于构建或重构需要 concepts、ranges、协程、SIMD 优化或精细内存管理的 C++ 代码——或处理性能瓶颈、并发问题和 CMake 构建配置。"
+ },
+ "0a930fed3241": {
+  "zh": "DOCA Core 中的原始 verbs（doca-verbs）：通过 doca_verbs_context 和 doca_verbs_qp_create / doca_verbs_qp_modify / doca_verbs_cq_create 直接控制 QP、CQ、PD、SRQ 和地址句柄对象、把 libibverbs 代码移植进 DOCA Core，或处理 doca-rdma 任务 API 未暴露的 QP 属性、opcode 或 WR 标志。由「task API 未暴露的原始 QP 属性」「移植 libibverbs 代码」「WR 提交时 IO_FAILED」「QP 状态转换被拒绝」或「附加拥塞控制组」触发，即使没有点名 doca-verbs。对普通的 doca-rdma / doca-eth / doca-rmax 负载、DOCA 安装、Core 内部机制和一般 libibverbs 理论，应拒绝并路由到其他技能。"
+ },
+ "0b2dca14fa15": {
+  "zh": "生成带 Gherkin 和 Mink 的 PHP Behat BDD 测试"
+ },
+ "0b4fec80f47b": {
+  "zh": "深入分析竞品或公司"
+ },
+ "0b929a7a6c0b": {
+  "zh": "基于 Google Cloud Well-Architected Framework（WAF）的设计原则和建议，为 Google Cloud 工作负载生成以可持续性为导向的指导。"
+ },
+ "0bce51520662": {
+  "zh": "此文件用于生成或解释 Cloud SQL 资源。"
+ },
+ "0bec6b6b3b70": {
+  "zh": "使用 AertsLab 的 Arboreto（GRNBoost2 和 GENIE3）从 bulk 或单细胞表达数据推断候选基因调控网络。用于转录因子-靶基因关联排序、兼容的 Dask 执行、稀疏表达输入和网络稳定性检查。"
+ },
+ "0c4d48b3f3b3": {
+  "zh": "此技能用于时间序列机器学习任务，包括分类、回归、聚类、预测、异常检测、分割和相似性搜索。当处理时序数据、序列模式或需要标准 ML 方法之外专用算法的时间索引观测时使用。特别适合用 scikit-learn 兼容 API 做单变量和多变量时间序列分析。"
+ },
+ "0c50d953e0c5": {
+  "zh": "为 SEO 构建竞品对比和替代方案落地页"
+ },
+ "0c691454bc0e": {
+  "zh": "用 LEAPP 导出训练好的 Isaac Lab DisplayPort 任务空间检查点，在独立的 Docker 容器中经 Isaac ROS Deploy 和 Isaac Sim 6.0 运行，验证训练资产的一致性，并录制插入视频和测量结果。用于线缆插入策略训练后的仿真部署和测试。"
+ },
+ "0c97e00c8c26": {
+  "zh": "Compound Engineering 的帮助与导向：把用户的工作放到复利循环上并推荐下一条命令，但不实际运行。当用户调用 ce-help 询问哪个技能合适、下一步做什么、安装/配置/成本/升级如何运作，或某个技能为何表现异常时使用。"
+ },
+ "0ca7f1f0a26b": {
+  "zh": "在用 Spring Boot 3.x、微服务或响应式编程构建、配置或调试企业 Java 应用时使用。可调用它实现 WebFlux 端点、优化 JPA 查询和数据库性能、用 OAuth2/JWT 配置 Spring Security，或解决云原生 Spring 应用中的认证问题和异步处理难题。"
+ },
+ "0cb9684ca97d": {
+  "zh": "HAR：执行 Plans.md 任务，从单个任务到完整的并行团队运行。触发词：implement、execute、do everything、breezing、team run、parallel、composer、composer 2.5。不要为：规划、评审、发布、配置而加载。"
+ },
+ "0cef0885999d": {
+  "zh": "使用 dmux（面向 AI 智能体的 tmux 窗格管理器）的多智能体编排。跨 Claude Code、Codex、OpenCode 和其他 harness 的并行智能体工作流模式。用于并行运行多个智能体会话或协调多智能体开发工作流。"
+ },
+ "0cf45d4d359e": {
+  "zh": "基于已配置的信号，生成带时间窗口的产品脉搏报告。"
+ },
+ "0d69253864dc": {
+  "zh": "引导 KERMT 智能体环境：验证主机 docker + nvidia-container-toolkit，若尚不存在则从仓库的 Dockerfile 构建 kermt:latest 镜像，并在容器内运行 GPU 冒烟测试。所有其他 kermt-* 技能都依赖它；请先调用它。"
+ },
+ "0dca6a97b83e": {
+  "zh": "临床 ASR 飞轮第 3 阶段。为 NeMo 清单打分，产出五段式 KER 排行榜（含 by-ipa_source 诊断）。不用于 ASR 鉴权（/riva-asr）。"
+ },
+ "0dd9e699de8a": {
+  "zh": "从不同角度生成表现优异的标题变体"
+ },
+ "0e0c8ba34d50": {
+  "zh": "使用黄金路径 Autopilot 配置来规划、创建并配置生产就绪的 Google Kubernetes Engine（GKE）集群。"
+ },
+ "0e61f964a344": {
+  "zh": "预检并搭建根级工作流运行时。用于安装、缺失组件的环境，或第三方故障；不用于发布验证。"
+ },
+ "0e8002b3fa99": {
+  "zh": "用指标和可观测性工具诊断 Qdrant 生产问题。当有人报告「优化器卡住」「索引太慢」「内存太高」「OOM 崩溃」「查询变慢」「延迟尖峰」或「搜索以前很快现在变慢」时使用。也在没有明显配置变更但性能下降时使用。"
+ },
+ "0e95a8aaa660": {
+  "zh": "生成并迭代广告创意，包括标题、描述和主文案"
+ },
+ "0ea739519fdb": {
+  "zh": "从未比对 BAM 输入准备并启动 nf-core/pacsomatic 的肿瘤-正常配对 PacBio HiFi 基因组学工作流。支持样本表生成、固定版本的 Nextflow 启动产物、本地检查、LSF/Slurm/PBS Pro/SGE 启动器提交，以及启动排障。用于 pacsomatic 运行的准备与执行，不用于一般短读长体细胞分析或医学影像 PACS。"
+ },
+ "0f20a5242215": {
+  "zh": "用 dx CLI、dxpy、apps/applets、原生工作流、dxCompiler 和 Nextflow 在 DNAnexus 上构建并运营可复现的基因组学工作负载。支持 DNAnexus 数据传输、dxapp.json 开发、执行监控、工作流导入和项目自动化。"
+ },
+ "0f27f441c547": {
+  "zh": "把 Anthropic 官方品牌色彩和字体应用到产物上"
+ },
+ "0f74deda64b7": {
+  "zh": "就缺陷、回归、测试和标准评审指定的 diff 或 PR。当被要求评审代码，或某个交付技能需要评审回执时使用。当被要求把这次评审的发现落地到本地时使用。对已经留在 PR 上的反馈请用 ce-resolve-pr-feedback。"
+ },
+ "103b55bfe0e4": {
+  "zh": "当提示含糊、歧义或被随意委托时，抽取黄道十二宫塔罗牌阵为规划注入随机熵，并解读牌阵来指引下一步。当用户说「听天由命」「YOLO」「随便」「不知道」等漫不经心的话、提到游戏王梗，或你正要在多个合理方案之间随意挑选时使用。当用户的语气是随意或玩笑而非追求精确时，优先于追问澄清问题。"
+ },
+ "1054d8473ee3": {
+  "zh": "把 HTML 页面、本地 .html 文件或 URL 录制为 MP4（H.264）或 WebM（VP9）视频，帧级精确计时（虚拟时钟），可选混流音频和 JPG 海报。用于产品或游戏预告、动画演示片段、本地开发服务器的录屏、更新日志或社媒视频，以及把 CSS/JS 动画变成视频或 GIF。"
+ },
+ "106308437970": {
+  "zh": "运行并操作 DeepStream 多视角 3D 跟踪参考应用（MV3DT）。当用户要求准备前置条件、运行自带 MV3DT 样例、在自定义同步 MP4 数据集上运行多视角 3D 跟踪、导入相机标定、把缺失标定委托给 AutoMagicCalib、查看 OSD 或 BEV 可视化、消费 MV3DT Kafka 元数据，或在 DeepStream MV3DT 应用目录中清理运行状态时使用。"
+ },
+ "10c6c089bef1": {
+  "zh": "创建为单人智能体开发优化的层级化项目计划。用于规划将由 Claude 执行的项目、阶段或任务。产出 Claude 可执行、带验证标准的计划，而非企业文档。处理简报、路线图、阶段计划和上下文交接。"
+ },
+ "11004204523c": {
+  "zh": "当空间 SQL 或其执行后端是需要决策的事项时调用：PostGIS、DuckDB Spatial、SpatiaLite、ST_* 函数、反复出现的空间连接、并发/增长的工作负载，或大型 GeoParquet 查询。涵盖后端选择、模式设计、GiST/BRIN 索引、KNN、geometry 与 geography 之争、正确性基准和 EXPLAIN 优化。托管并发服务用 PostGIS；当证据支持时，有界的本地分析用嵌入式引擎。无需空间 SQL 的数据获取、转换和基于文件的 ETL 请用 geo-data-engineering。"
+ },
+ "115790874c42": {
+  "zh": "运行 `doca_bench`（DOCA 2.7.0 或更新）来测量主机或 BlueField Arm 上 RDMA、Compress、AES-GCM、SHA、DMA、EC、Ethernet、Comch 或 GPUNetIO 的吞吐、批量延迟、精确延迟或最大带宽。用于发现已启用的基准库、捕获可复现的命令/版本/设备/环境基线、把稳定运行与声明的容差比较，或诊断配置、设备绑定、负载前置条件和测量失败。由「测量 BlueField 压缩速度」「网卡 RDMA 吞吐」「加密延迟」「升级前基线」等请求触发。不用于应用端到端计时、自定义基准代码、DOCA 安装或二进制补丁。"
+ },
+ "11698f7ed402": {
+  "zh": "经 fal.ai MCP 的统一媒体生成——图像、视频和音频。涵盖文生图（Nano Banana）、文本/图生视频（Seedance、Kling、Veo 3）、文生语音（CSM-1B）和视频生音频（ThinkSound）。当用户想用 AI 生成图像、视频或音频时使用。"
+ },
+ "11e7123fa39c": {
+  "zh": "一款 macOS 菜单栏应用（附一个由同一 Rust/Tauri 二进制构建的 JSON CLI），通过扫描系统进程自动发现正在运行的 Claude Code 会话，实时显示工作中/需关注/空闲状态，并提供会话历史搜索、成本追踪和 PM 式的工人编排。Rust + Tauri 2 + Svelte 5，附带令牌门控的移动端 Web 客户端。"
+ },
+ "12b6a10fdaf4": {
+  "zh": "围绕一个明确的简报开发多个相互竞争的独立方案，比较它们，并综合出一个胜出方法。当要做出好的选择就必须超越现状开发替代方案时使用。用 ce-pov 评判已开发的内容，用 ce-ideate 发掘机会。"
+ },
+ "12d0abade741": {
+  "zh": "管理 AlloyDB for PostgreSQL 的集群、实例和备份，并与 AlloyDB 模型上下文协议（MCP）工具集成，实现自动化数据库操作。"
+ },
+ "12d3279dfab9": {
+  "zh": "为你的处境推荐合适的优先级框架（RICE、ICE、Kano 等）"
+ },
+ "131bd50cd947": {
+  "zh": "经 NVIDIA NIM 运行 ProteinMPNN 逆折叠，为目标主链设计蛋白序列。把用户提供的 PDB 文件和设计参数发送到 NVIDIA 托管 API（用环境 API 密钥鉴权），或发送到用户选择的本地 NIM。用于序列设计、主链重设计、固定链与残基、omit_AAs、采样温度、可溶性模型、本地 Docker 和多 FASTA 输出。"
+ },
+ "1321983b86d0": {
+  "zh": "对 PRD 和上线计划运行事前风险分析"
+ },
+ "132d74ff2102": {
+  "zh": "规划、配置、检查、重启并分析有界的 FluidSim 计算流体动力学仿真，带显式的数值有效性和 HPC 安全检查。用于 FluidSim 求解器选择、参数评审、FFT/MPI 设置、输出诊断或重启兼容性。"
+ },
+ "132e495dbb37": {
+  "zh": "使用现代 ES2023+ 特性、async/await 模式、ESM 模块系统和 Node.js API 编写、调试和重构 JavaScript 代码。用于构建原生 JavaScript 应用、实现基于 Promise 的异步流程、优化浏览器或 Node.js 性能、使用 Web Workers 或 Fetch API，或按正确性与最佳实践评审 .js/.mjs/.cjs 文件。"
+ },
+ "135bc5f63e30": {
+  "zh": "在四种关键情境中辅导 PM 到 Director 的转型"
+ },
+ "13c7967194ee": {
+  "zh": "完整的探索循环：框定问题 → 调研 → 综合 → 验证（3-4 周）"
+ },
+ "148e70f181a8": {
+  "zh": "为产品上市确定第一个滩头市场细分"
+ },
+ "14bae103e15a": {
+  "zh": "用于任何涉及 CUDA Python 核心库的任务或问题：cuda-core、cuda-bindings 和 cuda-pathfinder。当被要求编写、移植、评审、调试编译并启动自己 CUDA 核函数的 Python 代码（Program、launch、LaunchConfig、Device、Stream、Buffer、Linker、CUDA 图）时使用。把 PyCUDA 或旧版 CUDA bindings API 移植到 cuda.core 和 cuda.bindings 时；把 CuPy、PyTorch 或 Numba 的数组和流传给自定义核函数时；从 Python 定位 CUDA 头文件或库时；以及 cuda-python、cuda-core 或 conda 的安装问题时使用。在 cuda.core 已提供能力时，不要手写 cuda.bindings driver / nvrtc / nvml 调用。不用于普通 CuPy、Numba 或 PyTorch 数组代码，也不用于 cuda.compute（CCCL）。"
+ },
+ "14bd4439058e": {
+  "zh": "用 cuPhoton xBeam 测量共享时间网格上两路传感器记录之间的带符号样本延迟。当用户想知道哪个通道滞后、缺口是否掩盖了峰值，或延迟在录制期间是否变化时使用。包含一个检验窄搜索窗是否可信的噪声对照。"
+ },
+ "14c5b3895222": {
+  "zh": "创建一个最小的空白 Workflow 脚手架：一个含地面和灯光的 Scene，外加空闲运行模式。用于快速搭建新的 Workflow。"
+ },
+ "153464ed7e38": {
+  "zh": "经本地代理录制一次 Claude Code 运行，然后离线回放：在断网状态下逐字节复现，或从任意检查点分叉到另一个模型。捕获发生在 harness 之下，因此 shell 退出码、每轮文件变更和 MCP 调用会与模型流量落在同一条时间线上。（注：状态为「早期」）"
+ },
+ "1542b1310887": {
+  "zh": "开展市场研究、竞品分析、投资人尽调和行业情报，带来源归属和面向决策的摘要。当用户想要市场规模测算、竞品对比、基金研究、技术扫描，或为商业决策提供依据的研究时使用。"
  }
 }
