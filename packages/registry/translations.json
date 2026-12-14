@@ -1798,5 +1798,155 @@
  "fed99c2452b2": {
   "ja": "キャラクターエンドポイントと `character_slug` の使い方",
   "zh": "角色接口和 `character_slug` 的用法"
+ },
+ "01b8e0a53566": {
+  "zh": "此技能为所有生成的文档应用一致的企业品牌和样式，包括颜色、字体、版式和信息传达"
+ },
+ "01eec05ff01b": {
+  "zh": "安全地变更 DOCA 版本：升级或降级主机 DOCA 包、刷新 BlueField BFB、更新 NGC DOCA 容器标签，或回滚——遵循 检测 → 报告 → 询问 → 之后才做受控升级 的纪律。由「is there a newer DOCA」「I want the newest DOCA features, can I just apt upgrade in place」「should I move to the next release」「the upgrade stopped midway and dpkg is in a broken state」「my component is being deprecated, what now」「roll me back」触发，即使没有出现 upgrade 一词。检测已安装版本、找到新版本、报告差距，然后停下并请求明确确认；绝不自动升级。不用于未变更安装上的运行时错误（doca-debug）。仅检测版本属于 doca-version，首次安装属于 doca-setup，任何硬件/固件/重启步骤属于 doca-hardware-safety，公开文档或退役路由属于 doca-public-knowledge-map。"
+ },
+ "022d9d07bad5": {
+  "zh": "为 ISO 管理体系和实验室能力标准——ISO 13485 医疗器械 QMS、ISO 14971 器械风险管理、ISO/IEC 17025 检测和校准实验室、ISO 15189 医学实验室——准备并结构化审查就绪证据。用于组织声明范围、受控文件、风险管理文件、认可范围、可追溯性、CAPA、外部供方控制或有界的本地证据清单，以及区分 ISO 认证与实验室认可、FDA QMSR 检查、CLIA 认证、MDSAP 和 EU MDR/IVDR 证据边界。不用于法律适用性、合规、认证或认可决定；不包含条款正文。"
+ },
+ "029448fc3933": {
+  "zh": "面向命名、可读性、不可变性和代码质量评审的跨项目基线约定。框架特定模式请使用详细的前端或后端技能。在没有适用的框架专属技能时评审代码质量或命名时使用。"
+ },
+ "0296cfc29cef": {
+  "zh": "创建 Claude Code 斜杠命令的专家指导。用于操作斜杠命令、创建自定义命令、理解命令结构或学习 YAML 配置。"
+ },
+ "029cd03a1f9b": {
+  "zh": "Hivemind 把你的运行轨迹转化为跨智能体可复用的技能"
+ },
+ "02b2eaecd170": {
+  "zh": "在用 Playwright 编写 E2E 测试、搭建测试基础设施或调试不稳定的浏览器测试时使用。可调用它编写测试脚本、创建页面对象、配置测试 fixtures、添加报告器、集成 CI、模拟 API 或执行视觉回归测试。触发词：Playwright、E2E test、end-to-end、browser testing、automation、UI testing、visual testing、Page Object Model、test flakiness。"
+ },
+ "02edc3a32174": {
+  "zh": "引导完成 PM 到 Director 的思维转换，涵盖工作范围、时间跨度和失败模式"
+ },
+ "03452aaff4ac": {
+  "zh": "创建高设计品质、与众不同的生产级前端界面。当用户要求构建 Web 组件、页面、产物、海报或应用（例如网站、落地页、仪表盘、React 组件、HTML/CSS 版式，或为任何 Web UI 做样式美化）时使用此技能。生成避免千篇一律 AI 审美的、富有创意且打磨精致的代码与 UI 设计。"
+ },
+ "034b71d9227c": {
+  "zh": "在构建 CLI 工具、实现参数解析或添加交互式提示时使用。可调用它解析标志和子命令、显示进度条和加载动画、生成 bash/zsh/fish 补全脚本、设计 CLI、提供 shell 补全，以及用 commander、click、typer 或 cobra 构建跨平台终端应用。"
+ },
+ "03661b9b1ba9": {
+  "zh": "根据提供的项目上下文文件，写出一份机器可校验的上下文边界回执。"
+ },
+ "03f718858b1a": {
+  "zh": "当代码难以读懂、需要审计或重做时使用：冗长的 if/else 或 switch 链、层层叠叠的类型检查或解析尝试、与字符串比较的 kind 字段、旗标参数、深层嵌套、难以阅读的函数。也用于复杂度护栏，或粘贴进来的一段冗长条件函数。产出按家族排序的审计、在一个家族背后以特征化测试护航的重做，或护栏本身。不用于与所服务产品脱节放置的代码（screaming-architecture-rework）。"
+ },
+ "040ccff283cc": {
+  "zh": "「一套开箱即用的智能体技能，面向研究、科学、工程、分析、金融和写作。」这是他们的描述——低调、朴素。正因如此你才该知道，这确实是 GitHub 上最好的技能仓库之一。如果你曾想过读个博士……直接把这些文档全读一遍就好。另外，我觉得它本身就是个 AI 智能体？太棒了。"
+ },
+ "048d93f12ab7": {
+  "zh": "为任何数字体验规划并实施 A/B 测试或实验"
+ },
+ "04d393f1868f": {
+  "zh": "分析用户的 Plannotator 计划存档，提取被拒模式、反馈分类、随时间的演变和可执行的提示词改进——然后生成一份精致的 HTML 仪表盘报告。当 Plannotator 数据不可用时，回退到 Claude Code 的 ExitPlanMode 拒绝原因。"
+ },
+ "04fa64b8688a": {
+  "zh": "取一个电子书点子，把它发展为结构化、可进入架构设计的概念。这是真正的智力协作，而非引导式提问：- **提供实质内容** — 主动给出观察"
+ },
+ "0521f95097e7": {
+  "zh": "诊断并修复 Chrome 的 Claude MCP 扩展连接问题。当 mcp__claude-in-chrome__* 工具失败、返回「Browser extension is not connected」或行为异常时使用。"
+ },
+ "0526f04d962c": {
+  "zh": "一个浏览器自动化插件/技能，让 Claude Code 能操控浏览器来测试和验证自己的工作——提供完整的 Playwright API 外加像素级和 DOM 级的计算机操作工具集，可连接到正在运行的 Chrome 或全新 Chromium。尤为安全且快速：脚本在 QuickJS WASM 沙箱内执行，无法访问主机文件系统或网络。公开基准显示它在时间、成本和轮次上优于 Playwright MCP。"
+ },
+ "052fb4f7b4d7": {
+  "zh": "当用户想为一个真实仓库组建常驻软件团队，或已有第一个 OpenRig 团队、需要一条可复现的路径来处理已评审工作和后续任务时使用。"
+ },
+ "053ec36298a6": {
+  "zh": "生成带 Gherkin 和步骤实现的 Python Behave BDD 测试"
+ },
+ "05a3c6f4f834": {
+  "zh": "在更少修复的前提下提升 Archify 图表准确度、视觉质量和完整绘制速度。用于评估布局、路由、诊断、绘制指令和验收规则变更的生成实验——对照真实图表和智能体轨迹。"
+ },
+ "05a944376a62": {
+  "zh": "文件清理与归档。整理膨胀的 Plans.md、session-log.md、旧日志和状态文件。触发：/maintenance、cleanup、archive、organize、split session-log。不要为：实现、评审、发布、新功能开发而加载。"
+ },
+ "05d1cf07b54a": {
+  "zh": "运营 CC Safety Net：解释命令为何被拦截、分诊误报、配置自定义规则簿、管理智能体 CLI 集成，以及诊断防护状态。"
+ },
+ "06217dc8b542": {
+  "zh": "当操作员驱动 DOCA Socket Relay，把面向套接字的主机应用不经重写地桥接到 BlueField DPU 对端时使用此技能——选择部署形态（进程内、sidecar 或 BlueField 服务容器）、配置主机侧套接字和 DPU 侧转发端点、走完 bind → connect → 往返 → 批量准入的冒烟流程，或诊断卡住/无响应的 relay。即使用户没有明确说「DOCA Socket Relay」也会触发——典型的隐含说法包括「把我的套接字应用不重写地搬到 BlueField 上」「主机应用在 relay 上收到 ECONNREFUSED」「relay 接受了连接但字节从未到达 DPU 侧」「第一次往返成功，其余都挂起」「把 AF_UNIX（UDS）套接字经 Comch 桥接到 DPU 对端」「我想要一个把套接字转发到 BlueField 的 sidecar」。对 comch 编程 API、经 doca-eth 的线速裸包 I/O 以及 DOCA 安装/启动，应拒绝并路由到其他技能。"
+ },
+ "0627f87e57b3": {
+  "zh": "生成 TS、JS、Python、Java 或 C# 的 Playwright E2E 测试"
+ },
+ "06318cdfab72": {
+  "zh": "使用 Python pyservicemaker API 进行 NVIDIA DeepStream SDK 开发。用于构建视频分析管道、基于 GStreamer 的视频处理、集成 TensorRT 推理、目标检测/跟踪，或集成 Kafka/消息代理。"
+ },
+ "06477254ee78": {
+  "zh": "一个基于[这篇文章](https://zircote.com/field-notes/dynamic-workflow-patterns/)的技能——一篇关于动态工作流写得极为出色的文章。包含对 Workflow 工具的详细讲解，以及覆盖多种模式与反模式的明智建议。"
+ },
+ "066e2ceb4e0f": {
+  "zh": "凡涉及步行、驾车、骑行或公共交通的设施或机会可达性时务必调用——即使是一个尚无路由术语或数据的纯概念性问题。涵盖医院和服务可达性、公交/GTFS、路线、等时圈、OD 矩阵、最近设施、2SFCA、步行性、覆盖率和公平性。当欧氏缓冲区被用作网络可达性的代理时调用。观测到的移动轨迹用 movement-trajectory，无网络成本的适宜性评价用 MCDA。"
+ },
+ "06b927cb29a1": {
+  "zh": "构建、运行和调试 Nextflow DSL2 管道和 nf-core 工作流。用于 Nextflow、nf-core、.nf 文件、nextflow.config、process/channel/operator、样本表、nf-test、模块/子工作流、容器与执行器配置、HPC/SLURM 或云部署，以及失败或恢复的管道运行。"
+ },
+ "06bc0fc0dc2d": {
+  "zh": "在硬件上直接运行链接了 DOCA 的二进制，不用容器或 kubelet：在经 PCIe 接 BlueField 网卡的主机 x86 上，或在 BlueField Arm 裸机上。使用此技能来启动并监督它（直接运行、tmux、systemd），以及当它「启动后立刻 exit 1」「systemd 不停重启」、报告「BF 上没有匹配设备」，或 BlueField 本身不健康时：「bfb-install 退出码为 0 但 DPU 已死」「ping 192.168.100.2 通但 ssh 失败」「主机 PF 不显示 netdev」。拒绝 kubelet 下的服务容器（doca-container-deployment）。涵盖 PCI/NUMA/CPU/IRQ 绑定、共租户隔离（cgroup-v2/netns/numactl）、七层错误分类法、平台生命周期（BFB 安装、RShim/TMFIFO、主机 PF 重绑定、BFB 后恢复）和六状态 BlueField 生命周期分类器。若尚未决定容器还是裸机，从 doca-setup 开始。固件烧写/mlxconfig set 属 doca-hardware-safety；API、环境准备和构建属其他技能。\n"
+ },
+ "07053fa27d16": {
+  "zh": "为融资起草冷邮件、暖介绍引荐语、跟进、进展更新邮件和投资人沟通。当用户想接触天使、风投、战略投资人或加速器，需要简洁、个性化、面向投资人的文案时使用。"
+ },
+ "0782d01533b8": {
+  "zh": "解读 Culture Index（CI）调查、行为画像和人格测评数据。支持个人画像解读、团队构成分析（油门/刹车/黏合剂）、倦怠检测、画像对比、招聘画像、管理者辅导、用于特质预测的面试记录分析、候选人反馈会、入职规划和冲突调解。接受经 OpenCV 提取脚本得到的 JSON 或 PDF 输入。当用户分享 Culture Index 的 PDF 或 JSON 画像、询问某人的 CI 特质含义、在团队内或对照招聘画像比较 Culture Index 画像，或询问 Survey-versus-Job 差距带来的倦怠风险时使用。"
+ },
+ "0787b982e0c8": {
+  "zh": "在已选定 GPU 类型和预算的前提下，用 AISim 在 CPU 上模拟，为单个模型的服务配置排出优劣。不用于容量规划（某负载需要几张 GPU、给定 GPU 数能否承载）——请用 aisim-gpu-selection-and-sizing。也不用于已公开的配方或运行中的部署。"
+ },
+ "07b18326a9dd": {
+  "zh": "Playwright E2E 测试模式、页面对象模型、配置、CI/CD 集成、产物管理和不稳定测试策略。用于编写 Playwright 测试、组织页面对象，或修复 CI 中不稳定的 E2E 运行。"
+ },
+ "07b8993dfa9f": {
+  "zh": "在寻找缺陷之前先理解代码库——每个函数假设了什么、保证了什么、依赖别处的什么。在陌生代码上开始审计、威胁建模或架构评审时，以及在任何漏洞排查轮次之前使用。"
+ },
+ "08204056be2b": {
+  "zh": "带自动深度路由的适应性需求澄清。简单任务用浅层（问答），复杂任务用深层（探索 + DRAFT + PLAN）。当歧义持续存在时自动升级。"
+ },
+ "0836999112d3": {
+  "zh": "使用 FlowIO 读取、检查和写入流式细胞术标准（FCS）2.0、3.0 和 3.1 文件。用于底层 FCS 元数据与通道检查、NumPy 事件提取、多数据集文件、表格导出和 FCS 3.1 创建；补偿、细胞术变换、设门或 FlowJo 工作区请用 FlowKit。"
+ },
+ "08672004748e": {
+  "zh": "创建、评审、运行、检查、暂停、恢复和取消持久化 JavaScript 工作流，用于协调多个无头 Codex 智能体。适用于动态扇出与扇入、逐项分析、多阶段智能体管道、由工作结果驱动的循环或分支、长时间后台运行，以及 Claude Code 动态工作流的移植。不要用于一次 Codex 回合就能直接完成的小型线性任务。"
+ },
+ "0868bc914739": {
+  "zh": "面向 38 引脚 ESP32-WROOM-32 开发板的固件开发——Espressif ESP32-DevKitC V4、Ai-Thinker NodeMCU-32S、DOIT ESP32 DevKit V1 38 引脚版及其 CH340/CP2102 克隆。每侧 19 引脚，GPIO0 和封装内 6 根闪存引脚（GPIO6-11，标注 D0 D1 D2 D3 CMD CLK 或 SD0-SD3）被引出。适用于 38 引脚 ESP32 开发板（ESP32-D0WDQ6 / ESP32-D0WD-V3，ESP-WROOM-32 或 ESP32-WROVER 模块）：项目搭建、面向 ESP-IDF 或 Arduino 的 platformio.ini 与 sdkconfig、引脚映射及哪些 GPIO 安全、闪存引脚与 IO0 陷阱、WROVER 的 GPIO16/17 PSRAM 冲突、strapping 引脚、配合 Wi-Fi 的 ADC1 与 ADC2、SPI 速度与 IO_MUX 引脚、深度睡眠与 RTC 唤醒引脚、烧录、BOOT/EN 恢复、掉电复位，或排查板子某处不工作的原因。"
+ },
+ "087b39b4ed57": {
+  "zh": "把 AI 智能体应当做什么——它的目的、边界和成功标准——捕获为一份持久快照，供任何构建、评估、评审或修改它的人使用。先探索用户的代码库和文档，再对源码无法回答的部分一次问一个意图问题。把答案交给 ethos-write，由它写出 ethos.md。当目标是某智能体的 ethos.md 时，用它替代泛泛的头脑风暴。"
+ },
+ "08c0cdd4e38b": {
+  "zh": "校验、lint、审计或检查 Makefile 和 .mk 文件中的错误。"
+ },
+ "094c1765f933": {
+  "zh": "一个 Claude Code 插件，经 MCP 服务器驱动 Blender，把文字简报或参考照片变成优化并验证过的 GLB：以照片为基准的脚本化建模、来自 CC0 扫描的纹理、逐关节评审，以及 Draco/WebP 导出。"
+ },
+ "09788f5eff95": {
+  "zh": "凡涉及空间适宜性、选址、AHP、准则赋权或加权叠加的工作务必调用，包括审计不一致的两两判断，以及只要最终地图的请求。涵盖一致性检验、标准化、约束条件、排序表面、入围清单和敏感性分析。通行时间选址和区位-配置问题请转给 network-accessibility-analysis。"
+ },
+ "0978dc9c52af": {
+  "zh": "用 Geoffrey Moore 框架定义目标受众、所解决问题和差异化"
+ },
+ "097a4ac046cf": {
+  "zh": "用 DeepChem 构建分子性质预测和 MoleculeNet 工作流，包括 SMILES 特征化、骨架或分组留出、掩码标签、图模型和显式的预训练编码器迁移。用于需要 DeepChem 数据/模型契约和科学验证的 ADMET、毒性、溶解度和化学 ML。"
+ },
+ "098862073192": {
+  "zh": "凡训练、验证、调优、基准测试或声称预测模型已就绪时务必调用。涵盖泄漏审计、空间和分组切分、指标、可复现性和诚实的报告。当空间依赖、切分设计或部署地域不明时尤其要调用；不确定性本身就是使用此技能的理由。对描述性 EDA 或非预测性的统计推断不触发。"
+ },
+ "098fce3d114e": {
+  "zh": "在个体参与者层面查询 1000 Genomes Project 数据集（3,202 名全基因组测序个体，GRCh38）。用于关于 1000 Genomes Project 队列中个体或变异的问题：哪些个体在某基因或区域携带符合特定条件的变异、哪些个体在某位置为纯合参考、数据集中存在或指定个体在某基因/区域携带哪些变异、两个指定个体间的亲缘关系。返回的变异附带 1000 Genomes 等位基因频率（AF）、gnomAD v4.1 外显子组与基因组 AF、AlphaMissense 分数和 HGVSp 注释。"
+ },
+ "09fc5f937599": {
+  "zh": "搭建并运行 Atheris——基于 libFuzzer 的覆盖率引导 Python 模糊测试器。涵盖 TestOneInput 测试脚手架、FuzzedDataProvider、对纯 Python 和原生 C 扩展的插桩，以及在 AddressSanitizer 下运行。用于模糊测试 Python 包、追猎 Python C 扩展中的内存破坏，或在 Atheris 与 Hypothesis 之间为 Python 目标做选择。"
+ },
+ "0a0b1076effc": {
+  "zh": "面向 Waveshare ESP32-C6-LCD-1.47 开发板（ESP32-C6FH4，QFN32）的固件开发——1.47 寸 172x320 ST7789 LCD、WS2812 RGB LED、microSD/TF 卡槽、USB-Serial-JTAG 控制台、Wi-Fi 6/BLE/802.15.4 无线电，以及围绕它们的 ESP-IDF + PlatformIO 环境。适用于这块板或 ESP32-C6-LCD-1.47-M 变体（SKU 28563 / 30381，WS-28563）：项目搭建、platformio.ini 与 sdkconfig、引脚映射与 strapping 引脚、在共享 SPI 总线上点亮 LCD 或 SD、背光亮度、显示帧率、经 Type-C 烧录，或排查板子某处不工作的原因。"
+ },
+ "0a1ac6d8da4d": {
+  "zh": "一个智能体操作手册：通过单独安装的第一方 Proteina-Complexa CLI 评估既有 PDB 目录。用于重新折叠或给设计打分、计算界面 pAE、i_pLDDT、scRMSD、motif RMSD 或可设计性、运行 complexa 分析，或评估第三方的 BindCraft、AlphaProteo、RFdiffusion 输出。由 SKILL.md 选择并调用评估配置；随附的可执行文件只检查本地就绪状态并写入运行清单。"
  }
 }
