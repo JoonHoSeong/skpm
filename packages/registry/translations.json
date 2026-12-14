@@ -2548,5 +2548,155 @@
  },
  "37ecb058844a": {
   "zh": "经 Docker Compose 从 NGC 发布镜像启动 AutoMagicCalib 微服务和 Web UI。当用户说「deploy auto calibration」「launch auto calibration」「launch AMC」「start MS+UI」或「set up auto-magic-calib」时使用。需要 NGC API 密钥。"
+ },
+ "3814ddc17b31": {
+  "zh": "当用户已有 DPDK 应用并希望就地添加 DOCA 能力时使用此技能——最常见的是 DOCA Flow 硬件引导——而不把数据面重写为 DOCA 原生形式：把 DPDK 端口 id 绑定为 `doca_dev`（`doca_dpdk_port_probe` / `doca_dpdk_port_as_dev`）、在 `rte_mbuf` 与 `doca_buf` 之间转换、查询 `doca_dpdk_cap_is_rep_port_supported`，或调试桥接调用返回的 `DOCA_ERROR_*`。即使没有说「DOCA DPDK Bridge」也会触发：「怎么给我的 DPDK 应用加 DOCA Flow」「让 DPDK 端口对 DOCA 可见」「桥加载了但每个操作都报错」「pkg-config --exists doca-dpdk-bridge 失败」或「端口注册时 DOCA_ERROR_NOT_FOUND」。对全新的 DOCA 原生包收发（doca-eth）、流规则编程（doca-flow）、DOCA 或 DPDK 安装（doca-setup），或 RDMA 数据搬运（doca-rdma），应路由到其他技能。"
+ },
+ "384fc1a41edf": {
+  "zh": "在 NVIDIA BlueField/ConnectX 网卡上用 DOCA RDMA 做 RDMA（RoCE/InfiniBand）数据搬运，替代手写的 libibverbs/rdma_cm。当用户经网卡在进程或主机之间搬数据，或遇到「单边 read 返回 permission denied」「提交后完成项永远不来」「连接回调从不触发」「RoCE 上的原子比较并交换」，或突发流量下发送队列 DOCA_ERROR_FULL 时使用，即使没有点名 DOCA RDMA。涵盖在 doca_dev 上建立 RDMA 上下文、连接方法（RDMA CM、桥/带外、或经 gRPC 交换 doca_rdma_export()）、十一种任务类型（Send/Receive/Send-Imm、Read/Write/Write-Imm、原子 CmpSwap/FetchAdd、Get/Set/Add Remote Sync Event）、匹配的 mmap 与 RDMA 权限、队列与连接容量、doca_rdma_cap_* 查询，以及 RDMA 调用返回的 DOCA_ERROR_*。原始 QP/verbs 控制属于 doca-verbs。对一般 RDMA/ibverbs 理论（队列对、MR、RoCE 与 IB 之别）、安装 DOCA 本身，或非 RDMA 的 DOCA 库，应拒绝并路由到其他技能。"
+ },
+ "385db81fe06f": {
+  "zh": "调查失败的 GitHub Actions 运行或作业，并为该失败创建 GitHub issue。"
+ },
+ "38b13086cdf1": {
+  "zh": "评估主机并根据发布可用性、CUDA 13 兼容性和组件需求，选择 Holoscan SDK 5.x 的安装方法。"
+ },
+ "38b5ce425f36": {
+  "zh": "用自适应的探索性问题引导定位定义"
+ },
+ "38d1051310e3": {
+  "zh": "把零散的点测量变成带量化不确定度的连续表面：变异函数建模、普通/泛克金/回归克里金、IDW，以及空间上诚实的交叉验证。用于必须从稀疏样本（站点、井位、测深点）估计未观测值时。由「interpolate」「kriging」「variogram」或「IDW」触发；只要点名了插值方法即可，即使请求的表面被随意地描述为热力图。不用于点密度热力图、分区聚合，或无插值的栅格重采样。"
+ },
+ "3918e7861555": {
+  "zh": "创建、搭建或生成 Helm chart、Chart.yaml、values.yaml、templates 和 helpers。"
+ },
+ "3988cd38606e": {
+  "zh": "面向 PostgreSQL、MySQL 和常见 ORM（Prisma、Drizzle、Django、TypeORM、golang-migrate）的模式变更、数据迁移、回滚和零停机部署的数据库迁移最佳实践。在规划或实施数据库模式变更时使用。"
+ },
+ "39caf202fb83": {
+  "zh": "绕过阻碍 fuzzer 前进的屏障——校验和与哈希验证、魔法值校验、基于时间的种子，以及其他非确定性的全局状态。涵盖定位阻塞检查、在 fuzzing 构建旗标后使其失效，以及避免补丁可能引入的误报。当 fuzzer 卡在校验处、覆盖显示大片区域躲在某个校验和之后，或生成合法输入不切实际时使用。"
+ },
+ "39df05bdcb8f": {
+  "zh": "一个可移植的写作技能，审计并重写散文以去除「AI 腔」——49+ 个模式类别和分层替换词库，带 detect / rewrite / 就地编辑三种模式、内容类型与声线画像，以及两遍复查。在拥挤的去 slop 赛道中明显胜出：它交付一个确定性、零依赖的检测引擎（其 0–100 分的唯一来源）并带 CI 测试，同时诚实地把自己定位为写作质量工具，而非规避检测的花招。"
+ },
+ "39f5a0ac5c7b": {
+  "zh": "构建、评审、迁移和规划 MATLAB 或 GNU Octave 数值工作流。用于数组、表格/时间数据、测试、项目、图形、MAT 文件，以及显式的 Python 互操作。"
+ },
+ "3a41ece44cbe": {
+  "zh": "此文件缺少开头的 YAML 围栏，解析器应以 ErrMissingFrontmatter 拒绝它。"
+ },
+ "3a46bd8eb5bb": {
+  "zh": "支持用 Gtars 做本地基因组区间建模与集合代数、重叠与计数、共识与覆盖、分词、片段处理，以及跨 Python、Rust 和 CLI 的 refget/BEDbase 规划。"
+ },
+ "3a483907bf87": {
+  "zh": "在 AddressSanitizer 下构建并运行代码，在模糊测试或测试期间捕捉缓冲区溢出、释放后使用和其他内存错误。涵盖 -fsanitize=address 构建、ASAN_OPTIONS、阅读崩溃报告、LeakSanitizer，以及开销与平台的权衡。用于模糊测试带 unsafe 块或 FFI 的 C/C++ 或 Rust、调试内存破坏崩溃，或阅读 ASan 堆栈跟踪时。"
+ },
+ "3a4956d0f7ab": {
+  "zh": "生成机会与解决方案，并推荐概念验证测试"
+ },
+ "3a5f6d73ba96": {
+  "zh": "凡在使用 Firebase 产品或服务的项目上工作时使用此技能，尤其是移动端或 Web 应用。"
+ },
+ "3b511ca44a02": {
+  "zh": "用 Earth2Studio（模型、数据源、IO、推理）构建确定性的预报脚本。不要用于集合预报、诊断、纯数据抓取或安装。"
+ },
+ "3b719b8fe79f": {
+  "zh": "编写新的 Jetson 目标平台配置档（reference_devkit + 可选 custom_carrier）并更新活动指针。用于创建目标；不用于切换既有配置档。"
+ },
+ "3b8ce28842bd": {
+  "zh": "克隆最新的 NVIDIA Holoscan Sensor Bridge 仓库，询问正在使用哪个受支持的 devkit，按平台配置主机、构建正确的 demo 容器并运行，然后通过 ping 192.168.0.2 验证 HSB 连通性。用于 Holoscan Sensor Bridge 的搭建、构建、容器启动和首次连通。"
+ },
+ "3bb46d45bdbc": {
+  "zh": "面向直接使用 GeoPandas 的 GeoSeries、GeoDataFrame、空间操作或矢量数据读写的 Python 工作流的指导和本地审计工具。"
+ },
+ "3c26bc3bf0dc": {
+  "zh": "在相同输入下比较 BioIR 与 OSS 折叠性能：model.forward() 延迟、GPU 占用、lDDT 和 DockQ。用于基准的搭建、执行或审计；不含亲和力头和 Ray 吞吐。"
+ },
+ "3c30709c584b": {
+  "zh": "覆盖政治、经济、社会、技术、法律、环境六维的 PESTLE 分析"
+ },
+ "3c61545c2449": {
+  "zh": "一个智能体操作手册：通过单独安装的第一方 CLI 和配置生成器做 Proteina-Complexa 参数扫描。用于笛卡尔积式的超参数扫描、sweeper YAML 编写、配置比较、消融、调优、成功率排名，或对质量与耗时做 Pareto 搜索。不用于单个既有作业的启动或 SLURM 提交模板。由 SKILL.md 执行编排；随附的可执行文件只检查本地就绪状态并写入运行清单。"
+ },
+ "3ca6c385cce5": {
+  "zh": "为用户定义的任务配置 Kumo 模型计划，包括编码器、运行模式、有界实验、采样、优化、架构、指标和重拟合。保留目标与评估约束，并使用既有诊断做比较。"
+ },
+ "3cb45ce69a06": {
+  "zh": "在观测具备可比性之后做变化分析。不适用于其阻碍正是可比性本身的情况：混合传感器、产品级别或处理基线请交给 remote-sensing-analysis，无记录的垂直基准请交给 point-cloud-lidar，大区域跨越数十年的档案趋势请交给 google-earth-engine。产品级别相同不等于可比。除此之外，凡「什么变了、哪里变了、变了多少」都调用它：双景比较、毁林、城市扩张、灾害损毁、地块变更审计、双时相差分、分类后比较、调整面积、手头序列中的突变检测（BFAST/LandTrendr/CCDC）。季节错配是本技能自身的混淆因素；有记录的基准并声明了精度预算即可视为可比性已解决。两者都要保留。"
+ },
+ "3cc333a5bc1d": {
+  "zh": "创建带 Claude Code、语言专属工具链（Python/Node/Rust/Go）和持久卷的 devcontainer。用于给项目添加 devcontainer 支持、搭建隔离的开发环境，或配置沙箱化的 Claude Code 工作区。"
+ },
+ "3d25f3823002": {
+  "zh": "在 BlueField DPU、ConnectX 网卡或主机上用 DOCA Compress 做硬件压缩卸载：DEFLATE 压缩与解压，外加 LZ4 解压（流与块；不支持 LZ4 编码），替代 CPU 的 zlib / zstd。由「把这段 gzip 卸载出去」「在网卡上解压收到的网络数据」「compress 任务在 alloc_init 时返回 INVALID_VALUE」「提交了任务但没有完成项到达」或「在 BlueField 上解压 LZ4」触发，即使没有点名 DOCA Compress。涵盖在 doca_compress 上下文上启用 compress-deflate、decompress-deflate、decompress-lz4-stream 和 decompress-lz4-block 任务、按每任务上限查询来定源/目的 doca_buf 的大小、mmap 权限、卸载与 CPU 的取舍、一次往返冒烟，以及 Compress 调用返回的 DOCA_ERROR_*。对 zstd / Snappy / brotli、LZ4 编码（CPU LZ4 库）、纯 mmap 到 mmap 的拷贝（doca-dma），或 DOCA Core 生命周期内部机制，应拒绝并路由到其他技能。"
+ },
+ "3d341ba5ae97": {
+  "zh": "在审计页面的 E-E-A-T 信号时使用。智能体会阅读页面并为 Experience、Expertise、Authoritativeness、Trustworthiness 打分——然后确切告诉你每个维度该补什么。"
+ },
+ "3d6a43db058b": {
+  "zh": "当用户在写第一个 DOCA 应用，或问一个与具体库无关的编程问题时使用此技能——挑一个随附示例来复制修改、接好 pkg-config + meson（或从 Rust / Go / Python 经公开 C ABI 做 FFI）、走完 Core 生命周期（create → configure → start → connect → use → stop → destroy），或解读一个 DOCA_ERROR_*。由隐含说法触发：「写我的第一个 DOCA 程序」「一个用多个 DOCA 库的应用的 meson 行」「第一次调用就 DOCA_ERROR_BAD_STATE」「从 Rust 调 DOCA」「编译干净但线上什么都没有」。对安装/大页/pkg-config（doca-setup）、文档或版本查询（doca-public-knowledge-map），以及某个库自身的构建、链接或 API 工作（那个库的技能，如 doca-rdma），应拒绝并路由到其他技能。\n"
+ },
+ "3d720f4e9518": {
+  "zh": "经 gh CLI 分诊仓库的未决 GitHub issue 和 PR。可选地评审并合并就绪的 PR——增量合并通过的自动化/机器人 PR 和维护者批准的 PR，并为从未被评审的 PR 启动评审子智能体——然后给已解决的 issue 加上引用解决 PR 或 commit 的评论并关闭、把 issue 与其待修 PR 互相链接，并为所有未决事项分配仅本地的优先级和变更规模估计。在分诊、整理或评审仓库的未决 issue 和 PR 时使用。"
+ },
+ "3d8aff14dcd8": {
+  "zh": "面向 Arduino Nano（A000005，ATmega328P @ 16 MHz，5 V）的固件开发——30 KB 可用闪存、2 KB SRAM、1 KB EEPROM、8 通道 10 位 ADC、分布在三个定时器上的六个 8 位 PWM 引脚、与 USB 串口芯片共享的 UART、A4/A5 上的 I2C、D10–D13 上的 SPI、睡眠模式，以及围绕它们的 Arduino AVR 内核 + PlatformIO 环境。适用于这块板或任何 ATmega328P Nano 克隆（FTDI 或 CH340 USB）：项目搭建、platformio.ini、新旧 bootloader 的上传差异、引脚映射、A6/A7 的限制、定时器/Servo/tone 冲突、2 KB SRAM 预算、模拟基准、从 VIN 供电、ICSP 恢复，或排查板子某处不工作的原因。"
+ },
+ "3daf9af3f1e5": {
+  "zh": "重写、检查或起草散文，使其不带 AI 写作痕迹、一遍读来平白易懂，并保留每一条事实。当被要求让文字更平实或去除这些痕迹、检查文字是否带痕，或从提供的内容起草时使用。面向渠道的营销文案请用 ce-promote。"
+ },
+ "3e008c86d107": {
+  "zh": "用于版本匹配的 NCCL 文档与示例，涵盖 API、配置、诊断、优化和权威引用。"
+ },
+ "3ef00efba164": {
+  "zh": "用 JavaScript 为 React Native 应用生成 Detox 灰盒 E2E 测试"
+ },
+ "3f3cb3167107": {
+  "zh": "用此技能把受支持的目标检测视觉模型从 HuggingFace 或 NVIDIA NGC 以端到端自动化方式接入 NVIDIA DeepStream 管道：ONNX 下载、SafeTensors 导出、TRT 引擎构建、自定义 nvinfer 边界框解析器、多路流基准，以及 PDF 报告。仅限目标检测模型。"
+ },
+ "3fd4f72b5aba": {
+  "zh": "从研究规格或自由形式的.study 描述，起草一份结构化的预注册文档（OSF、AsPredicted 或 AEA RCT Registry 风格）。产出一份 Markdown 文件，包含假设、设计、抽样计划、分析计划、排除标准和推断标准——并以 MUST / SHOULD / MAY 清晰度标记注释。当用户说「preregister」「draft a preregistration」「OSF preregistration」「AsPredicted」「AEA RCT registry」「PAP」「preanalysis plan」，或在分析师尚未见过数据之前启动实验/数据收集/分析时使用。不是注册提交工具——它产出文档，由用户自己上传到 OSF / AsPredicted / AEA。"
+ },
+ "4017395d2c9c": {
+  "zh": "当已完成的 NeMo Gym 评估结果需要解释时使用：分数变化是真实的还是噪声、两次运行或一次运行与已发布数字是否可比、gym eval 对比中的置信区间和任务翻转意味着什么、哪些任务失败及原因、该修什么。不用于运行、恢复或加速评估、添加基准或指标、选择 RL 训练任务或修训练、在运行前规划重复次数，或调试崩溃的运行。"
+ },
+ "4047bb28a62b": {
+  "zh": "用财务影响分析评估定价变更"
+ },
+ "406bcc07f9e3": {
+  "zh": "为 Claude 到 Claude 的管道创建优化提示词，含研究、规划和执行阶段。用于构建把输出交给其他提示词消费的提示词，或运行多阶段工作流（研究 → 计划 → 实现）时。"
+ },
+ "40ec6c2e1095": {
+  "zh": "帮助用户配置 mirrord.json 以启用数据库分支，为安全开发和测试提供隔离的数据库副本。当用户想为 MySQL、MariaDB、PostgreSQL、MSSQL、MongoDB、Redis、DynamoDB、ClickHouse、Google Spanner、Amazon S3、turbopuffer 或通用分支做设置、配置复制模式、连接来源、模式迁移、IAM 认证，或管理数据库分支时使用。"
+ },
+ "40ff9df9b219": {
+  "zh": "在开始一个全新的 CompileIQ 项目、在第一次评估上卡住，或在运行任何其他 compileiq-* 技能之前使用。验证 CUDA 13.3+、ptxas、GPU 访问、`from compileiq.ciq import Search` 等能否解析，以及 `PtxasSearchSpace().retrieve()` 是否返回真实路径。记录控制超时、缓存和搜索空间镜像的环境变量。由「set up compileiq」「compileiq doesn't work」「first eval hangs」「where do search spaces come from」「air-gapped compileiq」触发。"
+ },
+ "410486d10101": {
+  "zh": "当用户需要入门 CDF Auto-Labeling、规划场景、运行或调试随附的 cookbook、编写提示词或 cookbook、迁移管道、配置 stage，或从 NGC（nvcr.io）拉取预构建 stage 容器时使用。确认关键输入（数据路径、输出路径、端点），缺失时主动询问。这是一个路由器：读取匹配的参考文档，而不是自行发明工作流。"
+ },
+ "41174bb89607": {
+  "zh": "跨五项能力评估自动化与流程重设计的可行机会"
+ },
+ "416c4177e6b1": {
+  "zh": "面向 ProMicro nRF52840（V1940）的固件开发——即 nice!nano v2 兼容克隆，也以 SuperMini nRF52840、nRF52840 Pro Micro 或 nRFMicro 出售（nRF52840 QIAA，Cortex-M4F @ 64 MHz，1 MB 闪存 / 256 KB RAM，BLE 5 + 802.15.4，原生 USB，带 SoftDevice S140 的 Adafruit UF2 bootloader）。涵盖 PlatformIO + Adafruit nRF52 Arduino 环境（两个发行都不自带这块板）、随附的板定义与 Pro Micro 引脚映射、经 TinyUSB 的 USB CDC、Bluefruit BLE、克隆版省略的 32.768 kHz 晶体、SAADC 引脚、作为 GPIO 的 NFC 引脚，以及 Zephyr 的 promicro_nrf52840 板目标。适用于这块板或任何 nice!nano v2 / ZMK 键盘控制器：项目搭建、platformio.ini、引脚映射、LED 不闪、双击 RESET 与 UF2/DFU 烧录、SoftDevice 版本不匹配、能枚举却从不运行的板子，或排查板子某处不工作的原因。"
+ },
+ "41858aef8e01": {
+  "zh": "使用各仓库自带的构建说明，从显式的源码引用构建 Holoscan SDK 5.x 或兼容的相机与多媒体伴生模块。"
+ },
+ "41aed92a0c1b": {
+  "zh": "使用 NVIDIA 的 Evo 2 BioNeMo NIM 微服务生成并分析 DNA 序列。用于 Evo2/Evo 2、DNA 生成、基因组序列生成、托管生成、本地 Docker 部署、本地前向传播、层输出、logits、采样概率和 BioNeMo NIM 工作流。"
+ },
+ "4274886d401a": {
+  "zh": "Langroid 多智能体 LLM 框架的设计模式。涵盖"
+ },
+ "43016a67d71f": {
+  "zh": "用自托管的 Open Notebook（NotebookLM 替代品）组织研究。支持来源摄取（PDF、网页、音频、视频和 Office 文档）、带引用的文档对话、文本与向量搜索、笔记、自定义转换和多说话人播客。用于经其 REST API 自动化 Open Notebook，或配置其本地或云端 AI 提供商，包括 OpenAI、Anthropic、Google、Ollama、Groq 和 Mistral。"
+ },
+ "433b99009529": {
+  "zh": "用 Jev 检查散文中的窄域 AI 写作模式，并根据其反馈修订。当被要求做 Jev 散文检查、清理 AI 模式，或在写句子或段落时进行持续的检查与重写循环时使用。"
+ },
+ "435b747aadfd": {
+  "zh": "当用户要求「处理 beta 读者反馈」「alpha 读者反馈」「反馈轮次」「综合读者反馈」「读者笔记」「beta 反馈」「读者就绪检查」「审阅副本」「把草稿发给读者」「分享给不用 GitHub 的读者」「分诊读者小组」，或想为一个故事项目收集、调和并落实外部读者反馈时使用此技能。不用于运行模拟读者小组本身（用 reader-panel）、与专业编辑的合作轮次（用 editorial-review），或检查书稿是否可以投稿或出版（用 submission 或 publishing）。"
  }
 }
