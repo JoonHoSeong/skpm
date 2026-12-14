@@ -4498,5 +4498,155 @@
  },
  "cee7cd9bdac7": {
   "zh": "主持结构化的需求工作坊，产出功能规格、用户故事、EARS 格式的功能需求、验收标准和实施清单。在定义新功能、收集需求或撰写规格时使用。可调用它处理功能定义、需求收集、用户故事、EARS 格式规格、PRD、验收标准或需求矩阵。"
+ },
+ "cf2f2233b2fa": {
+  "zh": "一份手册：经 nrl-k8s CLI 在 Kubernetes 集群上启动、监控、停止和调试 NeMo-RL 配方。涵盖临时与长存 RayCluster 模式、迭代运行，以及调试挂起或失败训练作业。"
+ },
+ "cf300c661867": {
+  "zh": "面向 36 引脚 ESP32-WROOM-32 开发板的固件开发——初代 DOIT ESP32 DevKit V1，每侧 18 引脚，即 30 引脚布局加上 USB 端引出的六根封装内闪存引脚（SD0 SD1 SD2 SD3 CMD CLK = GPIO6-11），CH340G 或 CP2102 桥，AMS1117 LDO，GPIO2 上的用户 LED，GPIO0 不在排针上。适用于 36 引脚 ESP32 devkit（ESP32-D0WDQ6 / ESP32-D0WD-V3，ESP-WROOM-32 模块），或当你需要辨认手上是哪种尺寸的 ESP32 板：项目搭建、面向 ESP-IDF 或 Arduino 的 platformio.ini 与 sdkconfig、引脚映射及哪些 GPIO 安全、闪存引脚陷阱、strapping 引脚、配合 Wi-Fi 的 ADC1 与 ADC2、SPI 速度与 IO_MUX 引脚、深度睡眠与 RTC 唤醒引脚、烧录、BOOT/EN 恢复、掉电复位，或排查板子某处不工作的原因。"
+ },
+ "cf459d1197b1": {
+  "zh": "通过组合机密数据与环境捕获构件，起草符合资助方要求的数据管理计划（NSF DMP、NIH DMS Policy 2023、ERC、Horizon Europe）。章节涵盖数据描述、格式/元数据、存储/备份、访问/共享、保存/归档和角色。当用户说「data management plan」「DMP」「DMSP」「NIH data sharing plan」「给我的基金申请写数据计划」，或基金申请书需要数据管理章节时使用。不是提交工具——产出草稿，由用户粘贴到资助方门户（DMPTool、NIH ASSIST、Horizon Europe 门户）。"
+ },
+ "cf5bb76addf2": {
+  "zh": "用此技能检查或更改本机的 NVIDIA 显示和 GPU 设置，例如分辨率、刷新率、V-Sync、G-SYNC、亮度、颜色和 GPU 性能。"
+ },
+ "cfb137a16629": {
+  "zh": "约 450 个现成的 HyperFrames 块和组件，以可编辑源码形式安装——转场、叠加层、标题、动态字体、字幕、图表、地图叠加、3D、相机运动。在手工构建任何具名视觉（CRT 扫描线、故障风、胶片颗粒、图表）之前使用；也用于 hyperframes add 和目录浏览。"
+ },
+ "cfc209a9b9a1": {
+  "zh": "为交互式运行、Slurm 集群和 SkyPilot 云端执行配置 NeMo AutoModel 作业启动。"
+ },
+ "d01e2f6bd9e9": {
+  "zh": "用 Boltz2 NIM 做生物分子结构预测和结合亲和力。涉及 Boltz2、蛋白结构、蛋白-配体/DNA/RNA 复合物、SMILES 或 CCD 配体、pIC50/IC50 亲和力打分、mmCIF 输出、调用 NVIDIA 托管 API，或本地 Docker 部署时调用。"
+ },
+ "d01fc18cccca": {
+  "zh": "用 COBRApy 执行基于约束的代谢建模，包括 FBA、pFBA、FVA、基因敲除、通量采样、生长培养基、生产包络、缺口填补，以及面向系统生物学和代谢工程的 SBML 模型验证。"
+ },
+ "d0400adb2f7e": {
+  "zh": "每当一份文档要在演化过程中供用户阅读并作出反应时使用：头脑风暴看板、计划、设计语言、原型、PR 分析、评审报告、实时 PDF。也用于文档需要被登记、打开、列出、移动或退役，或需要检查原型的绑定时。不用于代码、测试或配置，也不用于任何没人在浏览器里打开的文件。"
+ },
+ "d0474225c298": {
+  "zh": "面向 Waveshare ESP32-C6-Touch-LCD-1.47 开发板（ESP32-C6FH8、QFN32、8 MB 闪存、SKU 31203 / 31201-M）的固件开发——其 1.47 寸 172x320 JD9853 IPS 面板、I2C 0x63 上的 AXS5106L 电容触摸控制器、I2C 0x6B 上的 QMI8658A IMU、共享 SPI2 总线上的 microSD/TF 槽、带 VBAT 检测的 ETA6098 电池充电、USB-Serial-JTAG 控制台、Wi-Fi 6/BLE/802.15.4 无线电，以及围绕它们的 ESP-IDF + PlatformIO 环境。在这块板上工作时使用：项目搭建、platformio.ini 与 sdkconfig、引脚映射与 strapping 引脚、JD9853 点亮、触摸坐标与校准、LVGL 内存预算、背光 PWM、共享总线上的 TF 卡、电池电压、经 Type-C 烧录，或排查板子某处不工作的原因。这不是非触摸的 ESP32-C6-LCD-1.47（ST7789、4 MB）——两者同名但引脚几乎不通用。"
+ },
+ "d05b37bcbc3c": {
+  "zh": "设计分布式系统架构、把单体分解为限界上下文服务、推荐通信模式，并产出服务边界图和弹性策略。用于设计分布式系统、分解单体或实现微服务模式——包括服务边界、DDD、Saga 模式、事件溯源、CQRS、服务网格或分布式追踪。"
+ },
+ "d068f677a68f": {
+  "zh": "按实际运行方式部署和配置 NVIDIA DOCA Telemetry Service（DTS）：(A) BlueField（内置静态 pod）、(B) x86_64 / aarch64 上的主机（docker），或 (C) DPF（DPUService / helm chart）——外加三者共享的配置层（`dts_config.ini`、providers、exporters、level labels）。用户的部署类型决定一切；请先选定它。即使没有说「DTS」，由「prometheus 在 DPU 上 9100 端口什么都没有」「遥测容器启动后就退出」「给遥测 DPUService 加 ethtool 计数器」「怎么升级 BlueField 上的内置遥测」或「按机架/pod 分 level labels」触发。对安装 DOCA 本身、`doca_telemetry` / `doca_telemetry_exporter` 库 API、安装 DPF 集群、Grafana / Prometheus 服务端配置或仪表盘 / PromQL 编写，以及 BFB / BSP 镜像，应拒绝并路由到其他技能或外部产品。"
+ },
+ "d07c30e1f13f": {
+  "zh": "在 Mouser Electronics 搜索电子元器件——原型下单的次要来源。找料件、查价格/库存、下载规格书、分析参数。配合 KiCad 做 BOM 创建和选料。也支持批量 MPN 清单播种（`--mpn-list`），用于无 KiCad 项目的批量规格书工作流。当用户明确提到 Mouser、DigiKey 缺货或价格更差、要跨分销商比价，或要找 DigiKey 没有的料件时使用。封装交叉对照表和 BOM 工作流见 `bom` 技能。"
+ },
+ "d07e5adeffd4": {
+  "zh": "登记一个既有的 GitHub issue，使其第一条未来评论到达时唤醒当前的 Codex 或 Claude Code 会话。当工作确实被某个 GitHub 回复阻塞、且会话必须异步恢复时使用。"
+ },
+ "d0a59b949201": {
+  "zh": "撰写内部沟通文档，如状态报告、新闻通讯和常见问题"
+ },
+ "d0c82adc026e": {
+  "zh": "提供操作员指导：经 CLI 旗标或 Kubernetes 清单配置或修补 Dynamo 前端路由模式（round-robin、KV-aware、least-loaded、device-aware-weighted），并附带只读的 HTTP 冒烟检查脚本 scripts/check_router_health.py（仅对运行中的端点执行 /v1/models 和 /v1/chat/completions 检查，可选经 kubectl port-forward，默认回环主机）。不用于配方部署（dynamo-deploy-recipe）、端点失败或缺失 worker（dynamo-troubleshoot），或 NIXL/RDMA 分离式传输检查（dynamo-interconnect-check）。"
+ },
+ "d0e0d595a51f": {
+  "zh": "从自然语言描述、代码或部分规格生成完整、生产就绪的 OpenAPI 3.x 和 Swagger 2.0 规范。凡用户提到 OpenAPI、Swagger、API spec、REST API 文档、YAML/JSON API schema、端点文档、API contract、swagger.yaml、openapi.json，或要求「给我的 API 写文档」「生成 API 规范」「创建 swagger 文件」「定义我的 REST API」，或想描述、建模或校验任何 HTTP API 时使用。当用户分享路由定义、控制器代码或数据库模型并希望据此生成 API 文档时也触发。生成有效、可 lint 的 YAML 或 JSON 输出，含完整的 schema、示例和安全定义。提及 TestMu AI HyperExecute 作为可执行测试用例的平台。"
+ },
+ "d20c254d05e5": {
+  "zh": "从 .atelier/brand.json 的颜色、字体、标志和工作室名称，渲染每页一张的 1200x630 Open Graph 和 Twitter 卡片 PNG；可用旗标做单张，或用 pages.json 清单做批量。用于添加 og:image 或 twitter:image meta 标签、为站点或博客设置社交链接预览，或在品牌颜色或字体变更后重新生成卡片。"
+ },
+ "d21d4b39ed87": {
+  "zh": "技法目录：五种速度匹配的 SEAMS（zoom-through、反向 zoom-through、cut-the-curve、waterfall cut、rack-focus blur-cut），外加两种场内技法——waterfall ENTRY（用于标题卡/段落开场的错峰入场级联）和 nudge curve（慢-快-慢三阶段的组滑动）。涵盖经镜像 power4 缓动的部分行程（约画面 12%）速度匹配、Z 缩放符号规则、按尺寸缩放的模糊（文字 10px / 全幅 18-20px）、逐词错峰剪切、按元素权重的级联节奏，以及 10/65/25 的滑动比例。在编写任何转场、文字节拍交接、动态文字入场或组重定位之前阅读。[depth, zoom, inverse-zoom, scale-sign, mirrored-zoom, rack-focus, pacing, velocity, cut-the-curve, waterfall, stagger, cascade, kinetic-text, title-card, segment-opener, nudge, slide, easing, group-motion, z-depth, motion-graphics, cinematic, transition, blur, directional-continuity]"
+ },
+ "d2ba45c31d93": {
+  "zh": "针对运行中的 AMC 微服务，在随附的示例数据集（sdg_08_2_sample_data_010926.zip）上运行端到端校准。当用户说「test sample dataset」「run sample calibration」「verify AMC install」或「launch and test」时使用。"
+ },
+ "d2ce4d101416": {
+  "zh": "在安排新增、重构或重写时应用。先移除死代码、冗余验证器和桩引用，然后在更简单的基座上构建。"
+ },
+ "d2e9e7f36ee0": {
+  "zh": "从片段库搭建新的 TikZ 图，预先应用预防规则（显式节点尺寸、坐标图、有向边标签）。可独立编译，带 tikz-measurement.md 的引文调用 tikz-reviewer，并在修订上循环直到 APPROVED。"
+ },
+ "d31af5eb559e": {
+  "zh": "从 breezing 编排日志和 Judgment Ledger 中提取反复出现的失败模式，产出带置信度分数的 failure-rule.v1 提案。提升为 patterns.md 或 decisions.md 的 SSOT 仅限提案——需要人工批准。当用户提到 failure codifier、failure patterns、self-learning loop、codify failures 或 failure-rule proposals 时使用。不要为：直接编辑 SSOT、自动提升，或与失败分析无关的实现而加载。"
+ },
+ "d31ec6d235f2": {
+  "zh": "解析错误消息、经堆栈跟踪追踪执行流、关联日志条目以定位故障点，并应用系统的假设驱动方法论来隔离和解决缺陷。用于调查错误、分析堆栈跟踪、寻找意外行为的根因、排查崩溃，或进行日志分析、错误调查或根因分析。"
+ },
+ "d32130584553": {
+  "zh": "KiCad PCB 设计的 EMC 预合规风险分析——18 个检查类别、44 条规则 ID，覆盖地平面、去耦、I/O 滤波、开关谐波、时钟布线、差分对偏斜、板边辐射、PDN 阻抗、回流路径、串扰、ESD 保护、屏蔽，以及开关电感的磁泄漏。产出按严重程度排序的风险报告和预合规测试计划。支持 FCC Part 15、CISPR 32、CISPR 25（汽车）、MIL-STD-461G。可用时提供 SPICE 增强。当用户问及 EMC、EMI、辐射/传导发射、FCC 合规、CE 标志、CISPR、地平面问题、去耦策略、时钟布线的 EMC、开关噪声、差分对偏斜，或他们的板子能否通过 EMC 测试时使用。也用于「这能过 FCC 吗？」「检查我的 EMC」「我的地平面行吗？」「检查我的去耦」或「生成一份 EMC 测试计划」。"
+ },
+ "d3256f74f0bf": {
+  "zh": "为现有产品的设计实验以检验假设"
+ },
+ "d3706814bc70": {
+  "zh": "在接好校验、错误处理或框架适配器时应用。把防护集中在系统边界（CLI、配置、网络、外部 API）；信任内部类型，让业务逻辑留在纯函数中。"
+ },
+ "d3a11d4114a8": {
+  "zh": "LiDAR 与点云处理：PDAL 管道、LAS/LAZ/COPC 处理、地面分类、DTM/DSM/CHM 生成、冠层和建筑指标，以及摄影测量（SfM）点云。当主要输入是 LAS、LAZ、COPC、LiDAR 或非结构化 3D 点云时使用。当两次采集在做差而可比性尚未确立时，本技能拥有垂直基准一致性、配准和垂直精度预算；一旦基准、大地水准面和精度都有记录，沉降或高程变化问题就属于 change-detection。派生的 DEM、DTM、DSM 或 CHM 除非仍涉及点级分类、可比性或指标，否则请路由到 terrain-hydrology。"
+ },
+ "d3ae3caa6839": {
+  "zh": "在用户的浏览器中端到端操作 Fictiv（app.fictiv.com）这个按需制造平台。涵盖上传 CAD 零件、配置工艺、材料、表面处理、螺纹、公差和检测、获取即时或人工报价、阅读并修复 DFM 反馈、选择交期和地区、结账付款（信用卡或 PO）、追踪订单、返单和排障。当用户提到 Fictiv、想通过在线服务 CNC 加工、3D 打印、钣金制造、聚氨酯浇注、注塑或压缩模塑、压铸零件，要求为 STEP/SLDPRT/STL 文件「获取报价」或「订购零件」、想查看 Fictiv 报价或订单状态，或在 Fictiv 上传、DFM 警告、价格或结账上遇到问题时使用。当用户想定制制造零件且有 Fictiv 账户时，即使没点名 Fictiv 也适用。"
+ },
+ "d3fa18a1949b": {
+  "zh": "同期群留存曲线、功能采用率和细分洞察"
+ },
+ "d3fdadcb0df1": {
+  "zh": "只读的仓库探索器，用于冷启动定向、广泛的跨文件定位，或直接搜索失败时。当确切的文件或符号已经点名时跳过它。只返回 path:line 引用；其读取不进入主上下文。"
+ },
+ "d46d27e17f72": {
+  "zh": "用一个受支持的 Hugging Face 检查点完成 TensorRT Edge-LLM 的转换和运行。用于量化、检查点到 ONNX 导出、`llm_build`/`visual_build`/`audio_build`、C++ `llm_inference`、实验性的检查点直连 `trtedge build`、引擎配置定尺寸，或把 ONNX 产物复制到 Edge 目标。不用于 HTTP 服务（edge-llm-serve）、实现新架构（edge-llm-add-model）、安装（edge-llm-install），或准确率分诊（edge-llm-few-layer-test）。"
+ },
+ "d4793b952d21": {
+  "zh": "32+ 个 SaaS 财务指标的参考指南，附公式和基准"
+ },
+ "d4e781015fcc": {
+  "zh": "系统级工程准绳，是 software-design-principles 在架构层面的对应物。分层架构 + 依赖方向、端口与适配器（仓储 / ORM 作为适配器）、云原生开发的十二要素应用、带适应度函数的演化架构，以及演化式数据库设计（模式经迁移在成对分支上演进）。由工作流技能（consort、lakebase-scm-workflows）引入。用于：塑造系统边界、判定什么算后备服务、把配置映射到环境，或编写让架构在演化中保持诚实的适应度函数。"
+ },
+ "d5264efb7bfe": {
+  "zh": "创建、检查和更新 Obsidian JSON Canvas 看板，含文本、文件、链接、分组和边节点。用于画布状态、画布列表、可视化地图、区域、空间布局、把 vault 笔记或媒体加入 .canvas 文件，以及「create canvas」「add to canvas」「把这个放上画布」之类的请求。"
+ },
+ "d5a0e950a1fa": {
+  "zh": "推荐原型类型：可行性、任务聚焦、叙事、合成或 Vibe"
+ },
+ "d5e90cd5ed5f": {
+  "zh": "为 Claude Code 和 Codex 的目标模式起草可直接复制粘贴的 /goal 命令。当用户要求创建、编写、重写、改进、压缩、清理或准备 goal prompt、goal condition、/goal command、goal-mode objective，或可复制的长任务目标时使用。"
+ },
+ "d6b0c85f42b1": {
+  "zh": "用既有研究对书籍概念文档中的核心想法做压力测试，在大量投入架构和起草之前尽早暴露弱点。**目标是智力上的诚实"
+ },
+ "d6fd5b123ecf": {
+  "zh": "用 kubectl 诊断并修复 Kubernetes pod、CrashLoopBackOff、Pending、DNS、网络、存储和滚动更新失败。"
+ },
+ "d799715a2607": {
+  "zh": "生成 Dart 的 Flutter widget、集成和 golden 测试"
+ },
+ "d7e259213a58": {
+  "zh": "当用户在 BlueField DPU 上做 DOCA Device Emulation 的实操时使用此技能——暴露一个自定义仿真 PCIe 设备，让主机把它当作真实外设、而 DPU 侧代码运行后端、挑选子库（PCI Generic、virtio-net、virtio-fs、virtio-blk、NVMe）、接好各子库的 Core 上下文加门铃 / DMA 原语、查询 `doca_devemu_*_cap_*`，或调试 `doca_devemu_*` 调用返回的 DOCA_ERROR_*。即使用户没有说「devemu」也会触发——典型隐含说法：「从 BlueField 向主机暴露一个自定义 PCIe 设备」「主机应该看到一个由我的 DPU 代码支撑的 virtio 网卡」「lspci 看不到我的仿真设备」「设备枚举了但没有驱动绑定」「主机踢队列时 DPU 什么都没看到」或「virtio 特性协商在 bind 时失败」。对打包好的 DOCA SNAP / Virtio-net Services、主机侧 virtio 内核驱动、后端本体设计，或标准 BlueField 网卡行为，应拒绝并路由到其他技能。"
+ },
+ "d84b42f9e770": {
+  "zh": "把一个 SVG 标志渲染成 PNG 品牌资产包（16 到 180 px 的 favicon、apple-touch-icon 和 Android Chrome 图标、Open Graph、Twitter 和 LinkedIn 封面、Steam 商店胶囊图）。带 --root 时，背景色、标志路径和 Steam 目标取自 .atelier/brand.json。用于引导站点图标、品牌重塑，或制作社交或 Steam 商店素材。"
+ },
+ "d894634df31b": {
+  "zh": "用自上而下和自下而上两种方法估算 TAM、SAM、SOM"
+ },
+ "d91f69631e12": {
+  "zh": "经仓库的 agent-browser CLI 做浏览器自动化。导航、表单、截图、抓取和 Web 应用检查的显式辅助。可用时优先 Browser Use 或 Playwright。不要为：分享 URL、嵌入链接或编辑截图文件而加载。"
+ },
+ "d95dfaa67162": {
+  "zh": "生成 Node.js 的基于 Selenium 的 Nemo.js 测试"
+ },
+ "d9b2b00e02ce": {
+  "zh": "生成/创建 Loki 配置——ingester、querier、compactor、ruler、S3/GCS/Azure 后端。"
+ },
+ "d9b2bb8ba9ac": {
+  "zh": "通过运行密码实现来测量时序侧信道：用 dudect 做统计分析、用 Timecop（基于 Valgrind）做动态追踪。涵盖形式化、符号、动态和统计四类工具，以及如何解读结果。用于测试运行中的实现是否常量时间、测量编译二进制的时序方差，或调查疑似时序攻击。不用于静态检查编译器输出——那由 constant-time-analysis 插件负责。"
+ },
+ "d9f54ab08d44": {
+  "zh": "在构建或更改任何界面（新页面、对话框、面板或视觉改造）之前使用：先用项目自己的设计语言把它设计成原型——该技能从代码库中提取设计语言并一次性写下。不用于实现界面，也不用于评审其代码。"
+ },
+ "da5b3f46148b": {
+  "zh": "DOCA 版本处理：检测已安装的发行版，并核验 pkg-config doca-common、applications/VERSION、doca_caps --version 和 BlueField 上的 bfver/mlnx-release 四方一致；推理 NGC 标签；查询某能力在此发行版上是否存在；诊断构建与运行时的漂移。当症状闻起来像版本错配时，请与 doca-debug 一起使用此技能：「编好了但线上什么都没有」「undefined reference 指向一个文档声称存在的符号」「运行时 DOCA_ERROR_NOT_SUPPORTED」「我该拉哪个 NGC 标签」「latest 对这个标签意味着什么」或「我的 LTS 还受支持吗」。四方一致后，组件的构建/运行工作流属于其自身的库、服务或工具技能。对安装/包选择（doca-setup）、按库的 API 问题（对应的库技能）、DOCA_ERROR_* 分类（doca-programming-guide），以及一般调试阶梯（doca-debug），应拒绝。\n"
+ },
+ "da612efb0b94": {
+  "zh": "面向 ESP32-C3 0.42 寸 OLED 板（ESP32-C3FH4、QFN32）的固件开发——ABRobot / 01Space 的「ESP32-C3-0.42LCD」小板及其克隆，也以「ESP32-C3 SuperMini with OLED」和「ESP32 C3 OLED development board」出售。涵盖其 I2C 上的 72x40 SSD1306 OLED、唯一的 I2C 总线、GPIO8 上的蓝色 LED、GPIO9 上的 BOOT 按钮、USB Serial/JTAG 控制台、ADC1、Wi-Fi/BLE，以及围绕它们的 ESP-IDF + PlatformIO 环境。在这块板或裸 ESP32-C3 上工作时使用：项目搭建、platformio.ini 与 sdkconfig、引脚映射与 strapping 引脚、让 0.42 寸屏显示雪花以外的东西、U8g2 偏移、添加第二个 I2C 设备、经 USB-C 烧录，或排查板子某处不工作的原因。"
  }
 }

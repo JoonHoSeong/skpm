@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T02:06:47.321Z",
+  "updatedAt": "2026-12-14T02:07:29.730Z",
   "skills": [
     {
       "id": "code-reviewer",
@@ -19898,7 +19898,8 @@
       "sourcePath": "skills/discernment-nudge",
       "contentHash": "6fbd10303ba9de60",
       "descriptionKo": "Apache 라이센스 버전 2.0, 2004년 1월 http://www.apache.org/licenses/ 사용, 복제 및 배포에 대한 약관 및 조건 1. 정의",
-      "descriptionJa": "Apache ライセンス バージョン 2.0、2004 年 1 月 http://www.apache.org/licenses/ 使用、複製、および配布の条件 1. Defini"
+      "descriptionJa": "Apache ライセンス バージョン 2.0、2004 年 1 月 http://www.apache.org/licenses/ 使用、複製、および配布の条件 1. Defini",
+      "descriptionZh": "Apache 许可证版本 2.0，2004 年 1 月 http://www.apache.org/licenses/ 使用、复制和分发的条款和条件 1. 定义"
     },
     {
       "id": "disclosure-check",
@@ -19924,7 +19925,7 @@
       "contentHash": "4e37d80fffd5e158",
       "descriptionKo": "LaTeX/Beamer + R을 사용하는 학계를 위한 바로 포크 가능한 Claude 코드 템플릿입니다. 다중 에이전트 검토, 품질 게이트, 적대적 QA 및 복제 프로토콜. 오케스트레이션 패턴과 훌륭한 문서를 잘 활용합니다.",
       "descriptionJa": "リリース前に統計的開示の制限に関する問題を解決するために、制限されたデータまたは機密データに基づいて構築された事前スクリーニング分析の出力 (表、図、ログ)。小さな細胞数、相補的抑制ギャップ、優位性 (p パーセント / (n,k))、再識別可能な正確な数、PII 漏洩、および四捨五入されていない機密統計をスキャンします。それぞれの検出結果が CRITICAL / WARNING / OK に分類され、CRITICAL があればゲートされます。制限付きデータの結果をデポジットまたは共有する前、またはユーザーが「開示チェック」、「SDL スキャン」、「この出力はリリースしても安全か」、「スモール セルのチェック」、「開示回避」、「RDC の事前スクリーニング」、または「これをエンクレーブからエクスポートできますか」と言ったときに使用します。",
-      "descriptionZh": "在任何发布之前，对基于受限或机密数据的分析输出（表格、图形、日志）做统计披露限制问题的预筛。扫描小单元格计数、互补抑制缺口、优势度（p-percent / (n,k)）、可重识别的精确计数、PII 泄漏，以及未舍入的敏感统计量；把每条发现分类为 CRITICAL / WARNING / OK，并在任何 CRITICAL 处设门禁。用于存缴或共享受限数据结果之前，或当用户说「disclosure check」「SDL scan」「这个输出能安全发布吗」「检查小单元格」「disclosure avoidance」「为 RDC 做预筛」或「我能把这个从 enclave 导出来吗」时。"
+      "descriptionZh": "在任何发布之前，针对统计披露限制问题，基于受限或机密数据预先筛选分析输出（表格、数字、日志）。扫描小细胞计数、互补抑制间隙、优势（p-百分比/(n,k)）、可重新识别的精确计数、PII 泄漏和未四舍五入的敏感统计数据；将每个发现分类为“严重”/“警告”/“正常”，并对任何“严重”进行控制。在存放或共享受限数据结果之前，或者当用户说“披露检查”、“SDL 扫描”、“此输出可以安全发布吗”、“检查小蜂窝”、“避免披露”、“RDC 预筛选”或“我可以从飞地导出此输出”时使用。"
     },
     {
       "id": "discovery-drafting",
@@ -19953,7 +19954,7 @@
       "contentHash": "601b2c42628645fd",
       "descriptionKo": "스토리 바이블, 캐릭터, 세계 구축, 호, 장면 및 챕터 등 YAML 서문을 사용하여 마크다운으로 픽션을 계획하고 초안을 작성하는 기술입니다. 연속성 검사기에서 캐릭터가 사망한 후 나타나는 캐릭터, 설정 전 보상, 오래된 스토리 상태를 표시하는 종속성 없는 CLI가 포함되어 있습니다.",
       "descriptionJa": "このスキルは、ユーザーが「パンツ」、「ディスカバリー ライティング」、「アウトラインなしで執筆」、「ディスカバリー ドラフト」、「暗闇でのライティング」、「ストーリー カーネル」、「章の調整」、「デッド エンド」、「ドラフト スプリント」、「ライティング リズム」について質問する場合、または遡及的な聖書の調整を伴うディスカバリーによるストーリーのドラフトを希望する場合に使用する必要があります。アウトライン優先のドラフト、ミステリーや手がかりに依存するジャンルで、見返りの前に設定を行う必要があるジャンル (章の作成を使用)、または既存の線形ドラフトの逆アウトライン、サブプロットのカット、または既存の章に別の改訂パスを渡す (改訂の継続性を使用) には使用できません。",
-      "descriptionZh": "当用户问及「pantsing」「发现式写作」「无大纲写作」「发现式草稿」「摸黑写作」「故事内核」「调和一章」「死胡同」「起草冲刺」「写作节奏」，或想以发现法起草故事并做事后设定集调和时使用此技能。不用于大纲先行的起草、伏笔依赖型类型（悬疑等，铺垫必须先于回报，用 chapter-writing），也不用于对既有线性草稿的反向大纲、删除支线或对既有章节的其他修订轮（用 revision-continuity）。"
+      "descriptionZh": "当用户询问“喘气”，“发现写作”，“没有大纲的写作”，“发现草稿”，“写入黑暗”，“故事内核”，“协调章节”，“死胡同”，“起草冲刺”，“写作节奏”，或者想要通过回顾性圣经协调来起草故事时，应该使用此技能。不适用于大纲优先的起草，或悬疑和其他依赖线索的类型，其中设置必须在回报之前进行（使用章节编写），或现有线性草稿的反向大纲，子情节剪切或现有章节的另一个修订传递（使用修订连续性）。"
     },
     {
       "id": "discovery-interview-prep",
@@ -19978,7 +19979,7 @@
       "contentHash": "9eb6d0aee59a62b6",
       "descriptionKo": "연구 목표에 따라 Mom Test 스타일을 사용하여 고객 인터뷰를 계획합니다.",
       "descriptionJa": "調査目標に基づいてママテストスタイルを使用して顧客インタビューを計画する",
-      "descriptionZh": "基于研究目标，用 Mom Test 风格规划客户访谈"
+      "descriptionZh": "根据研究目标使用妈妈测试风格计划客户访谈"
     },
     {
       "id": "discovery-process",
@@ -20006,7 +20007,7 @@
       "contentHash": "a1ebb45203c05c01",
       "descriptionKo": "전체 발견 주기: 프레임 문제 → 연구 → 합성 → 검증(3~4주)",
       "descriptionJa": "完全な発見サイクル: 問題のフレーム化 → 調査 → 合成 → 検証 (3 ～ 4 週間)",
-      "descriptionZh": "完整的探索循环：框定问题 → 调研 → 综合 → 验证（3-4 周）"
+      "descriptionZh": "完整的发现周期：框架问题→研究→综合→验证（3-4周）"
     },
     {
       "id": "dispatching-parallel-agents",
@@ -20030,7 +20031,7 @@
       "contentHash": "1acb899b23c2bdb5",
       "descriptionKo": "공유 상태 또는 순차적 종속성 없이 작업할 수 있는 2개 이상의 독립적인 작업에 직면할 때 사용합니다.",
       "descriptionJa": "状態の共有や逐次的な依存関係なしで作業できる 2 つ以上の独立したタスクに直面している場合に使用します。",
-      "descriptionZh": "当面对 2 个以上可独立进行、无共享状态或顺序依赖的任务时使用"
+      "descriptionZh": "当面临 2 个以上独立任务且无需共享状态或顺序依赖关系即可完成时使用"
     },
     {
       "id": "distill",
@@ -20055,7 +20056,7 @@
       "contentHash": "5d08f8491521fc33",
       "descriptionKo": "기본적으로 에이전트를 \"취향이 있는 것처럼 디자인\"하도록 계층화되어 설치하거나 22개의 단일 렌즈 명령으로 구동하거나 결정론적 MCP 게이트 및 CLI를 CI에 연결할 수 있도록 하는 심층적인 디자인 엔지니어링 기술입니다. 그 시그니처는 *점수를 매길 수 있고 방어할 수 있는* 비평입니다. Nielsen의 휴리스틱 × 고전적인 디자인 법칙 × 페르소나 연습, 비즈니스 영향으로 태그가 지정된 모든 결과, 안티 슬롭 규칙, 결과 레시피, 접근성 우선 검토 및 31개의 도메인 참조가 뒷받침됩니다.",
       "descriptionJa": "デフォルトでエージェントに「好みのデザイン」をさせる深いデザイン エンジニアリング スキル。階層化されているため、インストールするだけで、22 の単眼コマンドで操作したり、決定論的な MCP ゲートと CLI を CI に接続したりできます。その特徴は、*得点可能で擁護可能な*批評です。ニールセンのヒューリスティック × 古典的なデザインの法則 × ペルソナのウォークスルー、ビジネスへの影響によってタグ付けされたすべての調査結果 — スロップ防止ルール、結果のレシピ、アクセシビリティ最優先のレビュー、および 31 のドメイン参照に裏付けられています。",
-      "descriptionZh": "让智能体默认「带着审美做设计」的深度设计工程技能。分层设计：可以直接安装、用 22 个单镜头命令驱动，或把其确定性的 MCP 门禁和 CLI 接入 CI。招牌是可评分、可辩护的评审——Nielsen 启发式 × 经典设计法则 × 角色走查，每条发现都标注业务影响——并配有 anti-slop 规则、成果配方、无障碍优先评审和 31 份领域参考。"
+      "descriptionZh": "一种深厚的设计工程技能，使代理在默认情况下“设计得像他们有品味”，分层，这样你就可以安装它，用 22 个单镜头命令驱动它，或者将其确定性 MCP 门和 CLI 连接到 CI 中。它的标志是*可评分、可辩护*的批评——尼尔森的启发式 × 经典设计法则 × 角色演练，每项发现都以业务影响为标记 — 并有反溢出规则、结果配方、可访问性优先审查和 31 个领域参考的支持。"
     },
     {
       "id": "django-celery",
@@ -20080,7 +20081,7 @@
       "contentHash": "842b25b0ae1cbcd0",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
       "descriptionJa": "コアエンジニアリング領域の「ほぼすべて」をカバーする、一流のよく書かれたリソース。この「すべて」ストアの良い点は、ほとんどのリソースが独立した重要な価値を持っており、一部の包括的なフレームワークとは異なり、必要に応じて作成者独自の特定のワークフロー パターンをオプトインすることもできますが、個々のリソースが、見つけられる (ほぼ) すべてのクロード コード機能の模範的なパターンを提供していることです (出力スタイルの愛好家には申し訳ありません)。",
-      "descriptionZh": "覆盖核心工程领域「几乎无所不包」的顶级优质资源合集。这个「全都有」商店的亮点在于：大多数资源本身就具有独立价值；与某些包罗万象的框架不同，虽然你可以选择采用作者特定的工作流模式，但每个资源都能在（几乎）所有 Claude Code 功能中提供典范级的模式（请 Output Styles 的爱好者见谅）。"
+      "descriptionZh": "一流的、编写良好的资源涵盖了核心工程领域的“几乎所有内容”。这个“一切”商店的优点在于，大多数资源都具有显着的独立价值，并且与某些包罗万象的框架不同，尽管您可以选择使用作者自己的特定工作流程模式（如果您愿意的话），但各个资源在（几乎）您可以找到的每个 Claude Code 功能中提供了示例性模式（向输出样式爱好者致歉）。"
     },
     {
       "id": "django-expert",
@@ -20110,7 +20111,7 @@
       "contentHash": "f939380283a0ccb4",
       "descriptionKo": "광범위한 특정 프레임워크에 걸쳐 풀 스택 개발을 다루는 65가지 전문 기술을 갖춘 포괄적인 Claude Code 플러그인입니다. Jira/Confluence 통합을 위한 9가지 프로젝트 워크플로 명령과 특히 프로젝트에 대한 Claude의 숨겨진 가정을 드러내는 `/common-ground` 명령을 통한 컨텍스트 엔지니어링에 대한 흥미로운 접근 방식을 제공합니다. 이것은 현명한 일입니다.",
       "descriptionJa": "Django REST Framework を使用して Django Web アプリケーションまたは REST API を構築するときに使用します。 settings.py、models.py、manage.py、または任意の Django プロジェクト ファイルを操作するときに呼び出します。適切なインデックスを使用して Django モデルを作成し、select_関連付け/プリフェッチ_関連を使用して ORM クエリを最適化し、DRF シリアライザーとビューセットを構築し、JWT 認証を構成します。トリガー用語: Django、DRF、Django REST フレームワーク、Django ORM、Django モデル、シリアライザー、ビューセット、Python Web。",
-      "descriptionZh": "在构建 Django Web 应用或使用 Django REST Framework 的 REST API 时使用。在处理 settings.py、models.py、manage.py 或任何 Django 项目文件时调用。创建带正确索引的 Django 模型、用 select_related/prefetch_related 优化 ORM 查询、构建 DRF 序列化器和视图集，并配置 JWT 认证。触发词：Django、DRF、Django REST Framework、Django ORM、Django model、serializer、viewset、Python web。"
+      "descriptionZh": "在使用 Django REST Framework 构建 Django Web 应用程序或 REST API 时使用。使用 settings.py、models.py、manage.py 或任何 Django 项目文件时调用。使用适当的索引创建 Django 模型，使用 select_lated/prefetch_lated 优化 ORM 查询，构建 DRF 序列化器和视图集，并配置 JWT 身份验证。触发术语：Django、DRF、Django REST Framework、Django ORM、Django 模型、序列化器、视图集、Python web。"
     },
     {
       "id": "django-patterns",
@@ -20135,7 +20136,7 @@
       "contentHash": "d15521e03176369f",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
       "descriptionJa": "コアエンジニアリング領域の「ほぼすべて」をカバーする、一流のよく書かれたリソース。この「すべて」ストアの良い点は、ほとんどのリソースが独立した重要な価値を持っており、一部の包括的なフレームワークとは異なり、必要に応じて作成者独自の特定のワークフロー パターンをオプトインすることもできますが、個々のリソースが、見つけられる (ほぼ) すべてのクロード コード機能の模範的なパターンを提供していることです (出力スタイルの愛好家には申し訳ありません)。",
-      "descriptionZh": "覆盖核心工程领域「几乎无所不包」的顶级优质资源合集。这个「全都有」商店的亮点在于：大多数资源本身就具有独立价值；与某些包罗万象的框架不同，虽然你可以选择采用作者特定的工作流模式，但每个资源都能在（几乎）所有 Claude Code 功能中提供典范级的模式（请 Output Styles 的爱好者见谅）。"
+      "descriptionZh": "一流的、编写良好的资源涵盖了核心工程领域的“几乎所有内容”。这个“一切”商店的优点在于，大多数资源都具有显着的独立价值，并且与某些包罗万象的框架不同，尽管您可以选择使用作者自己的特定工作流程模式（如果您愿意的话），但各个资源在（几乎）您可以找到的每个 Claude Code 功能中提供了示例性模式（向输出样式爱好者致歉）。"
     },
     {
       "id": "django-security",
@@ -20160,7 +20161,7 @@
       "contentHash": "c8e616a40ada9741",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
       "descriptionJa": "コアエンジニアリング領域の「ほぼすべて」をカバーする、一流のよく書かれたリソース。この「すべて」ストアの良い点は、ほとんどのリソースが独立した重要な価値を持っており、一部の包括的なフレームワークとは異なり、必要に応じて作成者独自の特定のワークフロー パターンをオプトインすることもできますが、個々のリソースが、見つけられる (ほぼ) すべてのクロード コード機能の模範的なパターンを提供していることです (出力スタイルの愛好家には申し訳ありません)。",
-      "descriptionZh": "覆盖核心工程领域「几乎无所不包」的顶级优质资源合集。这个「全都有」商店的亮点在于：大多数资源本身就具有独立价值；与某些包罗万象的框架不同，虽然你可以选择采用作者特定的工作流模式，但每个资源都能在（几乎）所有 Claude Code 功能中提供典范级的模式（请 Output Styles 的爱好者见谅）。"
+      "descriptionZh": "一流的、编写良好的资源涵盖了核心工程领域的“几乎所有内容”。这个“一切”商店的优点在于，大多数资源都具有显着的独立价值，并且与某些包罗万象的框架不同，尽管您可以选择使用作者自己的特定工作流程模式（如果您愿意的话），但各个资源在（几乎）您可以找到的每个 Claude Code 功能中提供了示例性模式（向输出样式爱好者致歉）。"
     },
     {
       "id": "django-storages-s3",
@@ -20189,7 +20190,7 @@
       "contentHash": "0487d0aba600129f",
       "descriptionKo": "광범위한 특정 프레임워크에 걸쳐 풀 스택 개발을 다루는 65가지 전문 기술을 갖춘 포괄적인 Claude Code 플러그인입니다. Jira/Confluence 통합을 위한 9가지 프로젝트 워크플로 명령과 특히 프로젝트에 대한 Claude의 숨겨진 가정을 드러내는 `/common-ground` 명령을 통한 컨텍스트 엔지니어링에 대한 흥미로운 접근 방식을 제공합니다. 이것은 현명한 일입니다.",
       "descriptionJa": "django-storages を使用して AWS S3 に静的ファイルとメディア ファイルを保存するように Django を設定する場合に使用します。 settings.py の STORAGES 設定、S3 バケット、署名付き URL、CloudFront、または boto3 ベースのファイル ストレージを操作するときに呼び出します。 Django 5.2 以降の STORAGES dict、パブリック/プライベート カスタム バックエンド、署名付き GET/POST URL、IAM ポリシー、テスト用の S3 モックを構成します。トリガー用語: django-storages、S3、boto3、S3Boto3Storage、STORAGES、署名付き URL、CloudFront、メディア ファイル、collectstatic、AWS_STORAGE_BUCKET_NAME。",
-      "descriptionZh": "在配置 Django 用 django-storages 把静态和媒体文件存到 AWS S3 时使用。在处理 STORAGES 设置、S3 桶、预签名 URL、CloudFront，或 settings.py 中基于 boto3 的文件存储时调用。配置 Django 5.2+ 的 STORAGES 字典、公开/私有自定义后端、预签名 GET/POST URL、IAM 策略，以及测试中的 S3 mock。触发词：django-storages、S3、boto3、S3Boto3Storage、STORAGES、presigned URL、CloudFront、media files、collectstatic、AWS_STORAGE_BUCKET_NAME。"
+      "descriptionZh": "将 Django 配置为使用 django-storages 在 AWS S3 上存储静态文件和媒体文件时使用。在使用 settings.py 中的 STORAGES 设置、S3 存储桶、预签名 URL、CloudFront 或 boto3 支持的文件存储时调用。配置 Django 5.2+ STORAGES dict、公共/私有自定义后端、预签名 GET/POST URL、IAM 策略和 S3 模拟以进行测试。触发条件：django-storages、S3、boto3、S3Boto3Storage、STORAGES、预签名 URL、CloudFront、媒体文件、collectstatic、AWS_STORAGE_BUCKET_NAME。"
     },
     {
       "id": "django-tdd",
@@ -20214,7 +20215,7 @@
       "contentHash": "58adc8d16866ff85",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
       "descriptionJa": "コアエンジニアリング領域の「ほぼすべて」をカバーする、一流のよく書かれたリソース。この「すべて」ストアの良い点は、ほとんどのリソースが独立した重要な価値を持っており、一部の包括的なフレームワークとは異なり、必要に応じて作成者独自の特定のワークフロー パターンをオプトインすることもできますが、個々のリソースが、見つけられる (ほぼ) すべてのクロード コード機能の模範的なパターンを提供していることです (出力スタイルの愛好家には申し訳ありません)。",
-      "descriptionZh": "覆盖核心工程领域「几乎无所不包」的顶级优质资源合集。这个「全都有」商店的亮点在于：大多数资源本身就具有独立价值；与某些包罗万象的框架不同，虽然你可以选择采用作者特定的工作流模式，但每个资源都能在（几乎）所有 Claude Code 功能中提供典范级的模式（请 Output Styles 的爱好者见谅）。"
+      "descriptionZh": "一流的、编写良好的资源涵盖了核心工程领域的“几乎所有内容”。这个“一切”商店的优点在于，大多数资源都具有显着的独立价值，并且与某些包罗万象的框架不同，尽管您可以选择使用作者自己的特定工作流程模式（如果您愿意的话），但各个资源在（几乎）您可以找到的每个 Claude Code 功能中提供了示例性模式（向输出样式爱好者致歉）。"
     },
     {
       "id": "django-verification",
@@ -20239,7 +20240,7 @@
       "contentHash": "14bac823fe4befbc",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
       "descriptionJa": "コアエンジニアリング領域の「ほぼすべて」をカバーする、一流のよく書かれたリソース。この「すべて」ストアの良い点は、ほとんどのリソースが独立した重要な価値を持っており、一部の包括的なフレームワークとは異なり、必要に応じて作成者独自の特定のワークフロー パターンをオプトインすることもできますが、個々のリソースが、見つけられる (ほぼ) すべてのクロード コード機能の模範的なパターンを提供していることです (出力スタイルの愛好家には申し訳ありません)。",
-      "descriptionZh": "覆盖核心工程领域「几乎无所不包」的顶级优质资源合集。这个「全都有」商店的亮点在于：大多数资源本身就具有独立价值；与某些包罗万象的框架不同，虽然你可以选择采用作者特定的工作流模式，但每个资源都能在（几乎）所有 Claude Code 功能中提供典范级的模式（请 Output Styles 的爱好者见谅）。"
+      "descriptionZh": "一流的、编写良好的资源涵盖了核心工程领域的“几乎所有内容”。这个“一切”商店的优点在于，大多数资源都具有显着的独立价值，并且与某些包罗万象的框架不同，尽管您可以选择使用作者自己的特定工作流程模式（如果您愿意的话），但各个资源在（几乎）您可以找到的每个 Claude Code 功能中提供了示例性模式（向输出样式爱好者致歉）。"
     },
     {
       "id": "dmux-workflows",
@@ -20265,7 +20266,7 @@
       "contentHash": "8c3bc53861d52bb9",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
       "descriptionJa": "dmux (AI エージェント用の tmux ペイン マネージャー) を使用したマルチエージェント オーケストレーション。 Claude Code、Codex、OpenCode、およびその他のハーネスにわたる並列エージェント ワークフローのパターン。複数のエージェント セッションを並行して実行する場合、またはマルチ エージェント開発ワークフローを調整する場合に使用します。",
-      "descriptionZh": "使用 dmux（面向 AI 智能体的 tmux 窗格管理器）的多智能体编排。跨 Claude Code、Codex、OpenCode 和其他 harness 的并行智能体工作流模式。用于并行运行多个智能体会话或协调多智能体开发工作流。"
+      "descriptionZh": "使用 dmux（AI 代理的 tmux 窗格管理器）进行多代理编排。跨 Claude Code、Codex、OpenCode 和其他工具的并行代理工作流模式。在并行运行多个代理会话或协调多代理开发工作流程时使用。"
     },
     {
       "id": "dnanexus-integration",
@@ -20301,7 +20302,7 @@
       "contentHash": "b2689dd37efbcadb",
       "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난.",
       "descriptionJa": "dx CLI、dxpy、アプリ/アプレット、ネイティブ ワークフロー、dxCompiler、Nextflow を使用して、DNAnexus 上で再現可能なゲノミクス ワークロードを構築および操作します。 DNAnexus データ転送、dxapp.json 開発、実行監視、ワークフローのインポート、プロジェクトの自動化をサポートします。",
-      "descriptionZh": "用 dx CLI、dxpy、apps/applets、原生工作流、dxCompiler 和 Nextflow 在 DNAnexus 上构建并运营可复现的基因组学工作负载。支持 DNAnexus 数据传输、dxapp.json 开发、执行监控、工作流导入和项目自动化。"
+      "descriptionZh": "使用 dx CLI、dxpy、应用程序/小程序、本机工作流程、dxCompiler 和 Nextflow 在 DNAnexus 上构建和运行可重复的基因组学工作负载。支持 DNAnexus 数据传输、dxapp.json 开发、执行监控、工作流程导入和项目自动化。"
     },
     {
       "id": "dnd",
@@ -20345,7 +20346,7 @@
       "contentHash": "e5c9be79aa2a2f63",
       "descriptionKo": "Claude를 지속적인 D&D 5e 던전 마스터로 만드는 플러그인: 실제 RNG 주사위, 전투 및 상태 추적, 2014/2024 규칙 세트, 강제 스토리 비트가 포함된 PDF 모듈 가져오기, 컨텍스트 압축에서 살아남는 캠페인 상태, 직접 플레이를 위한 선택적 TV/전화 디스플레이 동반자.",
       "descriptionJa": "クロードを永続的な D&D 5e ダンジョン マスターにするプラグイン: リアル RNG ダイス、戦闘および条件追跡、2014/2024 ルールセット、強制ストーリー ビートを含む PDF モジュール インポート、コンテキストの圧縮に耐えるキャンペーン ステート、および対面プレイ用のオプションの TV/電話ディスプレイ コンパニオン。",
-      "descriptionZh": "一个让 Claude 成为常驻 D&D 5e 城主（DM）的插件：真随机骰子、战斗与状态追踪、2014/2024 两套规则、带强制剧情节拍的 PDF 模组导入、能在上下文压缩后存活的战役状态，以及可选的电视/手机显示伴侣用于线下游玩。"
+      "descriptionZh": "该插件使 Claude 成为持久的 D&D 5e Dungeon Master：真实 RNG 骰子、战斗和状态跟踪、2014/2024 规则集、强制故事节拍的 PDF 模块导入、在上下文压缩中幸存的战役状态以及用于现场游戏的可选电视/手机显示伴侣。"
     },
     {
       "id": "doc-coauthoring",
@@ -20370,7 +20371,7 @@
       "contentHash": "fd8325cb199c45d5",
       "descriptionKo": "문서 공동 작성을 위한 구조화된 워크플로를 사용자에게 안내합니다. 사용자가 문서, 제안서, 기술 사양, 의사 결정 문서 또는 유사한 구조의 콘텐츠를 작성하려고 할 때 사용합니다. 이 워크플로는 사용자가 효율적으로 컨텍스트를 전달하고, 반복을 통해 콘텐츠를 다듬고, 문서가 독자에게 적합한지 확인하는 데 도움이 됩니다. 사용자가 문서 작성, 제안서 작성, 사양 초안 작성 또는 유사한 문서 작업을 언급할 때 트리거됩니다.",
       "descriptionJa": "ドキュメントを共同編集するための構造化されたワークフローを通じてユーザーをガイドします。ユーザーがドキュメント、提案書、技術仕様、意思決定文書、または同様の構造化コンテンツを作成したい場合に使用します。このワークフローは、ユーザーが効率的にコンテキストを転送し、繰り返しを通じてコン​​テンツを改良し、ドキュメントが読者にとって機能することを確認するのに役立ちます。ユーザーがドキュメントの作成、提案書の作成、仕様書の草案、または同様のドキュメント化タスクについて言及したときにトリガーされます。",
-      "descriptionZh": "引导用户走一个结构化的文档共创工作流。当用户想写文档、提案、技术规格、决策文档或类似的结构化内容时使用。此工作流帮助用户高效转移上下文、通过迭代打磨内容，并验证文档对读者有效。当用户提到写文档、创建提案、起草规格或类似文档任务时触发。"
+      "descriptionZh": "指导用户完成共同创作文档的结构化工作流程。当用户想要编写文档、提案、技术规范、决策文档或类似的结构化内容时使用。此工作流程可帮助用户高效地传输上下文、通过迭代细化内容并验证文档是否适合读者。当用户提到编写文档、创建提案、起草规范或类似的文档任务时触发。"
     },
     {
       "id": "doc-digest",
@@ -20395,7 +20396,7 @@
       "contentHash": "9b8d20f251b84da7",
       "descriptionKo": "토큰 사용을 추적하고, 낭비되는 컨텍스트를 식별하고, 나중에 실제로 재사용되는 정보를 추적하여 불필요한 API 비용을 절약하는 Claude Code 플러그인입니다. 시각적 요소에는 히트맵, ROI 보고서, 예산 알림, 효율성 점수, Git 인식 제안이 포함되며 모두 로컬이며 구성이 없습니다. 디자인은 여전히 ​​다소 탐구적이지만 가능성을 보여줍니다.",
       "descriptionJa": "Claude Code プラグインは、どの情報が後で実際に再利用されるかを追跡することで、トークンの使用状況を追跡し、無駄なコンテキストを特定し、不必要な API コストを節約します。ビジュアルには、ヒートマップ、ROI レポート、予算アラート、効率スコア、Git 対応の提案が含まれており、すべてローカルで設定不要です。このデザインはまだ模索段階ですが、期待できるものです。",
-      "descriptionZh": "通过追踪哪些信息后续真正被复用来计量 token 用量、识别浪费的上下文并节省不必要的 API 成本。可视化包括热力图、ROI 报告、预算告警、效率评分和 git 感知建议——全部本地运行、零配置。设计仍处于探索阶段，但颇具潜力。"
+      "descriptionZh": "Claude Code 插件可跟踪令牌使用情况，识别浪费的上下文，并通过跟踪稍后实际重用的信息来节省不必要的 API 成本。视觉效果包括热图、投资回报率报告、预算警报、效率得分、git 感知建议 - 全部本地、零配置。该设计仍然有些探索性，但它显示出了希望。"
     },
     {
       "id": "doca-aes-gcm",
@@ -20426,7 +20427,7 @@
       "contentHash": "79e2051194ce8ba1",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、ユーザーが BlueField DPU または ConnectX NIC 上で DOCA AES-GCM の実践的な作業を行う場合、つまり `doca_aes_gcm_task_encrypt` / `_task_decrypt` を設定し、キータイプごとに `doca_aes_gcm_cap_*` をクエリするときに使用します (`DOCA_AES_GCM_KEY_128` / `_256` のみ) AES-192 はサポートされていません）およびタスクごとのサポート、max-buf キャップに対する平文のサイズ設定、ソース/宛先 mmap 権限の設定、NIST GCMVS または RFC 5288 ベクトルによる検証、または復号化時のセキュリティ クリティカルなタグ検証失敗の結果を含む DOCA_ERROR_* のデバッグ。ユーザーが「DOCA AES-GCM」または「AEAD」を明示的に言及していない場合でもトリガーされます。典型的な暗黙的な表現は、「復号完了 IO_FAILED」、「認証タグが検証されていない」、「暗号化バッファーで NOT_PERMITTED」、「この BlueField では AES-192-GCM です」 (いいえ)、または「暗号化されたレコードが改ざんされて戻ってきた」です。非 GCM AES モード (CBC / CTR / XTS — CPU OpenSSL)、キー管理 (KMS / HSM / ローテーション)、SHA (doca-sha)、または一般的な AEAD バックグラウンドの場合は、拒否して別の場所にルーティングします。",
-      "descriptionZh": "当用户在 BlueField DPU 或 ConnectX 网卡上做 DOCA AES-GCM 的实操时使用此技能——配置 `doca_aes_gcm_task_encrypt` / `_task_decrypt`、查询 `doca_aes_gcm_cap_*` 获取按键类型（只有 `DOCA_AES_GCM_KEY_128` / `_256`——不支持 AES-192）和按任务的支持情况、按最大缓冲上限定明文大小、设置源/目的 mmap 权限、用 NIST GCMVS 或 RFC 5288 向量做验证，或调试 DOCA_ERROR_*，包括解密时安全攸关的「标签校验失败」。即使用户没有明确提「DOCA AES-GCM」或「AEAD」也会触发——典型隐含说法：「decrypt 完成项 IO_FAILED」「认证标签校验不过」「我的加密缓冲区 NOT_PERMITTED」「这块 BlueField 支持 AES-192-GCM 吗」（不支持）或「解密回来的记录被篡改了」。对非 GCM 的 AES 模式（CBC / CTR / XTS——CPU OpenSSL）、密钥管理（KMS / HSM / 轮换）、SHA（doca-sha），或一般 AEAD 背景，应拒绝并路由到其他技能。"
+      "descriptionZh": "当用户在 BlueField DPU 或 ConnectX NIC 上进行 DOCA AES-GCM 实践工作时，请使用此技能 — 配置 `doca_aes_gcm_task_encrypt` / `_task_decrypt`、查询 `doca_aes_gcm_cap_*` 以获取每个密钥类型（仅 `DOCA_AES_GCM_KEY_128` / `_256` - 不支持 AES-192）和每个任务支持，根据 max-buf 上限调整明文大小、设置源/目标 mmap 权限、使用 NIST GCMVS 或 RFC 5288 矢量进行验证，或调试 DOCA_ERROR_*（包括解密时的安全关键标签验证失败结果）。即使用户没有明确提及“DOCA AES-GCM”或“AEAD”，也会触发 - 典型的隐式短语：“解密完成 IO_FAILED”、“身份验证标签未验证”、“我的加密缓冲区上不允许”、“此 BlueField 上是否有 AES-192-GCM”（否）或“加密记录返回已被篡改”。对于非 GCM AES 模式（CBC / CTR / XTS — CPU OpenSSL）、密钥管理（KMS / HSM / 轮换）、SHA (doca-sha) 或一般 AEAD 背景，拒绝并路由到其他地方。"
     },
     {
       "id": "doca-argp",
@@ -20457,7 +20458,7 @@
       "contentHash": "dbd5ed6f9599248a",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、出荷されたサンプルまたは新しい DOCA を使用するアプリでの実践的な DOCA Arg Parser CLI 作業、つまりフラグの追加/削除/名前変更に使用します。 `doca_argp_init` → register params → `doca_argp_start` → `doca_argp_destroy` の順に配線します。完全なパブリック列挙型 (`DOCA_ARGP_TYPE_STRING`、`_INT`、`_BOOLEAN`、`_DEVICE`、`_DEVICE_REP`、`_DOUBLE` — 3 つではなく 6 つの値) からパラメーター タイプを選択します。組み込みの DOCA フラグを保持します (「--h」「-v」「-l」「--sdk-log-level」「--log-filter」「-j」/「--json」、「--json-config」ではありません)。 「--device」はプログラムごとです。または、`doca_argp_*` からの `DOCA_ERROR_BAD_STATE` / `INVALID_VALUE` / `NOT_SUPPORTED` / `IO_FAILED` をデバッグします。暗黙的なフレーズでトリガーします: 「DOCA サンプルにカスタム フラグを追加する」、「ここで getopt を使用する必要がありますか」、「新しいパラメータを登録する BAD_STATE」、「JSON 構成キーが拒否されました」、または「サンプルの --json が無視されました」。可変引数フラグ/サブコマンド/シェル補完機能、DOCA コア コンテキスト、または DOCA ログ内部については拒否し、別の場所にルーティングします。",
-      "descriptionZh": "此技能用于在随附示例或新的 DOCA 应用上做 DOCA Arg Parser CLI 实操——增删改旗标；按顺序接好 `doca_argp_init` → 注册参数 → `doca_argp_start` → `doca_argp_destroy`；从完整公开枚举中选择参数类型（`DOCA_ARGP_TYPE_STRING`、`_INT`、`_BOOLEAN`、`_DEVICE`、`_DEVICE_REP`、`_DOUBLE`——六个值，不是三个）；保留内置的 DOCA 旗标（`-h` `-v` `-l` `--sdk-log-level` `--log-filter` `-j`/`--json`，注意不是 `--json-config`）；`--device` 是每个程序各自的；或调试 `doca_argp_*` 返回的 `DOCA_ERROR_BAD_STATE` / `INVALID_VALUE` / `NOT_SUPPORTED` / `IO_FAILED`。由隐含说法触发：「给 DOCA 示例加个自定义旗标」「这里该用 getopt 吗」「注册新参数时 BAD_STATE」「我的 JSON 配置键被拒了」或「示例的 --json 被无视了」。对变长旗标 / 子命令 / shell 补全特性、DOCA Core 上下文，或 DOCA 日志内部机制，应拒绝并路由到其他技能。"
+      "descriptionZh": "使用此技能在已发布的示例或新的使用 DOCA 的应用程序上进行 DOCA Arg Parser CLI 实践操作 - 添加/删除/重命名标志；按顺序连接 `doca_argp_init` → 注册参数 → `doca_argp_start` → `doca_argp_destroy`；从完整的公共枚举中选择一个参数类型（`DOCA_ARGP_TYPE_STRING`、`_INT`、`_BOOLEAN`、`_DEVICE`、`_DEVICE_REP`、`_DOUBLE` — 六个值，而不是三个）；保留内置 DOCA 标志（`-h` `-v` `-l` `--sdk-log-level` `--log-filter` `-j`/`--json`，而不是 `--json-config`）； `--device` 是每个程序；或从“doca_argp_*”调试“DOCA_ERROR_BAD_STATE”/“INVALID_VALUE”/“NOT_SUPPORTED”/“IO_FAILED”。触发隐式短语：“向 DOCA 示例添加自定义标志”、“我应该在此处使用 getopt”、“注册新参数的 BAD_STATE”、“我的 JSON 配置密钥被拒绝”或“我的示例的 --json 被忽略”。对于可变参数标志/子命令/shell 完成功能、DOCA 核心上下文或 DOCA 日志内部结构，拒绝并路由到其他地方。"
     },
     {
       "id": "doca-argus",
@@ -20488,7 +20489,7 @@
       "contentHash": "3346bef5dd44d083",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、ユーザーが DOCA Argus サービスを展開または操作するときに使用します。DOCA Argus サービスは、パッケージ化された BlueField 側のランタイム セキュリティ コンテナであり、BlueField および接続されているホストで不審なアクティビティ、整合性違反、運用異常を監視し、検出結果を SIEM (Splunk / ELK / Sentinel / syslog) に転送します。 4 軸構成 (検出ポリシー、転送、サンプリング、ホスト カバレッジ)、BlueField Arm での NGC コンテナーの実行、およびフォワーダーの配線について説明します。名前に「DOCA Argus」がなくてもトリガーします。典型的な暗黙の表現:「コンテナーは緑色だが検出結果は到着しない」、「Splunk での誤検知の洪水」、または「BlueField-3 フリートのランタイム セキュリティ」。 DOCA、SIEM 側の取り込みスタンザ、事前にベイクされた検出ルール パック、およびメトリクスの可観測性 (DOCA Telemetry) のインストールを拒否し、別の場所にルーティングします。 Argus は、パッケージ化されたランタイム セキュリティ サービスです。 App Shield はライブラリです。パッケージ化されたランタイム セキュリティ作業では、最初に Argus という名前を付けます。",
-      "descriptionZh": "当用户在部署或运营 DOCA Argus Service 时使用此技能——这是一个打包好的 BlueField 侧运行时安全容器，监视 BlueField 及其挂接的主机上的可疑活动、完整性违规和运营异常，并把发现转发给 SIEM（Splunk / ELK / Sentinel / syslog）。涵盖四轴配置（检测策略、转发、采样、主机覆盖）、在 BlueField Arm 上运行 NGC 容器，以及接线转发器。即使没提「DOCA Argus」这个名字也会触发——典型的隐含说法：「容器是绿的但没有发现送达」「Splunk 里误报刷屏」或「一队 BlueField-3 的运行时安全」。对安装 DOCA、SIEM 侧的摄取配置、预制的检测规则包和指标可观测性（DOCA Telemetry），应拒绝并路由到其他技能。Argus 是打包的运行时安全服务；App Shield 是库；打包的运行时安全工作请先点名 Argus。"
+      "descriptionZh": "当用户部署或操作 DOCA Argus 服务时使用此技能 - 打包的 BlueField 端运行时安全容器，用于监视 BlueField 和连接的主机是否存在可疑活动、完整性违规和操作异常，并将发现结果转发到 SIEM（Splunk / ELK / Sentinel / syslog）。涵盖四轴配置（检测策略、转发、采样、主机覆盖）、在 BlueField Arm 上运行 NGC 容器以及连接转发器。即使没有名称“DOCA Argus”也会触发 — 典型的隐含短语：“容器绿色，但没有发现任何结果”、“Splunk 中的误报洪水”或“BlueField-3 舰队的运行时安全性”。拒绝并路由到其他地方安装 DOCA、SIEM 端摄取节、预烘焙的检测规则包和指标可观测性（DOCA 遥测）。 Argus 是打包的运行时安全服务； App Shield 是一个库；首先将 Argus 命名为打包的运行时安全工作。"
     },
     {
       "id": "doca-bare-metal-deployment",
@@ -20519,7 +20520,7 @@
       "contentHash": "993dabe0410b279c",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "DOCA にリンクされたバイナリを、コンテナーや kubelet を使用せずに、ハードウェア上で直接実行します。PCIe 上の BlueField NIC を備えたホスト x86 上、または BlueField Arm 上のベアメタル上で実行します。このスキルを起動と監視 (direct、tmux、systemd) に使用します。このスキルが「起動直後に 1 を終了する」場合、「systemd が再起動を続ける」場合、「BF 上に一致するデバイスがありません」と報告する場合、または BlueField 自体が異常である場合: 「bfb-install は 0 で終了しましたが、DPU が停止しています」、「ping 192.168.100.2 は機能しますが、ssh は機能します」失敗します\\\"、\\\"ホスト PF に netdevs が表示されません\\\"。 kubelet でサービス コンテナーを拒否します (doca-container-deployment)。 PCI/NUMA/CPU/IRQ バインディング、共同テナント分離 (cgroup-v2/netns/umactl)、7 層のエラー分類、プラットフォーム ライフサイクル (BFB インストール、RShim/TMFIFO、ホスト PF 再バインド、BFB 後のリカバリ)、および 6 状態の BlueField ライフサイクル分類子をカバーします。コンテナーとベアメタルがまだ決まっていない場合は、doca-setup から始めます。ファームウェア書き込み / mlxconfig セット: doca-hardware-safety; API、環境の準備と構築: その他のスキル。\\n",
-      "descriptionZh": "在硬件上直接运行链接了 DOCA 的二进制，不用容器或 kubelet：在经 PCIe 接 BlueField 网卡的主机 x86 上，或在 BlueField Arm 裸机上。使用此技能来启动并监督它（直接运行、tmux、systemd），以及当它「启动后立刻 exit 1」「systemd 不停重启」、报告「BF 上没有匹配设备」，或 BlueField 本身不健康时：「bfb-install 退出码为 0 但 DPU 已死」「ping 192.168.100.2 通但 ssh 失败」「主机 PF 不显示 netdev」。拒绝 kubelet 下的服务容器（doca-container-deployment）。涵盖 PCI/NUMA/CPU/IRQ 绑定、共租户隔离（cgroup-v2/netns/numactl）、七层错误分类法、平台生命周期（BFB 安装、RShim/TMFIFO、主机 PF 重绑定、BFB 后恢复）和六状态 BlueField 生命周期分类器。若尚未决定容器还是裸机，从 doca-setup 开始。固件烧写/mlxconfig set 属 doca-hardware-safety；API、环境准备和构建属其他技能。\n"
+      "descriptionZh": "直接在硬件上运行 DOCA 链接的二进制文件，无需容器或 kubelet：在带有 PCIe 上的 BlueField NIC 的主机 x86 上，或在 BlueField Arm 上裸机运行。使用此技能来启动和监控它（direct、tmux、systemd），当它“启动后立即退出 1”、“systemd 不断重新启动它”、报告“BF 上没有匹配的设备”或 BlueField 本身不健康时：“bfb-install exited 0 but DPU is dead”、“ping 192.168.100.2 有效但 ssh 失败”、 “主机 PF 未显示网络设备”。拒绝 kubelet 下的服务容器（doca-container-deployment）。涵盖 PCI/NUMA/CPU/IRQ 绑定、共租户隔离 (cgroup-v2/netns/numactl)、七层错误分类、平台生命周期（BFB 安装、RSim/TMFIFO、主机 PF 重新绑定、BFB 后恢复）和六状态 BlueField 生命周期分类器。如果尚未决定容器与裸机，请从 doca-setup 开始。固件烧录/mlxconfig 设置：doca-hardware-safety； API、环境准备和构建：其他技能。\\n"
     },
     {
       "id": "doca-bench",
@@ -20550,7 +20551,7 @@
       "contentHash": "3d3a8bbe6557482f",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "「doca_bench」 (DOCA 2.7.0 以降) を実行して、ホストまたは BlueField Arm 上の RDMA、Compress、AES-GCM、SHA、DMA、EC、Ethernet、Comch、または GPUNetIO のスループット、バルク レイテンシー、高精度レイテンシー、または最大帯域幅を測定します。これを使用して、有効なベンチマーク ライブラリを検出したり、再現可能なコマンド/バージョン/デバイス/環境のベースラインを取得したり、宣言された許容値と安定した実行を比較したり、構成、デバイス バインディング、ワークロードの前提条件、測定の失敗を診断したりできます。 BlueField 圧縮速度、NIC RDMA スループット、暗号化遅延、アップグレード前のベースラインの測定などのリクエストのトリガー。アプリケーションのエンドツーエンドのタイミング、カスタム ベンチマーク コード、DOCA のインストール、またはバイナリ パッチには使用しないでください。",
-      "descriptionZh": "运行 `doca_bench`（DOCA 2.7.0 或更新）来测量主机或 BlueField Arm 上 RDMA、Compress、AES-GCM、SHA、DMA、EC、Ethernet、Comch 或 GPUNetIO 的吞吐、批量延迟、精确延迟或最大带宽。用于发现已启用的基准库、捕获可复现的命令/版本/设备/环境基线、把稳定运行与声明的容差比较，或诊断配置、设备绑定、负载前置条件和测量失败。由「测量 BlueField 压缩速度」「网卡 RDMA 吞吐」「加密延迟」「升级前基线」等请求触发。不用于应用端到端计时、自定义基准代码、DOCA 安装或二进制补丁。"
+      "descriptionZh": "运行“doca_bench”（DOCA 2.7.0 或更高版本）来测量主机或 BlueField Arm 上的 RDMA、压缩、AES-GCM、SHA、DMA、EC、以太网、Comch 或 GPUNetIO 的吞吐量、批量延迟、精确延迟或最大带宽。使用它来发现启用的基准库，捕获可重现的命令/版本/设备/环境基线，将稳定运行与声明的容差进行比较，或诊断配置、设备绑定、工作负载前提条件和测量失败。触发测量 BlueField 压缩速度、NIC RDMA 吞吐量、加密延迟或升级前基线等请求。请勿用于应用程序端到端计时、自定义基准代码、DOCA 安装或二进制补丁。"
     },
     {
       "id": "doca-bf3-deployment",
@@ -20581,7 +20582,7 @@
       "contentHash": "3be383a1272eb1d3",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、従来の RShim/BFB パスを介した BlueField-3 (BF3) Day-1 プラットフォームの立ち上げに使用します。ホストからの bfb-install を使用して RShim 経由で BlueField バンドル (BFB) を DPU にプッシュし、ホストから DPU への TMFIFO 管理チャネル (tmfifo_net0、192.168.100.x 規則)、RShim デーモンの状態、および console-over-rshim を使用します。 mlxconfig による DPU モード選択 (DPU/組み込み機能対分離ホスト/NIC モード)、BFB 後の回復、6 状態の BlueField 状態分類子、およびインストールの検証 (cat /etc/mlnx-release とバージョン チェック)。ユーザーが「BF3」と言わなくてもトリガーします。一般的な表現には、{BFB を BlueField-3 にプッシュする}、{bfb-install は 0 で終了しましたが、DPU は戻ってきません}、または {ping 192.168.100.2 は機能しますが、ssh が失敗します} などがあります。 BFB の再フラッシュ、mlxconfig の設定、モードの変更、およびファームウェアの書き込みは破壊的です。明示的なターゲット バインドの確認と doca-hardware-safety のロードが必要です。アプリの起動、コンテナのデプロイ、環境インストール、BF4 BMC-Redfish パスおよびカスタム BFB/BSP イメージは別の場所でルートを構築します。\\n",
-      "descriptionZh": "用于经经典 RShim/BFB 路径做 BlueField-3（BF3）首日平台启动：从主机经 RShim 用 bfb-install 向 DPU 推送 BlueField 捆绑包（BFB）、主机到 DPU 的 TMFIFO 管理通道（tmfifo_net0、192.168.100.x 约定）、RShim 守护进程状态与 console-over-rshim、经 mlxconfig 的 DPU 模式选择（DPU/embedded-function 与 separated-host/NIC 模式）、BFB 后恢复、六状态 BlueField 状态分类器，以及验证安装（cat /etc/mlnx-release 加版本检查）。即使用户没有说「BF3」也会触发——典型说法有 {push a BFB to my BlueField-3}、{bfb-install exited 0 but the DPU never came back} 或 {ping 192.168.100.2 works but ssh fails}。BFB 重刷、mlxconfig set、模式变更和固件烧写具有破坏性：需要绑定目标的明确确认，并加载 doca-hardware-safety。应用启动、容器部署、环境安装、BF4 的 BMC-Redfish 路径和自定义 BFB/BSP 镜像构建请路由到别处。\n"
+      "descriptionZh": "使用此技能通过经典 RShim/BFB 路径启动 BlueField-3 (BF3) day-1 平台：通过主机的 bfb-install 将 BlueField 捆绑包 (BFB) 通过 RShim 推送到 DPU、主机到 DPU TMFIFO 管理通道（tmfifo_net0、192.168.100.x 约定）、RShim 守护进程状态和 console-over-rshim、DPU 模式选择（DPU/嵌入式功能与分离主机/NIC 模式）通过 mlxconfig、BFB 后恢复、六状态 BlueField 状态分类器以及验证安装（cat /etc/mlnx-release 以及版本检查）。即使用户没有说“BF3”，也会触发 — 典型的措辞包括{将 BFB 推送到我的 BlueField-3}、{bfb-install 退出 0 但 DPU 从未回来}或{ping 192.168.100.2 有效但 ssh 失败}。 BFB 刷新、mlxconfig 设置、模式更改和固件刻录具有破坏性：需要明确的目标绑定确认并加载 doca-hardware-safety。应用程序启动、容器部署、环境安装、BF4 BMC-Redfish 路径和自定义 BFB/BSP 映像在其他位置构建路由。\\n"
     },
     {
       "id": "doca-bf4-deployment",
@@ -20612,7 +20613,7 @@
       "contentHash": "1bf1955002d62ca5",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "警告: 不可逆的な BlueField-4 ハードウェア操作 (PLDM ファームウェアの書き込み、ISO の再フラッシュ、電源の入れ直し、BMC の工場出荷時設定へのリセット) をガイドします。すべての変更ステップは doca-hardware-safety (ウィンドウ、ロールバック) によって管理されます。 BlueField-4 のみ: BlueField-3 の起動は doca-bf3-deployment です。このスキルは、BMC から BlueField-4 (BF4) Day-1 プラットフォームを立ち上げるために使用します。UEFI HTTP ブート、PXE、または Redfish 仮想メディアを介して DPU (Grace、Arm コンプレックス) に BlueField/DOCA バンドル ISO をインストールします。 Redfish UpdateService および pldmtool を介した PLDM プラットフォーム ファームウェアの更新。およびオプションのcloud-initを備えたGrace Ubuntuイメージ。 「BF4」がなくても、BlueField-4/BF4 起動フレーズをトリガーします: {新しい BlueField-4 を起動する}、{BlueField ISO は BMC から HTTP 経由で起動しません}、{Redfish 経由で BF4 仮想メディアを接続}、{BF4 ファームウェア タスクが実行中に停止している}、または BlueField-4 ホストの準備 (プラットフォーム サポート、バージョン調整、最も安全な初回スモーク テスト)。アプリケーションの起動とライブラリ API を他のスキルにルーティングします。",
-      "descriptionZh": "警告：本技能指导不可逆的 BlueField-4 硬件操作（PLDM 固件烧写、ISO 重刷、电源循环、BMC 恢复出厂）；每个变更步骤都受 doca-hardware-safety 管辖（窗口、回滚）。仅限 BlueField-4：BlueField-3 的启动是 doca-bf3-deployment。用此技能做从 BMC 开始的 BlueField-4（BF4）首日平台启动：经 UEFI HTTP Boot、PXE 或 Redfish Virtual Media 向 DPU（Grace，Arm 复合体）安装 BlueField/DOCA 捆绑 ISO；经 Redfish UpdateService 和 pldmtool 的 PLDM 平台固件更新；以及带可选 cloud-init 的 Grace Ubuntu 镜像。由 BlueField-4/BF4 启动的说法触发，即使没有「BF4」：{bring up my new BlueField-4}、{the BlueField ISO will not boot over HTTP from the BMC}、{attach BF4 virtual media via Redfish}、{BF4 firmware Task stuck at Running}，或准备一台 BlueField-4 主机（平台支持、版本对齐、最安全的冒烟测试）。应用启动和库 API 请路由到其他技能。"
+      "descriptionZh": "警告：指导不可逆的 BlueField-4 硬件操作（PLDM 固件烧录、ISO 刷新、电源循环、BMC 出厂重置）；每个变异步骤都由 doca-hardware-safety（窗口、回滚）控制。仅限 BlueField-4：BlueField-3 启动是 doca-bf3-deployment。使用此技能从 BMC 启动 BlueField-4 (BF4) day-1 平台：通过 UEFI HTTP Boot、PXE 或 Redfish 虚拟介质将 BlueField/DOCA 捆绑包 ISO 安装到 DPU（Grace、Arm 复合体）上；通过 Redfish UpdateService 和 pldmtool 进行 PLDM 平台固件更新；以及带有可选 cloud-init 的 Grace Ubuntu 映像。即使没有“BF4”，也会触发 BlueField-4/BF4 启动短语：{启动我的新 BlueField-4}、{BlueField ISO 不会从 BMC 通过 HTTP 启动}、{通过 Redfish 连接 BF4 虚拟媒体}、{BF4 固件任务卡在运行状态}或准备 BlueField-4 主机（平台支持、版本对齐、最安全的首次冒烟测试）。将应用程序启动和库 API 路由到其他技能。"
     },
     {
       "id": "doca-caps",
@@ -20642,7 +20643,8 @@
       "sourcePath": "skills/doca-caps",
       "contentHash": "19c1180e1f14f587",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "このスキルは、ユーザーが読み取り専用の doca_caps CLI を呼び出して、このホスト上で DOCA が何を認識しているかを尋ねる場合に使用します。これには、DOCA デバイスと PCIe アドレスのリスト、代表デバイスのリスト、現在の OS で利用可能な DOCA ライブラリの確認、デバイスごとのライブラリ機能の確認、特定の PCIe アドレスへの出力のスコープ設定、またはデバッグまたはインストール スモーク テスト用の副作用のない機能スナップショットのキャプチャが含まれます。ユーザーが「doca_caps」または「機能印刷ツール」と明示的に言及していない場合でもトリガーします。典型的な暗黙的な表現には、「DOCA はこのボックスで実際に何を表示しますか」、「私の BlueField PF は DOCA に表示されますか」、「フローは RHEL ホストで利用可能ですか」、「pf0 の VF 表現子を列挙します」、「doca_caps: コマンドが見つかりません」、または「RDMA の空の出力は、工具が壊れました。」 DOCA のインストール (doca-setup が所有します。手順を実行しないでください)、ライブラリ内部の機能マトリックス (フロー パイプの作成、RDMA Verbs 機能)、ストリーミング テレメトリ / DTS、または出荷されたバイナリの変更を拒否し、別の場所にルーティングします。"
+      "descriptionJa": "このスキルは、ユーザーが読み取り専用の doca_caps CLI を呼び出して、このホスト上で DOCA が何を認識しているかを尋ねる場合に使用します。これには、DOCA デバイスと PCIe アドレスのリスト、代表デバイスのリスト、現在の OS で利用可能な DOCA ライブラリの確認、デバイスごとのライブラリ機能の確認、特定の PCIe アドレスへの出力のスコープ設定、またはデバッグまたはインストール スモーク テスト用の副作用のない機能スナップショットのキャプチャが含まれます。ユーザーが「doca_caps」または「機能印刷ツール」と明示的に言及していない場合でもトリガーします。典型的な暗黙的な表現には、「DOCA はこのボックスで実際に何を表示しますか」、「私の BlueField PF は DOCA に表示されますか」、「フローは RHEL ホストで利用可能ですか」、「pf0 の VF 表現子を列挙します」、「doca_caps: コマンドが見つかりません」、または「RDMA の空の出力は、工具が壊れました。」 DOCA のインストール (doca-setup が所有します。手順を実行しないでください)、ライブラリ内部の機能マトリックス (フロー パイプの作成、RDMA Verbs 機能)、ストリーミング テレメトリ / DTS、または出荷されたバイナリの変更を拒否し、別の場所にルーティングします。",
+      "descriptionZh": "当用户想要调用只读 doca_caps CLI 来询问 DOCA 在该主机上看到什么时，请使用此技能 - 列出 DOCA 设备和 PCIe 地址、列出代表设备、询问当前操作系统上可用的 DOCA 库、检查每个设备每个库的功能、将输出范围限定到特定 PCIe 地址，或者捕获用于调试或安装冒烟测试的无副作用功能快照。即使用户没有明确提及“doca_caps”或“功能打印工具”，也会触发 — 典型的隐式短语包括“DOCA 在这个盒子上实际看到了什么”、“我的 BlueField PF 对 DOCA 可见吗”、“Flow 在我的 RHEL 主机上可用”、“枚举 pf0 的 VF 表示符”、“doca_caps：未找到命令”或“RDMA 的空输出，工具是否损坏”。拒绝并路由到其他 DOCA 安装（doca-setup 拥有它；永远不要执行这些步骤）、库内部功能矩阵（流管道创建、RDMA 动词功能）、流式遥测/DTS 或修改附带的二进制文件。"
     },
     {
       "id": "doca-comch",
@@ -20672,7 +20674,8 @@
       "sourcePath": "skills/doca-comch",
       "contentHash": "5317c0f1023bf6ac",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "このスキルは、ユーザーがホスト + BlueField のペアで DOCA Comch の実践的な作業を行う場合に使用します。ホスト ↔ DPU PCIe コントロール プレーン メッセージングの起動、サーバー (DPU) とクライアント (ホスト) の役割の選択、低速パスの送信タスク / 受信コールバックと高速パスのプロデューサー / コンシューマーの選択、max-msg-size または max-clients 機能のクエリ、接続コールバックの登録、または DOCA_ERROR_* のデバッグです。 Comch API から返されます。ユーザーが「DOCA Comch」または「Comm Channel」(DOCA 2.5 で名前変更) を明示的に言及していない場合でもトリガーします。一般的な暗黙的な表現には、「PCIe 経由でホストから BlueField に制御メッセージを送信する」、「DPU がホストの代表者を認識できない」、「server_create の DOCA_ERROR_NOT_PERMITTED」、「task_send の DOCA_ERROR_AGAIN」などがあります。 「送信」、「接続コールバックが起動しない」、または「ホスト ドライバーから DPU エージェントに大量のデータをストリーミングする」。 DOCA 自体のインストール、BFB / ファームウェアの起動、Comch 以外の DOCA ライブラリ、または Comch アプリの大規模な展開を拒否して別の場所にルーティングします。これらは他のスキルに属します。"
+      "descriptionJa": "このスキルは、ユーザーがホスト + BlueField のペアで DOCA Comch の実践的な作業を行う場合に使用します。ホスト ↔ DPU PCIe コントロール プレーン メッセージングの起動、サーバー (DPU) とクライアント (ホスト) の役割の選択、低速パスの送信タスク / 受信コールバックと高速パスのプロデューサー / コンシューマーの選択、max-msg-size または max-clients 機能のクエリ、接続コールバックの登録、または DOCA_ERROR_* のデバッグです。 Comch API から返されます。ユーザーが「DOCA Comch」または「Comm Channel」(DOCA 2.5 で名前変更) を明示的に言及していない場合でもトリガーします。一般的な暗黙的な表現には、「PCIe 経由でホストから BlueField に制御メッセージを送信する」、「DPU がホストの代表者を認識できない」、「server_create の DOCA_ERROR_NOT_PERMITTED」、「task_send の DOCA_ERROR_AGAIN」などがあります。 「送信」、「接続コールバックが起動しない」、または「ホスト ドライバーから DPU エージェントに大量のデータをストリーミングする」。 DOCA 自体のインストール、BFB / ファームウェアの起動、Comch 以外の DOCA ライブラリ、または Comch アプリの大規模な展開を拒否して別の場所にルーティングします。これらは他のスキルに属します。",
+      "descriptionZh": "当用户在主机 + BlueField 对上进行 DOCA Comch 实践工作时，请使用此技能 — 启动主机 ↔ DPU PCIe 控制平面消息传递、选择服务器 (DPU) 与客户端（主机）角色、选择慢速路径发送任务/接收回调与快速路径生产者/消费者、查询最大消息大小或最大客户端功能、注册连接回调或调试来自 Comch API 的 DOCA_ERROR_* 返回。即使用户没有明确提及“DOCA Comch”或“Comm Channel”（在 DOCA 2.5 中重命名），也会触发 — 典型的隐式短语包括“通过 PCIe 从主机向 BlueField 发送控制消息”、“DPU 无法看到主机代表”、“server_create 上的 DOCA_ERROR_NOT_PERMITTED”、“task_send 提交上的 DOCA_ERROR_AGAIN”、“连接回调从不触发”、或“将批量数据从主机驱动程序流式传输到 DPU 代理”。拒绝并路由到其他地方安装 DOCA 本身、BFB/固件启动、非 Comch DOCA 库或大规模部署 Comch 应用程序 - 这些属于其他技能。"
     },
     {
       "id": "doca-comm-channel-admin",
@@ -20703,7 +20706,7 @@
       "contentHash": "af3f2b05e12108f0",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルを使用して、付属の doca_comm_channel_admin バイナリを介してホスト↔DPU DOCA comch (旧 Comm Channel) サーバーと接続を列挙し、comch 対応デバイスをリストし、デバイスごとのサーバー/接続テーブル (サーバー名、PID、使用中/最大、PCIe アドレス) をデコードします。出荷されたバイナリは、登録された引数を持たないシングルショット スキャン アンド プリント ツールです。リスト / 検査 / ドレイン / 再起動サブコマンドはありません。 1 つのインベントリは、こちら側のすべての comch 対応 doca_dev を渡します。チャネルのリセット/ドレイン/再起動は、このバイナリではなく、doca-comch (プログラム側)、doca-setup / doca-hardware-safety (ドライバーのリロード)、または BFB / RShim に移動します。 「comch サーバーのリスト」、「この BlueField でアクティブなチャネル」、または「管理ツールがプログラムと同じチャネルを認識していることを確認」などのフレーズでトリガーします。 comch プログラミング API、ライブラリのインストール、プロトコル設計、チャネルのリセット、または一般的な方向性については、拒否して別の場所にルーティングします。",
-      "descriptionZh": "用此技能经随附的 doca_comm_channel_admin 二进制枚举主机与 DPU 之间的 DOCA comch（原 Comm Channel）服务器和连接——列出支持 comch 的设备，并解码每台设备的服务器/连接表（服务器名、PID、已用/上限、PCIe 地址）。这个随附二进制是单次「扫描并打印」工具，没有注册任何参数——没有 list / inspect / drain / restart 子命令；它只对本侧每台支持 comch 的 doca_dev 做一次盘点。信道的重置/排空/重启请交给 doca-comch（程序侧）、doca-setup / doca-hardware-safety（驱动重载）或 BFB / RShim——不要交给这个二进制。由「列出 comch 服务器」「这台 BlueField 上哪些信道是活的」或「确认管理工具看到的信道和程序一致」等说法触发。对 comch 编程 API、库安装、协议设计、信道重置或一般方向指引，应拒绝并路由到其他技能。"
+      "descriptionZh": "使用此技能通过附带的 doca_comm_channel_admin 二进制文件枚举主机↔DPU DOCA comch（以前称为 Comm Channel）服务器和连接 — 列出支持 comch 的设备并解码每个设备的服务器/连接表（服务器名称、PID、使用中/最大、PCIe 地址）。附带的二进制文件是一个单次扫描和打印工具，没有注册参数 - 没有列表/检查/排出/重新启动子命令；一个清单会经过这一侧每一个具有 comch 功能的 doca_dev。通道重置/耗尽/重新启动转到 doca-comch（程序端）、doca-setup / doca-hardware-safety（驱动程序重新加载）或 BFB / RShim — 不是此二进制文件。触发诸如“列出 comch 服务器”、“哪些通道在此 BlueField 上处于活动状态”或“验证管理工具是否看到与程序相同的通道”之类的短语。拒绝并路由其他地方的 comch 编程 API、库安装、协议设计、通道重置或一般方向。"
     },
     {
       "id": "doca-common",
@@ -20733,7 +20736,8 @@
       "sourcePath": "skills/doca-common",
       "contentHash": "8f51b7fa79f6f7c9",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "ユーザーが BlueField DPU または ConnectX NIC 上で実践的な DOCA プログラミングを行っており、すべてのライブラリごとのコンテキストが置かれる基礎プリミティブが必要な場合は常に、このスキルを使用します。 doca_ctx ライフサイクルを歩き、 doca_dev / doca_devinfo を検出し、機能を信頼する前に doca_*_cap_* をゲートし、 doca_mmap / doca_buf_inventory / doca_buf をゼロコピー I/O に配線します。ライブラリ、補完用の doca_pe の駆動、または DOCA ログの 2 層 (--sdk-log-level とアプリ側) モデル。ユーザーが「DOCA Common」と言わなくてもトリガーします。一般的な暗黙の表現には、「タスクは送信されましたが、何も完了しません」、「doca_ctx_start からの DOCA_ERROR_BAD_STATE」、「--sdk-log-level は DOCA_LOG_DBG 行に対して何も行いません」、「doca_dma と doca_rdma の間で buf を共有します」などがあります。 「問題のラインから遠く離れたところでクラッシュする」。失敗した DOCA 呼び出しのデバッグ (doca-debug)、ライブラリごとの質問の分離 (doca-flow / doca-rdma / doca-eth を並行してロード)、DOCA のインストール (doca-setup)、またはドキュメント検索 (doca-public-knowledge-map) を拒否します。\\n"
+      "descriptionJa": "ユーザーが BlueField DPU または ConnectX NIC 上で実践的な DOCA プログラミングを行っており、すべてのライブラリごとのコンテキストが置かれる基礎プリミティブが必要な場合は常に、このスキルを使用します。 doca_ctx ライフサイクルを歩き、 doca_dev / doca_devinfo を検出し、機能を信頼する前に doca_*_cap_* をゲートし、 doca_mmap / doca_buf_inventory / doca_buf をゼロコピー I/O に配線します。ライブラリ、補完用の doca_pe の駆動、または DOCA ログの 2 層 (--sdk-log-level とアプリ側) モデル。ユーザーが「DOCA Common」と言わなくてもトリガーします。一般的な暗黙の表現には、「タスクは送信されましたが、何も完了しません」、「doca_ctx_start からの DOCA_ERROR_BAD_STATE」、「--sdk-log-level は DOCA_LOG_DBG 行に対して何も行いません」、「doca_dma と doca_rdma の間で buf を共有します」などがあります。 「問題のラインから遠く離れたところでクラッシュする」。失敗した DOCA 呼び出しのデバッグ (doca-debug)、ライブラリごとの質問の分離 (doca-flow / doca-rdma / doca-eth を並行してロード)、DOCA のインストール (doca-setup)、またはドキュメント検索 (doca-public-knowledge-map) を拒否します。\\n",
+      "descriptionZh": "每当用户在 BlueField DPU 或 ConnectX NIC 上进行实践 DOCA 编程并且需要每个库上下文所依赖的基础原语时，请使用此技能 - 遍历 doca_ctx 生命周期、发现 doca_dev / doca_devinfo 并在信任功能之前对 doca_*_cap_* 进行门控、连接 doca_mmap / doca_buf_inventory / doca_buf 以实现跨库的零拷贝 I/O、驱动 doca_pe用于补全，或 DOCA Log 的两层（--sdk-log-level 与应用程序端）模型。即使用户没有说“DOCA Common”，也会触发 - 典型的隐式短语包括“我的任务已提交，但没有完成”、“来自 doca_ctx_start 的 DOCA_ERROR_BAD_STATE”、“--sdk-log-level 对我的 DOCA_LOG_DBG 行没有任何作用”、“在 doca_dma 和 doca_rdma 之间共享一个 buf”，或者“崩溃得很远”有问题的线路”。拒绝调试失败的 DOCA 调用 (doca-debug)、隔离每个库的问题（同时加载 doca-flow / doca-rdma / doca-eth）、安装 DOCA (doca-setup) 或文档查找 (doca-public-knowledge-map)。\\n"
     },
     {
       "id": "doca-compress",
@@ -20764,7 +20768,7 @@
       "contentHash": "fc7bd1a010f06601",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "BlueField DPU、ConnectX NIC、またはホスト上の DOCA Compress を使用したハードウェア圧縮オフロード: CPU zlib / zstd の代わりに、DEFLATE 圧縮と圧縮解除、さらに LZ4 圧縮解除 (ストリームとブロック。LZ4 エンコードはサポートされていません)。 DOCA Compress という名前を付けなくても、「この gzip をオフロードする」、「NIC で受信ネットワーク データを解凍する」、「圧縮タスクが alloc_init で INVALID_VALUE を返す」、「タスクを送信したが完了が到着しない」、または「BlueField で LZ4 を解凍する」をトリガーします。 doca_compress コンテキストでの compress-deflate、decompress-deflate、decompress-lz4-stream、および decompress-lz4-block タスクの有効化、タスクごとの上限クエリに対するソース / 宛先 doca_buf のサイズ設定、mmap 権限、オフロードと CPU の決定、ラウンドトリップ スモーク、および Compress 呼び出しからの DOCA_ERROR_* について説明します。 zstd / Snappy / brotli、LZ4 エンコード (CPU LZ4 ライブラリ)、純粋な mmap から mmap へのコピー (doca-dma)、または DOCA コア ライフサイクル内部については拒否し、別の場所にルーティングします。",
-      "descriptionZh": "在 BlueField DPU、ConnectX 网卡或主机上用 DOCA Compress 做硬件压缩卸载：DEFLATE 压缩与解压，外加 LZ4 解压（流与块；不支持 LZ4 编码），替代 CPU 的 zlib / zstd。由「把这段 gzip 卸载出去」「在网卡上解压收到的网络数据」「compress 任务在 alloc_init 时返回 INVALID_VALUE」「提交了任务但没有完成项到达」或「在 BlueField 上解压 LZ4」触发，即使没有点名 DOCA Compress。涵盖在 doca_compress 上下文上启用 compress-deflate、decompress-deflate、decompress-lz4-stream 和 decompress-lz4-block 任务、按每任务上限查询来定源/目的 doca_buf 的大小、mmap 权限、卸载与 CPU 的取舍、一次往返冒烟，以及 Compress 调用返回的 DOCA_ERROR_*。对 zstd / Snappy / brotli、LZ4 编码（CPU LZ4 库）、纯 mmap 到 mmap 的拷贝（doca-dma），或 DOCA Core 生命周期内部机制，应拒绝并路由到其他技能。"
+      "descriptionZh": "在 BlueField DPU、ConnectX NIC 或主机上使用 DOCA Compress 进行硬件压缩卸载：DEFLATE 压缩和解压缩，以及 LZ4 解压缩（流和块；不支持 LZ4 编码），而不是 CPU zlib / zstd。在“卸载此 gzip”、“在 NIC 上解压缩传入网络数据”、“压缩任务在 alloc_init 上返回 INVALID_VALUE”、“提交任务但未完成”或“在 BlueField 上解压缩 LZ4”时触发，即使没有命名 DOCA Compress。涵盖在 doca_compress 上下文中启用 compress-deflate、decompress-deflate、decompress-lz4-stream 和 decompress-lz4-block 任务、根据每个任务上限查询调整源/目标 doca_buf 大小、mmap 权限、卸载与 CPU 决策、往返烟雾以及来自 compress 调用的 DOCA_ERROR_*。拒绝并在其他地方路由 zstd / Snappy / brotli、LZ4 编码（CPU LZ4 库）、纯 mmap 到 mmap 副本 (doca-dma) 或 DOCA Core 生命周期内部结构。"
     },
     {
       "id": "doca-container-deployment",
@@ -20795,7 +20799,7 @@
       "contentHash": "ab7529aca473da81",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "BlueField 上のコンテナとしてバンドル内 DOCA サービスを実行する (Argus、DMS、Firefly、または UROM サービス): kubelet スタンドアロンで静的ポッド マニフェスト ディレクトリ、YAML ポッド仕様のドロップ、kubelet ステータス / ENTRYPOINT ログ / サービスごとの稼働状況を監視します。 「BlueField で構築したサービスを実行するにはどうすればよいですか?」、「ポッド仕様の YAML をどこにドロップしますか?」、「ポッドが保留中 / ImagePullBackOff / CrashLoopBackOff でスタックしている」、「コンテナーは実行中ですがサービスの準備ができていません」、「編集後のポッドの再起動ループ」、または「DMS と Firefly の同時実行」をトリガーします (コンテナーのデプロイメントに名前を付けていなくても)。ホストまたは Arm 上で直接起動された DOCA にリンクされたバイナリは、 doca-bare-metal-deployment に属します。 Smoke-Before-Bulk と階層化されたエラー分類法 (ポッド仕様、スケジューリング、イメージ プル、ランタイム、マウント、ネットワーク、バージョン、ホスト) をカバーします。サービスごとの構成スキーマ、DOCA インストール、ライブラリ API の質問、外部 NVIDIA サービス (BlueMan、HBN、SNAP、Virtio-net)、または完全な Kubernetes クラスター操作については、拒否して別の場所にルーティングします。",
-      "descriptionZh": "在 BlueField 上把捆绑包内的 DOCA 服务作为容器运行（Argus、DMS、Firefly 或 UROM 服务）：监视静态 pod 清单目录的 kubelet 独立模式、投放 YAML pod-spec、kubelet 状态 / ENTRYPOINT 日志 / 按服务的存活。由「我构建的服务怎么在 BlueField 上跑？」「pod-spec YAML 放哪？」「pod 卡在 Pending / ImagePullBackOff / CrashLoopBackOff」「容器 Running 但服务没就绪」「编辑后 pod 反复重启」或「DMS 和 Firefly 一起跑」触发，即使没有点名容器部署。直接在主机或 Arm 上启动的 DOCA 链接二进制属于 doca-bare-metal-deployment。涵盖先冒烟后批量，以及分层错误分类法（pod-spec、调度、镜像拉取、运行时、挂载、网络、版本、主机）。对按服务的配置模式、DOCA 安装、库 API 问题、外部 NVIDIA 服务（BlueMan、HBN、SNAP、Virtio-net），或完整 Kubernetes 集群运维，应拒绝并路由到其他技能。"
+      "descriptionZh": "在 BlueField（Argus、DMS、Firefly 或 UROM 服务）上将捆绑内 DOCA 服务作为容器运行：kubelet 独立监视静态 pod 清单目录、YAML pod-spec drop、kubelet 状态/ENTRYPOINT 日志/每个服务的活跃度。即使没有命名容器部署，也会触发“如何在 BlueField 上运行我构建的服务？”、“在哪里放置 pod 规范 YAML？”、“pod 陷入 Pending / ImagePullBackOff / CrashLoopBackOff”、“容器正在运行但服务尚未准备好”、“pod 编辑后重新启动循环”或“DMS 和 Firefly 在一起”。直接在主机或 Arm 上启动的 DOCA 链接的二进制文件属于 doca-bare-metal-deployment。涵盖了 Smoke-before-bulk 和分层错误分类（pod-spec、调度、镜像拉取、运行时、挂载、网络、版本、主机）。针对每个服务的配置模式、DOCA 安装、库 API 问题、外部 NVIDIA 服务（BlueMan、HBN、SNAP、Virtio-net）或完整的 Kubernetes 集群操作，拒绝并路由到其他地方。"
     },
     {
       "id": "doca-debug",
@@ -20825,7 +20829,7 @@
       "contentHash": "022f9c149cbc6f5c",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、ユーザーが DOCA の症状 (コンパイルできないビルド、doca_* シンボルを解決できないリンク ステップ、DOCA_ERROR_* を返すランタイム コール、サイレント サービスまたはツール、スタック トレース / valgrind / コア ダンプ) をデバッグしており、階層化ラダー (インストール → バージョン → ビルド → リンク → ランタイム → プログラム → ドライバー)、冗長制御 (--sdk-log-level、 DOCA_LOG_LEVEL、doca-{lib}-trace フレーバー)、コンテナー デバッグ制約、または開発者フォーラム投稿の状態をキャプチャする方法。ユーザーが「DOCA デバッグ」と言わなくてもトリガーされます。暗黙的な表現には、「doca_* への未定義の参照」、「ログをさらに取得するにはどうすればよいか」、「パケットがネットワークに到達していません」、「doca_caps が何も返しませんでした」、「コンテナ内の巨大なページが空です」、「コンテキストの開始時に DOCA_ERROR_NOT_SUPPORTED が発生しました」などがあります。ライブラリ固有のデバッグ (フロー パイプ トレース、RDMA QP、Comch 統計)、env-class pkg-config または hugepages の症状、DOCA_ERROR_* 分類検索、およびパフォーマンス作業を拒否します。これらは他のスキルが所有します。\\n",
-      "descriptionZh": "当用户在调试任何 DOCA 症状时使用此技能——编译不过的构建、无法解析 doca_* 符号的链接步骤、返回 DOCA_ERROR_* 的运行时调用、无声的服务或工具，或堆栈跟踪 / valgrind / core dump——需要分层阶梯（安装 → 版本 → 构建 → 链接 → 运行时 → 程序 → 驱动）、详尽度控制（--sdk-log-level、DOCA_LOG_LEVEL、doca-{lib}-trace 变体）、容器调试约束，或为 Developer Forum 帖子捕获状态的方法。即使用户没有说「DOCA debug」也会触发——隐含说法包括「undefined reference to doca_*」「怎么拿到更多日志」「包根本没上线」「doca_caps 什么都没返回」「容器里大页是空的」或「上下文启动时 DOCA_ERROR_NOT_SUPPORTED」。对库专属的调试（Flow 管道追踪、RDMA QP、Comch 统计）、env 类的 pkg-config 或大页症状、DOCA_ERROR_* 分类查询，以及性能工作，应拒绝——由其他技能负责。\n"
+      "descriptionZh": "当用户调试任何 DOCA 症状（无法编译的构建、无法解析 doca_* 符号的链接步骤、返回 DOCA_ERROR_* 的运行时调用、静默服务或工具或堆栈跟踪/valgrind/核心转储）并需要分层梯形图（安装 → 版本 → 构建 → 链接 → 运行时 → 程序 → 驱动程序）、详细程度控制（--sdk-log-level、DOCA_LOG_LEVEL、 doca-{lib}-trace 风格）、容器调试约束或如何捕获开发者论坛帖子的状态。即使用户没有说“DOCA debug”也会触发 - 隐式短语包括“对 doca_* 的未定义引用”、“如何获取更多日志”、“数据包未到达线路”、“doca_caps 没有返回任何内容”、“容器中的大页为空”或“上下文启动时 DOCA_ERROR_NOT_SUPPORTED”。拒绝特定于库的调试（流管跟踪、RDMA QP、Comch 统计信息）、env-class pkg-config 或巨大页面症状、DOCA_ERROR_* 分类查找和性能工作 - 其他技能拥有这些。\\n"
     },
     {
       "id": "doca-devemu",
@@ -20856,7 +20860,8 @@
       "sourcePath": "skills/doca-devemu",
       "contentHash": "a5a4a5004b298ef0",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "このスキルは、ユーザーが BlueField DPU で実際の DOCA デバイス エミュレーションを実行しているときに使用します。ホストが実際のペリフェラルとして認識するカスタム エミュレートされた PCIe デバイスを公開し、DPU 側のコードがバックエンドを実行し、サブ ライブラリ (PCI Generic、virtio-net、virtio-fs、virtio-blk、NVMe) を選択し、サブライブラリごとのコア コンテキストとドアベル / DMA を配線します。プリミティブ、`doca_devemu_*_cap_*` のクエリ、または `doca_devemu_*` 呼び出しからの DOCA_ERROR_* のデバッグ。ユーザーが「devemu」と言わなくてもトリガーします。一般的な暗黙の表現には、「BlueField からホストにカスタム PCIe デバイスを公開する」、「ホストは DPU コードによってバックアップされた virtio NIC が表示されるはずです」、「lspci はエミュレートされたデバイスを表示しません」、「デバイスは列挙されましたが、ドライバーはバインドされません」、「ホストがキューをキックしても DPU は何も表示しません」、「バインド時に virtio 機能ネゴシエーションが失敗しました」などがあります。パッケージ化された DOCA SNAP / Virtio-net サービス、ホスト側の virtio カーネル ドライバー、バックエンド本体の設計、または標準の BlueField NIC の動作を拒否して別の場所にルーティングします。これらは他のスキルに属します。"
+      "descriptionJa": "このスキルは、ユーザーが BlueField DPU で実際の DOCA デバイス エミュレーションを実行しているときに使用します。ホストが実際のペリフェラルとして認識するカスタム エミュレートされた PCIe デバイスを公開し、DPU 側のコードがバックエンドを実行し、サブ ライブラリ (PCI Generic、virtio-net、virtio-fs、virtio-blk、NVMe) を選択し、サブライブラリごとのコア コンテキストとドアベル / DMA を配線します。プリミティブ、`doca_devemu_*_cap_*` のクエリ、または `doca_devemu_*` 呼び出しからの DOCA_ERROR_* のデバッグ。ユーザーが「devemu」と言わなくてもトリガーします。一般的な暗黙の表現には、「BlueField からホストにカスタム PCIe デバイスを公開する」、「ホストは DPU コードによってバックアップされた virtio NIC が表示されるはずです」、「lspci はエミュレートされたデバイスを表示しません」、「デバイスは列挙されましたが、ドライバーはバインドされません」、「ホストがキューをキックしても DPU は何も表示しません」、「バインド時に virtio 機能ネゴシエーションが失敗しました」などがあります。パッケージ化された DOCA SNAP / Virtio-net サービス、ホスト側の virtio カーネル ドライバー、バックエンド本体の設計、または標準の BlueField NIC の動作を拒否して別の場所にルーティングします。これらは他のスキルに属します。",
+      "descriptionZh": "当用户在 BlueField DPU 上进行实践 DOCA 设备模拟时，可以使用此技能 - 暴露一个自定义模拟 PCIe 设备，主机将其视为真正的外设，同时 DPU 端代码运行后端，选择子库（PCI Generic、virtio-net、virtio-fs、virtio-blk、NVMe）、连接每个子库的核心上下文以及门铃/DMA 原语、查询`doca_devemu_*_cap_*`，或从 `doca_devemu_*` 调用调试 DOCA_ERROR_*。即使用户没有说“devemu”，也会触发 - 典型的隐式短语包括“从 BlueField 向主机公开自定义 PCIe 设备”、“主机应该看到由我的 DPU 代码支持的 virtio NIC”、“lspci 不显示我的模拟设备”、“枚举设备但没有驱动程序绑定”、“当主机踢出队列时 DPU 看不到任何内容”或“绑定时 virtio 功能协商失败”。拒绝并路由到其他打包的 DOCA SNAP / Virtio-net 服务、主机端 virtio 内核驱动程序、后端主体设计或标准 BlueField NIC 行为 — 这些属于其他技能。"
     },
     {
       "id": "doca-dma",
@@ -20887,7 +20892,7 @@
       "contentHash": "5ff5a8609e0a7d4a",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、ユーザーが実践的な DOCA DMA プログラミングを行うときに使用します。つまり、 doca_dma コンテキストの起動、単一の doca_dma_task_memcpy タスク タイプの構成、 doca_dma_cap_task_memcpy_* クエリによるバッファのサイズ変更、ソース / 宛先 doca_mmap 領域での LOCAL_READ_ONLY / LOCAL_READ_WRITE 権限の設定 (およびdoca_mmap_export_* (クロスピア コピーの場合)、進行状況エンジンの駆動、またはデバッグでは DOCA_ERROR_* が返されます。ユーザーが「DOCA DMA」または「doca_mmap」に明示的に言及していない場合でもトリガーします。一般的な暗黙的な表現には、「CPU を使用せずに BlueField に memcpy ホスト バッファーを送信する」、「DPU に一括コピーをオフロードする」、「最初の送信時にコピーが NOT_PERMITTED を返す」、「1 つの DMA タスクにはバッファーが大きすぎる」、「タスクが送信されたが完了しない」、または「2 つのメモリ間の分散収集コピー」などがあります。地域」。クロスネットワーク コピー (DOCA RDMA)、プロデューサー/コンシューマー メッセージング (DOCA Comch)、DOCA コア/プログレス エンジン内部、または DOCA インストールを拒否して別の場所にルーティングします。これらは他のスキルに属します。",
-      "descriptionZh": "当用户在做 DOCA DMA 的实操编程时使用此技能——建立 doca_dma 上下文、配置唯一的 doca_dma_task_memcpy 任务类型、经 doca_dma_cap_task_memcpy_* 查询定缓冲区大小、在源/目的 doca_mmap 区域上设置 LOCAL_READ_ONLY / LOCAL_READ_WRITE 权限（跨对端拷贝另加 doca_mmap_export_*）、驱动进度引擎，或调试返回的 DOCA_ERROR_*。即使用户没有明确提「DOCA DMA」或「doca_mmap」也会触发——典型的隐含说法：「不经 CPU 把主机缓冲区 memcpy 到 BlueField」「把大块拷贝卸载到 DPU」「第一次 submit 拷贝就返回 NOT_PERMITTED」「缓冲区对单个 DMA 任务太大」「提交了任务但没有完成项」或「在两个内存区域之间做分散-聚合拷贝」。对跨网络拷贝（DOCA RDMA）、生产者/消费者消息（DOCA Comch）、DOCA Core / 进度引擎内部机制，或 DOCA 安装，应拒绝并路由到其他技能。"
+      "descriptionZh": "当用户进行实际 DOCA DMA 编程时，请使用此技能 — 调出 doca_dma 上下文、配置单个 doca_dma_task_memcpy 任务类型、通过 doca_dma_cap_task_memcpy_* 查询调整缓冲区大小、在源/目标 doca_mmap 区域上设置 LOCAL_READ_ONLY / LOCAL_READ_WRITE 权限（加上用于跨对等副本的 doca_mmap_export_*），驱动进度引擎，或调试 DOCA_ERROR_* 返回。即使用户没有明确提及“DOCA DMA”或“doca_mmap”，也会触发 — 典型的隐式短语包括“在不使用 CPU 的情况下将主机缓冲区 memcpy 到 BlueField”、“将批量副本卸载到 DPU”、“第一次提交时复制返回 NOT_PERMITTED”、“对于一个 DMA 任务来说缓冲区太大”、“任务已提交但未完成”或“两个内存区域之间的分散-收集副本”。拒绝并在其他地方路由跨网络副本 (DOCA RDMA)、生产者/消费者消息传递 (DOCA Comch)、DOCA 核心/进度引擎内部结构或 DOCA 安装 - 这些属于其他技能。"
     },
     {
       "id": "doca-dms",
@@ -20917,7 +20922,8 @@
       "sourcePath": "skills/doca-dms",
       "contentHash": "0a3718dcb050e7ee",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "BlueField、Arm/x86 ホスト、または Kubernetes ポッド上で NVIDIA DOCA 管理サービスを操作します: DOCA 3.5 以降、ローカルの `dms-cli` (YANG パスごとに 1 つのコマンド、サーバーなし)、および `dmsd` + `dmspe` サービス: デプロイメントと認証を選択し、`-allowed_users` および `dmsgroup` を構成し、gNMI Get/Set を使用し、サポートされている gNOI を実行します。ワークフロー、およびフロントエンド/バックエンドの障害をデバッグします。 「gRPC を介したリモート BlueField の管理」、「オーケストレーターからの gNOI 再起動」、またはフリート管理リクエストに対して「DMS」がなくてもトリガーされます。安全性: 再起動、OS のインストール、出荷時設定へのリセット、および管理対象ファイルの削除は破壊的であり、ターゲットにバインドされた明示的な確認が必要です。決して投機的にそれらを呼び出さないでください。インストールとライブラリ/API ビルドの質問は別の場所にルーティングし、テレメトリのストリーミングと集計は doca-dts (DOCA Telemetry Service) にルーティングします。"
+      "descriptionJa": "BlueField、Arm/x86 ホスト、または Kubernetes ポッド上で NVIDIA DOCA 管理サービスを操作します: DOCA 3.5 以降、ローカルの `dms-cli` (YANG パスごとに 1 つのコマンド、サーバーなし)、および `dmsd` + `dmspe` サービス: デプロイメントと認証を選択し、`-allowed_users` および `dmsgroup` を構成し、gNMI Get/Set を使用し、サポートされている gNOI を実行します。ワークフロー、およびフロントエンド/バックエンドの障害をデバッグします。 「gRPC を介したリモート BlueField の管理」、「オーケストレーターからの gNOI 再起動」、またはフリート管理リクエストに対して「DMS」がなくてもトリガーされます。安全性: 再起動、OS のインストール、出荷時設定へのリセット、および管理対象ファイルの削除は破壊的であり、ターゲットにバインドされた明示的な確認が必要です。決して投機的にそれらを呼び出さないでください。インストールとライブラリ/API ビルドの質問は別の場所にルーティングし、テレメトリのストリーミングと集計は doca-dts (DOCA Telemetry Service) にルーティングします。",
+      "descriptionZh": "在 BlueField、Arm/x86 主机或 Kubernetes pod 上运行 NVIDIA DOCA 管理服务：从 DOCA 3.5 开始，本地“dms-cli”（每个 YANG 路径一个命令，无服务器）和“dmsd”+“dmspe”服务：选择部署和身份验证、配置“-allowed_users”和“dmsgroup”、使用 gNMI Get/Set、运行支持的 gNOI 工作流程以及调试前端/后端故障。即使没有“DMS”，也会触发“通过 gRPC 管理远程 BlueField”、“从协调器重新启动 gNOI”或队列管理请求。安全：重新启动、操作系统安装、恢复出厂设置和删除托管文件具有破坏性，需要目标绑定的显式确认；切勿推测性地调用它们。将安装和库/API 构建问题路由到其他地方，并将遥测流和聚合路由到 doca-dts（DOCA 遥测服务）。"
     },
     {
       "id": "doca-dpa",
@@ -20948,7 +20954,7 @@
       "contentHash": "61b25a84a624073b",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、ユーザーが BlueField 上で実践的な DOCA DPA ホスト側の作業を行う場合に使用します。つまり、「doca_dpa」コア コンテキストの作成、DPACC でコンパイルされた DPA アプリ イメージ (「doca_dpa_app」) のロード、DPA スレッドの作成、「doca_dpa_kernel_launch_update_*」によるカーネルの起動、「doca_dpa_completion」のドレイン、実行などです。 `doca_dpa_cap_*` ディスカバリ、DPA 通信コンポーネント (DPA 間メッセージング) と DPA 動詞コンポーネント (カーネル内 RDMA) のどちらかを選択する、または `doca_dpa_*` から `DOCA_ERROR_*` をデバッグします。 「DOCA DPA」または「データパス アクセラレータ」がなくてもトリガーします: 「ホストから DPA で計算を実行します」、「DPA カーネルがハングし、完了しません」、「起動時の DOCA_ERROR_DRIVER」、「DOCA/DPACC バージョン スキュー」、または「この BlueField は DPA を公開しますか」。 DPA 側カーネル プログラミング自体、DPACC コンパイラ内部、ホスト↔DPU メッセージング (doca-comch)、ホスト側 RDMA (doca-rdma)、および GPU で開始されるネットワーキング (doca-gpunetio) については、別の場所にルーティングします。",
-      "descriptionZh": "当用户在 BlueField 上做 DOCA DPA 的主机侧实操时使用此技能——创建 `doca_dpa` Core 上下文、加载 DPACC 编译的 DPA 应用镜像（`doca_dpa_app`）、创建 DPA 线程、经 `doca_dpa_kernel_launch_update_*` 启动核函数、排空 `doca_dpa_completion`、运行 `doca_dpa_cap_*` 发现阶段、在 DPA comm 组件（DPA 间消息）和 DPA verbs 组件（核内 RDMA）之间做选择，或调试 `doca_dpa_*` 返回的 `DOCA_ERROR_*`。即使没有说「DOCA DPA」或「Data-Path Accelerator」也会触发：「让我的主机在 DPA 上跑计算」「DPA 核函数挂死、没有完成项」「launch 时 DOCA_ERROR_DRIVER」「DOCA 与 DPACC 版本错配」或「这块 BlueField 有没有 DPA」。对 DPA 侧的核函数编程本身、DPACC 编译器内部、主机与 DPU 间消息（doca-comch）、主机侧 RDMA（doca-rdma），以及 GPU 发起的网络（doca-gpunetio），应路由到其他技能。"
+      "descriptionZh": "当用户在 BlueField 上进行 DOCA DPA 主机端实践工作时使用此技能 — 创建“doca_dpa”核心上下文、加载 DPACC 编译的 DPA 应用程序映像 (“doca_dpa_app”)、创建 DPA 线程、通过“doca_dpa_kernel_launch_update_*”启动内核、耗尽“doca_dpa_completion”、运行“doca_dpa_cap_*”发现、选择在 DPA 通信组件（DPA 间消息传递）和 DPA 动词组件（内核内 RDMA）之间，或从“doca_dpa_*”调试“DOCA_ERROR_*”。即使没有“DOCA DPA”或“数据路径加速器”也会触发：“从我的主机在 DPA 上运行计算”、“DPA 内核挂起，未完成”、“启动时 DOCA_ERROR_DRIVER”、“DOCA/DPACC 版本偏差”或“此 BlueField 是否公开 DPA”。在其他地方路由 DPA 端内核编程本身、DPACC 编译器内部结构、主机↔DPU 消息传递 (doca-comch)、主机端 RDMA (doca-rdma) 和 GPU 启动的网络 (doca-gpunetio)。"
     },
     {
       "id": "doca-dpdk-bridge",
@@ -20979,7 +20985,7 @@
       "contentHash": "1fd5219fca05f47d",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "ユーザーが既存の DPDK アプリケーションを持っており、DOCA ネイティブ形式でデータプレーンを書き換えることなく、インプレースで DOCA 機能を追加する場合 (最も一般的には DOCA フロー ハードウェア ステアリング)、DPDK ポート ID を `doca_dev` (`doca_dpdk_port_probe` / `doca_dpdk_port_as_dev`) にバインドし、`rte_mbuf` ↔ を変換する場合に、このスキルを使用します。 `doca_buf`、`doca_dpdk_cap_is_rep_port_supported` のクエリ、またはブリッジ呼び出しからの `DOCA_ERROR_*` のデバッグ。 「DOCA DPDK Bridge」がなくてもトリガー: 「DPDK アプリに DOCA Flow を追加するにはどうすればよいですか」、「DPDK ポートを DOCA に表示できるようにします」、「ブリッジはロードされますが、すべての操作でエラーが返されます」、「pkg-config --exists doca-dpdk-bridge が失敗します」、または「ポート登録時の DOCA_ERROR_NOT_FOUND」。新しい DOCA ネイティブ パケット I/O (doca-eth)、フロー ルール プログラミング (doca-flow)、DOCA または DPDK のインストール (doca-setup)、または RDMA データ移動 (doca-rdma) の場合は、別の場所にルーティングします。",
-      "descriptionZh": "当用户已有 DPDK 应用并希望就地添加 DOCA 能力时使用此技能——最常见的是 DOCA Flow 硬件引导——而不把数据面重写为 DOCA 原生形式：把 DPDK 端口 id 绑定为 `doca_dev`（`doca_dpdk_port_probe` / `doca_dpdk_port_as_dev`）、在 `rte_mbuf` 与 `doca_buf` 之间转换、查询 `doca_dpdk_cap_is_rep_port_supported`，或调试桥接调用返回的 `DOCA_ERROR_*`。即使没有说「DOCA DPDK Bridge」也会触发：「怎么给我的 DPDK 应用加 DOCA Flow」「让 DPDK 端口对 DOCA 可见」「桥加载了但每个操作都报错」「pkg-config --exists doca-dpdk-bridge 失败」或「端口注册时 DOCA_ERROR_NOT_FOUND」。对全新的 DOCA 原生包收发（doca-eth）、流规则编程（doca-flow）、DOCA 或 DPDK 安装（doca-setup），或 RDMA 数据搬运（doca-rdma），应路由到其他技能。"
+      "descriptionZh": "当用户拥有现有的 DPDK 应用程序并就地添加 DOCA 功能（最常见的是 DOCA Flow 硬件控制）而无需以 DOCA 原生形式重写数据平面时，请使用此技能：将 DPDK 端口 ID 绑定到 `doca_dev` (`doca_dpdk_port_probe` / `doca_dpdk_port_as_dev`)，转换 `rte_mbuf` ↔ `doca_buf`，查询`doca_dpdk_cap_is_rep_port_supported`，或从桥接调用调试`DOCA_ERROR_*`。即使没有“DOCA DPDK Bridge”，也会触发：“如何将 DOCA Flow 添加到我的 DPDK 应用程序”、“使 DPDK 端口对 DOCA 可见”、“桥加载但每个操作都返回错误”、“pkg-config --exists doca-dpdk-bridge 失败”或“端口注册时 DOCA_ERROR_NOT_FOUND”。路由到其他地方以进行新的 DOCA 本机数据包 I/O (doca-eth)、流规则编程 (doca-flow)、DOCA 或 DPDK 安装 (doca-setup) 或 RDMA 数据移动 (doca-rdma)。"
     },
     {
       "id": "doca-dts",
@@ -21009,7 +21015,8 @@
       "sourcePath": "skills/doca-dts",
       "contentHash": "c9f031c280021e7e",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "実際に実行される NVIDIA DOCA Telemetry Service (DTS) をデプロイおよび構成します: (A) BlueField (組み込みの静的ポッド)、(B) x86_64 / aarch64 上のホスト (docker)、または (C) DPF (DPUService / helm chart) — さらに、3 つすべてが共有する共有構成レイヤー (「dts_config.ini」、プロバイダー、エクスポーター、レベル ラベル)。ユーザーの展開タイプがすべてを決定します。まずそれを選んでください。 「DPU 上の prometheus が 9100 では何も表示されない」、「テレメトリ コンテナーが開始直後に終了する」、「ethtool カウンターをテレメトリ DPUService に追加する」、「BlueField の組み込みテレメトリをアップグレードする方法」、または「ラック/ポッドごとのレベル ラベル」の場合は、「DTS」がなくてもトリガーされます。 DOCA 自体、`doca_telemetry` / `doca_telemetry_exporter` ライブラリ API、DPF クラスターのインストール、Grafana / Prometheus サーバーのセットアップまたはダッシュボード / PromQL オーサリング、および BFB / BSP イメージングのインストールを拒否し、別の場所にルーティングします。これらは他のスキルまたは外部製品に属します。"
+      "descriptionJa": "実際に実行される NVIDIA DOCA Telemetry Service (DTS) をデプロイおよび構成します: (A) BlueField (組み込みの静的ポッド)、(B) x86_64 / aarch64 上のホスト (docker)、または (C) DPF (DPUService / helm chart) — さらに、3 つすべてが共有する共有構成レイヤー (「dts_config.ini」、プロバイダー、エクスポーター、レベル ラベル)。ユーザーの展開タイプがすべてを決定します。まずそれを選んでください。 「DPU 上の prometheus が 9100 では何も表示されない」、「テレメトリ コンテナーが開始直後に終了する」、「ethtool カウンターをテレメトリ DPUService に追加する」、「BlueField の組み込みテレメトリをアップグレードする方法」、または「ラック/ポッドごとのレベル ラベル」の場合は、「DTS」がなくてもトリガーされます。 DOCA 自体、`doca_telemetry` / `doca_telemetry_exporter` ライブラリ API、DPF クラスターのインストール、Grafana / Prometheus サーバーのセットアップまたはダッシュボード / PromQL オーサリング、および BFB / BSP イメージングのインストールを拒否し、別の場所にルーティングします。これらは他のスキルまたは外部製品に属します。",
+      "descriptionZh": "在实际运行时部署和配置 NVIDIA DOCA 遥测服务 (DTS)：(A) BlueField（内置静态 Pod）、(B) x86_64 / aarch64 上的主机 (docker) 或 (C) DPF（DPUService / helm 图表） - 加上所有三者共享的共享配置层（`dts_config.ini`、providers、exporters、level labels）。用户的部署类型决定一切；先选它。即使没有“DTS”，也会触发“DPU 上的 prometheus 在 9100 上没有显示任何内容”、“遥测容器在启动后立即退出”、“将 ethtool 计数器添加到遥测 DPUService”、“如何升级 BlueField 上的内置遥测”或“每个机架/pod 的级别标签”。拒绝并路由到其他地方安装 DOCA 本身、`doca_telemetry` / `doca_telemetry_exporter` 库 API、安装 DPF 集群、Grafana / Prometheus 服务器设置或仪表板 / PromQL 创作以及 BFB / BSP 映像 - 这些属于其他技能或外部产品。"
     },
     {
       "id": "doca-erasure-coding",
@@ -21040,7 +21047,7 @@
       "contentHash": "be2327b0981356e7",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "BlueField DPU、ConnectX NIC、またはホスト上の DOCA Erasurecoding (Reed-Solomon、doca_ec) を使用したハードウェア オフロード型のイレイジャー コーディング: データ ブロックのパリティの生成、生き残ったブロックから失われたブロックの再構築、および変更後のパリティのリフレッシュ。 「1 つのデータ ブロックが変更されました。再エンコードせずにパリティを更新するにはどうすればよいですか」、「ディスクに障害が発生し、2 つのパリティ ブロックが失われています。再構築できますか」、「12 個のディスクにわたる RAID-6 の回復力」、「doca_ec_task_create は NOT_PERMITTED を返します」、または「この N+K レイアウトはまだ回復可能ですか」を DOCA Erasurecoding に名前を付けなくてもトリガーします。 doca_ec コンテキストの起動、タスクの作成 / 回復 / 更新、マトリックス タイプ / N / K / ブロック サイズ、サイジング前の doca_ec_cap_* クエリ、doca_mmap src/dst 権限、および doca_ec_task_* からの DOCA_ERROR_* について説明します。非リードソロモン コード (ファウンテン /LDPC / ラプター)、純粋なレプリケーション デザイン、ネットワーク FEC、またはその他の DOCA アクセラレータ ライブラリ (SHA / 圧縮 / AES-GCM / DMA) については、拒否して別の場所にルーティングします。",
-      "descriptionZh": "在 BlueField DPU、ConnectX 网卡或主机上用 DOCA Erasure Coding（Reed-Solomon，doca_ec）做硬件卸载纠删码：为数据块生成校验、从幸存块重建丢失块，以及变更后刷新校验。由「一个数据块变了，怎么不重新编码就刷新校验」「坏了一块盘、丢了 2 个校验块，还能重建吗」「12 块盘的 RAID-6 韧性」「我的 doca_ec_task_create 返回 NOT_PERMITTED」或「这种 N+K 布局还能恢复吗」触发，即使没有点名 DOCA Erasure Coding。涵盖建立 doca_ec 上下文、create / recover / update 任务、矩阵类型 / N / K / 块大小、定尺寸前的 doca_ec_cap_* 查询、doca_mmap 源/目的权限，以及 doca_ec_task_* 返回的 DOCA_ERROR_*。对非 Reed-Solomon 编码（喷泉码 / LDPC / Raptor）、纯复制设计、网络 FEC，或其他 DOCA 加速器库（SHA / Compress / AES-GCM / DMA），应拒绝并路由到其他技能。"
+      "descriptionZh": "在 BlueField DPU、ConnectX NIC 或主机上使用 DOCA 擦除编码（Reed-Solomon、doca_ec）进行硬件卸载擦除编码：为数据块生成奇偶校验、从幸存者重建丢失的块以及在更改后刷新奇偶校验。触发“一个数据块已更改，如何在不重新编码的情况下刷新奇偶校验”、“一个磁盘发生故障且 2 个奇偶校验块消失了，我可以重建吗？”、“跨 12 个磁盘的 RAID-6 弹性”、“我的 doca_ec_task_create 返回 NOT_PERMITTED”或“此 N+K 布局是否仍然可恢复”，即使没有命名 DOCA 擦除编码。涵盖了启动 doca_ec 上下文、创建/恢复/更新任务、矩阵类型/N/K/块大小、调整大小之前的 doca_ec_cap_* 查询、doca_mmap src/dst 权限以及 doca_ec_task_* 中的 DOCA_ERROR_*。拒绝并路由到其他地方的非 Reed-Solomon 代码（fountain / LDPC / raptor）、纯复制设计、网络 FEC 或其他 DOCA 加速器库（SHA / compress / AES-GCM / DMA）。"
     },
     {
       "id": "doca-eth",
@@ -21071,7 +21078,7 @@
       "contentHash": "ec1a99d0b52ed333",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、BlueField DPU または ConnectX NIC での実践的な DOCA イーサネット パケット キュー作業に使用します。ポート / リプレゼンテーション / SF で `doca_eth_rxq` または `doca_eth_txq` を起動し、4 つの `enum doca_eth_rxq_type` 値 (`_REGULAR` / `_CYCLIC` / `_MANAGED_MEMPOOL`) から選択します。 / `_SHARED_MEMPOOL`)、`_cap_*` クエリに対するバーストまたはスキャッターギャザーの長さのサイジング、`doca_eth_txq_task_send` / `_lso_send` (パケット `doca_buf`s を運ぶ - `doca_eth_frame` 構造体が存在しない) の送信、またはイーサネット呼び出しからの DOCA_ERROR_* のデバッグ。 「doca_eth_rxq」と「doca_eth_txq」は 2 つのコア コンテキストです。 1 つの `doca_ctx_start()` は両方をカバーしません。暗黙的なフレーズでトリガーします: 「RX キューは起動していますが、パケットは到着しません」、「送信タスクがライン レートで再び戻ります」、「固定 MTU イングレスのキュー タイプはどれですか」、「sudo を使用しないとデバイスのオープンに失敗します」、または「ここで L3 チェックサム オフロードが利用可能ですか」。 DOCA、フロー ルール/ステアリング プログラミング、ホスト↔DPU 制御メッセージング、または RDMA データ移動のインストールを拒否し、別の場所にルーティングします。",
-      "descriptionZh": "此技能用于在 BlueField DPU 或 ConnectX 网卡上做 DOCA 以太网包队列的实操——在端口/代表口/SF 上建立 `doca_eth_rxq` 或 `doca_eth_txq`、在 `enum doca_eth_rxq_type` 的四个值（`_REGULAR` / `_CYCLIC` / `_MANAGED_MEMPOOL` / `_SHARED_MEMPOOL`）中选择、按 `_cap_*` 查询定 burst 或分散-聚合长度、提交 `doca_eth_txq_task_send` / `_lso_send`（携带数据包的 `doca_buf`——不存在 `doca_eth_frame` 结构体），或调试以太网调用返回的 DOCA_ERROR_*。`doca_eth_rxq` 和 `doca_eth_txq` 是两个独立的 Core 上下文；一次 `doca_ctx_start()` 无法同时覆盖两者。由隐含说法触发：「我的 RX 队列建起来了但收不到包」「send 任务在线速下返回 AGAIN」「固定 MTU 的入流量该用哪种队列」「不开 sudo 设备就打不开」或「这里支不支持 L3 校验和卸载」。对安装 DOCA、流规则/引导编程、主机与 DPU 间控制消息，或 RDMA 数据搬运，应拒绝并路由到其他技能。"
+      "descriptionZh": "使用此技能在 BlueField DPU 或 ConnectX NIC 上进行 DOCA 以太网数据包队列实践工作 — 在端口/表示器/SF 上调出“doca_eth_rxq”或“doca_eth_txq”，在四个“枚举 doca_eth_rxq_type”值（“_REGULAR”/“_CYCLIC”/“_MANAGED_MEMPOOL”/ `_SHARED_MEMPOOL`），根据`_cap_*`查询调整突发或分散收集长度，提交`doca_eth_txq_task_send`/`_lso_send`（携带数据包`doca_buf`s - 不存在`doca_eth_frame`结构），或者从以太网调用调试DOCA_ERROR_*。 `doca_eth_rxq` 和 `doca_eth_txq` 是两个核心上下文；一个 `doca_ctx_start()` 并不能涵盖两者。触发隐式短语：“我的 RX 队列已启动，但没有数据包到达”、“发送任务以线路速率再次返回”、“固定 MTU 入口的队列类型”、“设备打开在没有 sudo 的情况下失败”或“此处是否提供 L3 校验和卸载”。拒绝并路由到其他地方安装 DOCA、流规则/转向编程、主机↔DPU 控制消息传递或 RDMA 数据移动。"
     },
     {
       "id": "doca-firefly",
@@ -21102,7 +21109,7 @@
       "contentHash": "0d49b9f6ca2f3616",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、ユーザーが BlueField 上の DOCA Firefly Service コンテナを操作している場合、つまり 4 つの PTP 構成軸 (ロール / プロファイル / ドメイン / インターフェイス) を選択する場合、BlueField PHC + ホスト フォロワー + コンシューマー ワークロードのペアを配線する場合、PTP グレードの時間が必要かどうか (chrony / NTP と比較) を決定する場合、または PTP が同期していない場合やホスト クロックが追従していない場合の Firefly 導入環境をデバッグする場合に使用します。ユーザーが「DOCA Firefly」または「PTP」を明示的に言及していない場合でもトリガーされます。典型的な暗黙的な表現には、「コンテナは緑色ですが、PTP は LISTENING を超えて進みません」、「Firefly は同期済みと言っていますが、ホスト クロックはまだドリフトしています」、「同期は取得されましたが、オフセットは数十マイクロ秒です」、「Rivermax SMPTE ワークロードには PTP が必要です」、または「chrony は十分です」などがあります。 DOCA、ホスト側 chrony / ptp4l 構成本体、PTP トポロジ / 境界クロック設計、規律ある PHC を読み取る DOCA アプリの構築、またはその他の DOCA サービス (DMS、Flow-Inspector、HBN) のインストールを拒否して別の場所にルーティングします。これらは他のスキルに属します。",
-      "descriptionZh": "当用户在 BlueField 上运营 DOCA Firefly Service 容器时使用此技能——选择四个 PTP 配置轴（角色 / profile / domain / 接口）、接好 BlueField PHC + 主机跟随者 + 消费负载的配对、判断是否真的需要 PTP 级时间（对比 chrony / NTP），或调试 PTP 不同步或主机时钟不跟随的 Firefly 部署。即使用户没有明确提「DOCA Firefly」或「PTP」也会触发——典型隐含说法：「容器是绿的但 PTP 永远停在 LISTENING」「Firefly 说同步了但主机时钟还在漂」「sync acquired 但偏移有几十微秒」「我的 Rivermax SMPTE 负载需要 PTP」或「chrony 够不够用」。对安装 DOCA、主机侧 chrony / ptp4l 配置本体、PTP 拓扑 / 边界时钟设计、构建读取受控 PHC 的 DOCA 应用，或其他 DOCA 服务（DMS、Flow-Inspector、HBN），应拒绝并路由到其他技能。"
+      "descriptionZh": "当用户在 BlueField 上操作 DOCA Firefly 服务容器时使用此技能 — 选择四个 PTP 配置轴（角色/配置文件/域/接口），连接 BlueField PHC + 主机跟随器 + 消费者工作负载配对，决定是否需要 PTP 级时间（与 chrony/NTP），或者调试 PTP 不同步或主机时钟不跟随的 Firefly 部署。即使用户没有明确提及“DOCA Firefly”或“PTP”，也会触发 - 典型的隐式短语包括“容器绿色，但 PTP 永远不会超过监听”、“Firefly 说已同步，但主机时钟仍然漂移”、“已获取同步，但偏移量为数十微秒”、“我的 Rivermax SMPTE 工作负载需要 PTP”或“时间足够好”。拒绝并路由到其他地方安装 DOCA、主机端 chrony / ptp4l 配置体、PTP 拓扑 / 边界时钟设计、构建读取规范 PHC 的 DOCA 应用程序或其他 DOCA 服务（DMS、Flow-Inspector、HBN）——这些属于其他技能。"
     },
     {
       "id": "doca-flow",
@@ -21133,7 +21140,7 @@
       "contentHash": "c8a80f78172585b8",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "C アプリケーションにリンクされた NVIDIA NIC/DPU 上の DOCA Flow パケット ステアリング: マッチ/アクション パイプ、ポート、リプレゼンテーション、フォワーディング、ヘアピン、カウンター。 「DOCA Flow」という名前が付けられていない場合でも、パケット ステアリング、分類子、ルール マッチング、リプレゼンテーション、ヘアピン、または 5 タプルからキューへの質問をトリガーします。ハードウェア プログラミング前のパイプ検証、Flow/DOCA バージョンの一致、Flow API エラーについても説明します。最初のアプリ: ローカル バンドル (doca-setup、doca-programming-guide、doca-flow、doca-public-knowledge-map) に従います。ステージ 1 は、nvcr.io/nvidia/doca/doca をプルします (NGC カタログ タグ、決して発明しない)。ステージ 2 には実際の NIC が必要です。次に、コンテナ内のサンプルを ls します。 main.c、Dockerfile、または手動で入力した -l フラグを決して発行しないでください。ソフトウェアのみのホスト パイプライン、プレーン DPDK `rte_flow`、カーネル TC、OVS、BFB の起動、および DPU OS のインストールを別の場所にルーティングします。 DPU OS のインストールは破壊的であるため、常に明示的な確認が必要です。",
-      "descriptionZh": "在 NVIDIA 网卡/DPU 上做 DOCA Flow 包引导，并链接进 C 应用：匹配/动作管道、端口、代表口、转发、hairpin、计数器。由包引导、分类器、规则匹配、代表口、hairpin 或五元组到队列的问题触发，即使没有点名「DOCA Flow」。也涵盖硬件编程前的管道校验、Flow/DOCA 版本匹配，以及 Flow API 错误。第一个应用：跟随本地捆绑流程（doca-setup、doca-programming-guide、doca-flow、doca-public-knowledge-map）。第 1 阶段拉取 nvcr.io/nvidia/doca/doca（NGC 目录标签，绝不臆造）；第 2 阶段需要一块真实的网卡。然后在容器内 ls samples；绝不凭空输出 main.c、Dockerfile 或手打的 -l 旗标。纯软件的主机管道、裸 DPDK `rte_flow`、内核 TC、OVS、BFB 启动和 DPU OS 安装请路由到别处。DPU OS 安装具有破坏性，且总是需要明确确认。"
+      "descriptionZh": "NVIDIA NIC/DPU 上的 DOCA Flow 数据包控制，链接到 C 应用程序：匹配/操作管道、端口、表示器、转发、发夹、计数器。即使未命名“DOCA Flow”，也会触发数据包控制、分类器、规则匹配、表示器、发夹或 5 元组到队列问题。还涵盖硬件编程之前的管道验证、Flow/DOCA 版本匹配以及 Flow API 错误。第一个应用程序：遵循本地捆绑包（doca-setup、doca-programming-guide、doca-flow、doca-public-knowledge-map）。第 1 阶段拉取 nvcr.io/nvidia/doca/doca（NGC 目录标签，切勿发明）；第 2 阶段需要真正的 NIC。然后 ls 容器内的样本；永远不要发出 main.c、Dockerfile 或手动输入的 -l 标志。在其他地方路由纯软件主机管道、普通 DPDK“rte_flow”、内核 TC、OVS、BFB 启动和 DPU 操作系统安装。 DPU 操作系统安装具有破坏性，并且始终需要明确确认。"
     },
     {
       "id": "doca-flow-tune",
@@ -21164,7 +21171,7 @@
       "contentHash": "14b2c0d8ad59371d",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、ユーザーがライブまたはキャプチャされた `doca-flow` パイプラインを `doca_flow_tune` でチューニングするときに使用します。つまり、パイプ / カウンター / KPI 状態のスナップショットを作成し、チューニング軸 (ルールの配置、リソース ヒント / テーブルのサイジング、ハードウェア オフロード モード) と一致する測定値 (ルールのインストール レート、ルックアップ レイテンシー、ハードウェア カウンター デルタ) を選択し、オフラインまたはオンライン (読み取り専用または状態変更) モードで実行し、ダンパー CSV を読み取ります。 JSON を分析/人魚を視覚化するか、推奨事項をフロー プログラムに適用します。ユーザーが明示的に「doca_flow_tune」に言及していない場合でもトリガーします。典型的な暗黙的な表現には、「BlueField ではフロー ルールのインストール率が低い」、「このパイプに対するテーブル サイズ設定が間違っているように見える」、「調整の視覚化ステップが空である」、「前後のカウンターが動かない」、または「この推奨事項がヒットする doca-flow ノブ」などがあります。 doca-flow アプリケーションの作成、DOCA インストール、または Flow テレメトリのストリーミングについては、拒否して別の場所にルーティングします。これらは他のスキルに属します。",
-      "descriptionZh": "当用户正在用 `doca_flow_tune` 调优在线或已捕获的 `doca-flow` 管道时使用此技能——对管道/计数器/KPI 状态做快照、挑选调优轴（规则放置、资源提示/表容量、硬件卸载模式）和匹配的度量（规则安装速率、查找延迟、硬件计数器增量）、运行离线或在线（只读或改变状态）模式、读取 dumper CSV / analyze JSON / visualize mermaid，或把建议应用回 Flow 程序。即使用户没有明确说「doca_flow_tune」也会触发——典型的隐含说法包括「BlueField 上 Flow 规则安装速率低」「这个管道的表容量看起来不对」「tune visualize 一步是空的」「前后计数器不动」「这条建议会打到哪个 doca-flow 旋钮」。对编写 doca-flow 应用、DOCA 安装或流式 Flow 遥测，应拒绝并路由到其他技能。"
+      "descriptionZh": "当用户使用“doca_flow_tune”调整实时或捕获的“doca-flow”管道时使用此技能 - 快照管道/计数器/KPI状态，选择调整轴（规则放置，资源提示/表大小调整，硬件卸载模式）和匹配的测量（规则安装率，查找延迟，硬件计数器增量），离线或在线运行（只读或状态更改）模式，读取转储程序CSV/分析JSON/可视化美人鱼，或应用回到 Flow 计划的建议。即使用户没有明确提及“doca_flow_tune”也会触发 - 典型的隐式短语包括“BlueField 上的 Flow 规则安装率较低”、“此管道的表大小调整看起来错误”、“调整可视化步骤为空”、“计数器不移动之前/之后”或“此建议命中哪个 doca-flow 旋钮”。拒绝并路由到其他地方来编写 doca-flow 应用程序、DOCA 安装或流式 Flow 遥测 — 这些属于其他技能。"
     },
     {
       "id": "doca-gpunetio",
@@ -21195,7 +21202,7 @@
       "contentHash": "b9c6bcfe26e65ce6",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、ユーザーが実践的な DOCA GPUNetIO プログラミングを行うときに使用します。つまり、NVIDIA GPU 上の CUDA カーネルを doca_gpu_eth_rxq / doca_gpu_eth_txq 経由で doca-eth キューに接続し、CUDA デバイスごとの doca_gpu コンテキストを立ち上げ、GPU に表示されるキューを排出する永続的な CUDA カーネルを設計し、デュアル機能チェック (DOCA) を実行します。 cap-query と cudaGetDeviceProperties)、doca_buf_arr_create を介した cudaMalloc プールの登録、または GPUNetIO API から返される DOCA_ERROR_* のデバッグ。ユーザーが「DOCA GPUNetIO」または「永続カーネル」について明示的に言及していない場合でもトリガーされます。一般的な暗黙的な表現には、「CUDA カーネルが NIC からパケットを直接読み取る」、「BlueField 上の GPU によって開始されるネットワーク」、「doca_gpu_create 上の DOCA_ERROR_DRIVER」、「nvidia_peermem がロードされていません」などがあります。 「パケットごとのカーネルが遅すぎる」、または「GPU カーネルがパケットを送信している」。一般的な CUDA プログラミング、DOCA イーサネット キューの起動、DOCA DPA、または DOCA インストールについては、拒否して別の場所にルーティングします。これらは他のスキルに属します。\\n",
-      "descriptionZh": "当用户在做 DOCA GPUNetIO 的实操编程时使用此技能——把 NVIDIA GPU 上的 CUDA 核函数经 doca_gpu_eth_rxq / doca_gpu_eth_txq 接到 doca-eth 队列、建立每 CUDA 设备的 doca_gpu 上下文、设计排空 GPU 可见队列的持久 CUDA 核函数、运行双重能力检查（DOCA cap 查询加 cudaGetDeviceProperties）、经 doca_buf_arr_create 注册 cudaMalloc 池，或调试 GPUNetIO API 返回的 DOCA_ERROR_*。即使用户没有明确提「DOCA GPUNetIO」或「持久核函数」也会触发——典型隐含说法：「CUDA 核函数直接从网卡读包」「BlueField 上的 GPU 发起网络」「doca_gpu_create 时 DOCA_ERROR_DRIVER」「nvidia_peermem 没加载」「每包一核太慢」或「GPU 核函数发包」。对一般 CUDA 编程、DOCA 以太网队列启动、DOCA DPA，或 DOCA 安装，应拒绝并路由到其他技能。\n"
+      "descriptionZh": "当用户进行实践 DOCA GPUNetIO 编程时使用此技能 - 通过 doca_gpu_eth_rxq / doca_gpu_eth_txq 将 NVIDIA GPU 上的 CUDA 内核连接到 doca-eth 队列，建立每个 CUDA 设备 doca_gpu 上下文，设计耗尽 GPU 可见队列的持久 CUDA 内核，运行双重功能检查（DOCA cap-query 加 cudaGetDeviceProperties），注册cudaMalloc 池通过 doca_buf_arr_create 或调试从 GPUNetIO API 返回的 DOCA_ERROR_*。即使用户没有明确提及“DOCA GPUNetIO”或“持久内核”，也会触发 - 典型的隐式措辞包括“CUDA 内核直接从 NIC 读取数据包”、“BlueField 上的 GPU 启动网络”、“doca_gpu_create 上的 DOCA_ERROR_DRIVER”、“nvidia_peermem 未加载”、“每包内核太慢”、或“GPU 内核发送数据包”。拒绝并路由到其他地方进行常规 CUDA 编程、DOCA 以太网队列启动、DOCA DPA 或 DOCA 安装 - 这些属于其他技能。\\n"
     },
     {
       "id": "doca-hardware-safety",
@@ -21225,7 +21232,7 @@
       "contentHash": "3d77d6d5fd1980f9",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "エージェントがライブ システム上の DPU / NIC ハードウェア状態に影響を与える変更を推奨または適用しようとしているときは常に、このスキルを使用します。mlxconfig ファームウェア パラメータの書き込み、NIC ファームウェアの書き込み、BFB 再フラッシュ、NIC ↔ DPU モードの反転、SR-IOV またはデバイス エミュレーション スロットの有効化、カーネル ブート パラメータの変更 (IOMMU、hugepages、VFIO)、PCIe の再バインド / 再スキャン / リンク状態の反転、BlueField コールド再起動、または BlueField サーマル シャットダウンの修復。プリフライト インベントリ、OOB 到達可能性、メンテナンス ウィンドウ、レプリカ リハーサル、ロールバックの変更をラップします。暗黙的なフレーズでトリガー: 「SSH で BlueField モードを切り替えます」、「SR-IOV を有効にして再起動します」、「mlxconfig 設定を変更します」、「新しい NIC ファームウェアをフラッシュします」、「ファームウェアは焼き付けられましたが、mlxconfig には古い値が表示されます」、「BlueField サーマル シャットダウン」。読み取り専用のインベントリまたはバージョン クエリ (doca-version、doca-caps) には使用できません。オリエンテーション (doca-public-knowledge-map)、インストールまたは環境デバッグ (doca-setup)、およびプログラム側のデバッグ (doca-debug、doca-programming-guide) を拒否します。\\n",
-      "descriptionZh": "每当智能体即将建议或实施一项会触及在线系统的 DPU/网卡硬件状态的变更时使用此技能——mlxconfig 固件参数写入、网卡固件烧写、BFB 重刷、网卡与 DPU 模式切换、启用 SR-IOV 或设备仿真插槽、内核启动参数变更（IOMMU、大页、VFIO）、PCIe 重绑定/重扫描/链路状态切换、BlueField 冷重启，或修复 BlueField 过热关机。把变更包进飞行前盘点、带外可达性、维护窗口、副本演练和回滚之中。由隐含说法触发：「通过 SSH 把 BlueField 模式切换过去」「启用 SR-IOV 并重启」「改一个 mlxconfig 设置」「刷新网卡固件」「固件烧了但 mlxconfig 显示旧值」「BlueField 过热关机」。不用于只读的盘点或版本查询（doca-version、doca-caps）。对方向指引（doca-public-knowledge-map）、安装或环境调试（doca-setup）和程序侧调试（doca-debug、doca-programming-guide），应拒绝并路由到其他技能。\n"
+      "descriptionZh": "每当代理要建议或应用涉及实时系统上的 DPU/NIC 硬件状态的更改时，请使用此技能 - mlxconfig 固件参数写入、NIC 固件刻录、BFB 刷新、NIC ↔ DPU 模式翻转、SR-IOV 或设备仿真插槽启用、内核引导参数更改（IOMMU、大页、VFIO）、PCIe 重新绑定/重新扫描/链接状态翻转、BlueField 冷重启或修复BlueField 热关断。将变更包含在飞行前清单、OOB 可访问性、维护窗口、副本排练和回滚中。触发隐式措辞：“通过 SSH 翻转 BlueField 模式”、“启用 SR-IOV 并重新启动”、“更改 mlxconfig 设置”、“刷新新的 NIC 固件”、“烧录固件但 mlxconfig 显示旧值”、“BlueField 热关机”。不适用于只读清单或版本查询（doca-version、doca-caps）。拒绝方向 (doca-public-knowledge-map)、安装或环境调试 (doca-setup) 和程序端调试 (doca-debug、doca-programming-guide)。\\n"
     },
     {
       "id": "doca-mgmt",
@@ -21255,7 +21262,8 @@
       "sourcePath": "skills/doca-mgmt",
       "contentHash": "829f455718b932dc",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "このスキルは、ユーザーが BlueField / ConnectX デバイスに対して実践的な DOCA 管理プログラミングを行う場合に使用します。つまり、管理コンテキストまたは代表コンテキスト (doca_mgmt_dev_ctx / doca_mgmt_dev_rep_ctx) の立ち上げ、デバイス キャップのクエリ (データダイレクト、キャップ全般)、輻輳制御のグローバル ステータスの切り替え、診断データの変更、ICM クォータの設定、または未加工のファームウェア コマンドの発行を行います。 doca_mgmt_raw_cmd を適切なスコープ (CONFIGURATION / DEBUG_READ_ONLY / DEBUG_WRITE / DEBUG_WRITE_FULL) で設定します。ユーザーが「DOCA 管理」と言わなくてもトリガーします。一般的な暗黙の表現には、「すべての BlueField を調べてデバイスの状態を読み取るフリート ツール」、「VF でのデータダイレクトの切り替え」、「代表者ごとの ICM クォータの設定」、「C からの raw ファームウェア コマンドの送信」、「raw_cmd からの DOCA_ERROR_IO_FAILED」、「fwctl ioctl が失敗しています」などがあります。 mlxconfig の直接操作、BFB / ファームウェアの再フラッシュ、ストリーミング テレメトリ、doca_caps CLI スナップショット、または DOCA 自体のインストールについては、拒否して別の場所にルーティングします。これらは他のスキルに属します。"
+      "descriptionJa": "このスキルは、ユーザーが BlueField / ConnectX デバイスに対して実践的な DOCA 管理プログラミングを行う場合に使用します。つまり、管理コンテキストまたは代表コンテキスト (doca_mgmt_dev_ctx / doca_mgmt_dev_rep_ctx) の立ち上げ、デバイス キャップのクエリ (データダイレクト、キャップ全般)、輻輳制御のグローバル ステータスの切り替え、診断データの変更、ICM クォータの設定、または未加工のファームウェア コマンドの発行を行います。 doca_mgmt_raw_cmd を適切なスコープ (CONFIGURATION / DEBUG_READ_ONLY / DEBUG_WRITE / DEBUG_WRITE_FULL) で設定します。ユーザーが「DOCA 管理」と言わなくてもトリガーします。一般的な暗黙の表現には、「すべての BlueField を調べてデバイスの状態を読み取るフリート ツール」、「VF でのデータダイレクトの切り替え」、「代表者ごとの ICM クォータの設定」、「C からの raw ファームウェア コマンドの送信」、「raw_cmd からの DOCA_ERROR_IO_FAILED」、「fwctl ioctl が失敗しています」などがあります。 mlxconfig の直接操作、BFB / ファームウェアの再フラッシュ、ストリーミング テレメトリ、doca_caps CLI スナップショット、または DOCA 自体のインストールについては、拒否して別の場所にルーティングします。これらは他のスキルに属します。",
+      "descriptionZh": "当用户针对 BlueField / ConnectX 设备进行 DOCA 管理实践编程时，请使用此技能 — 建立管理或表示器上下文 (doca_mgmt_dev_ctx / doca_mgmt_dev_rep_ctx)、查询设备上限（数据直接、一般上限）、切换拥塞控制全局状态、修改诊断数据、设置 ICM 配额或通过 doca_mgmt_raw_cmd 发出原始固件命令正确的范围（CONFIGURATION / DEBUG_READ_ONLY / DEBUG_WRITE / DEBUG_WRITE_FULL）。即使用户没有说“DOCA Management”，也会触发 - 典型的隐式短语包括“遍历每个 BlueField 并读取设备状态的队列工具”、“在 VF 上切换数据直接”、“为每个表示器设置 ICM 配额”、“从 C 发送原始固件命令”、“来自 raw_cmd 的 DOCA_ERROR_IO_FAILED”或“fwctl ioctl 失败”。拒绝并路由到其他地方进行 mlxconfig 直接操作、BFB/固件刷新、流式遥测、doca_caps CLI 快照或 DOCA 安装本身 — 这些属于其他技能。"
     },
     {
       "id": "doca-ngauge",
@@ -21286,7 +21294,7 @@
       "contentHash": "6d6339f5116e334c",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、オペレータが DOCA ngauge ツールを操作して、NIC ハードウェア カウンタを調査し、収集されたデータを HDF5 形式で保存することにより、単一ノード上のネットワーク パフォーマンスを分析、視覚化、およびデバッグするときに使用します。ユーザーが「DOCA ngauge」と言わなくてもトリガーします。暗黙的な表現には、「NIC ハードウェア カウンターを調査する」、「HDF5 パフォーマンス データを収集する」、「ゲージ出力をプロットする」、「BlueField/ConnectX でカウンターをサンプルする」、「単一ノードでネットワーク パフォーマンスを測定する」、「ハードウェア カウンターを使用してネットワーク パフォーマンスをデバッグする」、「ゲージ YAML 構成を実行する」、「ゲージ HDF5 出力を解析する」などがあります。拒否して別の場所にルーティングします。DOCA のインストール/起動は doca-setup に、バージョンに関する質問は doca-version に、ハードウェア/ファームウェアの状態変更は doca-hardware-safety に、生のパケット I/O は doca-eth に、ホスト DPU メッセージングは​​ doca-comch に送信します。",
-      "descriptionZh": "当操作员正驱动 DOCA ngauge 工具——通过探测网卡硬件计数器并以 HDF5 格式存储采集数据，在单节点上分析、可视化和调试网络性能时使用此技能。即使用户没有说「DOCA ngauge」也会触发——隐含说法包括「探测网卡硬件计数器」「采集 HDF5 性能数据」「绘制 ngauge 输出」「在 BlueField/ConnectX 上采样计数器」「测量单节点网络性能」「用硬件计数器调试网络性能」「运行 ngauge YAML 配置」「解析 ngauge HDF5 输出」。对 DOCA 安装/启动交给 doca-setup、版本问题交给 doca-version、硬件/固件状态变更交给 doca-hardware-safety、裸包收发交给 doca-eth、主机-DPU 消息交给 doca-comch，应拒绝并路由。"
+      "descriptionZh": "当操作员驱动 DOCA ngauge 工具通过探测 NIC 硬件计数器并以 HDF5 格式存储收集的数据来分析、可视化和调试单个节点上的网络性能时，可以使用此技能。即使用户没有说“DOCA ngauge”也会触发 - 隐式短语包括“探测 NIC 硬件计数器”、“收集 HDF5 性能数据”、“绘制 ngauge 输出”、“BlueField/ConnectX 上的样本计数器”、“测量单个节点上的网络性能”、“使用硬件计数器调试网络性能”、“运行 ngauge YAML 配置”、“解析 ngauge HDF5 输出”。拒绝并路由到其他地方：DOCA 安装/启动到 doca-setup、版本问题到 doca-version、硬件/固件状态更改到 doca-hardware-safety、原始数据包 I/O 到 doca-eth，以及主机 DPU 消息传递到 doca-comch。"
     },
     {
       "id": "doca-pcc",
@@ -21317,7 +21325,7 @@
       "contentHash": "c148b3bbc3713e07",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "ユーザーがホスト側の DOCA PCC 作業を実践して、カスタム プログラマブル輻輳制御アルゴリズムを BlueField DPU にロードするときに、このスキルを使用します。つまり、ポートごとの「doca_pcc」コンテキストを作成し、「dpacc」でコンパイルされた「doca_pcc_app」を RoCE ベアリング ポートの「doca_dev」にロードし、パラメータ化し、トリプル軸機能の検出 (DOCA cap-query + DPA 対応 BlueField + ファームウェア カスタム PCC スロットが有効）、または `doca_pcc_*` から `DOCA_ERROR_*` をデバッグします。明示的な「DOCA PCC」の表現がなくてもトリガーされます。暗黙的な形式には、「独自の輻輳制御を BF ポートにロードする」、「アルゴリズムのロード時に DOCA_ERROR_NOT_PERMITTED 」、「カスタム アルゴリズムを接続するときの DOCA_ERROR_DRIVER」、「カスタム レート更新は RoCE トラフィックに影響を与えない」、「ロードは成功するが、オンワイヤでは変更されない」などが含まれます。 DPA 側のアルゴリズム本体の設計、「pcc_counters」 CLI、ConnectX ファームウェアのデフォルトの工場出荷時の PCC、または RDMA / RoCE トラフィックの設定については、拒否して別の場所にルーティングします。これらは他のスキルに属します。",
-      "descriptionZh": "当用户在主机侧做 DOCA PCC 实操，把自定义可编程拥塞控制算法装载到 BlueField DPU 时使用此技能——创建每端口的 `doca_pcc` 上下文、把 `dpacc` 编译的 `doca_pcc_app` 装载到承载 RoCE 端口的 `doca_dev` 上、为其参数化、走完三轴能力发现（DOCA cap 查询 + 支持 DPA 的 BlueField + 固件自定义 PCC 槽位启用），或调试 `doca_pcc_*` 返回的 `DOCA_ERROR_*`。即使没有明确的「DOCA PCC」说法也会触发——隐含形式包括「把我的拥塞控制装到 BF 端口上」「算法装载时 DOCA_ERROR_NOT_PERMITTED」「挂接自定义算法时 DOCA_ERROR_DRIVER」「我的自定义速率更新没影响到 RoCE 流量」或「装载成功但线上没有变化」。对 DPA 侧算法本体设计、`pcc_counters` CLI、ConnectX 固件中的默认工厂 PCC，或搭建 RDMA / RoCE 流量，应拒绝并路由到其他技能。"
+      "descriptionZh": "当用户实际进行主机端 DOCA PCC 工作时，可以使用此技能将自定义可编程拥塞控制算法加载到 BlueField DPU 上 — 创建每个端口“doca_pcc”上下文，将“dpacc”编译的“doca_pcc_app”加载到 RoCE 承载端口的“doca_dev”上，对其进行参数化，进行三轴功能发现（DOCA cap-query + 支持 DPA 的 BlueField + 固件）启用自定义 PCC 插槽），或从“doca_pcc_*”调试“DOCA_ERROR_*”。即使没有显式的“DOCA PCC”措辞也会触发 - 隐式形式包括“将我自己的拥塞控制加载到 BF 端口”、“算法加载时 DOCA_ERROR_NOT_PERMITTED”、“当我附加自定义算法时 DOCA_ERROR_DRIVER”、“我的自定义速率更新不会影响 RoCE 流量”或“加载成功但没有在线更改”。拒绝并路由到其他地方的 DPA 端算法体设计、“pcc_counters”CLI、ConnectX 固件中的默认工厂 PCC，或设置 RDMA / RoCE 流量 - 这些属于其他技能。"
     },
     {
       "id": "doca-pcc-counters",
@@ -21348,7 +21356,7 @@
       "contentHash": "f81d8efdceb17a98",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "ユーザーが DOCA PCC カウンタ ツール (DOCA ツール ディレクトリにある `pcc_counters.sh` bash スクリプト) を呼び出すときにこのスキルを使用して、mst + mlx5 debugfs `diag_cnt` インターフェイスを介して ConnectX / BlueField デバイス上の固定ファームウェア/ハードウェア PCC (プログラマブル輻輳制御) 診断カウンタ (CNP、RTT、WRED ドロップなど) を準備して読み取ります。スクリプトは 2 つの位置引数を取ります — `set | query` と mst デバイス パス — `--help` やサブコマンドなし。 「pcc_counters.sh」または「PCC カウンタ」がなくてもトリガーします。「CNP / RTT / WRED ドロップ カウンタを読み取るにはどうすればよいですか」、「PCC カウンタがゼロでスタックしている」、「スクリプトに Bad Device と表示されています」、または「輻輳制御がこのポートでパケットをドロップしていますか?」。カスタム PCC アルゴリズム (doca-pcc)、工場出荷時のファームウェア PCC 構成、DOCA インストール、またはフリート全体の CC チューニングを作成するには、別の場所にルーティングします。",
-      "descriptionZh": "当用户正在调用 DOCA PCC Counters 工具——DOCA tools 目录下的 `pcc_counters.sh` bash 脚本——经 mst 加 mlx5 debugfs 的 `diag_cnt` 接口，武装并读取 ConnectX / BlueField 设备上固定的固件/硬件 PCC（可编程拥塞控制）诊断计数器（CNP、RTT、WRED-drop 等）时使用此技能。脚本接受两个位置参数——`set | query` 和一个 mst 设备路径——没有 `--help` 也没有子命令。即使没有说「pcc_counters.sh」或「PCC counters」也会触发：「怎么读 CNP / RTT / WRED-drop 计数器」「PCC 计数器卡在零」「脚本说 Bad Device」或「这个端口的拥塞控制在丢包吗？」。对编写自定义 PCC 算法（doca-pcc）、工厂固件 PCC 配置、DOCA 安装，或全队 CC 调优，应路由到其他技能。"
+      "descriptionZh": "当用户调用 DOCA PCC 计数器工具（DOCA 工具目录下的 `pcc_counters.sh` bash 脚本）时，可以使用此技能，通过 mst + mlx5 debugfs `diag_cnt` 接口来启动和读取 ConnectX / BlueField 设备上的固定固件/硬件 PCC（可编程拥塞控制）诊断计数器（CNP、RTT、WRED-drop 等）。该脚本采用两个位置参数 - `set | query` 和 mst 设备路径 — 没有 `--help` 或子命令。即使没有“pcc_counters.sh”或“PCC 计数器”也会触发：“如何读取 CNP / RTT / WRED 丢弃计数器”、“PCC 计数器停留在零”、“脚本显示坏设备”或“拥塞控制正在丢弃此端口上的数据包吗？”。路由到其他地方以编写自定义 PCC 算法 (doca-pcc)、工厂固件 PCC 配置、DOCA 安装或车队范围内的 CC 调整。"
     },
     {
       "id": "doca-perftest",
@@ -21379,7 +21387,7 @@
       "contentHash": "b965709fc844f672",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、オプションの DOCA Verbs バックエンド (-r dv) または GPUNetIO エンジン (--engine gpunetio) を使用して、ポイントツーポイントまたはクラスタ全体で RDMA Verbs の帯域幅、メッセージ レート、遅延を測定する RDMA ベンチマークである DOCA Perftest (doca_perftest) をユーザーが実行しているときに使用します。ユーザーが「DOCA Perftest」と言わなくてもトリガーします。暗黙的な表現には、「DOCA を使用して RDMA 書き込み帯域幅をベンチマークするにはどうすればよいですか」、「ib_write_bw を 8 つのノードにわたって実行します」、「perftest はデバイスがビジーであると表示します」、「レイテンシの数値がクライアントとサーバーで異なる」、「SSH 経由でサーバーを起動する」、または「JSON シナリオから全対全 RDMA テストを実行する」などがあります。 DOCA インストール (doca-setup)、DOCA ベンチ (doca-bench)、およびアプリケーション レベルのスループットを拒否し、別の場所にルーティングします。",
-      "descriptionZh": "当用户正在运行 DOCA Perftest（doca_perftest）时使用此技能——这是测量 RDMA verbs、点对点或跨集群带宽、消息速率和延迟的 RDMA 基准，可选 DOCA Verbs 后端（-r dv）或 GPUNetIO 引擎（--engine gpunetio）。即使用户没有说「DOCA Perftest」也会触发——隐含说法包括「怎么用 DOCA 基准测试 RDMA 写带宽」「跑 ib_write_bw 但要跨 8 个节点」「perftest 说设备忙」「客户端和服务器的延迟数字对不上」「通过 SSH 启动服务器」或「按 JSON 场景跑 all-to-all 的 RDMA 测试」。对 DOCA 安装（doca-setup）、DOCA Bench（doca-bench）和应用级吞吐，应拒绝并路由到其他技能。"
+      "descriptionZh": "当用户运行 DOCA Perftest (doca_perftest) 时使用此技能，DOCA Perftest (doca_perftest) 是一个 RDMA 基准测试，可测量点对点或跨集群的 RDMA 动词的带宽、消息速率和延迟，并带有可选的 DOCA Verbs 后端 (-r dv) 或 GPUNetIO 引擎 (--engine gpunetio)。即使用户没有说“DOCA Perftest”，也会触发 — 隐含的措辞包括“如何使用 DOCA 对 RDMA 写入带宽进行基准测试”、“在 8 个节点上运行 ib_write_bw”、“perftest 表示设备正忙”、“客户端和服务器之间的延迟数字不同”、“通过 SSH 启动服务器”或“从 JSON 场景运行全面的 RDMA 测试”。拒绝并路由到其他 DOCA 安装 (doca-setup)、DOCA Bench (doca-bench) 和应用程序级吞吐量。"
     },
     {
       "id": "doca-pipeline-language-developer-tools",
@@ -21410,7 +21418,7 @@
       "contentHash": "2bfd9e816d118ee3",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "オペレーターが DOCA パイプライン言語 (DPL) 開発者ツールを使用して、BlueField DPU 上の DPL プログラムを検査またはデバッグするときにこのスキルを使用します。テーブル、キー、カウンターなどのランタイム状態の DPL Nspect、パケット フローの DPL デバッガー、DPL ランタイム デーモンの動的構成変更の DPL Admin、P4Runtime コントロール プレーン マネージャーとしての P4 Runtime Shell、またはカスタムの DPL Runtime Controller SDK P4Runtime アプリケーションと DPL 共有メモリ API。ユーザーが「DPL 開発者ツール」について明示的に言及していない場合でもトリガーされます。暗黙的な表現には、「DPU 上の DPL テーブルを検査する」、「DPL デバッグ セッションを開始できない理由」、「再起動せずに dpl_rtd 構成項目を変更する」、「DPL 用に独自の P4Runtime アプリを構築する」、または「DPL プログラムを介したパケット フローを視覚化する」などがあります。拒否して別の場所にルーティングします。DPL プログラムの作成、コンパイル、展開は DOCA パイプライン言語サービス ガイドに、DOCA のインストール/起動は doca-setup に、ハードウェアまたはファームウェアの状態の変更は doca-hardware-safety に行います。",
-      "descriptionZh": "当操作员正驱动 DOCA Pipeline Language（DPL）开发者工具，在 BlueField DPU 上检查或调试 DPL 程序时使用此技能——DPL Nspect 查看运行时状态（表、键、计数器）、DPL Debugger 查看包流、DPL Admin 在 DPL Runtime Daemon 中做动态配置变更、P4 Runtime Shell 作为 P4Runtime 控制平面管理器，或 DPL Runtime Controller SDK 用于自定义 P4Runtime 应用和 DPL 共享内存 API。即使用户没有明确提「DPL Developer Tools」也会触发——隐含说法包括「检查 DPU 上的 DPL 表」「为什么我起不了 DPL 调试会话」「不重启就改一个 dpl_rtd 配置项」「给我自己写一个 DPL 的 P4Runtime 应用」或「可视化包流穿过我的 DPL 程序」。应拒绝并路由：DPL 程序的编写、编译和部署交给 DOCA Pipeline Language Service Guide，DOCA 安装/启动交给 doca-setup，硬件或固件状态变更交给 doca-hardware-safety。"
+      "descriptionZh": "当操作员驱动 DOCA 管道语言 (DPL) 开发人员工具来检查或调试 BlueField DPU 上的 DPL 程序时，请使用此技能 - DPL Nspect 用于运行时状态（例如表、键和计数器），DPL 调试器用于数据包流，DPL Admin 用于 DPL 运行时守护程序中的动态配置更改，P4 Runtime Shell 作为 P4Runtime 控制平面管理器，或用于自定义 P4Runtime 应用程序和 DPL 共享内存 API 的 DPL 运行时控制器 SDK。即使用户没有明确提及“DPL 开发人员工具”，也会触发 — 隐式措辞包括“检查 DPU 上的 DPL 表”、“为什么我不能启动 DPL 调试会话”、“更改 dpl_rtd 配置项而不重新启动”、“为 DPL 构建我自己的 P4Runtime 应用程序”或“通过我的 DPL 程序可视化数据包流”。拒绝并路由到其他地方：根据 DOCA Pipeline Language Service Guide 创作、编译和部署 DPL 程序，DOCA 安装/启动 doca-setup，以及将硬件或固件状态更改为 doca-hardware-safety。"
     },
     {
       "id": "doca-programming-guide",
@@ -21440,7 +21448,7 @@
       "contentHash": "ed9110ca63bdb593",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "ユーザーが初めての DOCA アプリを作成するとき、またはライブラリに依存しないプログラミングの質問をするとき、つまり出荷されたサンプルを選択してコピーして変更するとき、pkg-config + meson (またはパブリック C ABI に対して Rust / Go / Python からの FFI) を接続するとき、コア ライフサイクルを実行するとき (作成 → 構成 → 開始 → 接続 → 使用 → 停止 → 破棄)、または DOCA_ERROR_* をデコードするときに、このスキルを使用します。暗黙的なフレーズでトリガー: 「初めての DOCA プログラムを作成する」、「複数の DOCA ライブラリを使用するアプリの中間行」、「最初の呼び出しで DOCA_ERROR_BAD_STATE を実行する」、「Rust から DOCA を呼び出す」、「クリーンに構築されたが、ネットワーク上には何もない」。インストール / hugepages / pkg-config (doca-setup)、ドキュメントまたはバージョンの検索 (doca-public-knowledge-map)、および 1 つのライブラリのビルド、リンク、または API 作業 (そのライブラリのスキル、例: doca-rdma) を拒否します。\\n",
-      "descriptionZh": "当用户在写第一个 DOCA 应用，或问一个与具体库无关的编程问题时使用此技能——挑一个随附示例来复制修改、接好 pkg-config + meson（或从 Rust / Go / Python 经公开 C ABI 做 FFI）、走完 Core 生命周期（create → configure → start → connect → use → stop → destroy），或解读一个 DOCA_ERROR_*。由隐含说法触发：「写我的第一个 DOCA 程序」「一个用多个 DOCA 库的应用的 meson 行」「第一次调用就 DOCA_ERROR_BAD_STATE」「从 Rust 调 DOCA」「编译干净但线上什么都没有」。对安装/大页/pkg-config（doca-setup）、文档或版本查询（doca-public-knowledge-map），以及某个库自身的构建、链接或 API 工作（那个库的技能，如 doca-rdma），应拒绝并路由到其他技能。\n"
+      "descriptionZh": "当用户编写第一个 DOCA 应用程序或询问与库无关的编程问题时，请使用此技能 - 选择要复制和修改的已发布示例、连接 pkg-config + meson（或从 Rust / Go / Python 与公共 C ABI 进行 FFI）、遍历 Core 生命周期（创建 → 配置 → 启动 → 连接 → 使用 → 停止 → 销毁），或解码 DOCA_ERROR_*。触发隐式短语：\\“编写我的第一个 DOCA 程序\\”，\\“使用多个 DOCA 库的应用程序的介子线\\”，\\“第一次调用时 DOCA_ERROR_BAD_STATE\\”，\\“从 Rust 调用 DOCA\\”，\\“构建干净，但线上没有任何内容\\”。拒绝 install/hugepages/pkg-config (doca-setup)、文档或版本查找 (doca-public-knowledge-map) 以及一个库的构建、链接或 API 工作（该库的技能，例如 doca-rdma）。\\n"
     },
     {
       "id": "doca-public-knowledge-map",
@@ -21473,7 +21481,8 @@
       "sourcePath": "skills/doca-public-knowledge-map",
       "contentHash": "0f76f44b5cb886fc",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "このスキルを使用すると、ソース ツリーを使用せずに、信頼できる NVIDIA DOCA 情報 (ライブラリ/サービス/ツールの docs.nvidia.com ページ、インストールされている DOCA ライブラリとそのバージョン、ディスクまたは GitHub 上のサンプル、/opt/mellanox/doca の下のパス、または 404 で指定された/名前が変更されたドキュメント URL) を見つけることができます。会話ですでに DOCA、BlueField、ConnectX、または /opt/mellanox の名前が指定されている場合にのみ、暗黙的なフレーズを有効にします。 「どのバージョンがインストールされているか」または「サンプルはどこにありますか」というコンテキストのない一般的な質問に対してアクティブ化しないでください。また、このバンドル外の製品 (DPF、SNAP およびその他の DOCA マイクロサービス、BFB/BSP イメージ ビルド、ネットワーク オペレーター) のエントリ ポイント: 範囲外として名前を付け、公式ドキュメントにルーティングします。実践的なプログラミング、環境の準備、API チュートリアル、またはハードウェア/ファームウェアの変更は拒否してください。これらは doca-programming-guide、doca-setup、ライブラリごとのスキル、および doca-hardware-safety に属します。\\n"
+      "descriptionJa": "このスキルを使用すると、ソース ツリーを使用せずに、信頼できる NVIDIA DOCA 情報 (ライブラリ/サービス/ツールの docs.nvidia.com ページ、インストールされている DOCA ライブラリとそのバージョン、ディスクまたは GitHub 上のサンプル、/opt/mellanox/doca の下のパス、または 404 で指定された/名前が変更されたドキュメント URL) を見つけることができます。会話ですでに DOCA、BlueField、ConnectX、または /opt/mellanox の名前が指定されている場合にのみ、暗黙的なフレーズを有効にします。 「どのバージョンがインストールされているか」または「サンプルはどこにありますか」というコンテキストのない一般的な質問に対してアクティブ化しないでください。また、このバンドル外の製品 (DPF、SNAP およびその他の DOCA マイクロサービス、BFB/BSP イメージ ビルド、ネットワーク オペレーター) のエントリ ポイント: 範囲外として名前を付け、公式ドキュメントにルーティングします。実践的なプログラミング、環境の準備、API チュートリアル、またはハードウェア/ファームウェアの変更は拒否してください。これらは doca-programming-guide、doca-setup、ライブラリごとのスキル、および doca-hardware-safety に属します。\\n",
+      "descriptionZh": "使用此技能无需源树即可找到权威的 NVIDIA DOCA 信息：库/服务/工具的 docs.nvidia.com 页面、安装了哪些 DOCA 库以及版本、磁盘或 GitHub 上的示例、/opt/mellanox/doca 下的路径或 404'd/重命名的文档 URL。仅当对话已命名 DOCA、BlueField、ConnectX 或 /opt/mellanox 时才激活隐式短语。不要激活没有任何上下文的通用“安装了哪个版本”或“示例在哪里”问题。此外，该捆绑包之外的产品（DPF、SNAP 和其他 DOCA 微服务、BFB/BSP 映像构建、网络运营商）的入口点：将它们命名为超出范围并路由至其官方文档。拒绝动手编程、环境准备、API 教程或硬件/固件突变 - 这些属于 doca-programming-guide、doca-setup、per-library 技能和 doca-hardware-safety。\\n"
     },
     {
       "id": "doca-rdma",
@@ -21504,7 +21513,7 @@
       "contentHash": "5c77b0f3f2536fff",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "手書きの libibverbs/rdma_cm の代わりに DOCA RDMA を使用した、NVIDIA BlueField/ConnectX NIC (RoCE/InfiniBand) 上の RDMA データ移動。ユーザーが NIC 経由でプロセスまたはホスト間でデータを移動する場合、または「片側読み取りが許可を拒否された場合に返される」、「送信後に完了が到着しない」、「接続コールバックが起動しない」、RoCE を介したアトミック コンペア アンド スワップ、またはバースト中の送信キューで DOCA_ERROR_FULL が発生した場合に、DOCA RDMA を指定しない場合でも使用します。 doca_dev での RDMA コンテキストの起動、接続方法 (RDMA CM、ブリッジ/OOB、または doca_rdma_export() の gRPC 交換)、11 のタスク タイプ (Send/Receive/Send-Imm、Read/Write/Write-Imm、Atomic CmpSwap/FetchAdd、Get/Set/Add Remote Sync Event)、mmap + RDMA 権限のマッチング、キューと接続のサイジング、 doca_rdma_cap_* クエリ、および RDMA 呼び出しからの DOCA_ERROR_*。生の QP/動詞コントロールは doca-verbs に属します。一般的な RDMA / ibverbs 理論 (キュー ペア、MR、RoCE 対 IB)、DOCA 自体、または非 RDMA DOCA ライブラリのインストールについては、拒否して別の場所にルーティングします。",
-      "descriptionZh": "在 NVIDIA BlueField/ConnectX 网卡上用 DOCA RDMA 做 RDMA（RoCE/InfiniBand）数据搬运，替代手写的 libibverbs/rdma_cm。当用户经网卡在进程或主机之间搬数据，或遇到「单边 read 返回 permission denied」「提交后完成项永远不来」「连接回调从不触发」「RoCE 上的原子比较并交换」，或突发流量下发送队列 DOCA_ERROR_FULL 时使用，即使没有点名 DOCA RDMA。涵盖在 doca_dev 上建立 RDMA 上下文、连接方法（RDMA CM、桥/带外、或经 gRPC 交换 doca_rdma_export()）、十一种任务类型（Send/Receive/Send-Imm、Read/Write/Write-Imm、原子 CmpSwap/FetchAdd、Get/Set/Add Remote Sync Event）、匹配的 mmap 与 RDMA 权限、队列与连接容量、doca_rdma_cap_* 查询，以及 RDMA 调用返回的 DOCA_ERROR_*。原始 QP/verbs 控制属于 doca-verbs。对一般 RDMA/ibverbs 理论（队列对、MR、RoCE 与 IB 之别）、安装 DOCA 本身，或非 RDMA 的 DOCA 库，应拒绝并路由到其他技能。"
+      "descriptionZh": "使用 DOCA RDMA 在 NVIDIA BlueField/ConnectX NIC (RoCE/InfiniBand) 上移动 RDMA 数据，而不是手写的 libibverbs/rdma_cm。当用户通过 NIC 在进程或主机之间移动数据，或点击“单方面读取返回权限被拒绝”、“提交后永远不会完成”、“连接回调永远不会触发”、RoCE 上的原子比较和交换或突发发送队列上的 DOCA_ERROR_FULL 时使用，即使没有命名 DOCA RDMA。涵盖在 doca_dev 上启动 RDMA 上下文、连接方法（RDMA CM、bridge/OOB 或 doca_rdma_export() 的 gRPC 交换）、十一种任务类型（Send/Receive/Send-Imm、Read/Write/Write-Imm、Atomic CmpSwap/FetchAdd、Get/Set/Add Remote Sync Event）、匹配 mmap + RDMA 权限、队列和连接大小、 doca_rdma_cap_* 查询，以及来自 RDMA 调用的 DOCA_ERROR_*。原始 QP/动词控制属于 doca-verbs。拒绝并路由到其他地方的一般 RDMA / ibverbs 理论（队列对、MR、RoCE 与 IB）、安装 DOCA 本身或非 RDMA DOCA 库。"
     },
     {
       "id": "doca-rmax",
@@ -21535,7 +21544,7 @@
       "contentHash": "5039502c10322b23",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "Rivermax ライブラリとライセンスがインストールされると、DOCA Rivermax (doca_rmax) は、ターゲット BlueField DPU (DOCA Rivermax アプリはそこでのみ実行されます) 上の IP 経由でタイミング精度の高いメディア (SMPTE ST 2110 ビデオ/オーディオ、市場データ、科学フィード) のストリームを受信します。それらを取得するのは doca-setup / doca-public-knowledge-map の領域です。 Rivermax に名前を付けていなくても、「ST 2110 受信でフレームを取得できません」、「メディア レシーバーでマイクロ秒未満のジッター」、「doca_rmax_init からサポートされていません」、「ストリーム開始後に受信イベントがありません」、または「メディア レシーバーでライセンス チェックが失敗しました」がトリガーされます。 doca_rmax_in_stream セッション、SDK + ライセンスの前提条件チェック、doca_rmax_get_*_supported 機能クエリ、doca-eth キューと doca-flow ステアリングとのペアリング、Rivermax 呼び出しからの DOCA_ERROR_* について説明します。基盤となるキュー (doca-eth)、ステアリング ルール (doca-flow)、PTP / クロック同期 (doca-firefly)、またはベストエフォート型パケット I/O のプログラミングを拒否し、別の場所にルーティングします。",
-      "descriptionZh": "DOCA Rivermax（doca_rmax）接收流，用于在目标 BlueField DPU 上做时间精确的 IP 媒体传输（SMPTE ST 2110 视频/音频、行情数据、科学数据流）——DOCA Rivermax 应用只能在那里运行，且前提是 Rivermax 库和许可已安装；获取它们属于 doca-setup / doca-public-knowledge-map 的地盘。由「ST 2110 接收拿不到帧」「媒体接收器出现亚微秒抖动」「doca_rmax_init 返回 NOT_SUPPORTED」「流启动后没有 recv 事件」或「媒体接收器许可检查失败」触发，即使没有点名 Rivermax。涵盖 doca_rmax_in_stream 会话、SDK＋许可前置检查、doca_rmax_get_*_supported 能力查询、与 doca-eth 队列和 doca-flow 引导的配合，以及 Rivermax 调用返回的 DOCA_ERROR_*。对底层队列编程（doca-eth）、引导规则（doca-flow）、PTP/时钟同步（doca-firefly）或尽力而为的包收发，应拒绝并路由到其他技能。"
+      "descriptionZh": "安装 Rivermax 库和许可证后，DOCA Rivermax (doca_rmax) 在目标 BlueField DPU（DOCA Rivermax 应用程序仅在此处运行）上通过 IP（SMPTE ST 2110 视频/音频、市场数据、科学提要）接收定时精确媒体流；获取它们是 doca-setup / doca-public-knowledge-map 的领域。即使没有命名 Rivermax，也会触发“ST 2110 接收未获取帧”、“我的媒体接收器上的亚微秒抖动”、“doca_rmax_init 不支持”、“流启动后没有接收事件”或“媒体接收器上的许可证检查失败”。涵盖 doca_rmax_in_stream 会话、SDK + 许可证前提条件检查、doca_rmax_get_*_supported 功能查询、与 doca-eth 队列和 doca-flow 转向配对，以及来自 Rivermax 调用的 DOCA_ERROR_*。拒绝并路由到其他地方以对底层队列 (doca-eth)、转向规则 (doca-flow)、PTP/时钟同步 (doca-firefly) 或尽力而为数据包 I/O 进行编程。"
     },
     {
       "id": "doca-setup",
@@ -21569,7 +21578,7 @@
       "contentHash": "5d632e135228b17e",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、ユーザーがワークロード周辺の DOCA 環境を扱う場合、つまり、インストールが正常であることの確認、ビルド環境 (pkg-config、ヘッダー、LD_LIBRARY_PATH、hugepages、devlink、representors) の準備、環境クラスの障害のデバッグ、コンテナ対ベアメタルのデプロイメント形状の決定、または NGC DOCA コンテナのステージ 1 フォールバックを介して、まだインストールされていないホストから DOCA インストールに到達するときに使用します。ユーザーが「DOCA セットアップ」に明示的に言及していない場合でもトリガーされます。典型的な暗黙的な表現には、「BlueField を入手したところ、今何をしているか」、「コードがビルドされ、その実行方法」、「pkg-config で doca-flow が見つかりません」、「空き 2048 KB の巨大ページがありません」、「リプレゼンター X が見つかりません」、「どの DOCA ライブラリがサーバー上にありますか」などがあります。 「Mac を使用していて、DOCA について学びたい」。ライブラリ API の詳細 (フロー パイプ、RDMA キュー)、サンプルの最初のアプリのワークフローまたは DOCA_ERROR_* プログラム側のデバッグ、および「X の文書はどこにありますか」というナレッジマップの質問については、拒否して別の場所にルーティングします。これらは他のスキルに属します。\\n",
-      "descriptionZh": "当用户在处理其工作负载周围的 DOCA 环境时使用此技能——验证安装是否健康、准备构建环境（pkg-config、头文件、LD_LIBRARY_PATH、大页、devlink、代表口）、调试 env 类故障、决定容器还是裸机的部署形态，或经由 NGC DOCA 容器的 Stage-1 回退，从还没有 DOCA 安装的主机触达一个 DOCA 安装。即使用户没有明确提「DOCA setup」也会触发——典型隐含说法：「刚拿到一块 BlueField，接下来呢」「代码编好了，怎么跑」「pkg-config 找不到 doca-flow」「没有空闲的 2048 kB 大页」「representor X 找不到」「我的服务器上有哪些 DOCA 库」「在 Mac 上想学 DOCA」。对库 API 细节（Flow 管道、RDMA 队列）、modify-a-sample 的首个应用工作流或 DOCA_ERROR_* 程序侧调试，以及「X 在哪有文档」的知识地图问题，应拒绝并路由到其他技能。\n"
+      "descriptionZh": "当用户处理其工作负载周围的 DOCA 环境时，请使用此技能 - 验证安装是否正常、准备构建环境（pkg-config、标头、LD_LIBRARY_PATH、hugepages、devlink、representors）、调试环境类故障、决定容器与裸机部署形状，或者通过 NGC DOCA 容器第 1 阶段回退从尚未安装 DOCA 的主机实现 DOCA 安装。即使用户没有明确提及“DOCA 设置”，也会触发 - 典型的隐式短语包括“刚刚获得了 BlueField，现在是什么”、“代码已构建、如何运行它”、“pkg-config 找不到 doca-flow”、“没有免费的 2048 kB 大页”、“未找到代表 X”、“哪些 DOCA 库位于我的服务器上”、“在 Mac 上且想要”学习 DOCA”。拒绝并路由到其他库 API 细节（流管道、RDMA 队列）、修改示例第一个应用程序工作流程或 DOCA_ERROR_* 程序端调试，以及“X 记录在哪里”知识图谱问题 — 这些属于其他技能。\\n"
     },
     {
       "id": "doca-sha",
@@ -21600,7 +21609,7 @@
       "contentHash": "288705703f6f3b1b",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "ユーザーが doca_sha (BF-3 には存在しない) を介して BlueField-2 シリコン上で SHA-1、SHA-256、または SHA-512 ダイジェスト アクセラレーションを必要とする場合に、このスキルを使用します。チャンク入力についてはワンショット `doca_sha_task_hash` と増分 `doca_sha_task_partial_hash` を選択し、アルゴリズムごとに `doca_sha_cap_*` を参照します。ダイジェスト サイズ制限と入力アライメント、または再開された部分ハッシュの BAD_STATE などの DOCA_ERROR_* ステータスのデコード。また、「NIC 上の SHA-256 の高速化」、「チャンク上のストリーミング ダイジェスト」、「ダイジェスト出力サイズの不一致」、「このカードに SHA-512 は存在しますか」などの暗黙の質問のためにもロードします。暗号化ハッシュ理論 (衝突耐性、SHA-3 選択)、AES-GCM / 圧縮 / DMA ライブラリ、または SDK インストールと BFB 起動を拒否し、適切な所有者にルーティングします。",
-      "descriptionZh": "当用户需要在 BlueField-2 硅片（BF-3 上缺席）上经 doca_sha 获得 SHA-1、SHA-256 或 SHA-512 摘要加速时使用此技能——为分块输入在一次性 `doca_sha_task_hash` 与增量 `doca_sha_task_partial_hash` 之间做选择、查 `doca_sha_cap_*` 获取每算法的摘要长度上限和输入对齐要求，或解读 DOCA_ERROR_* 状态（如续跑部分哈希时的 BAD_STATE）。也由隐含请求触发：「在网卡上加速 SHA-256」「跨分块做流式摘要」「摘要输出长度不匹配」或「这张卡上有没有 SHA-512」。对密码哈希理论（抗碰撞性、SHA-3 选择）、AES-GCM / Compress / DMA 库，或 SDK 安装与 BFB 启动，应拒绝并路由给正确的归属者。"
+      "descriptionZh": "当用户需要通过 doca_sha（BF-3 上不存在）在 BlueField-2 芯片上进行 SHA-1、SHA-256 或 SHA-512 摘要加速时，请使用此技能 — 选择一次性 `doca_sha_task_hash` 与增量 `doca_sha_task_partial_hash` 进行分块输入，咨询 `doca_sha_cap_*` 以了解每个算法摘要大小限制和输入对齐，或解码DOCA_ERROR_* 状态，例如恢复的部分哈希上的 BAD_STATE。还可以针对隐式询问加载它，例如“加速 NIC 上的 SHA-256”、“流式传输块摘要”、“摘要输出大小不匹配”或“此卡上是否存在 SHA-512”。拒绝并路由到正确的所有者以获取加密哈希理论（防碰撞、SHA-3 选择）、AES-GCM / 压缩 / DMA 库或 SDK 安装和 BFB 启动。"
     },
     {
       "id": "doca-sha-offload-engine",
@@ -21630,7 +21639,8 @@
       "sourcePath": "skills/doca-sha-offload-engine",
       "contentHash": "6bb783a4ff21c33d",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "DOCA SHA オフロード エンジン (OpenSSL ENGINE) を既存の OpenSSL パイプラインに接続し、doca-sha に対して書き換えることなくワンショット SHA-1、SHA-256、または SHA-512 (EVP_Digest) を DOCA SHA ハードウェアにオフロードするときにこのスキルを使用します。エンジン負荷の仕組み (「openssl Engine Dynamic」、「set_pci_addr」 ctrl、「-engine_impl」)、オフロードが有効であることを証明する SHA-224 ネガティブ テスト、オフロードが CPU SHA を上回るメッセージ サイズ ウィンドウ、およびエンジンとライブラリの選択について説明します。ユーザーが「DOCA SHA Offload Engine」または「OpenSSL ENGINE」と言わなくてもトリガーされます。典型的な暗黙の表現:「BlueField で openssl SHA を高速化」、「コード変更なしで SHA をオフロード」、「openssl はアクセラレータを使用しているか、ソフトウェアにフォールバックしている」、「DOCA SHA が実際に実行されたことを証明する」、「openssl dgst はハッシュ化されましたが、オフロードされたかどうかはわかりません」。新しい SHA パイプライン (doca-sha を使用)、MD5 / SHA-3 / SHA-224 / HMAC-SHA オフロード、チェーンされた `EVP_DigestUpdate` による増分ハッシュ、または OpenSSL PROVIDER オーサリングを拒否し、別の場所にルーティングします。"
+      "descriptionJa": "DOCA SHA オフロード エンジン (OpenSSL ENGINE) を既存の OpenSSL パイプラインに接続し、doca-sha に対して書き換えることなくワンショット SHA-1、SHA-256、または SHA-512 (EVP_Digest) を DOCA SHA ハードウェアにオフロードするときにこのスキルを使用します。エンジン負荷の仕組み (「openssl Engine Dynamic」、「set_pci_addr」 ctrl、「-engine_impl」)、オフロードが有効であることを証明する SHA-224 ネガティブ テスト、オフロードが CPU SHA を上回るメッセージ サイズ ウィンドウ、およびエンジンとライブラリの選択について説明します。ユーザーが「DOCA SHA Offload Engine」または「OpenSSL ENGINE」と言わなくてもトリガーされます。典型的な暗黙の表現:「BlueField で openssl SHA を高速化」、「コード変更なしで SHA をオフロード」、「openssl はアクセラレータを使用しているか、ソフトウェアにフォールバックしている」、「DOCA SHA が実際に実行されたことを証明する」、「openssl dgst はハッシュ化されましたが、オフロードされたかどうかはわかりません」。新しい SHA パイプライン (doca-sha を使用)、MD5 / SHA-3 / SHA-224 / HMAC-SHA オフロード、チェーンされた `EVP_DigestUpdate` による増分ハッシュ、または OpenSSL PROVIDER オーサリングを拒否し、別の場所にルーティングします。",
+      "descriptionZh": "将 DOCA SHA 卸载引擎（OpenSSL 引擎）连接到现有 OpenSSL 管道时，可以使用此技能将一次性 SHA-1、SHA-256 或 SHA-512 (EVP_Digest) 卸载到 DOCA SHA 硬件上，而无需针对 doca-sha 进行重写。涵盖引擎负载机制（“openssl 引擎动态”、“set_pci_addr” ctrl、“-engine_impl”）、证明卸载已启用的 SHA-224 负面测试、卸载击败 CPU SHA 的消息大小窗口以及引擎与库选择。即使用户没有说“DOCA SHA 卸载引擎”或“OpenSSL 引擎”，也会触发 — 典型的隐式措辞：“在 BlueField 上加速 openssl SHA”、“在不更改代码的情况下卸载 SHA”、“openssl 使用加速器还是回退到软件”、“证明 DOCA SHA 实际运行”、“openssl dgst 已散列，但我不确定它是否已卸载”。拒绝并在其他地方路由新的 SHA 管道（使用 doca-sha）、MD5 / SHA-3 / SHA-224 / HMAC-SHA 卸载、通过链式“EVP_DigestUpdate”进行增量哈希或 OpenSSL PROVIDER 创作。"
     },
     {
       "id": "doca-socket-relay",
@@ -21661,7 +21671,7 @@
       "contentHash": "fd7fb3f3121eb0d5",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、オペレータが DOCA ソケット リレーを駆動して、ソケット指向のホスト アプリケーションを書き換えることなく BlueField DPU ピアにブリッジするときに使用します。デプロイメントの形状 (インプロセス、サイドカー、または BlueField サービス コンテナ) の選択、ホスト側のソケットと DPU 側の転送エンドポイントの構成、バインド→接続→ラウンドトリップ→フリート スモークの実行、またはスタック/サイレント リレーの診断を行います。ユーザーが「DOCA ソケット リレー」と明示的に言及していない場合でもトリガーします。典型的な暗黙的な表現には、「ソケット アプリを書き換えずに BlueField に移動する」、「ホスト アプリがリレー上で ECONNREFUSED を取得する」、「リレーは接続を受け入れるが、バイトが DPU 側に到着しない」、「最初のラウンドトリップは機能するが、残りはハングする」、「AF_UNIX (UDS) ソケットを DPU ピアにブリッジする」などがあります。 Comch」、または「ソケットを BlueField に転送するサイドカーが欲しい」。 comch プログラミング API、doca-eth を介したラインレートの生パケット I/O、および DOCA のインストール/起動を拒否して別の場所にルーティングします。これらは他のスキルに属します。",
-      "descriptionZh": "当操作员驱动 DOCA Socket Relay，把面向套接字的主机应用不经重写地桥接到 BlueField DPU 对端时使用此技能——选择部署形态（进程内、sidecar 或 BlueField 服务容器）、配置主机侧套接字和 DPU 侧转发端点、走完 bind → connect → 往返 → 批量准入的冒烟流程，或诊断卡住/无响应的 relay。即使用户没有明确说「DOCA Socket Relay」也会触发——典型的隐含说法包括「把我的套接字应用不重写地搬到 BlueField 上」「主机应用在 relay 上收到 ECONNREFUSED」「relay 接受了连接但字节从未到达 DPU 侧」「第一次往返成功，其余都挂起」「把 AF_UNIX（UDS）套接字经 Comch 桥接到 DPU 对端」「我想要一个把套接字转发到 BlueField 的 sidecar」。对 comch 编程 API、经 doca-eth 的线速裸包 I/O 以及 DOCA 安装/启动，应拒绝并路由到其他技能。"
+      "descriptionZh": "当操作员驱动 DOCA Socket Relay 将面向套接字的主机应用程序桥接到 BlueField DPU 对等方（无需重写）时，请使用此技能 — 选择部署形状（进程内、sidecar 或 BlueField 服务容器）、配置主机端套接字和 DPU 端转发端点、执行绑定 → 连接 → 往返 → 允许队列冒烟，或诊断卡住/静默中继。即使用户没有明确提及“DOCA 套接字中继”，也会触发 — 典型的隐式措辞包括“将我的套接字应用程序移动到 BlueField 上而不重写它”、“主机应用程序在中继上获得 ECONNREFUSED”、“中继接受连接，但字节永远不会到达 DPU 端”、“第一次往返有效，其余的挂起”、“通过 Comch 将 AF_UNIX (UDS) 套接字桥接到 DPU 对等点”或“我想要一个 sidecar将我的套接字转发到 BlueField”。拒绝并路由到其他地方的 comch 编程 API、通过 doca-eth 的线速原始数据包 I/O 以及 DOCA 安装/启动 — 这些属于其他技能。"
     },
     {
       "id": "doca-spcx-cc",
@@ -21692,7 +21702,7 @@
       "contentHash": "dddea49d2b13bff3",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、ユーザーが「doca_spcx_cc」 (/opt/mellanox/doca/tools/ の下にあるホスト側 CLI) を呼び出して、ライブ RDMA / RoCE ファブリックに対して DPA プロセッサーを備えた BlueField 上で SPC-X 輻輳制御アルゴリズムをロード、パラメータ化、開始、観察、または停止する場合、または SPCX と確立された「doca-pcc」サーフェスを選択する場合に使用します。ユーザーが「DOCA SPCX」または「doca_spcx_cc」と言わなくてもトリガーします。典型的な暗黙の表現には、「RoCE ファブリック用のカスタム RTT ベースの CC アルゴリズムを作成したい」、「SPCX セッションがロードされましたが、スループット/レイテンシは変化しませんでした」、「doca_pcc ステータスはアクティブと表示されますが、工場出荷時の CC がまだ担当しているようです」、「開始時の DOCA_PCC_PS_ERROR」、「インストールで利用可能なプログラマブル CC サーフェス」または「DPA 側のアルゴリズム イメージが読み込まれません」。 DPA 側のアルゴリズム オーサリング詳細、工場出荷時の PCC ファームウェア構成、読み取り専用 PCC カウンター検査、生の DPA サイクル プロファイリング、RDMA ライブラリ プログラミング、または一般的な DOCA インストールについては、拒否して別の場所にルーティングします。これらは他のスキルに属します。",
-      "descriptionZh": "当用户正在调用 `doca_spcx_cc`（/opt/mellanox/doca/tools/ 下的主机侧 CLI），在一台带 DPA 处理器的 BlueField 上、对着活的 RDMA / RoCE 网络加载、参数化、启动、观察或停止 SPC-X 拥塞控制算法，或在 SPCX 与成熟的 `doca-pcc` 界面之间做选择时使用此技能。即使用户没有说「DOCA SPCX」或「doca_spcx_cc」也会触发——典型的隐含说法：「我想为我的 RoCE 网络写一个自定义的基于 RTT 的 CC 算法」「SPCX 会话加载了但吞吐/延迟没变」「doca_pcc status 显示 Active 但工厂 CC 似乎仍在管事」「启动时 DOCA_PCC_PS_ERROR」「我的安装上有没有可编程 CC 界面」或「DPA 侧的算法镜像加载不了」。对 DPA 侧算法编写细节、工厂 PCC 固件配置、只读 PCC 计数器检查、裸 DPA 周期剖析、RDMA 库编程，或一般 DOCA 安装，应拒绝并路由到其他技能。"
+      "descriptionZh": "当用户调用“doca_spcx_cc”（/opt/mellanox/doca/tools/下的主机端 CLI）来加载、参数化、启动、观察或停止带有 DPA 处理器的 BlueField 上针对实时 RDMA/RoCE 结构的 SPC-X 拥塞控制算法，或选择 SPCX 与已建立的“doca-pcc”表面时，请使用此技能。即使用户没有说“DOCA SPCX”或“doca_spcx_cc”也会触发 - 典型的隐式措辞包括“我想为我的 RoCE 结构编写一个基于 RTT 的自定义 CC 算法”、“我的 SPCX 会话已加载但吞吐量/延迟没有改变”、“doca_pcc 状态显示活动但工厂 CC 似乎仍在负责”、“启动时 DOCA_PCC_PS_ERROR”、“我的可编程 CC 表面是否可用”安装”或“DPA 端算法图像无法加载”。拒绝并路由到其他地方的 DPA 端算法创作细节、工厂 PCC 固件配置、只读 PCC 计数器检查、原始 DPA 周期分析、RDMA 库编程或一般 DOCA 安装 - 这些属于其他技能。"
     },
     {
       "id": "doca-sta",
@@ -21723,7 +21733,7 @@
       "contentHash": "d53167293eee6390",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、ユーザーが DOCA STA を使用して BlueField 上に NVMe-over-Fabrics ストレージ ターゲットを構築するときに使用します。つまり、doca_sta のインスタンス化、doca_sta_be を介したローカル NVMe ディスク上の doca_sta_subsystem NQN とネームスペースの宣言、doca_sta_cap_is_supported によるプラットフォーム サポートの検証、I/O キューの深さのサイズ設定、または次のような DOCA_ERROR_* ステータスのデコードを行います。 NVMe 読み取りで IO_FAILED。また、「RoCE 経由でコントローラーのタイムアウトを識別する」、「nvmf ターゲットをオフロードする」、「NVMe-oF Connect が完了しない」、または「深さ 1024 の 16 個の I/O キュー — サポートされていますか?」などの暗黙の質問に対してもロードします。未加工の RDMA の移動、パケット I/O、ステアリング ルール、イニシエーター側の NVMe、または SDK のインストールを拒否し、適切な所有者にルーティングします。",
-      "descriptionZh": "当用户在 BlueField 上用 DOCA STA 构建 NVMe-over-Fabrics 存储目标时使用此技能——实例化 doca_sta、经 doca_sta_be 声明 doca_sta_subsystem NQN 和本地 NVMe 盘上的命名空间、用 doca_sta_cap_is_supported 验证平台支持、定 I/O 队列深度，或解读 DOCA_ERROR_* 状态（如 NVMe 读取时的 IO_FAILED）。也由隐含请求加载：「Identify Controller 经 RoCE 超时」「把 nvmf target 卸载出去」「NVMe-oF Connect 永远完不成」或「16 个 I/O 队列深度 1024——支持吗？」。对裸 RDMA 搬运、包收发、引导规则、initiator 侧 NVMe，或 SDK 安装，应拒绝并路由给正确的归属者。"
+      "descriptionZh": "当用户使用 DOCA STA 在 BlueField 上构建 NVMe-over-Fabrics 存储目标时，请使用此技能 — 实例化 doca_sta、通过 doca_sta_be 在本地 NVMe 磁盘上声明 doca_sta_subsystem NQN 和命名空间、使用 doca_sta_cap_is_supported 验证平台支持、调整 I/O 队列深度或解码 DOCA_ERROR_* 状态（例如 IO_FAILED） NVMe 读取。还可以针对隐含的询问加载它，例如“识别控制器通过 RoCE 超时”、“卸载 nvmf 目标”、“NVMe-oF 连接永远不会完成”或“深度 1024 的 16 个 I/O 队列 - 支持吗？”。拒绝并路由到正确的所有者以进行原始 RDMA 移动、数据包 I/O、转向规则、启动器端 NVMe 或 SDK 安装。"
     },
     {
       "id": "doca-structured-tools-contract",
@@ -21752,7 +21762,7 @@
       "contentHash": "d789abf0549c1a0a",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "ライブラリ コードを書くためではありません (ライブラリ スキルに名前を付けます)。このスキルは、別の DOCA スキルが「doca-structurd-tools-contract ごとに構造化ツールを優先する」と指示する場合、またはユーザーが複数の手動コマンドで生成される内容 (DOCA 環境 / バージョン / デバイス / 機能 / 検証 / ホストと DPU の状態) を統合してワンショットの回答を必要とする場合に使用します。 「構造化ツール」または「JSON としての環境レポート」というフレーズがなくてもトリガーします。一般的なフレーズには、「DOCA インストールに関するすべてを知らせるコマンドはありますか」、「X 機能はどのバージョン以降利用可能ですか」、「PCIe アドレスを持つこの BlueField 上で表示されるすべての PF/VF/SF」、または「このパイプはコミット前に検証されますか」などがあります。一般的な DOCA の説明、ライブラリ API のハウツー、または最初からインストールするガイダンスについては、拒否して別の場所にルーティングします。これらは、ライブラリごとのスキル、doca-public-knowledge-map、または doca-setup に属します。",
-      "descriptionZh": "不用于编写库代码（那请用对应的库技能）。当另一个 DOCA 技能说「按 doca-structured-tools-contract 优先使用结构化工具」时，或当用户想要一次性汇总多个手动命令产物的答案时使用此技能——DOCA 环境 / 版本 / 设备 / 能力 / 验证 / 主机对 DPU 状态。即使没有「structured tool」或「env report as JSON」这些说法也会触发——典型说法包括「有没有一条命令能告诉我 DOCA 安装的一切」「X 功能从哪个版本开始可用」「这台 BlueField 上每个 PF/VF/SF 及其 PCIe 地址」或「这条管道提交前能通过 validate 吗」。对一般 DOCA 方向指引、库 API 用法，或从零安装的指导，应拒绝并路由——那些属于按库的技能、doca-public-knowledge-map 或 doca-setup。"
+      "descriptionZh": "不适用于编写库代码（命名该库技能）。每当另一个 DOCA 技能说“更喜欢每个 doca-structed-tools-contract 的结构化工具”时，或者当用户想要一个一次性答案来整合多个手动命令将产生的内容时，请使用此技能 - DOCA env / version / devices / features / validate / host vs DPU state。即使没有“结构化工具”或“JSON 格式的 env 报告”等短语，也会触发 — 典型的短语包括“是否有一个命令可以告诉我有关 DOCA 安装的所有信息”、“从哪一个版本开始提供 X 功能”、“此 BlueField 上带有 PCIe 地址的每个可见的 PF/VF/SF”或“此管道是否会在提交前通过验证”。拒绝并转至其他地方获取一般 DOCA 指导、图书馆 API 操作方法或从头开始安装指南 - 这些属于每个图书馆的技能、doca 公共知识图或 doca 设置。"
     },
     {
       "id": "doca-telemetry",
@@ -21784,7 +21794,7 @@
       "contentHash": "418026d6a539ce80",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルを使用して、ドメインごとのテレメトリ リーダー ライブラリ (「doca_telemetry_pcc」、「_dpa」、「_diag」、「_adp_retx」、「_phy」、「_pci」) を通じて「doca_dev」から DOCA ハードウェア カウンター イベントを読み取ります。機能チェック、コンテキストの作成、起動、ドメインごとの読み取りまたはサンプルについて説明します。 「BlueField アプリから PCC カウンターを読み取る」、「DPA カウンターのエクスポートのサンプル」、または「この doca_dev から PHY、PCI、または DIAG カウンターを公開する」などの暗黙的なリクエストをトリガーします。これはカウンターリーダーの表面であり、NetFlow、IPFIX、またはローカルソケットコレクターではありません。パブリッシュと「doca-telemetry-exporter」へのエクスポートをルートします。デプロイされた DOCA Telemetry Service を「doca-dts」にルーティングし、コレクターとプレーン stdout ロギングを別の場所にルーティングします。",
-      "descriptionZh": "用此技能经按域划分的 Telemetry 读取库（`doca_telemetry_pcc`、`_dpa`、`_diag`、`_adp_retx`、`_phy`、`_pci`）从 `doca_dev` 读取 DOCA 硬件计数器事件。涵盖能力检查、上下文创建、启动，以及按域的读取或采样。由隐含请求触发，如「从我的 BlueField 应用读 PCC 计数器」「采样 DPA 计数器导出」或「从这个 doca_dev 暴露 PHY、PCI 或 DIAG 计数器」。这是计数器读取界面，不是 NetFlow、IPFIX 或本地套接字采集器。发布和导出请路由到 `doca-telemetry-exporter`；已部署的 DOCA Telemetry Service 请路由到 `doca-dts`；采集器和纯 stdout 日志路由到别处。"
+      "descriptionZh": "使用此技能可以通过每个域的遥测读取器库从“doca_dev”读取 DOCA 硬件计数器事件：“doca_telemetry_pcc”、“_dpa”、“_diag”、“_adp_retx”、“_phy”和“_pci”。它涵盖了功能检查、上下文创建、启动以及每个域的读取或示例。触发隐式请求，例如“从我的 BlueField 应用程序读取 PCC 计数器”、“示例 DPA 计数器导出”或“从此 doca_dev 公开 PHY、PCI 或 DIAG 计数器”。这是计数器读取器表面，而不是 NetFlow、IPFIX 或本地套接字收集器。将发布和导出路由到“doca-telemetry-exporter”；将部署的 DOCA 遥测服务路由到“doca-dts”，以及其他地方的收集器和普通标准输出日志记录。"
     },
     {
       "id": "doca-telemetry-exporter",
@@ -21815,7 +21825,7 @@
       "contentHash": "92ba4a053ed776ca",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、ユーザーが DOCA がインストールされているホスト上で実践的な DOCA Telemetry Exporter プログラミングを行う場合、つまり doca_telemetry_exporter_schema とイベント タイプの定義、ソースの作成、パブリッシュ サーフェス (型付きイベント / 不透明イベント / メトリクス カウンタ ゲージ ヒストグラム API / OTLP ログ / NetFlow) の選択、スキーマからソースへのライフサイクルの実行、またはデバッグを行うときに使用します。エクスポータ API からの DOCA_ERROR_* エラー。ユーザーが「DOCA Telemetry Exporter」または「doca_telemetry_exporter_*」に明示的に言及していない場合でもトリガーします。典型的な暗黙の表現には、「DOCA アプリからカウンターを公開しています」、「イベントを報告すると BAD_STATE」、「消費者/DTS には私のレポートが成功した以外何も表示されません」、「NetFlow/IPFIX レコードをエクスポートするにはどうすればよいですか」、または「エクスポーターをリンクする必要があるか、またはテレメトリサービス」。受信 DOCA Telemetry Service (DTS)、doca_log を介したプレーン stdout ログ、または doca-comch を介してアプリに戻るリアルタイム イベント サブスクリプションを拒否して別の場所にルーティングします。これらは他のスキルに属します。",
-      "descriptionZh": "当用户在装有 DOCA 的主机上做 DOCA Telemetry Exporter 的实操编程时使用此技能——定义 doca_telemetry_exporter_schema 和事件类型、创建来源、选择发布界面（类型化事件 / 不透明事件 / 指标计数器-量表-直方图 API / OTLP 日志 / NetFlow）、走完先模式后来源的生命周期，或调试导出器 API 的 DOCA_ERROR_* 失败。即使用户没有明确提「DOCA Telemetry Exporter」或「doca_telemetry_exporter_*」也会触发——典型隐含说法：「从我的 DOCA 应用发布计数器」「上报事件时 BAD_STATE」「消费者/DTS 什么都没看到但我的上报成功了」「怎么导出 NetFlow/IPFIX 记录」或「该链接导出器还是遥测服务」。对接收侧的 DOCA Telemetry Service（DTS）、经 doca_log 的纯 stdout 日志，或经 doca-comch 把实时事件订阅回应用，应拒绝并路由到其他技能。"
+      "descriptionZh": "当用户在安装了 DOCA 的主机上进行 DOCA Telemetry Exporter 实际编程时，请使用此技能 — 定义 doca_telemetry_exporter_schema 和事件类型、创建源、选择发布界面（类型化事件/不透明事件/指标计数器直方图 API/OTLP 日志/NetFlow）、遍历 schema-then-source 生命周期，或从导出器 API 调试 DOCA_ERROR_* 故障。即使用户没有明确提及“DOCA Telemetry Exporter”或“doca_telemetry_exporter_*”，也会触发 — 典型的隐式短语包括“从我的 DOCA 应用程序发布计数器”、“报告事件时为 BAD_STATE”、“消费者/DTS 除了报告成功之外什么也看不到”、“如何导出 NetFlow/IPFIX 记录”或“我应该链接导出器还是遥测服务”。拒绝并路由到其他地方以接收 DOCA 遥测服务 (DTS)，通过 doca_log 进行普通标准输出日志记录，或通过 doca-comch 将实时事件订阅回应用程序 — 这些属于其他技能。"
     },
     {
       "id": "doca-telemetry-traceback-application",
@@ -21846,7 +21856,7 @@
       "contentHash": "6b0f38bffe11434a",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "このスキルは、オペレータが DOCA Telemetry Traceback アプリケーションを操作して、BlueField DPU または ConnectX NIC 上でローカルにテレメトリ データを監視し、ユーザー定義のルールで長期的な傾向としきい値違反を検出し、イベント前の履歴とアクティブ イベント データをログ ファイルにキャプチャするときに使用します。ユーザーが「DOCA テレメトリ トレースバック」に明示的に言及していない場合でもトリガーします。一般的な暗黙の表現には、「すべての生データをストリーミングせずに DPU でテレメトリの傾向を監視する」、「しきい値超過の前後のサンプルをログに記録する」、「rx バイト/秒が 1M を超えたときにトリガーするルールを設定する」、「データ ID のルールよりも大きい差分」、「テレメトリ サンプルの循環バッファ」、または「トレースバック イベント」が含まれます。ログ」。拒否して別の場所にルーティングします。DOCA Telemetry Diag プログラミング API と生のカウンターは doca-telemetry に読み取り、DOCA のインストール/起動は doca-setup に、バージョンの質問は doca-version に読み取ります。",
-      "descriptionZh": "当操作员正驱动 DOCA Telemetry Traceback 应用，在 BlueField DPU 或 ConnectX 网卡上本地监控遥测数据、用用户自定义规则检测长期趋势和阈值突破，并把事件前历史加活动事件数据捕获到日志文件时使用此技能。即使用户没有明确提「DOCA Telemetry Traceback」也会触发——典型隐含说法：「在 DPU 上监控遥测趋势而不流式传输全部原始数据」「记录阈值突破前后的采样」「设置一条 rx bytes/s 超过 1M 就触发的规则」「某个 data ID 的差值大于规则」「遥测采样的环形缓冲」或「traceback 事件日志」。应拒绝并路由：DOCA Telemetry Diag 编程 API 和裸计数器读取交给 doca-telemetry，DOCA 安装/启动交给 doca-setup，版本问题交给 doca-version。"
+      "descriptionZh": "当操作员驱动 DOCA Telemetry Traceback 应用程序在 BlueField DPU 或 ConnectX NIC 上本地监控遥测数据、使用用户定义的规则检测长期趋势和阈值违规情况以及将事件前历史记录和活动事件数据捕获到日志文件时，可以使用此技能。即使用户没有明确提及“DOCA 遥测回溯”，也会触发 — 典型的隐式措辞包括“在不流式传输所有原始数据的情况下监控 DPU 上的遥测趋势”、“记录阈值突破之前和之后的样本”、“设置当 rx 字节/秒超过 1M 时触发的规则”、“数据 ID 上的差异大于规则”、“遥测样本的循环缓冲区”或“回溯事件日志”。拒绝并路由到其他地方：DOCA Telemetry Diag 编程 API 和原始计数器读取到 doca-telemetry，DOCA 安装/启动到 doca-setup，以及版本问题到 doca-version。"
     },
     {
       "id": "doca-telemetry-utils",
@@ -21877,7 +21887,7 @@
       "contentHash": "c456aa2c4c1d5bec",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "DOCA を備えたホスト上の doca_telemetry_utils コマンド ライン: DOCA Telemetry エクスポータ設定をコミットする前に、診断カウンタ スキーマを検出し、カウンタ名をバイナリ データ ID に変換して逆変換し、デバイスごとのカウンタ サポートを確認します。このスキルは、エクスポータとコレクタの間でテレメトリ カウンタが消失した場合に使用します。「エクスポータは出荷されるが、コレクタは何も表示しない」、「このメトリクスはダウンストリームにサイレントにドロップする」、「この BlueField がどのカウンタを公開するか」、「この 0x をカウンタ名に変換する」、「ここでのノード / pcie_index / Depth の意味は何ですか」、または「このカウンタはこのデバイスでサポートされていますか」など、ツールに名前を付けなくても使用できます。エクスポータまたはコレクタのコードを doca-telemetry-exporter / doca-telemetry にルーティングし、DTS 導入を doca-dts にルーティングし、DOCA のインストールまたは修復を doca-setup にルーティングします。",
-      "descriptionZh": "在装有 DOCA 的主机上使用 doca_telemetry_utils 命令行：发现诊断计数器模式、在计数器名称与二进制 Data ID 之间互译，并在提交 DOCA Telemetry 导出器配置之前检查每台设备的计数器支持。当遥测计数器在导出器与采集器之间消失时使用此技能：「我的导出器发着但采集器什么都没看到」「这个指标在下游被悄悄丢弃」「这台 BlueField 暴露了哪些计数器」「把这个 0x… 翻译回计数器名」「这里的 node / pcie_index / depth 是什么意思」或「这个计数器在这台设备上支持吗」，即使没有点名该工具。导出器或采集器代码请交给 doca-telemetry-exporter / doca-telemetry，DTS 部署交给 doca-dts，DOCA 安装或修复交给 doca-setup。"
+      "descriptionZh": "使用 DOCA 的主机上的 doca_telemetry_utils 命令行：发现诊断计数器架构，将计数器名称转换为二进制数据 ID 并返回，并在提交 DOCA 遥测导出器配置之前检查每个设备的计数器支持。当遥测计数器在导出器和收集器之间消失时，请使用此技能：“我的导出器发货​​，但收集器什么也看不到”、“这个指标默默地下降到下游​​”、“这个 BlueField 暴露了哪些计数器”、“将这个 0x... 转换回计数器名称”、“节点/pcie_index/深度在这里意味着什么”，或者“这个计数器在此设备上受支持吗”，即使没有命名该工具。将导出器或收集器代码路由到 doca-telemetry-exporter / doca-telemetry，将 DTS 部署路由到 doca-dts，并将 DOCA 安装或修复路由到 doca-setup。"
     },
     {
       "id": "doca-upgrade",
@@ -21907,7 +21917,7 @@
       "contentHash": "8c85d9e3f05d29f5",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "DOCA バージョンの安全な変更: ホスト DOCA パッケージのアップグレードまたはダウングレード、BlueField BFB のリフレッシュ、NGC DOCA コンテナ タグのバンプ、またはロールバックを、検出 -> レポート -> ASK -> ガイド付きアップグレードのみの手順で行います。 「新しい DOCA はありますか」、「最新の DOCA 機能が必要ですが、その場で適切にアップグレードできますか」、「次のリリースに移行する必要がありますか」、「アップグレードが途中で停止し、dpkg が壊れた状態になっています」、「コンポーネントが非推奨になりました。どうなるのでしょうか」、またはアップグレードという言葉がなくても「ロールバック」をトリガーします。インストールされているものを検出し、新しいリリースを見つけてギャップを報告し、その後停止して明示的な確認を求めます。決して自動的にアップグレードしないでください。未変更のインストール (doca-debug) でのランタイム エラーには使用しないでください。バージョン検出のみは doca-version に属し、初回インストールは doca-setup に属し、ハードウェア/ファームウェア/再起動ステップは doca-hardware-safety に属し、public-docs またはサンセット ルーティングは doca-public-knowledge-map に属します。",
-      "descriptionZh": "安全地变更 DOCA 版本：升级或降级主机 DOCA 包、刷新 BlueField BFB、更新 NGC DOCA 容器标签，或回滚——遵循 检测 → 报告 → 询问 → 之后才做受控升级 的纪律。由「is there a newer DOCA」「I want the newest DOCA features, can I just apt upgrade in place」「should I move to the next release」「the upgrade stopped midway and dpkg is in a broken state」「my component is being deprecated, what now」「roll me back」触发，即使没有出现 upgrade 一词。检测已安装版本、找到新版本、报告差距，然后停下并请求明确确认；绝不自动升级。不用于未变更安装上的运行时错误（doca-debug）。仅检测版本属于 doca-version，首次安装属于 doca-setup，任何硬件/固件/重启步骤属于 doca-hardware-safety，公开文档或退役路由属于 doca-public-knowledge-map。"
+      "descriptionZh": "安全地更改 DOCA 版本：升级或降级主机 DOCA 包、刷新 BlueField BFB、碰撞 NGC DOCA 容器标签或回滚，使用纪律检测 -> 报告 -> ASK -> 然后进行引导升级。触发“是否有更新的 DOCA”、“我想要最新的 DOCA 功能，我可以就地升级吗”、“我是否应该升级到下一个版本”、“升级中途停止且 dpkg 处于损坏状态”、“我的组件已被弃用，现在怎么办”或“回滚”，即使没有“升级”一词。检测安装的内容，找到较新的版本，报告差距，然后停止并要求明确确认；永远不会自动升级。不要将其用于未更改的安装 (doca-debug) 上的运行时错误。版本检测单独属于 doca-version，首次安装属于 doca-setup，任何硬件/固件/重新启动步骤属于 doca-hardware-safety，公共文档或日落路由属于 doca-public-knowledge-map。"
     },
     {
       "id": "doca-urom",
@@ -21938,7 +21948,7 @@
       "contentHash": "b8bbbc2f9d036a8d",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "ホスト側の DOCA UROM ライブラリ (doca_urom_*): HPC / UCX / MPI アプリケーションのリモート メモリ操作 (put、get、アトミックス、コレクティブ) をホスト CPU から BlueField DPU にオフロードします。 DOCA UROM を指定しなくても、「MPI all-reduce 燃焼ホスト CPU」、「UCX トラフィックを BlueField にプッシュ」、「最初の doca_urom 呼び出しが NOT_PERMITTED を返す」、または「ホスト ライブラリと DPU サービスが同期していないように見える」場合にトリガーします。オフロードには、このホスト ライブラリと、そのコンテナーのデプロイを所有する DPU 上の UROM サービス (doca-urom-svc) の両方が必要です。 DPU でプラグインを実行する UROM サービス コンテキスト (doca_urom_service_*) とワーカー コンテキスト (doca_urom_worker_*) の作成、doca_urom_service_get_plugins_list によるプラグインの検出、完了の進行、および doca_urom_* 呼び出しからの DOCA_ERROR_* について説明します。 DPU 側での UROM サービスの展開、MPI / UCX 集合アルゴリズム設計、および RDMA / RoCE / IB 基板の立ち上げのために別の場所にルーティングします。",
-      "descriptionZh": "主机侧 DOCA UROM 库（doca_urom_*）：把 HPC / UCX / MPI 应用的远端内存操作（put、get、原子操作、集合通信）从主机 CPU 卸载到 BlueField DPU。由「MPI all-reduce 在烧主机 CPU」「把 UCX 流量推到 BlueField 上」「第一次 doca_urom 调用返回 NOT_PERMITTED」或「主机库和 DPU 服务看起来不同步」触发，即使没有点名 DOCA UROM。一次卸载需要两半：这个主机库和 DPU 上的 UROM Service（doca-urom-svc），后者负责部署那个容器。涵盖创建在 DPU 上运行插件的 UROM Service 上下文（doca_urom_service_*）和 Worker 上下文（doca_urom_worker_*）、经 doca_urom_service_get_plugins_list 发现插件、推进完成项，以及 doca_urom_* 调用返回的 DOCA_ERROR_*。对 DPU 侧的 UROM Service 部署、MPI / UCX 集合通信算法设计，以及 RDMA / RoCE / IB 底座的启动，应路由到其他技能。"
+      "descriptionZh": "主机端 DOCA UROM 库 (doca_urom_*)：将 HPC / UCX / MPI 应用程序的远程内存操作（放入、获取、原子、集合）从主机 CPU 卸载到 BlueField DPU。即使没有命名 DOCA UROM，也会在“MPI 全减少燃烧主机 CPU”、“将 UCX 流量推送到 BlueField”、“第一个 doca_urom 调用返回 NOT_PERMITTED”或“主机库和 DPU 服务看起来不同步”上触发。卸载需要两部分：该主机库和 DPU (doca-urom-svc) 上的 UROM 服务，后者负责部署该容器。涵盖创建在 DPU 上运行插件的 UROM 服务上下文 (doca_urom_service_*) 和工作线程上下文 (doca_urom_worker_*)、通过 doca_urom_service_get_plugins_list 发现插件、进度完成以及来自 doca_urom_* 调用的 DOCA_ERROR_*。在其他地方进行 DPU 侧的 UROM 服务部署、MPI / UCX 集体算法设计以及 RDMA / RoCE / IB 基板启动。"
     },
     {
       "id": "doca-urom-svc",
@@ -21969,7 +21979,7 @@
       "contentHash": "81e189fd27584c9a",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "「doca-urom」を使用して、ペアリングされたホストによってキューに入れられたリモート メモリ操作 (put、get、アトミックス、コレクティブ) のために、BlueField Arm 上の DOCA UROM サービス コンテナを操作します。つまり、NGC イメージをプルし、UCX コンポーネントを選択し、キューのサイズを設定し、Comch ペアリングを構成し、ホストとサービスのバージョンを調整します。セキュリティ: サービスにはスタンドアロンのアクセス制御がありません。 Comch ペアリングと RDMA 権限が境界です。目的のホストのみをペアリングし、最小権限のメモリ領域を公開し、開始前に両方のビューを確認します。 UCX コレクティブの遅延、予期しない NOT_PERMITTED、または完了の欠落のトリガー。ホスト アプリケーション コード、MPI/UCX 統合設計、または DOCA インストールには使用しないでください。",
-      "descriptionZh": "在 BlueField Arm 上运营 DOCA UROM Service 容器，处理由配对主机经 `doca-urom` 入队的远端内存操作（put、get、原子操作、集合通信）：拉取 NGC 镜像、选择 UCX 组件、定队列容量、配置 Comch 配对，并核对主机与服务的版本。安全须知：该服务没有独立的访问控制；Comch 配对和 RDMA 权限就是边界。只配对预期的主机、以最小权限暴露内存区域，并在启动前核对两侧视图。由缓慢的 UCX 集合通信、意外的 NOT_PERMITTED，或完成项缺失触发。不用于主机应用代码、MPI/UCX 集成设计，或 DOCA 安装。"
+      "descriptionZh": "在 BlueField Arm 上操作 DOCA UROM 服务容器，以执行由配对主机使用“doca-urom”排队的远程内存操作（放入、获取、原子、集合）：拉取 NGC 映像、选择 UCX 组件、调整队列大小、配置 Comch 配对以及调整主机和服务版本。安全性：该服务没有独立的访问控制； Comch 配对和 RDMA 权限是边界。仅配对目标主机，公开最低权限内存区域，并在开始前验证两个视图。触发缓慢的 UCX 集合、意外的 NOT_PERMITTED 或缺少完成。请勿用于主机应用程序代码、MPI/UCX 集成设计或 DOCA 安装。"
     },
     {
       "id": "doca-verbs",
@@ -22006,7 +22016,7 @@
       "contentHash": "a2d09a17d49f66f5",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
       "descriptionJa": "DOCA コア内の生動詞 (doca-verbs): doca_verbs_context および doca_verbs_qp_create / doca_verbs_qp_modify / doca_verbs_cq_create を介した QP、CQ、PD、SRQ およびアドレス ハンドル オブジェクトの直接制御、DOCA コアへの libibverbs コードの移植、または doca-rdma タスク API が行う QP 属性、オペコード、または WR フラグ暴露しないこと。 doca-verbs に名前を付けなくても、「タスク API が公開しない生の QP 属性」、「libibverbs コードの移植」、「WR 送信時の IO_FAILED」、「QP 状態遷移の拒否」、または「輻輳制御グループのアタッチ」をトリガーします。通常の doca-rdma / doca-eth / doca-rmax ワークロード、DOCA インストール、コア内部、および一般的な libibverbs 理論については、拒否して別の場所にルーティングします。",
-      "descriptionZh": "DOCA Core 中的原始 verbs（doca-verbs）：通过 doca_verbs_context 和 doca_verbs_qp_create / doca_verbs_qp_modify / doca_verbs_cq_create 直接控制 QP、CQ、PD、SRQ 和地址句柄对象、把 libibverbs 代码移植进 DOCA Core，或处理 doca-rdma 任务 API 未暴露的 QP 属性、opcode 或 WR 标志。由「task API 未暴露的原始 QP 属性」「移植 libibverbs 代码」「WR 提交时 IO_FAILED」「QP 状态转换被拒绝」或「附加拥塞控制组」触发，即使没有点名 doca-verbs。对普通的 doca-rdma / doca-eth / doca-rmax 负载、DOCA 安装、Core 内部机制和一般 libibverbs 理论，应拒绝并路由到其他技能。"
+      "descriptionZh": "DOCA Core 内的原始动词 (doca-verbs)：通过 doca_verbs_context 和 doca_verbs_qp_create / doca_verbs_qp_modify / doca_verbs_cq_create 直接控制 QP、CQ、PD、SRQ 和地址句柄对象，将 libibverbs 代码移植到 DOCA Core 中，或者 doca-rdma 任务 API 不公开的 QP 属性、操作码或 WR 标志。即使没有命名 doca-verbs，也会触发“任务 API 未公开的原始 QP 属性”、“移植 libibverbs 代码”、“WR 提交时的 IO_FAILED”、“QP 状态转换被拒绝”或“附加拥塞控制组”。对于普通 doca-rdma / doca-eth / doca-rmax 工作负载、DOCA 安装、核心内部结构和一般 libibverbs 理论，拒绝并路由到其他地方。"
     },
     {
       "id": "doca-version",
@@ -22035,7 +22045,8 @@
       "sourcePath": "skills/doca-version",
       "contentHash": "e5a0fa997c367b2c",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "DOCA バージョン処理: インストールされているリリースを検出し、BlueField 上の pkg-config doca-common、applications/VERSION、doca_caps --version、および bfver/mlnx-release にわたる 4 方向の一致を検証します。 NGC タグに関する理由。このリリースに機能が存在するかどうかを調べます。ビルドとランタイムのドリフトを診断します。バージョン スキューの兆候が見られる場合は、このスキルを doca-debug と併用します。たとえば、「ビルドされているがネットワーク上に何もない」、「ドキュメントで主張されているシンボルへの未定義の参照が存在する」、「実行時に DOCA_ERROR_NOT_SUPPORTED」、「どの NGC タグをプルすべきか」、「このタグの最新の意味は何ですか」、または「LTS はまだサポートされていますか」などです。 4 つのソースがすべて一致すると、コンポーネントのビルド/実行ワークフローは独自のライブラリ、サービス、またはツール スキルに属します。インストール/パッケージの選択 (doca-setup)、ライブラリごとの API の質問 (ライブラリ スキルの照合)、DOCA_ERROR_* 分類法 (doca-programming-guide)、および一般的なデバッグ ラダー (doca-debug) を拒否します。\\n"
+      "descriptionJa": "DOCA バージョン処理: インストールされているリリースを検出し、BlueField 上の pkg-config doca-common、applications/VERSION、doca_caps --version、および bfver/mlnx-release にわたる 4 方向の一致を検証します。 NGC タグに関する理由。このリリースに機能が存在するかどうかを調べます。ビルドとランタイムのドリフトを診断します。バージョン スキューの兆候が見られる場合は、このスキルを doca-debug と併用します。たとえば、「ビルドされているがネットワーク上に何もない」、「ドキュメントで主張されているシンボルへの未定義の参照が存在する」、「実行時に DOCA_ERROR_NOT_SUPPORTED」、「どの NGC タグをプルすべきか」、「このタグの最新の意味は何ですか」、または「LTS はまだサポートされていますか」などです。 4 つのソースがすべて一致すると、コンポーネントのビルド/実行ワークフローは独自のライブラリ、サービス、またはツール スキルに属します。インストール/パッケージの選択 (doca-setup)、ライブラリごとの API の質問 (ライブラリ スキルの照合)、DOCA_ERROR_* 分類法 (doca-programming-guide)、および一般的なデバッグ ラダー (doca-debug) を拒否します。\\n",
+      "descriptionZh": "DOCA 版本处理：检测已安装的版本并验证 BlueField 上 pkg-config doca-common、applications/VERSION、doca_caps --version 和 bfver/mlnx-release 之间的四向匹配； NGC 标签的原因；查找此版本中是否存在某个功能；诊断构建与运行时的偏差。当出现版本偏差的症状时，请与 doca-debug 一起使用此技能：\\“已构建，但线上没有任何内容\\”、\\“对文档声称存在的符号的未定义引用\\”、\\“运行时 DOCA_ERROR_NOT_SUPPORTED\\”、\\“我应该拉取哪个 NGC 标签\\”、\\“该标签的最新含义是什么\\”或“我的 LTS 是否仍受支持\\”。一旦所有四个源都匹配，组件的构建/运行工作流程就属于其自己的库、服务或工具技能。拒绝安装/包选择 (doca-setup)、每个库的 API 问题（匹配库技能）、DOCA_ERROR_* 分类法 (doca-programming-guide) 和一般调试阶梯 (doca-debug)。\\n"
     },
     {
       "id": "docker-patterns",
@@ -22060,7 +22071,7 @@
       "contentHash": "392f82998f423f51",
       "descriptionKo": "핵심 엔지니어링 영역의 \"거의 모든 것\"을 다루는 최고 수준의 잘 작성된 리소스입니다. 이 \"모든 것\" 저장소의 좋은 점은 대부분의 리소스가 상당한 독립형 가치를 가지며 일부 포괄적인 프레임워크와는 달리 작성자 고유의 특정 워크플로 패턴을 선택할 수 있지만 개별 리소스는 찾을 수 있는 거의 모든 Claude Code 기능에서 모범적인 패턴을 제공한다는 것입니다(출력 스타일 지지자에게 사과드립니다).",
       "descriptionJa": "コアエンジニアリング領域の「ほぼすべて」をカバーする、一流のよく書かれたリソース。この「すべて」ストアの良い点は、ほとんどのリソースが独立した重要な価値を持っており、一部の包括的なフレームワークとは異なり、必要に応じて作成者独自の特定のワークフロー パターンをオプトインすることもできますが、個々のリソースが、見つけられる (ほぼ) すべてのクロード コード機能の模範的なパターンを提供していることです (出力スタイルの愛好家には申し訳ありません)。",
-      "descriptionZh": "覆盖核心工程领域「几乎无所不包」的顶级优质资源合集。这个「全都有」商店的亮点在于：大多数资源本身就具有独立价值；与某些包罗万象的框架不同，虽然你可以选择采用作者特定的工作流模式，但每个资源都能在（几乎）所有 Claude Code 功能中提供典范级的模式（请 Output Styles 的爱好者见谅）。"
+      "descriptionZh": "一流的、编写良好的资源涵盖了核心工程领域的“几乎所有内容”。这个“一切”商店的优点在于，大多数资源都具有显着的独立价值，并且与某些包罗万象的框架不同，尽管您可以选择使用作者自己的特定工作流程模式（如果您愿意的话），但各个资源在（几乎）您可以找到的每个 Claude Code 功能中提供了示例性模式（向输出样式爱好者致歉）。"
     },
     {
       "id": "dockerfile-generator",
@@ -22095,7 +22106,7 @@
       "contentHash": "11568e9668d4d027",
       "descriptionKo": "DevOps 엔지니어(또는 실제로 코드를 배포해야 하는 모든 사람)를 위한 매우 상세한 기술 세트입니다. 검증, 생성기, 셸 스크립트 및 CLI 도구를 사용하여 작업하기 위해 애썼던 모든 플랫폼에 대한 고품질 IaC 코드를 생성합니다. 문서 소스로서도 다운로드할 가치가 있습니다.",
       "descriptionJa": "Dockerfile およびマルチステージ Docker イメージを作成、生成、または書き込みます。アプリをコンテナ化します。",
-      "descriptionZh": "创建、生成或编写 Dockerfile 和多阶段 Docker 镜像。把应用容器化。"
+      "descriptionZh": "创建、生成或写入 Dockerfile 和多阶段 Docker 映像。将应用程序容器化。"
     },
     {
       "id": "dockerfile-validator",
@@ -22125,7 +22136,8 @@
       "sourcePath": "devops-skills-plugin/skills/dockerfile-validator",
       "contentHash": "00f4362091d7e57c",
       "descriptionKo": "DevOps 엔지니어(또는 실제로 코드를 배포해야 하는 모든 사람)를 위한 매우 상세한 기술 세트입니다. 검증, 생성기, 셸 스크립트 및 CLI 도구를 사용하여 작업하기 위해 애썼던 모든 플랫폼에 대한 고품질 IaC 코드를 생성합니다. 문서 소스로서도 다운로드할 가치가 있습니다.",
-      "descriptionJa": "セキュリティとベスト プラクティスのために、Dockerfile を検証、lint、監査、またはスキャンします。"
+      "descriptionJa": "セキュリティとベスト プラクティスのために、Dockerfile を検証、lint、監査、またはスキャンします。",
+      "descriptionZh": "验证、lint、审核或扫描 Dockerfile 以获得安全性和最佳实践。"
     },
     {
       "id": "docs",
@@ -22763,7 +22775,8 @@
       "sourcePath": "skills/dynamo-router-starter",
       "contentHash": "23c1b22b8745902b",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "CLI フラグまたは Kubernetes マニフェストを使用して、Dynamo フロントエンド ルーター モード (ラウンドロビン、KV 対応、最小負荷、デバイス対応加重) を構成またはパッチ適用するためのオペレーター ガイダンスを提供し、読み取り専用の HTTP スモーク チェック スクリプト scripts/check_router_health.py (実行中のエンドポイントに対して /v1/models および /v1/chat/completions チェックのみを実行します。オプションでこれを実行します) kubectl port-forward、デフォルトはループバック ホスト）。レシピのデプロイ (dynamo-deploy-recipe)、エンドポイントの障害またはワーカーの欠落 (dynamo-troubleshoot)、NIXL/RDMA の非集約トランスポート チェック (dynamo-interconnect-check) には使用しないでください。"
+      "descriptionJa": "CLI フラグまたは Kubernetes マニフェストを使用して、Dynamo フロントエンド ルーター モード (ラウンドロビン、KV 対応、最小負荷、デバイス対応加重) を構成またはパッチ適用するためのオペレーター ガイダンスを提供し、読み取り専用の HTTP スモーク チェック スクリプト scripts/check_router_health.py (実行中のエンドポイントに対して /v1/models および /v1/chat/completions チェックのみを実行します。オプションでこれを実行します) kubectl port-forward、デフォルトはループバック ホスト）。レシピのデプロイ (dynamo-deploy-recipe)、エンドポイントの障害またはワーカーの欠落 (dynamo-troubleshoot)、NIXL/RDMA の非集約トランスポート チェック (dynamo-interconnect-check) には使用しないでください。",
+      "descriptionZh": "提供操作员指导：经 CLI 旗标或 Kubernetes 清单配置或修补 Dynamo 前端路由模式（round-robin、KV-aware、least-loaded、device-aware-weighted），并附带只读的 HTTP 冒烟检查脚本 scripts/check_router_health.py（仅对运行中的端点执行 /v1/models 和 /v1/chat/completions 检查，可选经 kubectl port-forward，默认回环主机）。不用于配方部署（dynamo-deploy-recipe）、端点失败或缺失 worker（dynamo-troubleshoot），或 NIXL/RDMA 分离式传输检查（dynamo-interconnect-check）。"
     },
     {
       "id": "dynamo-troubleshoot",
@@ -23314,7 +23327,8 @@
       "sourcePath": "skills/edge-llm-convert-model",
       "contentHash": "6dc219747e90e79c",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "TensorRT Edge-LLM を使用して、サポートされている 1 つのハグフェイス チェックポイントを変換して実行します。量子化、チェックポイントから ONNX へのエクスポート、`llm_build`/`visual_build`/`audio_build`、C++ `llm_inference`、実験的なチェックポイント直接 `trtedge build`、エンジン プロファイルのサイジング、または ONNX アーティファクトの Edge ターゲットへのコピーに使用します。 HTTP サービス (edge-llm-serve)、​​新しいアーキテクチャの実装 (edge-llm-add-model)、インストール (edge-llm-install)、または精度のトリアージ (edge-llm-few-layer-test) には使用しないでください。"
+      "descriptionJa": "TensorRT Edge-LLM を使用して、サポートされている 1 つのハグフェイス チェックポイントを変換して実行します。量子化、チェックポイントから ONNX へのエクスポート、`llm_build`/`visual_build`/`audio_build`、C++ `llm_inference`、実験的なチェックポイント直接 `trtedge build`、エンジン プロファイルのサイジング、または ONNX アーティファクトの Edge ターゲットへのコピーに使用します。 HTTP サービス (edge-llm-serve)、​​新しいアーキテクチャの実装 (edge-llm-add-model)、インストール (edge-llm-install)、または精度のトリアージ (edge-llm-few-layer-test) には使用しないでください。",
+      "descriptionZh": "用一个受支持的 Hugging Face 检查点完成 TensorRT Edge-LLM 的转换和运行。用于量化、检查点到 ONNX 导出、`llm_build`/`visual_build`/`audio_build`、C++ `llm_inference`、实验性的检查点直连 `trtedge build`、引擎配置定尺寸，或把 ONNX 产物复制到 Edge 目标。不用于 HTTP 服务（edge-llm-serve）、实现新架构（edge-llm-add-model）、安装（edge-llm-install），或准确率分诊（edge-llm-few-layer-test）。"
     },
     {
       "id": "edge-llm-install",
@@ -23690,7 +23704,8 @@
       "sourcePath": "skills/emc",
       "contentHash": "bfd093f55d67b7fe",
       "descriptionKo": "KiCad 전자 설계 검토 기술. Stdlib 전용 Python 분석기는 회로도, PCB 레이아웃 및 Gerber를 구조화된 결과(전력 트리, ESD 적용 범위, 필터)로 구문 분석하고 EMC 사전 적합성 검사, 감지된 하위 회로의 SPICE 시뮬레이션, BOM 소싱 및 JLCPCB/PCBWay 제조 준비를 수행합니다.",
-      "descriptionJa": "KiCad PCB 設計の EM​​C プリコンプライアンス リスク分析 - グランド プレーン、デカップリング、I/O フィルタリング、スイッチング高調波、クロック ルーティング、差動ペア スキュー、ボード エッジ放射、PDN インピーダンス、リターン パス、クロストーク、ESD 保護、シールド、スイッチング インダクタからの磁気漏れをカバーする 18 のチェック カテゴリ、44 のルール ID。事前準拠テスト計画を含む重大度ランクのリスク レポートを作成します。 FCC Part 15、CISPR 32、CISPR 25 (自動車)、MIL-STD-461G をサポートします。利用可能な場合は SPICE が強化されます。 EMC、EMI、放射/伝導エミッション、FCC 準拠、CE マーキング、CISPR、グランド プレーンの問題、デカップリング戦略、クロック配線 EMC、スイッチング ノイズ、差動ペア スキュー、またはボードが EMC テストに合格するかどうかについてユーザーが質問する場合に使用します。また、「これは FCC に合格しますか?」、「EMC をチェックしてください」、「グランドプレーンは大丈夫ですか?」、「デカップリングをチェックしてください」、または「EMC テスト計画を作成します」についても同様です。"
+      "descriptionJa": "KiCad PCB 設計の EM​​C プリコンプライアンス リスク分析 - グランド プレーン、デカップリング、I/O フィルタリング、スイッチング高調波、クロック ルーティング、差動ペア スキュー、ボード エッジ放射、PDN インピーダンス、リターン パス、クロストーク、ESD 保護、シールド、スイッチング インダクタからの磁気漏れをカバーする 18 のチェック カテゴリ、44 のルール ID。事前準拠テスト計画を含む重大度ランクのリスク レポートを作成します。 FCC Part 15、CISPR 32、CISPR 25 (自動車)、MIL-STD-461G をサポートします。利用可能な場合は SPICE が強化されます。 EMC、EMI、放射/伝導エミッション、FCC 準拠、CE マーキング、CISPR、グランド プレーンの問題、デカップリング戦略、クロック配線 EMC、スイッチング ノイズ、差動ペア スキュー、またはボードが EMC テストに合格するかどうかについてユーザーが質問する場合に使用します。また、「これは FCC に合格しますか?」、「EMC をチェックしてください」、「グランドプレーンは大丈夫ですか?」、「デカップリングをチェックしてください」、または「EMC テスト計画を作成します」についても同様です。",
+      "descriptionZh": "KiCad PCB 设计的 EMC 预合规风险分析——18 个检查类别、44 条规则 ID，覆盖地平面、去耦、I/O 滤波、开关谐波、时钟布线、差分对偏斜、板边辐射、PDN 阻抗、回流路径、串扰、ESD 保护、屏蔽，以及开关电感的磁泄漏。产出按严重程度排序的风险报告和预合规测试计划。支持 FCC Part 15、CISPR 32、CISPR 25（汽车）、MIL-STD-461G。可用时提供 SPICE 增强。当用户问及 EMC、EMI、辐射/传导发射、FCC 合规、CE 标志、CISPR、地平面问题、去耦策略、时钟布线的 EMC、开关噪声、差分对偏斜，或他们的板子能否通过 EMC 测试时使用。也用于「这能过 FCC 吗？」「检查我的 EMC」「我的地平面行吗？」「检查我的去耦」或「生成一份 EMC 测试计划」。"
     },
     {
       "id": "energy-procurement",
@@ -24002,7 +24017,8 @@
       "sourcePath": "skills/esp32/esp32-wroom-36pin",
       "contentHash": "4d96b4c98cdff434",
       "descriptionKo": "STM32, ESP32, ESP8266, RP2040/RP2350, nRF52840 및 AVR을 다루는 마이크로 컨트롤러 펌웨어 개발을 위한 보드별 Claude Code 기술 모음입니다. 각 기술에는 핀 매핑, 클록 및 주변 장치 함정, PlatformIO/툴체인 설정 및 플래싱이 문서화되어 있습니다.",
-      "descriptionJa": "36 ピン ESP32-WROOM-32 開発ボード用のファームウェア開発 — 片面あたり 18 ピンを備えたオリジナルの DOIT ESP32 DevKit V1、つまり 30 ピン レイアウトと USB 端、CH340G または CP2102 ブリッジで分岐した 6 つのパッケージ内フラッシュ ピン (SD0 SD1 SD2 SD3 CMD CLK = GPIO6-11) AMS1117 LDO、ユーザー LED は GPIO2、GPIO0 はヘッダーにありません。 36 ピン ESP32 開発キット (ESP32-D0WDQ6 / ESP32-D0WD-V3、ESP-WROOM-32 モジュール) で作業する場合、または使用している ESP32 ボード サイズを特定する場合に使用します: プロジェクトのセットアップ、ESP-IDF または Arduino の platformio.ini と sdkconfig、ピン マッピングとどの GPIO が安全か、フラッシュ ピン トラップ、ストラップ ピン、ADC1 とWi-Fi を備えた ADC2、SPI 速度と IO_MUX ピン、ディープ スリープと RTC ウェイク ピン、フラッシュ、BOOT/EN リカバリ、ブラウンアウト、またはボード上の何かが動作しない理由のデバッグ。"
+      "descriptionJa": "36 ピン ESP32-WROOM-32 開発ボード用のファームウェア開発 — 片面あたり 18 ピンを備えたオリジナルの DOIT ESP32 DevKit V1、つまり 30 ピン レイアウトと USB 端、CH340G または CP2102 ブリッジで分岐した 6 つのパッケージ内フラッシュ ピン (SD0 SD1 SD2 SD3 CMD CLK = GPIO6-11) AMS1117 LDO、ユーザー LED は GPIO2、GPIO0 はヘッダーにありません。 36 ピン ESP32 開発キット (ESP32-D0WDQ6 / ESP32-D0WD-V3、ESP-WROOM-32 モジュール) で作業する場合、または使用している ESP32 ボード サイズを特定する場合に使用します: プロジェクトのセットアップ、ESP-IDF または Arduino の platformio.ini と sdkconfig、ピン マッピングとどの GPIO が安全か、フラッシュ ピン トラップ、ストラップ ピン、ADC1 とWi-Fi を備えた ADC2、SPI 速度と IO_MUX ピン、ディープ スリープと RTC ウェイク ピン、フラッシュ、BOOT/EN リカバリ、ブラウンアウト、またはボード上の何かが動作しない理由のデバッグ。",
+      "descriptionZh": "面向 36 引脚 ESP32-WROOM-32 开发板的固件开发——初代 DOIT ESP32 DevKit V1，每侧 18 引脚，即 30 引脚布局加上 USB 端引出的六根封装内闪存引脚（SD0 SD1 SD2 SD3 CMD CLK = GPIO6-11），CH340G 或 CP2102 桥，AMS1117 LDO，GPIO2 上的用户 LED，GPIO0 不在排针上。适用于 36 引脚 ESP32 devkit（ESP32-D0WDQ6 / ESP32-D0WD-V3，ESP-WROOM-32 模块），或当你需要辨认手上是哪种尺寸的 ESP32 板：项目搭建、面向 ESP-IDF 或 Arduino 的 platformio.ini 与 sdkconfig、引脚映射及哪些 GPIO 安全、闪存引脚陷阱、strapping 引脚、配合 Wi-Fi 的 ADC1 与 ADC2、SPI 速度与 IO_MUX 引脚、深度睡眠与 RTC 唤醒引脚、烧录、BOOT/EN 恢复、掉电复位，或排查板子某处不工作的原因。"
     },
     {
       "id": "esp32-wroom-38pin",
@@ -24070,7 +24086,8 @@
       "sourcePath": "skills/esp32/esp32c3-oled042",
       "contentHash": "94901a2aab68b8d0",
       "descriptionKo": "STM32, ESP32, ESP8266, RP2040/RP2350, nRF52840 및 AVR을 다루는 마이크로 컨트롤러 펌웨어 개발을 위한 보드별 Claude Code 기술 모음입니다. 각 기술에는 핀 매핑, 클록 및 주변 장치 함정, PlatformIO/툴체인 설정 및 플래싱이 문서화되어 있습니다.",
-      "descriptionJa": "ESP32-C3 0.42\\\" OLED ボード (ESP32-C3FH4、QFN32) のファームウェア開発 — ABRobot / 01Space「ESP32-C3-0.42LCD」ミニ ボードとそのクローンは、「ESP32-C3 SuperMini with OLED」および「ESP32 C3 OLED 開発ボード」として販売されます。 I2C の 72x40 SSD1306 OLED、シングル I2C バス、GPIO8 の青色 LED、GPIO9 の BOOT ボタン、USB シリアル/JTAG コンソール、ADC1、Wi-Fi/BLE、およびそれらの周りの ESP-IDF + PlatformIO セットアップを使用します。このボードまたはベア ESP32-C3 で作業する場合に使用します。プロジェクトのセットアップ、platformio.ini と sdkconfig、ピン マッピングとストラップ ピンの取得。雪、U8g2 オフセット以外のものを表示する 0.42 インチ ディスプレイ、2 番目の I2C デバイスの追加、USB-C 経由のフラッシュ、またはボード上の何かが機能しない理由のデバッグ。"
+      "descriptionJa": "ESP32-C3 0.42\\\" OLED ボード (ESP32-C3FH4、QFN32) のファームウェア開発 — ABRobot / 01Space「ESP32-C3-0.42LCD」ミニ ボードとそのクローンは、「ESP32-C3 SuperMini with OLED」および「ESP32 C3 OLED 開発ボード」として販売されます。 I2C の 72x40 SSD1306 OLED、シングル I2C バス、GPIO8 の青色 LED、GPIO9 の BOOT ボタン、USB シリアル/JTAG コンソール、ADC1、Wi-Fi/BLE、およびそれらの周りの ESP-IDF + PlatformIO セットアップを使用します。このボードまたはベア ESP32-C3 で作業する場合に使用します。プロジェクトのセットアップ、platformio.ini と sdkconfig、ピン マッピングとストラップ ピンの取得。雪、U8g2 オフセット以外のものを表示する 0.42 インチ ディスプレイ、2 番目の I2C デバイスの追加、USB-C 経由のフラッシュ、またはボード上の何かが機能しない理由のデバッグ。",
+      "descriptionZh": "面向 ESP32-C3 0.42 寸 OLED 板（ESP32-C3FH4、QFN32）的固件开发——ABRobot / 01Space 的「ESP32-C3-0.42LCD」小板及其克隆，也以「ESP32-C3 SuperMini with OLED」和「ESP32 C3 OLED development board」出售。涵盖其 I2C 上的 72x40 SSD1306 OLED、唯一的 I2C 总线、GPIO8 上的蓝色 LED、GPIO9 上的 BOOT 按钮、USB Serial/JTAG 控制台、ADC1、Wi-Fi/BLE，以及围绕它们的 ESP-IDF + PlatformIO 环境。在这块板或裸 ESP32-C3 上工作时使用：项目搭建、platformio.ini 与 sdkconfig、引脚映射与 strapping 引脚、让 0.42 寸屏显示雪花以外的东西、U8g2 偏移、添加第二个 I2C 设备、经 USB-C 烧录，或排查板子某处不工作的原因。"
     },
     {
       "id": "esp32c6-lcd147",
@@ -24142,7 +24159,8 @@
       "sourcePath": "skills/esp32/esp32c6-touch-lcd147",
       "contentHash": "3b030c0bd5563cce",
       "descriptionKo": "STM32, ESP32, ESP8266, RP2040/RP2350, nRF52840 및 AVR을 다루는 마이크로 컨트롤러 펌웨어 개발을 위한 보드별 Claude Code 기술 모음입니다. 각 기술에는 핀 매핑, 클록 및 주변 장치 함정, PlatformIO/툴체인 설정 및 플래싱이 문서화되어 있습니다.",
-      "descriptionJa": "Waveshare ESP32-C6-Touch-LCD-1.47 ボード (ESP32-C6FH8、QFN32、8 MB フラッシュ、SKU 31203 / 31201-M) のファームウェア開発 - 1.47 インチ 172x320 JD9853 IPS パネル、I2C 上の AXS5106L 静電容量式タッチ コントローラー0x63、I2C 0x6B 上の QMI8658A IMU、共有 SPI2 バス上の microSD/TF スロット、VBAT センシング付き ETA6098 バッテリー充電器、USB シリアル JTAG コンソール、Wi-Fi 6/BLE/802.15.4 無線、およびこのボードで作業するときに使用する ESP-IDF + PlatformIO セットアップ: プロジェクト セットアップ、platformio.ini およびsdkconfig、ピン マッピングとストラップ ピン、JD9853 の立ち上げ、タッチ座標とキャリブレーション、LVGL メモリの割り当て、バックライト PWM、共有バス上の TF カード、バッテリー電圧、Type-C 上のフラッシュ、またはボード上の何かが動作しない理由のデバッグ。これは非タッチ ESP32-C6-LCD-1.47 (ST7789、4 MB) ではありません。この 2 つは名前を共有しています。そしてピンもほとんどありません。"
+      "descriptionJa": "Waveshare ESP32-C6-Touch-LCD-1.47 ボード (ESP32-C6FH8、QFN32、8 MB フラッシュ、SKU 31203 / 31201-M) のファームウェア開発 - 1.47 インチ 172x320 JD9853 IPS パネル、I2C 上の AXS5106L 静電容量式タッチ コントローラー0x63、I2C 0x6B 上の QMI8658A IMU、共有 SPI2 バス上の microSD/TF スロット、VBAT センシング付き ETA6098 バッテリー充電器、USB シリアル JTAG コンソール、Wi-Fi 6/BLE/802.15.4 無線、およびこのボードで作業するときに使用する ESP-IDF + PlatformIO セットアップ: プロジェクト セットアップ、platformio.ini およびsdkconfig、ピン マッピングとストラップ ピン、JD9853 の立ち上げ、タッチ座標とキャリブレーション、LVGL メモリの割り当て、バックライト PWM、共有バス上の TF カード、バッテリー電圧、Type-C 上のフラッシュ、またはボード上の何かが動作しない理由のデバッグ。これは非タッチ ESP32-C6-LCD-1.47 (ST7789、4 MB) ではありません。この 2 つは名前を共有しています。そしてピンもほとんどありません。",
+      "descriptionZh": "面向 Waveshare ESP32-C6-Touch-LCD-1.47 开发板（ESP32-C6FH8、QFN32、8 MB 闪存、SKU 31203 / 31201-M）的固件开发——其 1.47 寸 172x320 JD9853 IPS 面板、I2C 0x63 上的 AXS5106L 电容触摸控制器、I2C 0x6B 上的 QMI8658A IMU、共享 SPI2 总线上的 microSD/TF 槽、带 VBAT 检测的 ETA6098 电池充电、USB-Serial-JTAG 控制台、Wi-Fi 6/BLE/802.15.4 无线电，以及围绕它们的 ESP-IDF + PlatformIO 环境。在这块板上工作时使用：项目搭建、platformio.ini 与 sdkconfig、引脚映射与 strapping 引脚、JD9853 点亮、触摸坐标与校准、LVGL 内存预算、背光 PWM、共享总线上的 TF 卡、电池电压、经 Type-C 烧录，或排查板子某处不工作的原因。这不是非触摸的 ESP32-C6-LCD-1.47（ST7789、4 MB）——两者同名但引脚几乎不通用。"
     },
     {
       "id": "esp32p4-jc-m3-dev",
@@ -25075,7 +25093,8 @@
       "sourcePath": "codex/.codex/skills/failure-codifier",
       "contentHash": "287a242b021ea5d8",
       "descriptionKo": "자율적인 계획 -> 작업 -> 검토 주기를 통해 안정적인 고품질 개발을 가능하게 하는 Claude Code 개발 하네스입니다. 잘 문서화되어 있으며 출력 스타일이 포함되어 있습니다.",
-      "descriptionJa": "急速なオーケストレーション ログと判定台帳から繰り返し発生する障害パターンを抽出し、信頼度スコアを含むfailure-rule.v1提案を出力します。 Patterns.md または Decisions.md への SSOT の昇格は提案のみであり、人間による承認が必要です。ユーザーが障害コード化子、障害パターン、自己学習ループ、障害の体系化、または障害ルールの提案について言及する場合に使用します。直接の SSOT 編集、自動プロモーション、または障害分析に関係のない実装のためにロードしないでください。"
+      "descriptionJa": "急速なオーケストレーション ログと判定台帳から繰り返し発生する障害パターンを抽出し、信頼度スコアを含むfailure-rule.v1提案を出力します。 Patterns.md または Decisions.md への SSOT の昇格は提案のみであり、人間による承認が必要です。ユーザーが障害コード化子、障害パターン、自己学習ループ、障害の体系化、または障害ルールの提案について言及する場合に使用します。直接の SSOT 編集、自動プロモーション、または障害分析に関係のない実装のためにロードしないでください。",
+      "descriptionZh": "从 breezing 编排日志和 Judgment Ledger 中提取反复出现的失败模式，产出带置信度分数的 failure-rule.v1 提案。提升为 patterns.md 或 decisions.md 的 SSOT 仅限提案——需要人工批准。当用户提到 failure codifier、failure patterns、self-learning loop、codify failures 或 failure-rule proposals 时使用。不要为：直接编辑 SSOT、自动提升，或与失败分析无关的实现而加载。"
     },
     {
       "id": "fal-ai-media",
@@ -25774,7 +25793,8 @@
       "sourcePath": "skills/fictiv",
       "contentHash": "55cd57f62937ffb3",
       "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난.",
-      "descriptionJa": "オンデマンド製造プラットフォームである Fictiv (app.fictiv.com) をユーザーのブラウザーでエンドツーエンドで操作します。 CAD 部品のアップロード、プロセス、材料、仕上げ、ねじ、公差と検査の構成、即時または手動の見積もりの​​取得、DFM フィードバックの読み取りと修正、リード タイムと地域の選択、チェックアウトと支払い (カードまたは PO)、注文の追跡、再注文、トラブルシューティングについて説明します。ユーザーが Fictiv について言及した場合、オンライン サービスを通じて部品の CNC 機械加工、3D プリント、板金加工、ウレタン キャスト、射出成形または圧縮成形、またはダイカストを希望する場合、STEP/SLDPRT/STL ファイルの「見積もりの​​取得」または「部品の注文」を依頼する場合、Fictiv の見積もりまたは注文ステータスを確認したい場合、または Fictiv のアップロード、DFM 警告、価格またはチェックアウトで問題が発生した場合に適用されます。 Fictiv の名前が付いていなくても、ユーザーがカスタム パーツの製造を希望し、Fictiv アカウントを持っている場合にも適用されます。"
+      "descriptionJa": "オンデマンド製造プラットフォームである Fictiv (app.fictiv.com) をユーザーのブラウザーでエンドツーエンドで操作します。 CAD 部品のアップロード、プロセス、材料、仕上げ、ねじ、公差と検査の構成、即時または手動の見積もりの​​取得、DFM フィードバックの読み取りと修正、リード タイムと地域の選択、チェックアウトと支払い (カードまたは PO)、注文の追跡、再注文、トラブルシューティングについて説明します。ユーザーが Fictiv について言及した場合、オンライン サービスを通じて部品の CNC 機械加工、3D プリント、板金加工、ウレタン キャスト、射出成形または圧縮成形、またはダイカストを希望する場合、STEP/SLDPRT/STL ファイルの「見積もりの​​取得」または「部品の注文」を依頼する場合、Fictiv の見積もりまたは注文ステータスを確認したい場合、または Fictiv のアップロード、DFM 警告、価格またはチェックアウトで問題が発生した場合に適用されます。 Fictiv の名前が付いていなくても、ユーザーがカスタム パーツの製造を希望し、Fictiv アカウントを持っている場合にも適用されます。",
+      "descriptionZh": "在用户的浏览器中端到端操作 Fictiv（app.fictiv.com）这个按需制造平台。涵盖上传 CAD 零件、配置工艺、材料、表面处理、螺纹、公差和检测、获取即时或人工报价、阅读并修复 DFM 反馈、选择交期和地区、结账付款（信用卡或 PO）、追踪订单、返单和排障。当用户提到 Fictiv、想通过在线服务 CNC 加工、3D 打印、钣金制造、聚氨酯浇注、注塑或压缩模塑、压铸零件，要求为 STEP/SLDPRT/STL 文件「获取报价」或「订购零件」、想查看 Fictiv 报价或订单状态，或在 Fictiv 上传、DFM 警告、价格或结账上遇到问题时使用。当用户想定制制造零件且有 Fictiv 账户时，即使没点名 Fictiv 也适用。"
     },
     {
       "id": "figma",
@@ -25927,7 +25947,8 @@
       "sourcePath": "skills/finance-metrics-quickref",
       "contentHash": "c42755ca71dadda3",
       "descriptionKo": "공식 및 벤치마크가 포함된 32개 이상의 SaaS 재무 지표에 대한 참조 가이드",
-      "descriptionJa": "32 を超える SaaS 財務指標に関する公式とベンチマークのリファレンス ガイド"
+      "descriptionJa": "32 を超える SaaS 財務指標に関する公式とベンチマークのリファレンス ガイド",
+      "descriptionZh": "32+ 个 SaaS 财务指标的参考指南，附公式和基准"
     },
     {
       "id": "find-code-tasks",
@@ -26560,7 +26581,8 @@
       "sourcePath": "flutter-testing-skill",
       "contentHash": "52d8383b0b206665",
       "descriptionKo": "Dart에서 Flutter 위젯, 통합 및 골든 테스트 생성",
-      "descriptionJa": "Dart で Flutter ウィジェット、統合、ゴールデン テストを生成する"
+      "descriptionJa": "Dart で Flutter ウィジェット、統合、ゴールデン テストを生成する",
+      "descriptionZh": "生成 Dart 的 Flutter widget、集成和 golden 测试"
     },
     {
       "id": "folklore-variant-evidence",
@@ -27291,7 +27313,8 @@
       "sourcePath": "skills/g-assist-mcp-skill",
       "contentHash": "63c46a517e99bd9f",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "このスキルを使用して、解像度、リフレッシュ レート、V-Sync、G-SYNC、明るさ、色、GPU パフォーマンスなど、このマシンの NVIDIA ディスプレイと GPU 設定を確認または変更します。"
+      "descriptionJa": "このスキルを使用して、解像度、リフレッシュ レート、V-Sync、G-SYNC、明るさ、色、GPU パフォーマンスなど、このマシンの NVIDIA ディスプレイと GPU 設定を確認または変更します。",
+      "descriptionZh": "用此技能检查或更改本机的 NVIDIA 显示和 GPU 设置，例如分辨率、刷新率、V-Sync、G-SYNC、亮度、颜色和 GPU 性能。"
     },
     {
       "id": "game-developer",
@@ -28429,7 +28452,8 @@
       "sourcePath": "plugins/dynamic-workflow/skills/github-wake",
       "contentHash": "7626ec1dccf2c57c",
       "descriptionKo": "Claude Code와 Codex CLI 간의 에이전트 간 핸드오프를 통해 압축을 피하고 세션 전반에 걸쳐 컨텍스트를 복구할 수 있는 기술/명령을 갖춘 세션 연속성을 위한 잘 만들어진 도구 세트입니다. 빠른 Rust/Tantivy 기반 전체 텍스트 세션 검색(사람을 위한 TUI, 에이전트를 위한 스킬/CLI), tmux-cli 스킬 + 스크립트 및 CLI 에이전트와 상호 작용하기 위한 명령, 위험한 명령을 차단하기 위한 안전 후크가 포함됩니다.",
-      "descriptionJa": "既存の GitHub の問題を登録して、将来の最初のコメントが到着したときに現在の Codex または Claude Code セッションが起動されるようにします。 GitHub 応答で作業が実際にブロックされており、セッションを非同期で再開する必要がある場合に使用します。"
+      "descriptionJa": "既存の GitHub の問題を登録して、将来の最初のコメントが到着したときに現在の Codex または Claude Code セッションが起動されるようにします。 GitHub 応答で作業が実際にブロックされており、セッションを非同期で再開する必要がある場合に使用します。",
+      "descriptionZh": "登记一个既有的 GitHub issue，使其第一条未来评论到达时唤醒当前的 Codex 或 Claude Code 会话。当工作确实被某个 GitHub 回复阻塞、且会话必须异步恢复时使用。"
     },
     {
       "id": "gitlab-ci-generator",
@@ -28626,7 +28650,8 @@
       "sourcePath": "plugins/goal-prompt/skills/goal-prompt",
       "contentHash": "ac86f19c1ed71ff2",
       "descriptionKo": "코드 감사 및 취약성 탐지를 위한 12개 이상의 보안 중심 기술로 구성된 매우 전문적인 컬렉션입니다. CodeQL 및 Semgrep을 사용한 정적 분석, 코드 베이스 전반의 변형 분석, 수정 사항 확인 및 차등 코드 검토를 위한 기술이 포함되어 있습니다.",
-      "descriptionJa": "クロード コードおよびコーデックスのゴール モード用のコピー＆ペースト対応の /goal コマンドをドラフトします。ユーザーが、目標プロンプト、目標条件、/goal コマンド、目標モード目標、またはコピー対応の長時間実行タスク目標の作成、書き込み、書き換え、改善、圧縮、クリーンアップ、または準備を要求する場合に使用します。"
+      "descriptionJa": "クロード コードおよびコーデックスのゴール モード用のコピー＆ペースト対応の /goal コマンドをドラフトします。ユーザーが、目標プロンプト、目標条件、/goal コマンド、目標モード目標、またはコピー対応の長時間実行タスク目標の作成、書き込み、書き換え、改善、圧縮、クリーンアップ、または準備を要求する場合に使用します。",
+      "descriptionZh": "为 Claude Code 和 Codex 的目标模式起草可直接复制粘贴的 /goal 命令。当用户要求创建、编写、重写、改进、压缩、清理或准备 goal prompt、goal condition、/goal command、goal-mode objective，或可复制的长任务目标时使用。"
     },
     {
       "id": "golang-patterns",
@@ -31634,7 +31659,8 @@
       "sourcePath": "skills/hyperframes-registry",
       "contentHash": "c9f9f858e25af6ad",
       "descriptionKo": "비디오를 HTML로 작성하고 MP4로 렌더링: HeyGen의 영화, 설명, 캡션, 차트 및 450개 이상의 미리 만들어진 블록 출시",
-      "descriptionJa": "約 450 個の既製の HyperFrames ブロックとコンポーネントが編集可能なソースとしてインストールされます - トランジション、オーバーレイ、タイトル、キネティック タイプ、キャプション、チャート、マップ オーバーレイ、3D、カメラの動き。名前付きビジュアル (CRT スキャンライン、グリッチ、フィルム グレイン、チャート) を手動で構築する前に使用してください。ハイパーフレームの追加とカタログにも対応します。"
+      "descriptionJa": "約 450 個の既製の HyperFrames ブロックとコンポーネントが編集可能なソースとしてインストールされます - トランジション、オーバーレイ、タイトル、キネティック タイプ、キャプション、チャート、マップ オーバーレイ、3D、カメラの動き。名前付きビジュアル (CRT スキャンライン、グリッチ、フィルム グレイン、チャート) を手動で構築する前に使用してください。ハイパーフレームの追加とカタログにも対応します。",
+      "descriptionZh": "约 450 个现成的 HyperFrames 块和组件，以可编辑源码形式安装——转场、叠加层、标题、动态字体、字幕、图表、地图叠加、3D、相机运动。在手工构建任何具名视觉（CRT 扫描线、故障风、胶片颗粒、图表）之前使用；也用于 hyperframes add 和目录浏览。"
     },
     {
       "id": "hypogenic",
@@ -32692,7 +32718,8 @@
       "sourcePath": "skills/internal-comms",
       "contentHash": "521e90c1b596408e",
       "descriptionKo": "상태 보고서, 뉴스레터, FAQ와 같은 내부 커뮤니케이션 작성",
-      "descriptionJa": "ステータスレポート、ニュースレター、FAQなどの内部コミュニケーションを作成する"
+      "descriptionJa": "ステータスレポート、ニュースレター、FAQなどの内部コミュニケーションを作成する",
+      "descriptionZh": "撰写内部沟通文档，如状态报告、新闻通讯和常见问题"
     },
     {
       "id": "interpreting-culture-index",
@@ -34947,7 +34974,8 @@
       "sourcePath": "devops-skills-plugin/skills/k8s-debug",
       "contentHash": "a6b139a14ab7b8a8",
       "descriptionKo": "DevOps 엔지니어(또는 실제로 코드를 배포해야 하는 모든 사람)를 위한 매우 상세한 스킬 세트입니다. 검증, 생성기, 셸 스크립트 및 CLI 도구를 사용하여 그동안 고생하며 작업했던 거의 모든 플랫폼에 대해 고품질의 IaC 코드를 생성할 수 있습니다. 단순히 문서 자료로만 활용하기 위해서라도 다운로드할 가치가 있습니다.",
-      "descriptionJa": "Kubernetes ポッド、CrashLoopBackOff、保留中、DNS、ネットワーキング、ストレージ、ロールアウトのエラーを kubectl で診断して修正します。"
+      "descriptionJa": "Kubernetes ポッド、CrashLoopBackOff、保留中、DNS、ネットワーキング、ストレージ、ロールアウトのエラーを kubectl で診断して修正します。",
+      "descriptionZh": "用 kubectl 诊断并修复 Kubernetes pod、CrashLoopBackOff、Pending、DNS、网络、存储和滚动更新失败。"
     },
     {
       "id": "k8s-yaml-generator",
@@ -36111,7 +36139,8 @@
       "sourcePath": "skills/launch-nemo-rl",
       "contentHash": "3c9a06dad2357095",
       "descriptionKo": "NVIDIA의 저장소에서 현재 컬렉션을 직접 확인하세요.",
-      "descriptionJa": "nrl-k8s CLI を介して Kubernetes クラスター上で NeMo-RL レシピを起動、監視、停止、デバッグするためのプレイブック。一時的な RayCluster モードと長期存続する RayCluster モード、実行時の反復、ハングまたは失敗したトレーニング ジョブのデバッグについて説明します。"
+      "descriptionJa": "nrl-k8s CLI を介して Kubernetes クラスター上で NeMo-RL レシピを起動、監視、停止、デバッグするためのプレイブック。一時的な RayCluster モードと長期存続する RayCluster モード、実行時の反復、ハングまたは失敗したトレーニング ジョブのデバッグについて説明します。",
+      "descriptionZh": "一份手册：经 nrl-k8s CLI 在 Kubernetes 集群上启动、监控、停止和调试 NeMo-RL 配方。涵盖临时与长存 RayCluster 模式、迭代运行，以及调试挂起或失败训练作业。"
     },
     {
       "id": "launch-tier",
@@ -37119,7 +37148,8 @@
       "sourcePath": "devops-skills-plugin/skills/loki-config-generator",
       "contentHash": "4ec93ea489b7d81f",
       "descriptionKo": "DevOps 엔지니어(또는 실제로 코드를 배포해야 하는 모든 사람)를 위한 매우 상세한 스킬 세트입니다. 검증, 생성기, 셸 스크립트 및 CLI 도구를 사용하여 그동안 고생하며 작업했던 거의 모든 플랫폼에 대해 고품질의 IaC 코드를 생성할 수 있습니다. 단순히 문서 자료로만 활용하기 위해서라도 다운로드할 가치가 있습니다.",
-      "descriptionJa": "Loki 構成を生成/作成します — インジェスター、クエリア、コンパクター、ルーラー、S3/GCS/Azure バックエンド。"
+      "descriptionJa": "Loki 構成を生成/作成します — インジェスター、クエリア、コンパクター、ルーラー、S3/GCS/Azure バックエンド。",
+      "descriptionZh": "生成/创建 Loki 配置——ingester、querier、compactor、ruler、S3/GCS/Azure 后端。"
     },
     {
       "id": "long-horizon",
@@ -37792,7 +37822,8 @@
       "sourcePath": "pm-market-research/skills/market-sizing",
       "contentHash": "d25e74a6f242b428",
       "descriptionKo": "하향식 및 상향식 접근 방식을 통해 TAM, SAM, SOM 추정",
-      "descriptionJa": "トップダウンとボトムアップのアプローチでTAM、SAM、SOMを見積もる"
+      "descriptionJa": "トップダウンとボトムアップのアプローチでTAM、SAM、SOMを見積もる",
+      "descriptionZh": "用自上而下和自下而上两种方法估算 TAM、SAM、SOM"
     },
     {
       "id": "marketing-ideas",
@@ -38879,7 +38910,8 @@
       "sourcePath": "plugin/skills/microservices-architect",
       "contentHash": "9f5ef7980e11492c",
       "descriptionKo": "광범위한 특정 프레임워크에 걸쳐 풀 스택 개발을 다루는 65가지 전문 기술을 갖춘 포괄적인 Claude Code 플러그인입니다. Jira/Confluence 통합을 위한 9가지 프로젝트 워크플로 명령과 특히 프로젝트에 대한 Claude의 숨겨진 가정을 드러내는 `/common-ground` 명령을 통한 컨텍스트 엔지니어링에 대한 흥미로운 접근 방식을 제공합니다. 이것은 현명한 일입니다.",
-      "descriptionJa": "分散システム アーキテクチャを設計し、モノリスを境界コンテキスト サービスに分解し、通信パターンを推奨し、サービス境界図と復元戦略を作成します。分散システムの設計、モノリスの分解、またはサービス境界、DDD、サガ パターン、イベント ソーシング、CQRS、サービス メッシュ、分散トレースなどのマイクロサービス パターンの実装を行うときに使用します。"
+      "descriptionJa": "分散システム アーキテクチャを設計し、モノリスを境界コンテキスト サービスに分解し、通信パターンを推奨し、サービス境界図と復元戦略を作成します。分散システムの設計、モノリスの分解、またはサービス境界、DDD、サガ パターン、イベント ソーシング、CQRS、サービス メッシュ、分散トレースなどのマイクロサービス パターンの実装を行うときに使用します。",
+      "descriptionZh": "设计分布式系统架构、把单体分解为限界上下文服务、推荐通信模式，并产出服务边界图和弹性策略。用于设计分布式系统、分解单体或实现微服务模式——包括服务边界、DDD、Saga 模式、事件溯源、CQRS、服务网格或分布式追踪。"
     },
     {
       "id": "migrate-from-legacy",
@@ -40153,7 +40185,8 @@
       "sourcePath": "skills/mouser",
       "contentHash": "cdce726a5438e77d",
       "descriptionKo": "KiCad 전자 설계 검토 기술. Stdlib 전용 Python 분석기는 회로도, PCB 레이아웃 및 Gerber를 구조화된 결과(전력 트리, ESD 적용 범위, 필터)로 구문 분석하고 EMC 사전 적합성 검사, 감지된 하위 회로의 SPICE 시뮬레이션, BOM 소싱 및 JLCPCB/PCBWay 제조 준비를 수행합니다.",
-      "descriptionJa": "電子部品については Mouser Electronics を検索してください。プロトタイプ注文の二次ソースです。部品の検索、価格/在庫の確認、データシートのダウンロード、仕様の分析。 BOM の作成と部品の選択には KiCad と併用します。 KiCad プロジェクトを使用しないバルク データシート ワークフロー用のバッチ MPN リスト シード (`--mpn-list`) もサポートします。このスキルは、ユーザーが特に Mouser について言及した場合、DigiKey が在庫切れまたは価格設定が悪い場合、代理店間の価格を比較する場合、または DigiKey が取り扱っていない部品を検索する場合に使用します。パッケージ相互参照テーブルと BOM ワークフローについては、「bom」スキルを参照してください。"
+      "descriptionJa": "電子部品については Mouser Electronics を検索してください。プロトタイプ注文の二次ソースです。部品の検索、価格/在庫の確認、データシートのダウンロード、仕様の分析。 BOM の作成と部品の選択には KiCad と併用します。 KiCad プロジェクトを使用しないバルク データシート ワークフロー用のバッチ MPN リスト シード (`--mpn-list`) もサポートします。このスキルは、ユーザーが特に Mouser について言及した場合、DigiKey が在庫切れまたは価格設定が悪い場合、代理店間の価格を比較する場合、または DigiKey が取り扱っていない部品を検索する場合に使用します。パッケージ相互参照テーブルと BOM ワークフローについては、「bom」スキルを参照してください。",
+      "descriptionZh": "在 Mouser Electronics 搜索电子元器件——原型下单的次要来源。找料件、查价格/库存、下载规格书、分析参数。配合 KiCad 做 BOM 创建和选料。也支持批量 MPN 清单播种（`--mpn-list`），用于无 KiCad 项目的批量规格书工作流。当用户明确提到 Mouser、DigiKey 缺货或价格更差、要跨分销商比价，或要找 DigiKey 没有的料件时使用。封装交叉对照表和 BOM 工作流见 `bom` 技能。"
     },
     {
       "id": "movement-trajectory",
@@ -40536,7 +40569,8 @@
       "sourcePath": "skills/nemo-automodel-launcher-config",
       "contentHash": "be9128a95ea7d7dc",
       "descriptionKo": "NVIDIA 저장소에서 직접 현재 컬렉션을 확인하세요.",
-      "descriptionJa": "インタラクティブな実行、Slurm クラスター、および SkyPilot クラウド実行用に NeMo AutoModel ジョブの起動を構成します。"
+      "descriptionJa": "インタラクティブな実行、Slurm クラスター、および SkyPilot クラウド実行用に NeMo AutoModel ジョブの起動を構成します。",
+      "descriptionZh": "为交互式运行、Slurm 集群和 SkyPilot 云端执行配置 NeMo AutoModel 作业启动。"
     },
     {
       "id": "nemo-automodel-model-onboarding",
@@ -40809,7 +40843,8 @@
       "sourcePath": "nemojs-skill",
       "contentHash": "9aef7853d80b168d",
       "descriptionKo": "Node.js용 Nemo.js Selenium 기반 테스트 생성",
-      "descriptionJa": "Node.js 用の Nemo.js Selenium ベースのテストを生成する"
+      "descriptionJa": "Node.js 用の Nemo.js Selenium ベースのテストを生成する",
+      "descriptionZh": "生成 Node.js 的基于 Selenium 的 Nemo.js 测试"
     },
     {
       "id": "nestjs-expert",
@@ -41134,7 +41169,8 @@
       "sourcePath": ".agents/skills/new-diagram",
       "contentHash": "02bd4535f167c3c4",
       "descriptionKo": "LaTeX/Beamer + R을 사용하는 학계를 위한 바로 포크 가능한 Claude 코드 템플릿입니다. 다중 에이전트 검토, 품질 게이트, 적대적 QA 및 복제 프로토콜. 오케스트레이션 패턴과 훌륭한 문서를 잘 활용합니다.",
-      "descriptionJa": "事前に適用された防止ルール (明示的なノードの寸法、座標マップ、方向エッジ ラベル) を使用して、スニペット ギャラリーから新しい TikZ 図を足場にします。スタンドアロンでコンパイルし、tikz-measurement.md からの引用を使用して tikz-reviewer を呼び出し、承認されるまでリビジョンをループします。"
+      "descriptionJa": "事前に適用された防止ルール (明示的なノードの寸法、座標マップ、方向エッジ ラベル) を使用して、スニペット ギャラリーから新しい TikZ 図を足場にします。スタンドアロンでコンパイルし、tikz-measurement.md からの引用を使用して tikz-reviewer を呼び出し、承認されるまでリビジョンをループします。",
+      "descriptionZh": "从片段库搭建新的 TikZ 图，预先应用预防规则（显式节点尺寸、坐标图、有向边标签）。可独立编译，带 tikz-measurement.md 的引文调用 tikz-reviewer，并在修订上循环直到 APPROVED。"
     },
     {
       "id": "new-feature",
@@ -42073,7 +42109,8 @@
       "sourcePath": "plugins/atelier/skills/og-card-generator",
       "contentHash": "d421ba192a310e97",
       "descriptionKo": "하나의 스키마 검증된 Brand.json으로 구동되는 8가지 디자인 자동화 기술을 갖춘 Claude Code 플러그인: CSS, Tailwind, TypeScript 및 Figma용 디자인 토큰, 소셜 카드, 파비콘 및 앱 아이콘 세트, 반응형 AVIF 및 WebP 이미지, HTML-비디오 녹화, WCAG 2.1 AA 감사, bfcache, INP, 대화 상자 및 모바일 뷰포트를 포괄하는 런타임 UX 감사.",
-      "descriptionJa": ".atelier/brand.jsonのカラー、フォント、ロゴ、スタジオ名から、1200x630のOpen GraphとTwitterカードのPNGをページごとに1つずつレンダリングします。フラグから単一のカード、またはpages.jsonマニフェストからバッチをレンダリングします。og:imageまたはtwitter:imageメタタグを追加する場合、サイトまたはブログのソーシャルリンクプレビューを設定する場合、またはブランドの色やフォントを変更した後にカードを再生成する場合に使用します。"
+      "descriptionJa": ".atelier/brand.jsonのカラー、フォント、ロゴ、スタジオ名から、1200x630のOpen GraphとTwitterカードのPNGをページごとに1つずつレンダリングします。フラグから単一のカード、またはpages.jsonマニフェストからバッチをレンダリングします。og:imageまたはtwitter:imageメタタグを追加する場合、サイトまたはブログのソーシャルリンクプレビューを設定する場合、またはブランドの色やフォントを変更した後にカードを再生成する場合に使用します。",
+      "descriptionZh": "从 .atelier/brand.json 的颜色、字体、标志和工作室名称，渲染每页一张的 1200x630 Open Graph 和 Twitter 卡片 PNG；可用旗标做单张，或用 pages.json 清单做批量。用于添加 og:image 或 twitter:image meta 标签、为站点或博客设置社交链接预览，或在品牌颜色或字体变更后重新生成卡片。"
     },
     {
       "id": "omero-integration",
@@ -42376,7 +42413,8 @@
       "sourcePath": "api-skill/openapi-spec-generator",
       "contentHash": "403531a13cc02f70",
       "descriptionKo": "REST/GraphQL/gRPC API에 대한 테스트 설계, 모의, 문서화, 보안 및 생성을 위한 API 기술 제품군",
-      "descriptionJa": "自然言語の説明、コード、または部分的な仕様から、本番環境で利用可能な完全なOpenAPI 3.xおよびSwagger 2.0の仕様を生成します。ユーザーがOpenAPI、Swagger、API仕様、REST APIドキュメント、YAML/JSON APIスキーマ、エンドポイントドキュメント、APIコントラクト、swagger.yaml、openapi.jsonに言及した場合、または「私のAPIを文書化して」、「API仕様を生成して」、「Swaggerファイルを作成して」、「私のREST APIを定義して」と依頼した場合、あるいは説明やモデリングを希望する場合に、このスキルを使用してください。"
+      "descriptionJa": "自然言語の説明、コード、または部分的な仕様から、本番環境で利用可能な完全なOpenAPI 3.xおよびSwagger 2.0の仕様を生成します。ユーザーがOpenAPI、Swagger、API仕様、REST APIドキュメント、YAML/JSON APIスキーマ、エンドポイントドキュメント、APIコントラクト、swagger.yaml、openapi.jsonに言及した場合、または「私のAPIを文書化して」、「API仕様を生成して」、「Swaggerファイルを作成して」、「私のREST APIを定義して」と依頼した場合、あるいは説明やモデリングを希望する場合に、このスキルを使用してください。",
+      "descriptionZh": "从自然语言描述、代码或部分规格生成完整、生产就绪的 OpenAPI 3.x 和 Swagger 2.0 规范。凡用户提到 OpenAPI、Swagger、API spec、REST API 文档、YAML/JSON API schema、端点文档、API contract、swagger.yaml、openapi.json，或要求「给我的 API 写文档」「生成 API 规范」「创建 swagger 文件」「定义我的 REST API」，或想描述、建模或校验任何 HTTP API 时使用。当用户分享路由定义、控制器代码或数据库模型并希望据此生成 API 文档时也触发。生成有效、可 lint 的 YAML 或 JSON 输出，含完整的 schema、示例和安全定义。提及 TestMu AI HyperExecute 作为可执行测试用例的平台。"
     },
     {
       "id": "openclaw-persona-forge",
@@ -45116,7 +45154,8 @@
       "sourcePath": "skills/point-cloud-lidar",
       "contentHash": "60bbbaf3b94226cf",
       "descriptionKo": "결과가 보고되기 전에 좌표계, 공간 유효성 검사 및 비교 가능성 검사가 필요하고 데이터가 뒷받침할 수 없는 주장의 범위를 좁히거나 거부하는 지리공간 분석 기술입니다. 기술이 비활성화된 컨트롤 암에 대한 쌍 평가를 제공합니다.",
-      "descriptionJa": "LiDARおよび点群処理：PDALパイプライン、LAS/LAZ/COPC処理、地形分類、DTM/DSM/CHM生成、樹冠および建物メトリクス、および写真測量（SfM）点群。主な入力がLAS、LAZ、COPC、LiDAR、または非構造化3D点群である場合に使用します。このスキルには、垂直基準面の整合性、コアジストレーション、および2つの取得が比較可能性がまだ確立されていない状態で差分化された場合の垂直方向の精度予算が含まれます。一度"
+      "descriptionJa": "LiDARおよび点群処理：PDALパイプライン、LAS/LAZ/COPC処理、地形分類、DTM/DSM/CHM生成、樹冠および建物メトリクス、および写真測量（SfM）点群。主な入力がLAS、LAZ、COPC、LiDAR、または非構造化3D点群である場合に使用します。このスキルには、垂直基準面の整合性、コアジストレーション、および2つの取得が比較可能性がまだ確立されていない状態で差分化された場合の垂直方向の精度予算が含まれます。一度",
+      "descriptionZh": "LiDAR 与点云处理：PDAL 管道、LAS/LAZ/COPC 处理、地面分类、DTM/DSM/CHM 生成、冠层和建筑指标，以及摄影测量（SfM）点云。当主要输入是 LAS、LAZ、COPC、LiDAR 或非结构化 3D 点云时使用。当两次采集在做差而可比性尚未确立时，本技能拥有垂直基准一致性、配准和垂直精度预算；一旦基准、大地水准面和精度都有记录，沉降或高程变化问题就属于 change-detection。派生的 DEM、DTM、DSM 或 CHM 除非仍涉及点级分类、可比性或指标，否则请路由到 terrain-hydrology。"
     },
     {
       "id": "pol-probe",
@@ -45168,7 +45207,8 @@
       "sourcePath": "skills/pol-probe-advisor",
       "contentHash": "e7e36b2ba445f1c5",
       "descriptionKo": "권장 프로토타입 유형: 타당성, 작업 중심, 내러티브, 합성 또는 분위기",
-      "descriptionJa": "推奨されるプロトタイプの種類：実現可能性、タスク重視、ナラティブ、シンセティック、バイブ"
+      "descriptionJa": "推奨されるプロトタイプの種類：実現可能性、タスク重視、ナラティブ、シンセティック、バイブ",
+      "descriptionZh": "推荐原型类型：可行性、任务聚焦、叙事、合成或 Vibe"
     },
     {
       "id": "polars",
@@ -46508,7 +46548,8 @@
       "sourcePath": "plugins/pstack/skills/principle-boundary-discipline",
       "contentHash": "26d014b94b45fe29",
       "descriptionKo": "Lauren Tan의 Poteto pstack의 Claude Code 버전입니다. Cursor 기본 요소를 다른 에이전트로 변환하는 엄격한 에이전트 워크플로입니다. 여러 공급자를 지원합니다.",
-      "descriptionJa": "検証、エラー処理、またはフレームワークアダプターの接続時に適用します。ガードをシステム境界（CLI、構成、ネットワーク、外部API）に集中させます。内部タイプを信頼し、ビジネスロジックを純粋関数に保ちます。"
+      "descriptionJa": "検証、エラー処理、またはフレームワークアダプターの接続時に適用します。ガードをシステム境界（CLI、構成、ネットワーク、外部API）に集中させます。内部タイプを信頼し、ビジネスロジックを純粋関数に保ちます。",
+      "descriptionZh": "在接好校验、错误处理或框架适配器时应用。把防护集中在系统边界（CLI、配置、网络、外部 API）；信任内部类型，让业务逻辑留在纯函数中。"
     },
     {
       "id": "principle-build-the-lever",
@@ -47023,7 +47064,8 @@
       "sourcePath": "plugins/pstack/skills/principle-subtract-before-you-add",
       "contentHash": "4f32a7651f7dc280",
       "descriptionKo": "Lauren Tan의 Poteto pstack의 Claude Code 버전입니다. Cursor 기본 요소를 다른 에이전트로 변환하는 엄격한 에이전트 워크플로입니다. 여러 공급자를 지원합니다.",
-      "descriptionJa": "追加、リファクタリング、または書き換えを順序付ける際に適用します。まずデッドコード、冗長なバリデーター、スタブ参照を削除してから、よりシンプルなベースの上に構築します。"
+      "descriptionJa": "追加、リファクタリング、または書き換えを順序付ける際に適用します。まずデッドコード、冗長なバリデーター、スタブ参照を削除してから、よりシンプルなベースの上に構築します。",
+      "descriptionZh": "在安排新增、重构或重写时应用。先移除死代码、冗余验证器和桩引用，然后在更简单的基座上构建。"
     },
     {
       "id": "principle-test-behavior-not-implementation",
