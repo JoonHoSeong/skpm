@@ -2698,5 +2698,155 @@
  },
  "435b747aadfd": {
   "zh": "当用户要求「处理 beta 读者反馈」「alpha 读者反馈」「反馈轮次」「综合读者反馈」「读者笔记」「beta 反馈」「读者就绪检查」「审阅副本」「把草稿发给读者」「分享给不用 GitHub 的读者」「分诊读者小组」，或想为一个故事项目收集、调和并落实外部读者反馈时使用此技能。不用于运行模拟读者小组本身（用 reader-panel）、与专业编辑的合作轮次（用 editorial-review），或检查书稿是否可以投稿或出版（用 submission 或 publishing）。"
+ },
+ "43d76379a175": {
+  "zh": "用 Mockito 生成 Java 的 JUnit 5 单元与集成测试"
+ },
+ "43e001b32f01": {
+  "zh": "用触点、情绪和机会绘制客户旅程地图"
+ },
+ "44236c014985": {
+  "zh": "检查脱离运行的 KERMT 任务（预训练、微调或任何 kermt_run_detached 调用）的进度。读取 run.json、用 docker 查询容器状态、跟踪 pretrain/finetune 日志，并解析进度行（epoch、step、val loss）。"
+ },
+ "447124a210de": {
+  "zh": "解释 Qdrant 中的混合搜索。当有人问「怎么设置混合搜索？」「怎么结合关键词与语义搜索？」「稀疏加稠密向量？」「缺关键词命中」「怎么合并多次搜索的结果？」和「组合多种表示」时使用。也用于混合查询的作用域问题：「IDF 的作用域怎么算？」「一个租户的数据会污染另一个租户的打分吗？」。以及「用文本索引还是稀疏向量做 BM25？」"
+ },
+ "449e78691fab": {
+  "zh": "当用户要求「做有声书」「旁白脚本」「旁白员」「ACX」「Findaway」「发音指南」「有声书多长」「改编成剧本」「Fountain」「剧本」「绘本」「跨页」「插图说明」「美术说明」「漫画脚本」「图像小说」「分镜」「互动版」「把书变成 Ink 或 Twine」「翻译这本书」「翻译」「外语版」「给译者的词汇表」，或想把故事项目转成另一种形式或语言，或规划绘本时使用此技能。不用于写新的分支或自选冒险故事（用 interactive-fiction），也不用于写押韵绘本文字（用 verse-craft）。"
+ },
+ "44a722ecf523": {
+  "zh": "Codex 插件、智能体技能、CLI 和 MCP 服务器，经 Taisly 把已批准的短视频发布到 TikTok、Instagram Reels、YouTube Shorts、X 和 Facebook"
+ },
+ "44b5b85f7049": {
+  "zh": "帮助 DevOps 工程师端到端配置 mirrord Operator 的 Temporal 任务队列拆分功能。生成 MirrordSplitConfig 和 MirrordPropertyList 的 Kubernetes CRD YAML、配套的 mirrord.json split_queues 配置段（含 message_filter 和 jq_filter），以及 Helm values 指导。当用户提到用 mirrord 做 Temporal 拆分、Temporal 任务队列拆分、拆分 Temporal worker、为 Temporal 或 Temporal Cloud 配置 mirrord、把 Temporal workflow 或 activity 任务路由到本地 worker，或排查 Temporal 拆分会话时使用。也由带 queue_type Temporal 的 split_queues，或把 mirrord 连接到 Temporal frontend 触发。这是 mirrord 的 alpha 级 Team/Enterprise 功能。"
+ },
+ "44b84ad63de8": {
+  "zh": "创建结构化文档，让跨 Claude 会话的延续天衣无缝。- 结束当天的工作会话 - 任务中途休息前 - 暂时切换到别的项目时"
+ },
+ "44d887d3f411": {
+  "zh": "面向复杂问题的深度分析调试模式。激活有条理的调查协议：收集证据、检验假设、严格验证。当常规排障失效，或问题需要系统化的根因分析时使用。"
+ },
+ "454941d2e6a4": {
+  "zh": "规划并构建用于获客和 SEO 价值的免费工具"
+ },
+ "46870adcde95": {
+  "zh": "在设计会遭遇崩溃、重启和重试的命令、生命周期步骤或处理循环时应用。无论之前的部分运行如何，都收敛到相同的最终状态。"
+ },
+ "473292b3d55a": {
+  "zh": "通过内核设备树 overlay 启用 Jetson Thor 的 25G/10G/1G MGBE QSFP。不要用于 UPHY 通道分配或 ODMDATA 修改。"
+ },
+ "473db452d427": {
+  "zh": "识别并化解买家的异议和犹豫"
+ },
+ "475fe32671c6": {
+  "zh": "运用设计哲学创作精美的 .png 和 .pdf 视觉艺术作品"
+ },
+ "47e96a7c104e": {
+  "zh": "用 Nsight Systems 剖析 DeepStream 管道，并从测量结果推导其配置。当用户要求高效、高性能或经过剖析的管道——或要求做基准、调优或测 FPS 时使用。"
+ },
+ "48783d42f47e": {
+  "zh": "启动并验证 TensorRT Edge-LLM 实验性的 OpenAI 兼容服务器，服务一个 Hugging Face 检查点或本地检查点。用于 `trtedge serve`、OpenAI API 请求、服务器容量、流式输出、工具、媒体、批处理、投机解码，或服务器启动失败。不用于 ONNX 导出或 C++ 推理（edge-llm-convert-model）、安装（edge-llm-install），或添加架构支持（edge-llm-add-model）。"
+ },
+ "48bd077c5171": {
+  "zh": "基于研究目标，用 Mom Test 风格规划客户访谈"
+ },
+ "48cb186b80b9": {
+  "zh": "把一章的高层规格（来自 book-architect）转化为节拍级大纲，既指导起草又保留创作自由。1. **永远读者优先。** 每个节拍的存在都是为了"
+ },
+ "4995d3d633de": {
+  "zh": "当用户在 BlueField 上做 DOCA DPA 的主机侧实操时使用此技能——创建 `doca_dpa` Core 上下文、加载 DPACC 编译的 DPA 应用镜像（`doca_dpa_app`）、创建 DPA 线程、经 `doca_dpa_kernel_launch_update_*` 启动核函数、排空 `doca_dpa_completion`、运行 `doca_dpa_cap_*` 发现阶段、在 DPA comm 组件（DPA 间消息）和 DPA verbs 组件（核内 RDMA）之间做选择，或调试 `doca_dpa_*` 返回的 `DOCA_ERROR_*`。即使没有说「DOCA DPA」或「Data-Path Accelerator」也会触发：「让我的主机在 DPA 上跑计算」「DPA 核函数挂死、没有完成项」「launch 时 DOCA_ERROR_DRIVER」「DOCA 与 DPACC 版本错配」或「这块 BlueField 有没有 DPA」。对 DPA 侧的核函数编程本身、DPACC 编译器内部、主机与 DPU 间消息（doca-comch）、主机侧 RDMA（doca-rdma），以及 GPU 发起的网络（doca-gpunetio），应路由到其他技能。"
+ },
+ "4a07b20bc776": {
+  "zh": "把 Hugging Face PyTorch 模型改造为使用兼容 Transformer Engine 模块的训练版本。替换某个解码器层、子层或单个算子，并映射其检查点权重。选择能保持所请求工作负载行为的融合方式。"
+ },
+ "4a81dd3bcdf9": {
+  "zh": "实施可逆的、兼容性安全的过渡。用于需要回滚能力和保全证明的模式、数据、API、协议、配置或依赖迁移。"
+ },
+ "4a8845d05b6c": {
+  "zh": "提供惯用的 Kotlin 实现模式，包括协程并发、Flow 流处理、多平台架构、Compose UI 构建、Ktor 服务器搭建和类型安全 DSL 设计。用于构建需要协程、多平台开发或 Compose Android 的 Kotlin 应用。涉及 Flow API、KMP 项目、Ktor 服务器、DSL 设计、密封类、suspend 函数、Android Kotlin、Kotlin Multiplatform 时调用。"
+ },
+ "4af73167ddc7": {
+  "zh": "为 HyperFrames 视频获取或制作任何媒体——音乐、音效、图片、图标、标志、配音、数字人、生成视频、字幕稿、抠图、调色与风格——用 HeyGen 或免费的本地工具，并混入已放置的音频。也用于处理看起来昏暗、平淡或乏味，或需要风格化或隐藏的素材。"
+ },
+ "4b0e612336d5": {
+  "zh": "交互式地构建 DeepStream GStreamer 管道。当用户询问用于视频/图像推理、检测、跟踪或流式处理的管道时使用——包括「对图像做推理的管道」「对视频跑推理」「在流中检测物体」「保存推理输出」「deepstream pipeline」「gst-launch pipeline」「用检测处理视频」「搭一条管道」等自然说法，或任何涉及 GStreamer/DeepStream 元素（nvinfer、nvstreammux、nvtracker 等）的请求。"
+ },
+ "4b420a6a9eb5": {
+  "zh": "主持旅程地图工作坊，带痛点识别"
+ },
+ "4b4953d17acc": {
+  "zh": "照看一个打开的 GitHub PR 直到它达到可合并状态，先判断一个老 PR 是否还值得留着。当被要求长期盯一个 PR 或更新旧 PR 时使用——不用于一次性解决评论或单次 CI 失败。仅限 GitHub（含企业版）。"
+ },
+ "4b51820ecd06": {
+  "zh": "构建邮件序列、滴灌营销活动和生命周期邮件流"
+ },
+ "4b65959f669f": {
+  "zh": "当用户在做 DOCA DMA 的实操编程时使用此技能——建立 doca_dma 上下文、配置唯一的 doca_dma_task_memcpy 任务类型、经 doca_dma_cap_task_memcpy_* 查询定缓冲区大小、在源/目的 doca_mmap 区域上设置 LOCAL_READ_ONLY / LOCAL_READ_WRITE 权限（跨对端拷贝另加 doca_mmap_export_*）、驱动进度引擎，或调试返回的 DOCA_ERROR_*。即使用户没有明确提「DOCA DMA」或「doca_mmap」也会触发——典型的隐含说法：「不经 CPU 把主机缓冲区 memcpy 到 BlueField」「把大块拷贝卸载到 DPU」「第一次 submit 拷贝就返回 NOT_PERMITTED」「缓冲区对单个 DMA 任务太大」「提交了任务但没有完成项」或「在两个内存区域之间做分散-聚合拷贝」。对跨网络拷贝（DOCA RDMA）、生产者/消费者消息（DOCA Comch）、DOCA Core / 进度引擎内部机制，或 DOCA 安装，应拒绝并路由到其他技能。"
+ },
+ "4bc18a30faf8": {
+  "zh": "覆盖 4 个增长战略象限的安索夫矩阵分析"
+ },
+ "4bff39a41019": {
+  "zh": "在构建或调试 cuEquivariance 的 PyTorch 张量积或等变 GNN 时使用，尤其是 CPU 参照、布局、索引和梯度。"
+ },
+ "4c1ce54c7cfe": {
+  "zh": "在 BlueField Arm 上运营 DOCA UROM Service 容器，处理由配对主机经 `doca-urom` 入队的远端内存操作（put、get、原子操作、集合通信）：拉取 NGC 镜像、选择 UCX 组件、定队列容量、配置 Comch 配对，并核对主机与服务的版本。安全须知：该服务没有独立的访问控制；Comch 配对和 RDMA 权限就是边界。只配对预期的主机、以最小权限暴露内存区域，并在启动前核对两侧视图。由缓慢的 UCX 集合通信、意外的 NOT_PERMITTED，或完成项缺失触发。不用于主机应用代码、MPI/UCX 集成设计，或 DOCA 安装。"
+ },
+ "4c613e8d7360": {
+  "zh": "在选定的 Python 环境中安装 cuPotential 的 OpenMM 插件、验证 CUDA 执行，并诊断驱动、包或共享库加载问题。用于安装、升级规划、缺失的 nv_openmm_plugin，或能导入却跑不起来的插件。"
+ },
+ "4cd1a02da5d0": {
+  "zh": "此技能用于在随附示例或新的 DOCA 应用上做 DOCA Arg Parser CLI 实操——增删改旗标；按顺序接好 `doca_argp_init` → 注册参数 → `doca_argp_start` → `doca_argp_destroy`；从完整公开枚举中选择参数类型（`DOCA_ARGP_TYPE_STRING`、`_INT`、`_BOOLEAN`、`_DEVICE`、`_DEVICE_REP`、`_DOUBLE`——六个值，不是三个）；保留内置的 DOCA 旗标（`-h` `-v` `-l` `--sdk-log-level` `--log-filter` `-j`/`--json`，注意不是 `--json-config`）；`--device` 是每个程序各自的；或调试 `doca_argp_*` 返回的 `DOCA_ERROR_BAD_STATE` / `INVALID_VALUE` / `NOT_SUPPORTED` / `IO_FAILED`。由隐含说法触发：「给 DOCA 示例加个自定义旗标」「这里该用 getopt 吗」「注册新参数时 BAD_STATE」「我的 JSON 配置键被拒了」或「示例的 --json 被无视了」。对变长旗标 / 子命令 / shell 补全特性、DOCA Core 上下文，或 DOCA 日志内部机制，应拒绝并路由到其他技能。"
+ },
+ "4cf738f6b8ab": {
+  "zh": "面向电子项目的 BOM（物料清单）管理——协调 DigiKey、Mouser、LCSC、element14、JLCPCB、PCBWay 和 KiCad 各技能围绕统一 BOM 生命周期工作的流程技能。创建、更新和维护以 KiCad 符号属性存储料号、成本和数量的 BOM。凡涉及元器件备料、询价、下单、分销商搜索、BOM 导出或制造准备的任务，务必触发此技能——即使用户点名了某个分销商或板厂（例如「在 DigiKey 上搜…」「生成 JLCPCB BOM」「从 Mouser 下单」）。此技能分析原理图中的备料缺口、为每个缺口推荐该调用哪个分销商/板厂技能，并把结果写回符号属性——实际的搜索由智能体（或用户）经被调用的技能执行。也由「我需要哪些零件」「下单买元件」「这要花多少钱」「导出给 JLCPCB」「为这块板找料」「比价」或「查库存」等说法触发。"
+ },
+ "4d356f3aa78e": {
+  "zh": "当用户想对一个真实竞品做结构化拆解，找出定位缺口、定价信号、渠道模式、弱点和明确的进攻角度时使用。不用于没有点名竞品的泛泛市场概览、装点门面的基准测试，或无依据的臆测。"
+ },
+ "4d44b6190594": {
+  "zh": "从源论文和材料创建一份新的 Beamer 讲义 `.tex`，带符号一致性检查并接好项目导言区。当用户说「就 X 做一份讲义」「用这些论文做新讲义」「就主题 Y 起一份 deck」「搭一个新 Beamer 文件」「用这些 PDF 给我一份讲义」时使用。搭出完整的 deck——不用于编译既有 `.tex`（用 /compile-latex）。"
+ },
+ "4d533f324885": {
+  "zh": "在界定竞争格局时使用——在任何基准测试开始之前，识别、归类并用评分过滤竞品集合。决定谁算竞品、属于哪个层级，以及该挖掘哪些信息源。三技能竞争管线的第一步；先于 benchmark-methodology。"
+ },
+ "4d769bb1a558": {
+  "zh": "当创始人、营销者或顾问想审计自己的品牌在 AI 搜索（ChatGPT、Perplexity、Claude、Gemini）中的可见度时使用。也由「AI SEO」「GEO」「ChatGPT 找不到我」「AI 搜索可见度」「怎么在 AI 回答里出现」等说法触发。不用于：传统 Google SEO、广告策略或内容写作。"
+ },
+ "4d94331bd436": {
+  "zh": "帮助用户生成、编辑和校验 mirrord（MetalBear）的 mirrord.json 配置文件。当用户从 VS Code 或 IntelliJ 扩展运行 mirrord、或用 `mirrord exec`、需要对既有 mirrord.json 的反馈或修改，或需要为 mirrord-up.yaml 的 `config_patch` 提供 mirrord.json 选项（env/fs/network）时使用。要用一份新配置让本地进程对接 Kubernetes 集群（从 CLI），请改用 mirrord-up 技能。始终确保输出的 JSON 有效且符合模式。"
+ },
+ "4dc62443f08b": {
+  "zh": "在运行完整的 CompileIQ 搜索之前使用。 walkthrough：从 NVIDIA/CompileIQ GitHub Releases 下载 Booster Pack，把 ACF 候选逐个应用到用户的编译器（裸 PTXAS、NVCC、Triton、Helion、FlashInfer），只保留能编译、通过正确性检验且胜过无 ACF 基线的候选。包含强制的 Debug-pack O0/O3 ACF 注入金丝雀，用以证明 ACF 确实到达了 PTXAS。由「booster pack」「ACF」「apply-controls」「不搜索也能加速」「helion fp8」「flashinfer batch decode」「debug pack」触发。"
+ },
+ "4de017b5865a": {
+  "zh": "在设计类型、评审函数签名，或用任何静态类型语言写代码时应用。让非法状态不可表示、给语义原语加品牌、在边界解析外部数据、穷尽变体、从权威模式派生。"
+ },
+ "4e2d6074f774": {
+  "zh": "面向 AI 智能体故障的结构化自调试工作流：捕获、诊断、受控恢复和内省报告。当一次智能体运行失败，你需要一个可复现的诊断而不是盲目重试时使用。"
+ },
+ "4e7bf27ccb27": {
+  "zh": "在 Isaac Sim 中运行带防护龙门释放的 Unitree G1 云端导航演示。用于演示、目的地、任务控制或清理请求。"
+ },
+ "4e94d0447b28": {
+  "zh": "从零创建或由 PowerPoint 文件转换，制作动画丰富的精美 HTML 演示。当用户想构建演示文稿、把 PPT/PPTX 转成网页，或为演讲/路演创建幻灯时使用。帮助非设计师通过视觉探索（而非抽象选项）发现自己的审美。"
+ },
+ "4f197bfd0fd6": {
+  "zh": "调试时应用。把每个症状回溯到系统第一次出错的地方，并在那里修复。只有当它处理的状态是合法时，护栏才算修复。"
+ },
+ "4f311da7e239": {
+  "zh": "从随附的 PDF 中提取文本，并写出纯文本的姊妹文件。"
+ },
+ "4f31643188b9": {
+  "zh": "设计并改进面向 C/C++ 和 Rust 的模糊测试脚手架。涵盖把原始字节映射到目标 API、生成结构化输入、避免非确定性和假崩溃，以及决定哪些东西放在一起测。当编写第一个 LLVMFuzzerTestOneInput 或 fuzz_target! 脚手架、当 campaign 一无所获或报告无法复现的崩溃，或当目标 API 需要结构化而非原始输入时使用。"
+ },
+ "4f4d4d4354e4": {
+  "zh": "运行根级工作流运行时的策略或基于规则的 rollout，并验证仿真成功。用于评估、检查点或本地控制器；不要用于回放或数据集标注。"
+ },
+ "4fe69e9650d0": {
+  "zh": "面向 Claude Code 会话的正式评估框架，实现评估驱动开发（EDD）原则。当一个 Claude Code 工作流在被信任或被修改之前需要正式评估时使用。"
+ },
+ "502116738e4b": {
+  "zh": "经用户主导的实时浏览器反馈打磨可用的功能。当一个功能在发布前需要聚焦的 UX 打磨时使用。"
  }
 }
