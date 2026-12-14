@@ -4648,5 +4648,185 @@
  },
  "da612efb0b94": {
   "zh": "面向 ESP32-C3 0.42 寸 OLED 板（ESP32-C3FH4、QFN32）的固件开发——ABRobot / 01Space 的「ESP32-C3-0.42LCD」小板及其克隆，也以「ESP32-C3 SuperMini with OLED」和「ESP32 C3 OLED development board」出售。涵盖其 I2C 上的 72x40 SSD1306 OLED、唯一的 I2C 总线、GPIO8 上的蓝色 LED、GPIO9 上的 BOOT 按钮、USB Serial/JTAG 控制台、ADC1、Wi-Fi/BLE，以及围绕它们的 ESP-IDF + PlatformIO 环境。在这块板或裸 ESP32-C3 上工作时使用：项目搭建、platformio.ini 与 sdkconfig、引脚映射与 strapping 引脚、让 0.42 寸屏显示雪花以外的东西、U8g2 偏移、添加第二个 I2C 设备、经 USB-C 烧录，或排查板子某处不工作的原因。"
+ },
+ "daae21ef7005": {
+  "zh": "在缺陷数据集上运行 CDF AnomalyGen 管道时使用——掩膜放置、微调、合成缺陷图像生成（SDG）、评估、质量精炼和伪标签——即使用户只点名其中一个阶段。"
+ },
+ "db38a49e6682": {
+  "zh": "生成并评估有依据的点子。当用户想在选定一个来发展之前要点子、改进或出人意料的方向时使用。不用于打磨他们已经有的点子（ce-brainstorm），也不用于评判摆在桌面上的点子（ce-pov）。"
+ },
+ "db3f51e8637c": {
+  "zh": "在完成任务之后、宣布完成之前应用。对照真实产物验证（运行功能、读实际值、检查 diff），而不是代理指标、自我报告或「能编译」。"
+ },
+ "db6110928af4": {
+  "zh": "分析智能合约代码库，识别安全审计的状态变更入口点。检测可被外部调用且修改状态的函数、按访问级别分类（public、admin、role-restricted、contract-only），并生成结构化审计报告。排除 view/pure/只读函数。用于审计智能合约（Solidity、Vyper、Solana/Rust、Move、TON、CosmWasm），或被要求寻找入口点、审计流、外部函数、访问控制模式或特权操作时。"
+ },
+ "db9c18ff8d43": {
+  "zh": "从作者批准的本地内容和素材，创建并审计无宏的可编辑科学海报（PowerPoint .pptx）。当要求的交付物是 PowerPoint 研究/会议海报，且需要精确的物理、打印机、无障碍、来源和包安全检查时使用。"
+ },
+ "dbee4ed470ee": {
+  "zh": "指导在 Ginkgo Bioworks Cloud Lab（cloud.ginkgo.bio）上进行协议选择、输入准备、价格检查和浏览器下单。适用于无细胞、大肠杆菌和毕赤酵母的蛋白表达；HiBiT、A280 和 LabChip 读数；IVT mRNA/circRNA 合成；热漂移实验；Echo-MS 方法；SPR 靶点上载；酶标板实验上载；以及荧光像素艺术。"
+ },
+ "dc0264d5c442": {
+  "zh": "支持用 PathML 做本地计算病理研究：切片加载与分块、预处理与质控、h5path 存储、多重定量、空间图和有界的模型推理。用于全切片 H&E、CODEX、Vectra、Mesmer、HoVer-Net 和 HACTNet 工作流。"
+ },
+ "dcd0d4fc6b83": {
+  "zh": "访谈用户以确定技能的评估该测什么，然后构建规格并迭代直到技能可以发布。当用户想帮忙设计技能评估、有一个没有评估的技能，或想找出既有评估漏掉什么时使用。"
+ },
+ "dd1b4256862a": {
+  "zh": "强制以带鉴权的 gh CLI 工作流替代未鉴权的 curl、WebFetch 和 MCP fetch 模式。在处理 GitHub URL、API 访问、PR 或 issue 时使用。"
+ },
+ "dd3ad2b83e2e": {
+  "zh": "药代动力学与药效学建模和模拟——非房室分析、房室与群体 PK、PK/PD 与暴露-反应、TMDD、PBPK 定位、生物等效性、异速生长缩放与首次人体剂量、药物相互作用预测，以及贝叶斯治疗药物监测。用于分析浓度-时间数据、推导暴露指标、拟合 PK 或 PD 模型，或评估给药方案。触发语包括「pharmacokinetics」「pharmacodynamics」「PK/PD」「NCA」「non-compartmental」「AUC」「Cmax」「lambda z」「half-life」「clearance」「volume of distribution」「compartmental model」「population PK」「popPK」「NONMEM」「nlmixr2」「Pharmpy」「Monolix」「exposure-response」「Emax」「EC50」「indirect response」「effect compartment」「TMDD」「PBPK」「bioequivalence」「RSABE」「ABEL」「allometric scaling」「first-in-human」「MABEL」「drug-drug interaction」「DDI」「ICH M12」「concentration-QTc」「therapeutic drug monitoring」「MIPD」和「dosing regimen」。"
+ },
+ "dd44118720af": {
+  "zh": "生成 Angular 21+ 独立组件、配置带懒加载和守卫的高级路由、实现 NgRx 状态管理、应用 RxJS 模式，并优化打包性能。用于构建带独立组件或 signals 的 Angular 21+ 应用、搭建 NgRx store、建立 RxJS 响应式模式、性能调优，或为企业应用编写 Angular 测试。"
+ },
+ "dd5fbbcead69": {
+  "zh": "当用户对 BlueField / ConnectX 设备做 DOCA Management 的实操编程时使用此技能——建立管理或代表口上下文（doca_mgmt_dev_ctx / doca_mgmt_dev_rep_ctx）、查询设备能力（data-direct、caps-general）、切换拥塞控制全局状态、修改 diagnostics-data、设置 ICM 配额，或以正确的范围（CONFIGURATION / DEBUG_READ_ONLY / DEBUG_WRITE / DEBUG_WRITE_FULL）经 doca_mgmt_raw_cmd 发出裸固件命令。即使用户没有说「DOCA Management」也会触发——典型隐含说法：「一个遍历每台 BlueField 并读取设备状态的机群工具」「在 VF 上切换 data-direct」「按代表口设 ICM 配额」「从 C 发一条裸固件命令」「raw_cmd 返回 DOCA_ERROR_IO_FAILED」或「fwctl ioctl 失败」。对 mlxconfig 直接操作、BFB / 固件重刷、流式遥测、doca_caps CLI 快照，或 DOCA 安装本身，应拒绝并路由到其他技能。"
+ },
+ "ddb097429318": {
+  "zh": "在隔离环境中安装 Holoscan SDK 5.x 或兼容的 Holoscan Camera CUDA 13 Python wheel，选择已发布的版本和受支持的后端。"
+ },
+ "ddd188714ab3": {
+  "zh": "生成 JS/TS 的 Jest 单元与集成测试，带 mocking 和快照"
+ },
+ "ddfbf3442c59": {
+  "zh": "用 NVIDIA cuGraph 和 pylibcugraph 加速既有图分析工作流，保留图语义并验证 GPU 结果。用于 PageRank、遍历、社区检测、中心性、相似性，以及单节点或多节点的 GPU 图分析；GNN 训练请求请路由到合适的引擎。"
+ },
+ "de439313c13c": {
+  "zh": "为新产品验证设计精益原型"
+ },
+ "de87822380cd": {
+  "zh": "- **浏览器工具**用于 App Store 浏览和调研 - **网络搜索**用于 Reddit、Google Trends 和独立开发者收入调研 - 无需 API 密钥——所有调研都经浏览器和网络完成"
+ },
+ "df30a090427f": {
+  "zh": "提取或构建一份独特的品牌声线画像，让 AI 智能体每次都能产出符合品牌的内容。两种模式：Extract（分析你引以为豪的内容）或 Build（从零构建声线）。输出完整的声线画像，含人格特质、语气光谱、词汇指南、节奏模式和示例短语。在任何内容创作技能之前使用，以获得一致、有人味的输出。"
+ },
+ "df779934cf53": {
+  "zh": "面向 Beetle 的固件开发——CJMCU / DFRobot 的「Mini Arduino Leonardo」USB 板（ATmega32U4 @ 16 MHz、5 V、21×28 mm、 castellated 焊盘）——其原生 USB（CDC 串口 + HID 键盘/鼠标/手柄）、Caterina bootloader 与 1200 bps 触碰上传、十个外露 I/O 焊盘、分布在 Timer0/Timer1 上的四个 PWM 引脚、五个 ADC 通道、D2/D3 上的 I2C、背面 ICSP 焊盘上的 SPI、28 KB 可用闪存和 2.5 KB SRAM，以及围绕它们的 PlatformIO + Arduino AVR 内核（`board = leonardo`）。适用于这块板或任何 ATmega32U4 Leonardo/Micro/Pro-Micro 级克隆：项目搭建、platformio.ini、为什么板子显示为两个不同的串口、上传失败或挂起、用短接 ICSP 复位焊盘救回变砖或狂刷 HID 的板子、引脚映射及哪些焊盘缺失、PWM/定时器冲突、Servo 和 tone、USB HID 键盘项目、SRAM 预算、从 + 焊盘供电，或排查板子某处不工作的原因。"
+ },
+ "dfe26ec1fcbd": {
+  "zh": "运行、恢复或排障 NVIDIA FastGen 训练：用 train.py 做 SFT 或蒸馏、有界冒烟测试、分布式启动、检查点、验证和 W&B 证据。每当执行训练或某次训练运行表现异常时使用。"
+ },
+ "e015a3c735bc": {
+  "zh": "用于 CUDA-Q 的安装、仿真目标、QPU 访问，以及 @cudaq.kernel 编写指导。"
+ },
+ "e059992fe15e": {
+  "zh": "把一次 NeMo Gym 评估从请求带到可信的结果：在没有现成配置时组合评估配置（在同一任务中遵循 add-model-eval-config）、提交它、让可恢复的 Slurm 链穿越 walltime 限制、抢占和节点丢失继续、用 `gym eval resubmit --recover` 检查和恢复运行、检查健康状况和验收门禁，并决定何时停止一条链或开始新运行。这是「在基准 Z 上对模型 Y 跑评估」的入口，无论有没有现成配置。不用于构建基准或 harness（用 add-benchmark 或 add-harness）。由「run the eval」「在基准 Z 上用服务参数 X 对模型 Y 跑评估」「submit this benchmark」「作业超时了」「链停了」「resume the run」「recover the run」「运行完了吗」「inspect the run」「gate the score」「restart the evaluation」触发。也涵盖本地运行、既有 API 端点、受支持的智能体和 Gym 任务文件夹。"
+ },
+ "e05d570caae7": {
+  "zh": "经引导的多会话发展，把原始想法转化为结构化的非虚构图书概念。**每个决定都服务于读者。** 问题从来不是「我想说什么？」而是「什么 tr"
+ },
+ "e05e6633ae67": {
+  "zh": "从 NCI Imaging Data Commons 查询并下载公开的癌症影像数据。支持 IDC 集合发现、DICOM 访问、放射（CT、MR、PET）和病理 AI 数据集、元数据 SQL、可视化、许可和引用。公开元数据和下载路线无需鉴权；可选的 BigQuery 和 Google Healthcare 路线需要 Google 凭据。"
+ },
+ "e0bf9447ebb2": {
+  "zh": "扫描 Android APK 中的 Firebase 安全错误配置，包括开放数据库、存储桶、认证问题和暴露的云函数。用于分析 APK 文件中的 Firebase 漏洞、执行移动应用安全审计，或测试 Firebase 端点安全。仅限授权的安全研究。"
+ },
+ "e0f3921b4153": {
+  "zh": "在审计特定页面的 SEO 表现、内容质量和竞争位置时使用。智能体会抓取 URL、用 Google 搜索主关键词、阅读前 3 名竞品，并产出完整的 7 维审计——无需导出、无需分析账号。"
+ },
+ "e0fe89ed96cf": {
+  "zh": "头脑风暴 3-5 个变现策略，附验证实验"
+ },
+ "e137cb2cc3c8": {
+  "zh": "此技能面向 OpenFold2——NVIDIA 的单体蛋白结构预测 BioNeMo NIM 微服务。凡用户提到 OpenFold2、类 AlphaFold2 的单体折叠、蛋白序列到结构预测、A3M MSA、mmCIF 模板、调用 NVIDIA 托管 API，或本地 Docker 部署时调用。"
+ },
+ "e1389d365d01": {
+  "zh": "设计增量迁移策略、识别服务边界、产出依赖图和迁移路线图，并为老化代码库生成 API 门面设计。用于现代化遗留系统、实现绞杀者模式或 branch by abstraction、分解单体、升级框架或语言，或在不干扰业务运营的情况下减少技术债。"
+ },
+ "e14970f7dcad": {
+  "zh": "用 p5.js 创建生成艺术，带种子随机、流场和粒子系统"
+ },
+ "e14f0d4f57d6": {
+  "zh": "通过 fork 载板文件并从参考 devkit 搭建 DT overlay，引导自定义载板。在 jetson-init-source 之后使用；不用于模块级或内核 DTB 变更。"
+ },
+ "e19e7578762d": {
+  "zh": "设计深模块的共享词汇和原则——小接口、干净的接缝、可经接口测试——植根于 Ousterhout 的《A Philosophy of Software Design》。它承载接缝文档格式、默认接缝目录和书中的红旗。在设计或改进模块接口、决定接缝放哪、写接缝文档、寻找深化机会，或其他技能需要深模块词汇时使用。"
+ },
+ "e1e33f530eab": {
+  "zh": "面对代码库中没有先例的新颖 UI 交互或架构决策时应用。构建 2-3 个相互竞争的原型，并排在比较之后再承诺。"
+ },
+ "e1ee75116ba7": {
+  "zh": "为天气/气候用例查找 Earth2Studio 模型、数据源和示例。不要用于编写推理代码、下载数据或安装。"
+ },
+ "e207e29efc36": {
+  "zh": "在用 Flutter 3+ 和 Dart 构建跨平台应用时使用。可调用它处理 widget 开发、Riverpod/Bloc 状态管理、GoRouter 导航、平台专属实现和性能优化。"
+ },
+ "e20d03615e34": {
+  "zh": "用可视化的架构、工作流、时序、ERD 或生命周期走查，解释 git 分支变更、diff 和 GitHub PR 或 GitLab MR。当 PR 带有实质性的架构、流程、模式或异步状态变更时，轻量地提议可选的 Archify PR 图及其评审价值而不强推；当用户同意或明确请求时，构建并附上 Camo 安全的双主题故事或静态图。需要配套的 archify core 技能。"
+ },
+ "e29eb92284e6": {
+  "zh": "在编写、运行、调试或升级使用 NVIDIA cuML（GPU 机器学习）、cuml.accel（scikit-learn、umap-learn 和 hdbscan 的零代码改动 GPU 加速），或 GPU UMAP/HDBSCAN/RandomForest/KMeans/SVC 的 Python 代码时使用，包括经由包装 cuML 的库（BERTopic、rapids-singlecell）。涵盖 2025-2026 版本中被移除或改名的 API、验证代码确实跑在 GPU 上、大数据 UMAP/HDBSCAN 内存配方，以及导出已训模型。不用于仅 cuDF 的数据帧工作、PyTorch 或 XGBoost。"
+ },
+ "e307b9d339ce": {
+  "zh": "生成、格式化和校验技术文档——包括 docstring、OpenAPI/Swagger 规范、JSDoc 注解、文档门户和用户指南。用于给函数或类添加 docstring、创建 API 文档、构建文档站点，或撰写教程和用户指南。涉及 OpenAPI/Swagger 规范、JSDoc、文档门户、入门指南时调用。"
+ },
+ "e3107ee8b260": {
+  "zh": "测算多少张哪种类型的 GPU 能在延迟 SLA 内服务一个模型的推理请求速率（AISim 在 CPU 上）。不用于调优已选定的 GPU 预算（用 aisim-deployment-search），也不用于训练作业。"
+ },
+ "e3158b1f2019": {
+  "zh": "用 MAGeCK 分析混合 CRISPR 筛选的 FASTQ 读段和 guide 计数矩阵、校验 guide 库和对比、测量重复与库质控，并产出带效应量和 FDR 的基因命中排名。用于新的敲除、CRISPRi 或 CRISPRa 筛选分析、富集或耗竭对比，以及 MAGeCK count/test 工作流；既有公开依赖分数查询属于 DepMap。"
+ },
+ "e3162de65f77": {
+  "zh": "指导 DAQIRI 的设置与配置生成或修复。诊断 DAQIRI 初始化失败、丢包、RX-worker/应用赤字、缓冲区错误和已保存的基准/计数器证据，包括在已有运行时上的纯分析请求。解释 DAQIRI 内存路径、选择轮询和 RX 重排序模式，并处理明确要求的客户演示。"
+ },
+ "e33892219261": {
+  "zh": "为用户定向 i4h 工作流运行时，并把他们路由到正确的阶段技能。用于架构、支持或从何入手的问题；不要执行已知的阶段。"
+ },
+ "e3715ef39f13": {
+  "zh": "对活跃分支做免打扰的、diff 范围的浏览器 QA：映射用户流程、驱动真实浏览器、自主修复小故障并提交回归测试和 commit、对照产品画像评判体验，并写一份持久的 dogfood 报告。仅限手动调用。"
+ },
+ "e4111d19c1ff": {
+  "zh": "创建、生成或搭建 GitHub Actions 工作流、action.yml 或 .github/workflows CI/CD 管道。"
+ },
+ "e46ec74cc460": {
+  "zh": "创建、生成或搭建带 .PHONY 目标和构建自动化的 Makefile。"
+ },
+ "e4b0d333e65e": {
+  "zh": "分析录制的产品反馈，转化为缺陷和需求证据。当 Riffrec 捕获或其他屏幕、语音或笔记产物需要解读时使用。尚无录制时，用于 Riffrec 的设置、捕获或分享求助。"
+ },
+ "e4da09609131": {
+  "zh": "使用 Python SDK、CLI、Latch Data 和 Registry、Nextflow、Snakemake、程序化执行和 Latch MCP，在 Latch 上构建、注册、调试和运营生物信息学工作流。用于编写或部署 Latch 工作流、配置资源或接口、搬移数据、集成 Registry，或启动和监控运行。"
+ },
+ "e4db857c1623": {
+  "zh": "用 Swift、SwiftUI 和 AppKit 构建专业的原生 macOS 应用。完整生命周期——构建、调试、测试、优化、发布。仅用 CLI，不用 Xcode。"
+ },
+ "e5002c14453e": {
+  "zh": "对一个理论、证明、数学/经济论文、代码库或主张集合做全面的对抗性审计——分解为组件、派出必须返回 CONCRETE 缺陷的独立怀疑者、由单独的裁判裁决每条发现、修复所有确认的缺陷，然后重新验证。当正确性必须无懈可击，而单遍或逐轮评审太慢太浅时使用。可调用它做「严格审计这个」「找出所有 bug/缺口」「让它坚如磐石」「更快收敛到正确」。"
+ },
+ "e52fe0f1aa17": {
+  "zh": "创建带 JTBD 追问的结构化客户访谈脚本"
+ },
+ "e59257440c4e": {
+  "zh": "分析代码 diff 和文件，识别缺陷、安全漏洞（SQL 注入、XSS、不安全反序列化）、代码坏味道、N+1 查询、命名问题和架构关注点，然后产出带优先级、可执行反馈的结构化评审报告。用于评审 PR、开展代码质量审计、识别重构机会，或检查安全问题。涉及 PR 评审、代码质量检查、重构建议、review code、code quality 时调用。它以单遍覆盖正确性、性能、可维护性和测试覆盖的广域评审，补充专门技能（security-reviewer、test-master）。"
+ },
+ "e609013e2241": {
+  "zh": "构建证据可追溯的市场研究报告，以及假设驱动的市场规模测算或预测情景。用于市场定义、行业与客户证据、竞争格局、TAM/SAM/SOM 调和、预测敏感性，以及可审计的报告脚手架。"
+ },
+ "e627e2650746": {
+  "zh": "跨 8 个风险类别识别新产品的风险假设"
+ },
+ "e6692b2c66b6": {
+  "zh": "经 memory/goal/ 的 Deeplake 虚拟文件系统创建、追踪和更新团队目标。每当用户提到 goal、objective、target、milestone，或要求追踪某个可度量事项的进度时使用。 ALSO 当用户说「task」「todo」「work item」「remind me to」「fix X」或任何可执行的工作项时——目标系统取代了旧的 `hivemind tasks` CLI，现在同时覆盖目标与任务。"
+ },
+ "e76068adaeb7": {
+  "zh": "当用户要求「lint agent configs」「validate skills」「check CLAUDE.md」「validate hooks」「lint MCP」时使用。按 10+ 个 AI 工具的 788 条规则校验智能体配置文件。"
+ },
+ "e7640aea4161": {
+  "zh": "HAR：项目初始化、工具设置、智能体配置、记忆设置、技能镜像同步。触发：setup、init、new project、CI/Codex setup、harness-mem、mirror。不要为：实现、评审、发布、规划而加载。"
+ },
+ "e77495f2e630": {
+  "zh": "在自定义 SMILES 语料上，用 grover_base、cmim 或混合检查点继续 KERMT 预训练。使用本地检查点，或可选地用已配置的 HF_TOKEN 下载固定的 Hugging Face 模型包。运行容器化训练，并把模型包、准备好的数据、日志和检查点写到用户选择的主机目录。"
+ },
+ "e78432a3934f": {
+  "zh": "用 Primer3 设计和审计 PCR 与 RT-qPCR 引物，带显式热力学条件、基于参考的脱靶扩增搜索，以及可追溯的序列坐标。用于设计引物对、检查既有引物、外显子连接或异构体特异实验、变异掩蔽、克隆尾、多重兼容性，以及解读 Primer-BLAST 结果。包含有界的本地 in-silico PCR 和 BLAST 筛查；区分计算候选与实验验证过的实验方法。"
+ },
+ "e79d4e0b3e16": {
+  "zh": "在决定用 RL 训练哪些 NeMo Gym 任务时使用：用 gym eval run 收集重复 rollout、用 gym eval profile 剖析其奖励、阅读每任务通过率和奖励分布、找出从不通过或总是通过的任务，并对部分运行诚实报告覆盖率。不用于基准打分运行、比较运行或解释分差、规划基准重复次数，或调试崩溃的运行。"
+ },
+ "e7f5a4377150": {
+  "zh": "在 Jetson 上安装、修复、复用、检查或验证原生 NVIDIA Video Codec SDK 或 PyNvVideoCodec 的就绪状态时使用，包括用官方示例做一帧编解码冒烟测试，以及解读这些就绪结果（含 CPU 缓冲和设备内存采样模式）能与不能确立什么。"
  }
 }
