@@ -4048,5 +4048,155 @@
  },
  "ae394b4fbb6f": {
   "zh": "去除文本中 AI 生成写作的痕迹，使其听起来更自然、更像人"
+ },
+ "ae67347c7008": {
+  "zh": "帮助用户在 CI 管道中搭建 mirrord，以便针对真实 Kubernetes 环境测试。当用户想在 CI 中用 mirrord 连接 staging/共享集群来跑端到端、集成或自动化测试时使用。"
+ },
+ "ae6883e01602": {
+  "zh": "在设计新的高层系统架构、评审既有设计或做架构决策时使用。可调用它创建架构图、撰写架构决策记录（ADR）、评估技术取舍、设计组件交互，并规划可扩展性。用于系统设计、架构评审、微服务结构化、ADR 编写、可扩展性规划和基础设施模式选择——区别于代码级设计模式或纯数据库设计任务。"
+ },
+ "ae71193819c9": {
+  "zh": "面向 Google Docs 和 Sheets 的内部抓取模块。经 MCP 获取内容（优先，可用时）、经带 bearer token 的 Google API 或公开 URL 导出（回退），或经 Claude in Chrome 做浏览器 DOM 提取（最后手段），并返回 Markdown。由 /bedrock:learn 和 /bedrock:sync 使用——不供用户直接调用。"
+ },
+ "ae86e0ba839a": {
+  "zh": "面向 React、Next.js、状态管理、性能优化和 UI 最佳实践的前端开发模式。在构建或评审 React 或 Next.js 的组件、状态或渲染性能时使用。"
+ },
+ "aee9c898cef3": {
+  "zh": "在 Ubuntu 24.04 上安装 Holoscan SDK 5.x 的原生 C++ Debian 包，选择完整 SDK 或匹配的模块化包。"
+ },
+ "af163ca126ae": {
+  "zh": "day-0 量化检查点发布的确定性端到端驱动器——串联 PTQ → 评估 → 对比，阶段之间强制门禁（评估阶段自行部署检查点），并返回发布决定（ACCEPT / REGRESSION / INDETERMINATE / ANOMALOUS / INFEASIBLE）。当用户要求「day-0 发布一个模型」「量化并验证模型 X 在基线 N% 以内，并告诉我能不能发」或「跑完整的 day-0 工作流」时使用。不要用于单阶段请求——只量化（用 modelopt-ptq）、只部署（用 modelopt-deployment）、只评估（用 modelopt-evaluation），或比较两个既有运行（用 modelopt-compare-results）。"
+ },
+ "af2c28570c46": {
+  "zh": "构建、现代化并审计 Flask 3.x 应用：应用工厂与蓝图、配 SQLAlchemy 2.x 类型化模型的 Flask-SQLAlchemy 3.1 与 Flask-Migrate、用 Pydantic 或 marshmallow 校验并输出 JSON 错误的 JSON API、带 Flask-WTF CSRF 的 Jinja 模板、Flask-Login 与 Flask-JWT-Extended 认证、基于工厂的 pytest fixture，以及 gunicorn 或 waitress 部署加 Celery、RQ 或 APScheduler 作业。当代码从 flask 或 flask_* 扩展导入（create_app、Blueprint、app.route、flask_sqlalchemy、flask_login、flask_wtf）、给 Flask 应用添加登录、API 端点、表单、测试、后台作业或生产部署、评审或升级既有 Flask 项目，或诊断 Flask 错误（如「Working outside of application context」或只在 gunicorn 下出现的 500）时使用。不用于 Django 或 FastAPI 项目。"
+ },
+ "afb8def1bf44": {
+  "zh": "临床 ASR 飞轮第 2 阶段。用于整理临床术语、标注 IPA 和合成 NeMo 清单。不用于打分（用 /digital-health-clinical-asr-eval）。"
+ },
+ "b0427cd3f109": {
+  "zh": "面向 AI 智能体的浏览器自动化 CLI。当用户需要与网站交互时使用，包括浏览页面、填写表单、点击按钮、截图、提取数据、测试 Web 应用，或自动化任何浏览器任务。触发语包括「打开一个网站」「填个表单」「点个按钮」「截个图」「从页面抓数据」「测这个 web 应用」「登录某站」「自动化浏览器操作」，或任何需要程序化网页交互的任务。"
+ },
+ "b07b475e7520": {
+  "zh": "在 competitive-platform-analysis 产出分层竞品集合之后使用。按九个加权维度（定位、声线、视觉工艺、报价包装、证据、企业就绪度、思想领导力、定价、客户的战略张力）为每个竞品打分，附明确的 1–5 量规和张力图。先于 competitive-report-structure。"
+ },
+ "b0e9dafbf12e": {
+  "zh": "生成 Java、JS 或 Ruby 的 Cucumber BDD 测试，含 Gherkin 和步骤定义"
+ },
+ "b0ed31b02459": {
+  "zh": "把一条短笔记保存到文件。当被要求记录、保存或随手记下笔记时使用。"
+ },
+ "b1107d4bd76d": {
+  "zh": "DALI 命令式动态模式（`nvidia.dali.experimental.dynamic`，ndd）：在处理 ndd 代码或迁移管道时使用；跳过仅涉及管道的任务。"
+ },
+ "b163c024bfb6": {
+  "zh": "Google 量子计算框架。用于面向 Google Quantum AI 硬件、设计噪声感知电路，或运行量子表征实验。最适合 Google 硬件、噪声建模和底层电路设计。IBM 硬件请用 qiskit；带自动微分的量子 ML 请用 pennylane；物理仿真请用 qutip。"
+ },
+ "b17b38af79da": {
+  "zh": "用 ETE 4 分析、操作、比较、注释和可视化系统发育或其他层级树。支持 Newick/Nexus 树读写、拓扑编辑与模式匹配、Robinson-Foulds 比较、基因树的演化事件与调和、NCBI/GTDB 分类学、SmartView 探索和出版级渲染。适用于比对和系统发育推断之后的既有树，而不是从原始序列推断树。"
+ },
+ "b18f75aad147": {
+  "zh": "一个为跨天或跨周的多次会话构思项目设计的协作头脑风暴系统。这是真正的智力协作，而不是按需生成点子：- 带着观察来"
+ },
+ "b19cbc896917": {
+  "zh": "构建和配置 Laravel 12+ 应用，包括创建 Eloquent 模型与关系、实现 Sanctum 认证、配置 Horizon 队列、用 API resources 设计 RESTful API，以及用 Livewire 构建响应式界面。用于创建 Laravel 模型、设置队列 worker、实现 Sanctum 认证流程、构建 Livewire 组件、优化 Eloquent 查询，或为 Laravel 功能编写 Pest/PHPUnit 测试。"
+ },
+ "b1f5ff5fe54b": {
+  "zh": "通过检查清单中的传输环境变量、并经 scripts/check_interconnect.py 在 pod 内运行非变更性的 fabric 和 NIXL 工具探测，验证 Dynamo 分离式部署的 NIXL/UCX/NCCL 互连是否已就绪于 RDMA/NVLink 服务。在 dynamo-deploy-recipe 拉起分离式或多节点部署之后使用；不用于配方启动（dynamo-deploy-recipe）、路由模式的设置或变更（dynamo-router-starter），或诊断已经崩溃或不可调度的 pod（dynamo-troubleshoot）。"
+ },
+ "b238a4929c8e": {
+  "zh": "用重复的单目标 cuOpt 求解（加权和与 ε-约束法），在相互竞争的目标之间追踪、补全并解读 Pareto 前沿。"
+ },
+ "b23ab762a414": {
+  "zh": "一个语言无关的 linter（Rust），让相互依赖的代码、文档和配置保持同步，附带一个 Claude Code 插件技能。"
+ },
+ "b23fc1c734ec": {
+  "zh": "使用 CUDA-Q Algorithms 契约：state_prep 注入、QSP/QSVT、化学、动力学和原语。不含安装和独立核函数。"
+ },
+ "b255deaa91a5": {
+  "zh": "跨 7 种类型（含 PLG 和 ABM）识别最佳 GTM 打法"
+ },
+ "b28ac603f498": {
+  "zh": "在定义 cuEquivariance 的群和 irrep、构建等变张量积，或用 NumPy 校验分段多项式时使用。"
+ },
+ "b2b40f47a9a7": {
+  "zh": "面向 40 引脚 ESP32-S3-WROOM-1 相机板的固件开发——Freenove ESP32-S3-WROOM（FNK0085）及复制其排针的 AliExpress「ESP32-S3 CAM」/「ESP32-S3-WROOM N16R8 CAM」克隆：每侧 20 引脚、接 OV2640/OV3660 的 24 针 DVP 相机 FPC 连接器、SDMMC 总线上的板载 microSD 槽、WS2812、两个 USB-C 插座（CH343 桥和原生 USB）、带 8 MB 八线 PSRAM 的 ESP32-S3-WROOM-1-N8R8 或 N16R8。在这块板或任何 ESP32-S3 DVP 相机板上工作时使用：项目搭建、platformio.ini、qio_opi PSRAM 内存类型、相机和 SD_MMC 引脚映射、esp_camera_init 失败、找不到 PSRAM、帧缓冲分配、SD 卡挂载失败、相机接好后还剩哪些 GPIO、strapping 引脚、ADC1/ADC2、经两个 USB 口烧录、BOOT/RESET 恢复、掉电复位，或排查相机、卡或板子某处不工作的原因。"
+ },
+ "b2b557d7d7f8": {
+  "zh": "为非工程师的 vibecoder 生成进度追踪 HTML，一眼查看会话进度（cc:WIP / cc:TODO / cc:完了 计数、百分比、已用/预计分钟数、迄今成本/预估、漂移告警）。以 Plans.md 为事实来源，渲染支持自动重生成的单文件 HTML。当用户要进度概览、会话状态快照、仪表盘，或说「progress tracker」「進捗確認」「進捗ボード」「dashboard」时使用。不要为：实际实现、代码评审、发布工作而加载。"
+ },
+ "b2b840197555": {
+  "zh": "按影响、工作量、风险和战略一致性为待办事项排定优先级"
+ },
+ "b2c58a5ed8d5": {
+  "zh": "运行 Cantera 均相化学反应器并评估着火延迟，带机理来源、守恒检查和数值细化。用于燃烧动力学、封闭绝热理想气体定容或定压着火、温度历史，或特定机理的着火延迟比较。"
+ },
+ "b31d0e5c2ae6": {
+  "zh": "面向数据契约、可复现训练、模型评估、部署、监控和回滚的生产机器学习工程工作流。用于构建、评审或加固超越一次性 notebook 的 ML 系统。"
+ },
+ "b327a56cb622": {
+  "zh": "当用户问及「pantsing」「发现式写作」「无大纲写作」「发现式草稿」「摸黑写作」「故事内核」「调和一章」「死胡同」「起草冲刺」「写作节奏」，或想以发现法起草故事并做事后设定集调和时使用此技能。不用于大纲先行的起草、伏笔依赖型类型（悬疑等，铺垫必须先于回报，用 chapter-writing），也不用于对既有线性草稿的反向大纲、删除支线或对既有章节的其他修订轮（用 revision-continuity）。"
+ },
+ "b33bcc64dce0": {
+  "zh": "生成/创建 Fluent Bit 配置——INPUT、FILTER、OUTPUT、解析器、日志管道。"
+ },
+ "b33fd837d8d5": {
+  "zh": "管理 Cloud Run 服务、作业和工作池。"
+ },
+ "b3449125b954": {
+  "zh": "通过引导学习和仓库示例教授 NCCL。用于开始、继续或完成教程课程。"
+ },
+ "b4191625850f": {
+  "zh": "当用户要求「创建情节弧」「故事结构」「加一个情节点」「故事时间线」「追踪伏笔」「节奏」「中段垮塌」「幕结构」「故事弧线」「情节大纲」「雪花法」，或想规划和管理故事的叙事结构时使用此技能。它拥有书级节奏；不拥有场景结局或章节钩子的技法——那些它只在大纲中规划（用 scene-craft）——也不用于作为修订轮的节奏检查（用 revision-continuity）。"
+ },
+ "b4328f8edf6d": {
+  "zh": "把定制实验硬件设计为参数化 build123d 模型，并导出 STEP、STL 和 DXF 制造产物——微流控芯片和模具、光机械支架和面包板适配器、比色皿和微孔板支架、试管架、动物行为装置，以及 3D 打印的仪器夹具。当研究任务需要一个必须与标准实验耗材、光学平台、笼式系统或打印机、CNC、激光工艺配合的物理零件时使用。"
+ },
+ "b44c12a5dd16": {
+  "zh": "扫描 Cosmos SDK 区块链模块和 CosmWasm 合约中威胁共识的关键漏洞——链停、资金损失、状态分叉。25 个核心 + 16 个 IBC + 10 个 EVM + 3 个 CosmWasm 模式。用于审计自定义 x/ 模块、评审 IBC 集成，或评估上线前的链安全。已更新至 SDK v0.53.x。"
+ },
+ "b4b297e57e79": {
+  "zh": "协调所有技能，端到端构建完整的广告 + 漏斗营销活动"
+ },
+ "b4eaf645c36a": {
+  "zh": "凡地理空间数据必须经可复现管道获取、准备、修复、扩展或搬运时务必调用。涵盖开放数据/OSM/STAC 获取、空间格式、CRS 转换、质量检查，以及面向增长或周期性连接的批量 ETL 架构。与 PostGIS 搭配做数据库执行；交付代码时与 SWE 标准一起用。不要因为另一个专家读取分析就绪的数据就触发。"
+ },
+ "b522e7b7278d": {
+  "zh": "当用户在 BlueField 上运营 DOCA Firefly Service 容器时使用此技能——选择四个 PTP 配置轴（角色 / profile / domain / 接口）、接好 BlueField PHC + 主机跟随者 + 消费负载的配对、判断是否真的需要 PTP 级时间（对比 chrony / NTP），或调试 PTP 不同步或主机时钟不跟随的 Firefly 部署。即使用户没有明确提「DOCA Firefly」或「PTP」也会触发——典型隐含说法：「容器是绿的但 PTP 永远停在 LISTENING」「Firefly 说同步了但主机时钟还在漂」「sync acquired 但偏移有几十微秒」「我的 Rivermax SMPTE 负载需要 PTP」或「chrony 够不够用」。对安装 DOCA、主机侧 chrony / ptp4l 配置本体、PTP 拓扑 / 边界时钟设计、构建读取受控 PHC 的 DOCA 应用，或其他 DOCA 服务（DMS、Flow-Inspector、HBN），应拒绝并路由到其他技能。"
+ },
+ "b54187e0ce5e": {
+  "zh": "适配 BOP 数据集、用 TAO 深度运行 FoundationPose 感知管道，并评估或重新打分姿态结果。用于数据集运行和结果比较；环境安装属于 foundationpose-setup。"
+ },
+ "b56392d6f8a5": {
+  "zh": "支持遥感、矢量和栅格 GIS、空间统计、地形与网络分析，以及对地观测机器学习的地理空间研究工作流。用于处理卫星影像、对齐坐标系和栅格网格、访问 STAC 目录、分析地理空间时间序列，或在 Python、R、Julia、JavaScript、C++、Java、Go、Rust 中实现科学 GIS 工作流。"
+ },
+ "b5b65864c164": {
+  "zh": "用 XcodeBuildMCP 在模拟器中测试 iOS 应用。当 iOS 变更在交接前需要模拟器证据时使用。"
+ },
+ "b5f347743b19": {
+  "zh": "运行并验证端到端的 Mission Control 演示：本地安装的 Isaac Sim 以其 GUI 窗口启动，经 isaac-sim-remote Python 服务器驱动，配 Nova Carter SIL。用于演示、展示回放、Mission Control 驾驶仿真机器人，或诊断集成的智能小仓库场景。在不修改的前提下检测既有的 Isaac Sim 安装、在兼容性可确认时无需提示地自动选择可用运行时，并把要求的安装或版本变更委托给 isaac-sim-installation。用户未指定其他场景时，默认使用规范的 Isaac 6.1 仓库和确定性环形路线。"
+ },
+ "b5fefdaa1aea": {
+  "zh": "为某个网络、任务、数据集和训练目标创建或适配 NVIDIA FastGen 实验配置，并在未选定方法时挑选一种蒸馏方法。每当一次 FastGen 运行需要新的或修改的配置文件或非平凡的覆盖项时使用。"
+ },
+ "b63e7c69015a": {
+  "zh": "在构建游戏系统、实现 Unity/Unreal Engine 功能或优化游戏性能时使用。可调用它实现 ECS 架构、配置物理系统和碰撞体、搭建带延迟补偿的多人网络、把帧率优化到 60+ FPS 目标、开发着色器，或应用对象池、状态机等游戏设计模式。触发关键词：Unity、Unreal Engine、game development、ECS architecture、game physics、multiplayer networking、game optimization、shader programming、game AI。"
+ },
+ "b66ba2414a19": {
+  "zh": "定义北极星指标和输入指标星座"
+ },
+ "b68d4fe19025": {
+  "zh": "生成包含全部 9 个构造块的商业模式画布"
+ },
+ "b6b085ec0662": {
+  "zh": "用于测量 Jetson Video Codec SDK 或 PyNvVideoCodec 的编解码吞吐、比较预设或表面、用经鉴权的示例和用户媒体测试编解码 worker 容量，或在缺少代表性媒体时产出明确标注「源自文档」的规划估算。也用于仅限 PSNR 或 SSIM 的视频请求，以应用终端范围响应。"
+ },
+ "b6db479209d3": {
+  "zh": "通过裁剪、分类和断言注入，把原始 Playwright codegen 录制转化为生产就绪的 E2E 测试。用于处理 codegen 会话录制、把录制的浏览器会话裁剪到标记 URL、把录制分类为正常路径或缺陷复现流程，或向复现测试注入诊断捕获。可调用它把原始 codegen 录制转成可维护的测试文件，或构建带控制台/网络/状态诊断的缺陷复现测试。"
+ },
+ "b6dc789321a9": {
+  "zh": "用 Molfeat 为小分子做特征化，服务 QSAR/QSPR、化学相似性、虚拟筛选和分子 ML。涵盖 ECFP/MACCS 指纹、RDKit 描述符、药效团、预训练嵌入、配置持久化，以及分子到标签的对齐。"
+ },
+ "b6e827f17f22": {
+  "zh": "用 NVIDIA Compute Sanitizer 检测并诊断 CUDA 正确性缺陷。把 GPU 内存错误、共享内存数据竞争、未初始化内存读取和同步/栅栏缺陷路由到正确的子工具（memcheck、racecheck、initcheck、synccheck），并解释如何构建、运行和阅读报告。用于调试非法内存访问、越界、未对齐访问、泄漏、WAW/WAR/RAW 竞争、__shared__ 隐患、未初始化读取、垃圾结果、挂起、分歧的 __syncthreads/__syncwarp，或 cuda::barrier / wgmma 问题。不要用于主机/CPU 侧缺陷（用 valgrind 或 AddressSanitizer）或全局内存数据竞争（超出范围）。触发关键词：compute-sanitizer、memcheck、racecheck、initcheck、synccheck、CUDA memory error、OOB、race condition、uninitialized memory、__syncthreads、barrier、deadlock。"
  }
 }
