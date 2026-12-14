@@ -3748,5 +3748,155 @@
  },
  "93dc3ee0b6bb": {
   "zh": "当品牌需要通过结构化的多会话访谈来发现或阐明其身份时使用。跨 8 个模块，用阶梯法、5 Whys 和投射技术覆盖使命、定位、受众、个性、声线、叙事，以及创始人与品牌的张力。产出可恢复的会话、落盘持久化的状态，以及一份主品牌手册（90_SYNTHESIS.md）。"
+ },
+ "93e32d2b1b95": {
+  "zh": "为决策、研究取舍和创造性挑战构建多视角委员会演练。模拟思维原型，把证据与假设和价值观分开，并综合出有条件的建议。当用户要求委员会、小组、魔鬼代言人分析、「心智议会」，或对艰难选择做审慎的视角比较时使用。"
+ },
+ "93ee52bd2488": {
+  "zh": "生成带 Plannotator 主题的自包含 HTML 可视化。用于实现计划、PR 讲解、架构图、数据表、幻灯片，以及任何技术概念的可视化解释。计划和 PR 讲解遵循 Plannotator 的规定式做法；其他所有可视化内容委托给 nicobailon/visual-explainer。"
+ },
+ "94e07a91535f": {
+  "zh": "检查天文 FITS 图像扩展，用 cuPhoton 读取选定的平面或像素切片，并诊断 Astropy 与 xDR 读取器的选择。"
+ },
+ "954aeeef7174": {
+  "zh": "波特五力竞争分析，附战略洞察"
+ },
+ "95a9e832df2a": {
+  "zh": "面向 Guition JC4880P443C_I_W（JC4880P443、JC4880P443C，常被误写为 JC4880P433）的固件开发——一块基于 JC-ESP32P4-M3 模块（ESP32-P4NRW32、32MB PSRAM、16MB 闪存、经 SDIO 连接的 ESP32-C6 Wi-Fi 协处理器）的 4.3 寸 480x800 IPS 触摸显示板——涵盖其 ST7701S MIPI-DSI 面板、GT911 触摸、背光、带扬声器功放和麦克风的 ES8311 编解码器、microSD、RS485、电池充电、2x13 排针，以及围绕它们的 PlatformIO + ESP-IDF（pioarduino）环境。在这块板上工作时使用：项目搭建、platformio.ini 与 sdkconfig.defaults、P4 硅版本与「Illegal instruction」启动、黑屏的 DSI、ST7701 初始化序列与时序、GT911 初始化错误、背光 PWM、选择空闲 GPIO、经 esp_hosted 和 esp_wifi_remote 上 Wi-Fi、SD 卡、音频、经 USB-C 烧录，或排查板子某处不工作的原因。"
+ },
+ "95e3b9add709": {
+  "zh": "从 pinmux XLSM 为 Jetson Orin 或 Thor 自定义载板生成逐引脚的 SFIO / 方向 / 初始状态配置器。不要用于内核设备树 overlay 或 ODMDATA 修改。"
+ },
+ "95f810a9277a": {
+  "zh": "对基因列表或排序的基因数据做通路与基因集富集分析并解读结果。当用户有一组基因（来自 PyDESeq2/Scanpy 的差异表达基因、CRISPR 筛选命中、簇标记基因、蛋白质组学命中）并想知道哪些生物通路、GO 条目或基因集过代表或富集时使用。涵盖过代表分析（ORA / Enrichr / Fisher / 超几何）、排序的基因集富集分析（GSEA / preranked）、单样本打分（ssGSEA/GSVA），以及经 gseapy、g:Profiler、Enrichr 库、MSigDB、GO、KEGG、Reactome 和 WikiPathways 的功能画像——外加基因 ID 映射、选择正确的背景 universe、多重检验校正、冗余削减、点图/富集图，以及可发表表格。用于「pathway analysis」「enrichment analysis」「GO enrichment」「KEGG/Reactome pathways」「GSEA」「over-representation」「functional annotation」或「我的基因在哪些通路里」。"
+ },
+ "966e78b6bc07": {
+  "zh": "诊断 SaaS 健康状况、识别危险信号并排定恢复行动的优先级"
+ },
+ "9684878a9610": {
+  "zh": "生成、创建或搭建 Ansible playbook、role、task、handler、inventory 和 vars。"
+ },
+ "976f7e41fccc": {
+  "zh": "运行维护中的 workflow data-to-policy 管道，从录制到检查点验证。用于完整的端到端请求；不用于单个阶段。"
+ },
+ "977b41603be3": {
+  "zh": "在微调 LLM、训练自定义模型，或让基础模型适配特定任务时使用。可调用它配置 LoRA/QLoRA 适配器、准备 JSONL 训练数据集、设置微调运行的超参数、适配器训练、迁移学习、用 Hugging Face PEFT 微调、OpenAI 微调、指令微调、RLHF、DPO，或量化和部署微调后的模型。触发词包括：LoRA、QLoRA、PEFT、finetuning、fine-tuning、adapter tuning、LLM training、model training、custom model。"
+ },
+ "98223846e8b3": {
+  "zh": "头脑风暴与公司目标对齐的团队 OKR"
+ },
+ "990bb63af31a": {
+  "zh": "用 Holoscan CLI 开发外部 Holoscan Module 并在 Holoscan 应用中使用它们：脚手架、测试、Python 绑定、DEB/WHEEL 打包，以及干净消费方的证明。"
+ },
+ "996ad67d6a7d": {
+  "zh": "如何在 SLURM 集群上启动分布式 Megatron-LM 训练作业。涵盖最小 sbatch 骨架、torch.distributed.run 的环境变量设置、跨硬件和并行模式的 CUDA_DEVICE_MAX_CONNECTIONS 规则、容器约定、监控，以及按 rank 的失败诊断。"
+ },
+ "999c6083383f": {
+  "zh": "当有人说「interview me」，或要求就一个点子或既有设计文档（看板、计划、变更）对你进行访谈，直到双方理解一致时使用；也用于其他技能需要逐个解决开放决策时；还有它的走查模式——当有人要求把一份等待其批准的文件讲一遍（「walk me through」「explain it before I approve」），且调用方提供、一次一部分、由人回答「懂了」「还要更多」或「不同意」时使用。它在聊天中运行，并把已解决的决策留在那里（走查、其条目与分歧、发现的问题和缺失的事实），供调用方写到该去的地方。把讨论保留为文档是 brainstorm 的事，把它变成计划是 write-plan 的事。"
+ },
+ "99ab5568d0db": {
+  "zh": "提供 Biopython 工作流，用于序列操作、文件解析（FASTA/GenBank/PDB）和以编程方式访问 NCBI/PubMed（Bio.Entrez）。支持批处理、自定义分子生物学管道、BLAST 自动化、结构分析和基序分析。"
+ },
+ "99b6fcef5bcd": {
+  "zh": "起草覆盖信息类型、管辖地和条款的保密协议（NDA）"
+ },
+ "99d15c01e681": {
+  "zh": "使用 MAFFT 多序列比对、带 ModelFinder 和分支支持度的 IQ-TREE 最大似然法，以及 FastTree 近似推断，构建并分析系统发育树。用 ETE3 做树的摘要和可视化。适用于同源核酸或蛋白序列、微生物基因树、蛋白家族，以及谨慎解读的定年系统发育。"
+ },
+ "99f2254cb2c7": {
+  "zh": "构建一次性原型来回答某样东西应该如何工作、有何手感或如何读起来。当答错的代价是难以拆解，而便宜的草图又定不下来时使用。不是头脑风暴期间的粗略视觉探针、不用于决定做什么、不打磨已经可用的功能、也不实现真东西。"
+ },
+ "9aa14bd85cbb": {
+  "zh": "在 BlueField 上把捆绑包内的 DOCA 服务作为容器运行（Argus、DMS、Firefly 或 UROM 服务）：监视静态 pod 清单目录的 kubelet 独立模式、投放 YAML pod-spec、kubelet 状态 / ENTRYPOINT 日志 / 按服务的存活。由「我构建的服务怎么在 BlueField 上跑？」「pod-spec YAML 放哪？」「pod 卡在 Pending / ImagePullBackOff / CrashLoopBackOff」「容器 Running 但服务没就绪」「编辑后 pod 反复重启」或「DMS 和 Firefly 一起跑」触发，即使没有点名容器部署。直接在主机或 Arm 上启动的 DOCA 链接二进制属于 doca-bare-metal-deployment。涵盖先冒烟后批量，以及分层错误分类法（pod-spec、调度、镜像拉取、运行时、挂载、网络、版本、主机）。对按服务的配置模式、DOCA 安装、库 API 问题、外部 NVIDIA 服务（BlueMan、HBN、SNAP、Virtio-net），或完整 Kubernetes 集群运维，应拒绝并路由到其他技能。"
+ },
+ "9aaab82884ad": {
+  "zh": "有文献支撑的英文技术散文写作规则（agent-style，21 条）。它的赛道是正式技术散文（论文、设计文档、提案、README、提交信息）。仅当用户明确点名 agent-style 时使用（如「apply agent-style」「按 agent-style 规则写/改这段」「迭代到 agent-style 干净为止」）。不用于去除随意或有声线文本的 AI 味——那请用 remove-ai-patterns。不要对普通散文或文档任务自动触发。"
+ },
+ "9af1086736ec": {
+  "zh": "Claude Code 的运行时护栏。自动批准安全的、门禁危险的、拦截致命的。双重强制，完整审计轨迹。MIT。"
+ },
+ "9bc3447184ba": {
+  "zh": "规划并审计 HypoGeniC/HypoRefine 的使用——用带标签文本数据集做 LLM 辅助的假设生成。用于 `hypogenic` 包、其任务配置、假设库或 HypoBench 数据集；不用于人工假设拟定或科学验证。"
+ },
+ "9bcdb0e2056f": {
+  "zh": "创建并更新路演幻灯、单页说明、投资人备忘录、加速器申请、财务模型和融资材料。当用户需要面向投资人的文件、预测、资金用途表、里程碑计划，或需要在多份融资资产之间保持内部一致的材料时使用。"
+ },
+ "9bee4d7b8c84": {
+  "zh": "在 TypeScript 项目中查找 any 滥用、非空断言等问题，改善类型安全。"
+ },
+ "9c48d8fd878c": {
+  "zh": "以可复现的基线对照补丁后证据验证安全补丁，包括原始利用代码、根因变体、行为保持、回归，以及新引入的安全失败。在补丁存在之后、接受/合并/报告为已修复之前使用；也用于 AI 生成的补丁、修复提交、PR 或拟议的上游修复需要跨任何语言的对抗性补丁后验证时。"
+ },
+ "9c634ffc9b33": {
+  "zh": "当用户在 BlueField 上用 DOCA STA 构建 NVMe-over-Fabrics 存储目标时使用此技能——实例化 doca_sta、经 doca_sta_be 声明 doca_sta_subsystem NQN 和本地 NVMe 盘上的命名空间、用 doca_sta_cap_is_supported 验证平台支持、定 I/O 队列深度，或解读 DOCA_ERROR_* 状态（如 NVMe 读取时的 IO_FAILED）。也由隐含请求加载：「Identify Controller 经 RoCE 超时」「把 nvmf target 卸载出去」「NVMe-oF Connect 永远完不成」或「16 个 I/O 队列深度 1024——支持吗？」。对裸 RDMA 搬运、包收发、引导规则、initiator 侧 NVMe，或 SDK 安装，应拒绝并路由给正确的归属者。"
+ },
+ "9cb78bdc104b": {
+  "zh": "用于用 NVIDIA Parabricks 加速既有基因组学工作流、改进运行时间或性价比、把管道步骤转为 GPU，或比较 CPU 与 GPU 工作流的输出。以运行时开关（默认关闭）就地添加可选 GPU 步骤。不要用于单个 pbrun 命令的路由——请用 parabricks。"
+ },
+ "9cee18fff8b2": {
+  "zh": "基于 Trail of Bits 最佳实践的智能合约开发顾问。分析代码库以生成文档/规格、评审架构、检查可升级性模式、评估实现质量、识别陷阱、评审依赖并评估测试。当询问某个智能合约项目是否遵循开发最佳实践、按指南评审链上/链下拆分、可升级性或 delegatecall 代理模式，或征求关于合约设计、继承、事件、文档、依赖或测试策略的建议时使用。"
+ },
+ "9d3353fceeda": {
+  "zh": "当用户要求「头脑风暴一个故事点子」「我有一个故事的想法」「如果……会怎样」「发展一个前提」「这个想法够强吗」「打磨我的 logline」「premise」「故事概念」「我该写什么」「短篇还是长篇」「中篇还是长篇」「给我的书起个名」「标题点子」，或有一个火花（一个意象、角色、场景、问题）想在开始故事项目前把它变成经过检验的前提时使用此技能。不用于既有故事的统摄理念或主题（用 theme-craft）。"
+ },
+ "9d42cb7a0b9f": {
+  "zh": "从商业角度判断一本书值不值得写，特别是针对 Amazon KDP 自出版。**商业可行性与思想价值是分开的。** 一个绝妙的点子也可能失败 c"
+ },
+ "9d719bfeea89": {
+  "zh": "生成 CSV、JSON 或 SQL 格式的真实感虚拟数据集"
+ },
+ "9db9f45c8536": {
+  "zh": "Bun 作为运行时、包管理器、打包器和测试运行器。何时选 Bun 而非 Node、迁移注意事项，以及 Vercel 支持。"
+ },
+ "9e063bea571f": {
+  "zh": "在配置 Django 用 django-storages 把静态和媒体文件存到 AWS S3 时使用。在处理 STORAGES 设置、S3 桶、预签名 URL、CloudFront，或 settings.py 中基于 boto3 的文件存储时调用。配置 Django 5.2+ 的 STORAGES 字典、公开/私有自定义后端、预签名 GET/POST URL、IAM 策略，以及测试中的 S3 mock。触发词：django-storages、S3、boto3、S3Boto3Storage、STORAGES、presigned URL、CloudFront、media files、collectstatic、AWS_STORAGE_BUCKET_NAME。"
+ },
+ "9e30b215244c": {
+  "zh": "在本地浏览器画布中打开计划和 HTML 产物，让人类在其中标注元素、对话、批准或要求修改，无需离开页面。用于呈现计划供评审，或当「把这个挪一下、那个改一下」这类反馈用指的比打字更容易时使用。"
+ },
+ "9e3bc8532d11": {
+  "zh": "只读的 Jetson 健康快照，覆盖身份、内存、GPU、温度、功耗、存储、服务和占用最多的进程。"
+ },
+ "9ec0332fef08": {
+  "zh": "用于 NVIDIA DGX Spark 及相关 GB10 系统的识别、容量、排障、已知问题、更新、恢复、手册、示例、NVIDIA Sync、集群、Custom Apps、现场诊断或支持证据。始终经由本技能路由。不用于 Apache Spark 或 spark 的其他无关含义。"
+ },
+ "9ed22c0b4bab": {
+  "zh": "运行一个有界、以来源为锚的研究循环，起草一份带引用的档案，并可选地提议一次经单独评审的正典 vault 合并。当用户想要可能访问公共网络的自主或深度研究时使用。触发：/autoresearch、autoresearch、research this topic、deep dive into、investigate、find everything about、research and file、go research、build a wiki on。"
+ },
+ "9f07b9ad1990": {
+  "zh": "当一个 Claude Code 会话即将压缩、刚刚压缩完、达到上下文上限、在 /compact 后恢复，或必须凭自己的恢复地图、JSONL 会话记录和它触及过的文件重建对一个长期座位的工作图景时使用。"
+ },
+ "9f2c9f96a0c7": {
+  "zh": "遵循最佳实践和文档规范，为 Claude Code 创建新的 Agent Skills。当用户想创建新技能、扩展 Claude 的能力，或把领域专业知识打包成可复用技能时使用。"
+ },
+ "9f508d463f7d": {
+  "zh": "用于把一个 Jetson 编码器用例变成一份表面中立的配方，含原生 Video Codec SDK 和 PyNvVideoCodec 两种投影。"
+ },
+ "9f8a043eb506": {
+  "zh": "构建并审计可复现的 NeuroKit2 研究工作流，用于生理时间序列预处理、事件/区间分析、多模态对齐、变异性和复杂性。当代码导入 neurokit2 或需要其当前 API、模式和感知方法的验证时使用——不用于诊断或设备验证。"
+ },
+ "9fb29537a962": {
+  "zh": "Benchling Python SDK 和 REST API 集成，用于注册表实体、库存、ELN 条目、工作流、Benchling Apps 和数据仓库查询。用于用 benchling-sdk 或 v2 API 自动化实验室数据。"
+ },
+ "9fd9742c2657": {
+  "zh": "用 NetworkX 在 Python 中创建、分析和可视化复杂网络与图。用于网络/图数据结构、计算图算法（最短路径、中心性、聚类）、社区检测、生成合成网络（随机、无标度、小世界）、读写图文件格式，或绘制网络拓扑。常见应用包括社交、生物、交通和引文网络。"
+ },
+ "a0661e6fab7f": {
+  "zh": "在 BlueField DPU、ConnectX 网卡或主机上用 DOCA Erasure Coding（Reed-Solomon，doca_ec）做硬件卸载纠删码：为数据块生成校验、从幸存块重建丢失块，以及变更后刷新校验。由「一个数据块变了，怎么不重新编码就刷新校验」「坏了一块盘、丢了 2 个校验块，还能重建吗」「12 块盘的 RAID-6 韧性」「我的 doca_ec_task_create 返回 NOT_PERMITTED」或「这种 N+K 布局还能恢复吗」触发，即使没有点名 DOCA Erasure Coding。涵盖建立 doca_ec 上下文、create / recover / update 任务、矩阵类型 / N / K / 块大小、定尺寸前的 doca_ec_cap_* 查询、doca_mmap 源/目的权限，以及 doca_ec_task_* 返回的 DOCA_ERROR_*。对非 Reed-Solomon 编码（喷泉码 / LDPC / Raptor）、纯复制设计、网络 FEC，或其他 DOCA 加速器库（SHA / Compress / AES-GCM / DMA），应拒绝并路由到其他技能。"
+ },
+ "a08b4addf43e": {
+  "zh": "一场拷问式研讨：用既有的领域模型挑战你的计划、打磨术语，并在决策成形时就地更新文档（CONTEXT.md、ADR）。当用户想用自己的项目语言和已记录的决策压力测试一份计划时使用。"
+ },
+ "a09322016200": {
+  "zh": "跨 5 种飞轮类型识别增长回路，以获得牵引力"
+ },
+ "a14b00a519ef": {
+  "zh": "创建、编写、构建和改进 Claude Code Skills 的专家指导。用于操作 SKILL.md 文件、编写新技能、改进既有技能，或理解技能结构和最佳实践。"
+ },
+ "a1858e86d372": {
+  "zh": "用约束模型和 Moq 生成 C# 的 NUnit 3 测试"
+ },
+ "a1c4613833c5": {
+  "zh": "检索并分析 Cancer Dependency Map（DepMap）发布数据，包括 CRISPR Chronos 基因效应、癌症模型注释、组学生物标志物和 PRISM 药物敏感性。支持癌症选择性依赖、共必需性和候选合成致死分析，带版本感知的标识符和统计检查。"
  }
 }
