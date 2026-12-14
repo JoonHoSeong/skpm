@@ -2248,5 +2248,155 @@
  },
  "22f32d7905c8": {
   "zh": "为工作流、关系、时间线和模式编写科学 Markdown 文档和 Mermaid 图。提供语法参考、文档模板、无障碍指南和带版本感知的渲染检查。当用户要求 Markdown、Mermaid 或基于文本的结构图时使用；定量的科学图形需要合适的绘图工具。"
+ },
+ "23e2da6daf0b": {
+  "zh": "缺陷修复模式：在改动任何代码之前，先用一个失败的测试复现 bug。以 /repro-first 进入。"
+ },
+ "2416efcf0086": {
+  "zh": "为 NVIDIA FastGen 命令解析执行上下文：检出与解释器、配置路径与覆盖语法、输出/缓存/数据根目录、运行标识，以及分布式启动变量。在准备或调试执行时使用；方法选择属于 fastgen-configure。"
+ },
+ "2429fce7550a": {
+  "zh": "为多步骤工作创建结构化计划，包括软件和非软件任务。当被要求做规划、拆解实现、从需求出计划，或深化既有计划时使用；探索性的问题框定优先用 ce-brainstorm。"
+ },
+ "2483e60e31af": {
+  "zh": "定制 NVIDIA Nemotron Voice Agent 的通用 Pipecat 示例，用于医疗预约、五字段患者信息采集，或无需独立后端的自定义工具调用工作流。"
+ },
+ "24c52b4b73e2": {
+  "zh": "创建包含渠道、信息传达和上市时间表的 GTM 战略"
+ },
+ "24ceefb3a4fd": {
+  "zh": "当面对 2 个以上可独立进行、无共享状态或顺序依赖的任务时使用"
+ },
+ "24f2238f71d6": {
+  "zh": "每当智能体即将建议或实施一项会触及在线系统的 DPU/网卡硬件状态的变更时使用此技能——mlxconfig 固件参数写入、网卡固件烧写、BFB 重刷、网卡与 DPU 模式切换、启用 SR-IOV 或设备仿真插槽、内核启动参数变更（IOMMU、大页、VFIO）、PCIe 重绑定/重扫描/链路状态切换、BlueField 冷重启，或修复 BlueField 过热关机。把变更包进飞行前盘点、带外可达性、维护窗口、副本演练和回滚之中。由隐含说法触发：「通过 SSH 把 BlueField 模式切换过去」「启用 SR-IOV 并重启」「改一个 mlxconfig 设置」「刷新网卡固件」「固件烧了但 mlxconfig 显示旧值」「BlueField 过热关机」。不用于只读的盘点或版本查询（doca-version、doca-caps）。对方向指引（doca-public-knowledge-map）、安装或环境调试（doca-setup）和程序侧调试（doca-debug、doca-programming-guide），应拒绝并路由到其他技能。\n"
+ },
+ "25081de4b8c6": {
+  "zh": "从任何带编码器的 KERMT 检查点提取每个分子的嵌入。使用本地检查点，或可选地用已配置的 HF_TOKEN 下载固定的 Hugging Face 模型包。运行容器化的嵌入提取，并把模型包、每个读出的 .npy 嵌入、规范 SMILES 和有效性数组写到用户选择的主机目录。"
+ },
+ "2533606b76eb": {
+  "zh": "一组面向 LinkedIn 营销的技能：起草帖文、评论和回复、从爆款帖中提取钩子公式、规划一周内容、重写个人主页，以及对互动过的人分群。帖文通过 Apify 读取、经 Publora 发布，且每个技能在发出任何内容前都会展示草稿征求批准。"
+ },
+ "253f71a8356b": {
+  "zh": "HyperFrames CLI——脚手架、检查帧、编辑时间线、预览、渲染、分享和项目历史；读写 JSON 并从失败中恢复。"
+ },
+ "2604fd9851df": {
+  "zh": "以编程方式在 28 个以上平台上排期社交媒体帖文"
+ },
+ "269f2f2b789c": {
+  "zh": "从对话、文档、决策、观察和显式偏好中创建或改进 PLUR engram。用于记忆提取、engram 编写或评审拟议记忆，包括全局、作用域、置顶、检索到的和临时性的知识。日常使用既有记忆不需要此技能。"
+ },
+ "26dad62b1417": {
+  "zh": "管理 Milvus 集合、索引、向量搜索和 RAG 工作流"
+ },
+ "272b7371c9f2": {
+  "zh": "以 JSON 定义的方式为 ClaudeBar 添加一个 AI 提供商，由同一个通用 Provider 和 DataSource 运行。使用此技能的场景：(1) 添加新的 AI 助手提供商（如 Antigravity、Cursor 等）(2) 某个提供商需要新设置、新增账户，或让旧的已存密钥继续可用 (3) 提供商的 CLI、API 或文件格式变了，其定义必须跟着改 (4) 用户问「怎么添加新提供商」或「为 X 创建一个提供商」"
+ },
+ "27356906e6b6": {
+  "zh": "当 Jetson 的编解码器、profile、色度、位深、尺寸、引擎数量或运行支持必须用实时 API、经鉴权的 NVIDIA 示例和 NVIDIA 文档相互核对时使用；同时应用内容 DRM 范围。"
+ },
+ "2753452fed5d": {
+  "zh": "一个实时仪表盘，捕获跨并发智能体的 Claude Code 钩子事件——通过 Bun/SQLite/WebSocket/Vue 技术栈追踪每一次工具调用、任务交接和生命周期事件，带会话追踪和实时过滤。"
+ },
+ "275bef99f870": {
+  "zh": "搭建并运行 AFL++，对用 afl-clang-fast 或 afl-gcc-fast 构建的 C/C++ 项目做多核模糊测试。涵盖插桩模式、并行的主副 campaign、持久模式、语料最小化和崩溃分诊。用于跨核扩展模糊测试、对成熟的 C/C++ 代码库做模糊测试、阅读 afl-fuzz 状态界面，或在 libFuzzer 收益见顶后继续推进。"
+ },
+ "27eab80b3cf4": {
+  "zh": "准备并校验仅供研究的临床决策支持评估、证据画像、队列、生存、生物标志物/模型、隐私和治理材料。支持汇总或合成的研究文档与可追溯性，不含患者照护和实时临床运营。"
+ },
+ "280fb6075583": {
+  "zh": "执行 pandas DataFrame 操作，用于数据分析、处理和转换。当使用 pandas DataFrame、数据清洗、聚合、合并或时间序列分析时使用。可调用它处理数据操作任务，如多键连接 DataFrame、透视表、时间序列重采样、用插值或前向填充处理 NaN、groupby 聚合、类型转换，或大数据集的性能优化。"
+ },
+ "281034eb6eeb": {
+  "zh": "分析和设计蛋白糖基化：扫描规范的 N-糖基化 sequon、描述富含 S/T 的区域、核查人工整理的聚糖证据，并准备 NetNGlyc、NetOGlyc 和 GlycoSHIELD 工作流。用于糖蛋白工程、抗体 Fc 糖基化、聚糖屏蔽，以及位点特异性的糖蛋白质组学解读。"
+ },
+ "28283675201e": {
+  "zh": "定义产品指标仪表盘，包括数据来源和告警阈值"
+ },
+ "283ca4173286": {
+  "zh": "在 Jetson 上部署 vLLM 或 SGLang 服务：在 Thor 和 Orin JetPack 7.2+ 上用上游 vLLM，在较旧的 Orin 上用 NVIDIA-AI-IOT 版 vLLM。"
+ },
+ "283eff160c09": {
+  "zh": "支出/缓存看门狗——读取 Anthropic Admin API 过去 24 小时的用量报告，标记超过限额的按密钥支出、常开密钥（7 天中 7 天活跃）、低缓存读取比，以及不在已知消费者白名单中的密钥。按周定时运行，或在支出看起来异常时按需运行。只读；由确定性脚本判断，你只做总结。"
+ },
+ "28500e378a9d": {
+  "zh": "当用户在部署或运营 DOCA Argus Service 时使用此技能——这是一个打包好的 BlueField 侧运行时安全容器，监视 BlueField 及其挂接的主机上的可疑活动、完整性违规和运营异常，并把发现转发给 SIEM（Splunk / ELK / Sentinel / syslog）。涵盖四轴配置（检测策略、转发、采样、主机覆盖）、在 BlueField Arm 上运行 NGC 容器，以及接线转发器。即使没提「DOCA Argus」这个名字也会触发——典型的隐含说法：「容器是绿的但没有发现送达」「Splunk 里误报刷屏」或「一队 BlueField-3 的运行时安全」。对安装 DOCA、SIEM 侧的摄取配置、预制的检测规则包和指标可观测性（DOCA Telemetry），应拒绝并路由到其他技能。Argus 是打包的运行时安全服务；App Shield 是库；打包的运行时安全工作请先点名 Argus。"
+ },
+ "285cea334265": {
+  "zh": "识别语法和行文错误，并给出有针对性的修改建议"
+ },
+ "2898e8db6ef7": {
+  "zh": "为工作流 HDF5 演示扩展动作抖动，可选地限定在节点分段范围内。用于合成变体；不要用它采集数据、直接更改状态或生成新图像。"
+ },
+ "29469d73075a": {
+  "zh": "一个 Claude Code 智能体技能，把交互式的架构、工作流、时序、数据流和生命周期图生成为独立 HTML。类型化 JSON、本地渲染器和交付检查，支持源码链接的节点详情、路径追踪、主题和导出。"
+ },
+ "2948bfb5f029": {
+  "zh": "用 CodeQL 的过程间数据流和污点追踪分析扫描代码库中的安全漏洞。由「run codeql」「codeql scan」「build codeql database」「SAST scan」「taint analysis」「dataflow analysis」或「find vulnerabilities in this repo」触发。涵盖 Python、JavaScript/TypeScript、Go、Java/Kotlin、C/C++、C#、Ruby 和 Swift。支持「run all」（安全与质量 + 安全实验）和「important only」（高精度）两种扫描模式，并为项目专属的 source 和 sink 创建数据扩展模型。要快速的单文件模式匹配，或编译型语言没有可用构建时，请用 semgrep 技能；解析已存在的 SARIF 而非生成它，请用 sarif-parsing 技能。"
+ },
+ "296b89fa18bf": {
+  "zh": "在你编写、修改或保留一个测试时应用。断言代码的用户能观察到的东西，使测试在该行为被破坏时失败，而在只有内部实现变化时保持通过。"
+ },
+ "29c0ebe50a8c": {
+  "zh": "把多次搜索的分数融合为单一排序结果（RRF、DBSF、自定义融合）。当有人问「RRF 还是 DBSF？」「怎么结合稀疏和稠密」「怎么合并多次搜索的分数？」「自定义融合」「融合效果不好」「怎么调 RRF」「k 该取多少」或「怎么设置融合权重」时使用"
+ },
+ "29ceba4bafc8": {
+  "zh": "依据公开的适配器契约，构建、迁移、评审和维护第三方 NVIDIA NeMo Fabric 适配器。用于创建适配器或目标描述符、把 AgentConfig 映射到智能体 harness 或自定义智能体运行时、实现 start/invoke/stop、声明模式和能力、打包发现元数据，或评估适配器合规性。不用于只调用 NVIDIA NeMo Fabric SDK 的消费端应用。"
+ },
+ "2a1e22e5b7a7": {
+  "zh": "使用 Plannotator 的参考（有一体化 `plannotator` 工具时用之，否则用 CLI）：计划评审、代码评审、注释文件/URL/文件夹和运行中的本地应用、注释上一条助手消息、浏览已归档的计划决策、导出或分享 Guided Review，以及 Plannotator 收件箱（由人稍后回复的消息和问题，不阻塞你）。当被要求用 Plannotator 做更具体的 plannotator-* 技能未覆盖的事时调用。"
+ },
+ "2a3de865b7de": {
+  "zh": "在 LCSC Electronics 搜索电子元器件——按 LCSC 编号（Cxxxxx）或 MPN 查找料件、查询库存/价格、下载规格书、分析参数。JLCPCB 的姊妹公司，共用同一零件库。可为 KiCad 项目同步并维护本地规格书目录，或用批量 MPN 清单播种（`--mpn-list`）做无项目的批量工作流。无需 API 密钥——使用免费的 jlcsearch 社区 API。当用户提到 LCSC、JLCPCB 零件库、JLCPCB 贴片料件、生产备料、Cxxxxx 料号、需要为某些零件找 LCSC 等价物、正在为 JLCPCB 贴片准备 BOM，或想下载规格书且 LCSC 可用时使用。封装交叉对照表和 BOM 工作流见 `bom` 技能。"
+ },
+ "2a61040163ea": {
+  "zh": "构建、升级和评审 Nuxt 4 全栈应用：app/ 目录布局、用 useFetch、useAsyncData 和 $fetch 做 SSR 安全的数据获取、带 nuxt/server 处理器的 Nitro 服务器路由、运行时配置和仅服务器机密、用路由规则做混合渲染（SSR、SSG、SWR、ISR）、服务器组件与岛屿、懒水合、nuxt-security 和 nuxt-auth-utils、面向 Node、Vercel、Netlify 和 Cloudflare 的部署预设，以及用 @nuxt/test-utils 和 Vitest 做测试。当项目含 nuxt.config.ts 或 nuxt 依赖、要给 Nuxt 应用加页面、服务器 API 路由、认证、缓存或部署、从 Nuxt 3 迁移到 4 或为 Nuxt 5 做准备，或诊断水合不匹配、重复请求或 NUXT_E 错误码时使用。不用于不用 Nuxt 的纯 Vue SPA，也不用于 Next.js 项目。"
+ },
+ "2aa568160282": {
+  "zh": "主机侧 DOCA UROM 库（doca_urom_*）：把 HPC / UCX / MPI 应用的远端内存操作（put、get、原子操作、集合通信）从主机 CPU 卸载到 BlueField DPU。由「MPI all-reduce 在烧主机 CPU」「把 UCX 流量推到 BlueField 上」「第一次 doca_urom 调用返回 NOT_PERMITTED」或「主机库和 DPU 服务看起来不同步」触发，即使没有点名 DOCA UROM。一次卸载需要两半：这个主机库和 DPU 上的 UROM Service（doca-urom-svc），后者负责部署那个容器。涵盖创建在 DPU 上运行插件的 UROM Service 上下文（doca_urom_service_*）和 Worker 上下文（doca_urom_worker_*）、经 doca_urom_service_get_plugins_list 发现插件、推进完成项，以及 doca_urom_* 调用返回的 DOCA_ERROR_*。对 DPU 侧的 UROM Service 部署、MPI / UCX 集合通信算法设计，以及 RDMA / RoCE / IB 底座的启动，应路由到其他技能。"
+ },
+ "2ad372f6690e": {
+  "zh": "为新模型重调一份技能语料，以测量为先：从运行存档中挖掘基线、建立噪声底线、以对抗方式审计语料，然后按实测的轮次削减，直到越过一条预先注册的门槛。要求有一个能对语料的两个版本做 A/B 的基准 harness；没有就拒绝执行。"
+ },
+ "2aeb0df3689a": {
+  "zh": "面向 Waveshare ESP32-S3-RLCD-4.2（SKU 33298 / 33507，以及 -EN 变体）的固件开发——一块围绕 4.2 寸 Sitronix ST7305/ST7306 全反射式 300x400 单色 LCD 构建的 ESP32-S3-WROOM-1-N16R8 AIoT 板，无背光，另有 ES8311 扬声器编解码器、ES7210 双麦克风 ADC、SHTC3 温湿度传感器、PCF85063A RTC、SDMMC 上的 microSD/TF 卡槽、带电量检测的 18650 电池座、BOOT/KEY/PWR 按钮和 2x8 2.54mm 扩展排针。在这块板上工作时使用：项目搭建、platformio.ini、qio_opi PSRAM 内存类型、引脚映射及哪些排针是陷阱、U8g2 与 ST7305 构造函数、屏幕全黑或偏移、ST7305 的低功耗模式 HPM/LPM、共享 I2C 总线及其四个从设备、I2S 音频方向与扬声器功放使能、挂载 TF 卡、电池电压、无 UART 桥的 USB CDC 控制台、经 Type-C 烧录、深度睡眠，或排查板子某处不工作的原因。"
+ },
+ "2b0212757954": {
+  "zh": "面向 Guition JC-ESP32P4-M3-DEV 开发板（JC-ESP32P4-M3 模块——ESP32-P4NRW32，带 32MB 封装内 PSRAM、16MB 闪存，以及经 SDIO 连接的 ESP32-C6 无线协处理器）的固件开发——其 MIPI-DSI 面板和 MIPI-CSI 相机接口、IP101 以太网、带扬声器功放和麦克风的 ES8311 编解码器、SDMMC 上的 microSD、RS485、三个 USB-C 插座、26 针 JP1 排针，以及围绕它们的 PlatformIO + ESP-IDF（pioarduino）环境。在这块板或任何 ESP32-P4 devkit 上工作时使用：项目搭建、platformio.ini 与 sdkconfig.defaults、v1.3 与 v3.x 硅版本的分化、为什么 bootloader 因「Illegal instruction」死掉、引脚映射及哪些排针是陷阱、经 esp_hosted 和 esp_wifi_remote 上 Wi-Fi、挂载 TF 卡及其片上 LDO、点亮 DSI 面板、共享 I2C 总线、音频方向与功放使能、以太网 RMII 引脚、选择空闲 GPIO、经三个 USB-C 口之一烧录，或排查板子某处不工作的原因。"
+ },
+ "2b23828ce835": {
+  "zh": "从 atelier 品牌文件（.atelier/brand.json）生成设计令牌：CSS 自定义属性、Tailwind 主题配置、带类型的 JS 常量（tokens.js + tokens.d.ts）以及 Figma Variables REST API 请求体。当品牌颜色或字体变更后，创建或重新生成设计令牌、CSS 变量、Tailwind 配置、TypeScript 颜色常量或 Figma 变量时使用。"
+ },
+ "2b7d66c0ced0": {
+  "zh": "生成 Python 的 Lettuce BDD 测试（已过时；建议改用 Behave）"
+ },
+ "2bb293193433": {
+  "zh": "为当前目标下载 NVIDIA Jetson Linux BSP 产物（BSP 压缩包、示例 rootfs、public_sources、x-tools、指南）。用于 Auto Setup；不用于解压或配置档修改。"
+ },
+ "2c2ac0664015": {
+  "zh": "在出问题时使用：Search() 挂起、所有评估都返回 INVALID_SCORE、分数不再提升、每个配置都返回同一个数、日志被 ptxas 错误刷屏、CV% 过高，或胜出的 ACF 候选需要 NCU 剖析来解释。顶部是按症状索引的表格。由「compileiq hang」「socket timeout」「INVALID_SCORE」「not converging」「every score is the same」「TypeError fromhex」「ncu profile」「register spill」「ptxas error」「not in expected format」「high cv」触发。"
+ },
+ "2c504da6a289": {
+  "zh": "挑选 Jetson 兼容的容器、vLLM 运行时镜像和 Jetson AI Lab PyPI 索引；梳理 Orin SM 8.7 与 Thor SM 11.0 的差异，以及 JetPack 专属的包选择。"
+ },
+ "2c50afc4807d": {
+  "zh": "搜索 18 个学术 API，查找论文、预印本、引文、开放获取全文、仓储记录和期刊 OA 状态，并返回带可复现来源的结果。涵盖 PubMed、PMC、Europe PMC、bioRxiv、medRxiv、arXiv、OpenAlex、Crossref、Semantic Scholar、CORE、Unpaywall、OpenCitations、PubTator3、Zenodo、Figshare、ROR、BioStudies 和 DOAJ。用于搜论文、找引用、查 DOI/PMID/arXiv、找摘要、找全文、找开放获取 PDF、找预印本、构建引文图、查作者发表、生物医学实体注释、查存储记录（Zenodo、Figshare、BioStudies）、查机构 ROR ID，或任何学术文献查询。由提到任何受支持数据库，或「帮我找关于 X 的论文」「查这个 DOI」「谁引用了这篇论文」「给我 PDF」之类请求触发。"
+ },
+ "2c72755d05f4": {
+  "zh": "对明确支持的科学文件做有界的本地探索性分析。支持脱敏的 CSV/TSV/JSON 概况；可选 NumPy、HDF5、FASTA/FASTQ 和基础图像元数据检查；缺失/泄漏审计；离群值与变换敏感性；以及严谨的 EDA 报告脚手架。其他领域格式仅作参考，未知格式一律失败关闭。"
+ },
+ "2c9e1773abff": {
+  "zh": "用 Jeff Gothelf 的 Lean UX Canvas v2 搭建假设驱动的规划"
+ },
+ "2cbdf7cef166": {
+  "zh": "通过并行的、感知仓库的评审轮次，把技能、命令、规则、钩子和附加内容分入 DAILY 与 LIBRARY 两类，为特定仓库构建一份有证据支撑的 ECC 安装计划。当 ECC 应当精简为项目真正需要的内容、而不是加载整个包时使用。"
+ },
+ "2cd698a11ec3": {
+  "zh": "创建、配置和使用 Claude Code 钩子的专家指导。在操作钩子、设置事件监听器、校验命令、自动化工作流、添加通知，或理解钩子类型（PreToolUse、PostToolUse、Stop、SessionStart、UserPromptSubmit 等）时使用。"
+ },
+ "2cde8b72a911": {
+  "zh": "搭建公开的 CodonFM v1 仓库并下载公开的 Encodon 检查点。用于构建或启动 CodonFM 开发容器、配置本地数据/检查点挂载、验证 GPU 访问，或下载公开的 Encodon 80M、600M、1B 或 Cdwt-1B 权重的请求。不要用于 Decodon、Encodon 5B/10B、错义聚合或密码子优化的搭建，因为这些实现不在公开仓库中。"
+ },
+ "2d4d5a5492a6": {
+  "zh": "依据项目的证据和约束评判所提供的议题。用于评估是否外部采用某个方案、对文档的整体看法，或对提供的一组方法的评判。用于神谕小组：咨询其他模型并调和它们的意见。理解用 ce-explain，评审发现用 ce-doc-review。"
  }
 }
