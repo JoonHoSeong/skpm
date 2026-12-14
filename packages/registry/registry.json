@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-14T01:18:34.898Z",
+  "updatedAt": "2026-12-14T01:20:41.593Z",
   "skills": [
     {
       "id": "code-reviewer",
@@ -317,7 +317,8 @@
       "sourcePath": ".claude/skills/aarm-policy-layer",
       "contentHash": "9cdfcc5cad625e8c",
       "descriptionKo": "Gryph는 AI 코딩 에이전트를 위한 보안 레이어입니다. Claude Code에 연결되어 실시간으로 작업을 차단, 경고 또는 안내하는 YAML 정책 규칙을 적용한 다음 검토 및 감사를 위해 모든 이벤트를 로컬 SQLite 데이터베이스에 기록합니다.",
-      "descriptionJa": "Gryph は、AI コーディング エージェントのセキュリティ層です。クロード コードにフックして、リアルタイムでアクションをブロック、警告、またはガイドする YAML ポリシー ルールを適用し、レビューと監査のためにすべてのイベントをローカル SQLite データベースに記録します。"
+      "descriptionJa": "Gryph は、AI コーディング エージェントのセキュリティ層です。クロード コードにフックして、リアルタイムでアクションをブロック、警告、またはガイドする YAML ポリシー ルールを適用し、レビューと監査のためにすべてのイベントをローカル SQLite データベースに記録します。",
+      "descriptionZh": "Gryph 是面向 AI 编码智能体的安全层。它挂钩到 Claude Code，通过 YAML 策略规则实时阻止、警告或引导操作，并将每个事件记录到本地 SQLite 数据库以供复查和审计。"
     },
     {
       "id": "ab-analyze-backend",
@@ -715,7 +716,8 @@
       "sourcePath": "skills/ab-test-plan",
       "contentHash": "a0fb067d114f6733",
       "descriptionKo": "150개 기술 참여 방법론 — 12개 부분으로 구성된 전략 흐름, 25명의 전문 에이전트, EU AI Act Article 50 준비(C2PA 서명), 6개 플랫폼 AEO/GEO 포함 구글 AI 모드",
-      "descriptionJa": "150 のスキル エンゲージメント方法論 — 12 部構成の戦略フロー、25 の専門エージェント、EU AI 法第 50 条対応 (C2PA 署名)、6 プラットフォーム AEO/GEO (C2PA を含む) Google AIモード"
+      "descriptionJa": "150 のスキル エンゲージメント方法論 — 12 部構成の戦略フロー、25 の専門エージェント、EU AI 法第 50 条対応 (C2PA 署名)、6 プラットフォーム AEO/GEO (C2PA を含む) Google AIモード",
+      "descriptionZh": "150 项技能的落地方法论——12 部分策略流程、25 个专业智能体、符合 EU AI Act 第 50 条（C2PA 签名）、覆盖含 Google AI Mode 在内的 6 个平台的 AEO/GEO。"
     },
     {
       "id": "ab-test-store-listing",
@@ -1088,7 +1090,8 @@
       "sourcePath": "skills/ad-creative",
       "contentHash": "1a33a035739c9059",
       "descriptionKo": "150개 기술 참여 방법론 — 12개 부분으로 구성된 전략 흐름, 25명의 전문 에이전트, EU AI Act Article 50 준비(C2PA 서명), 6개 플랫폼 AEO/GEO 포함 구글 AI 모드",
-      "descriptionJa": "150 のスキル エンゲージメント方法論 — 12 部構成の戦略フロー、25 の専門エージェント、EU AI 法第 50 条対応 (C2PA 署名)、6 プラットフォーム AEO/GEO (C2PA を含む) Google AIモード"
+      "descriptionJa": "150 のスキル エンゲージメント方法論 — 12 部構成の戦略フロー、25 の専門エージェント、EU AI 法第 50 条対応 (C2PA 署名)、6 プラットフォーム AEO/GEO (C2PA を含む) Google AIモード",
+      "descriptionZh": "150 项技能的落地方法论——12 部分策略流程、25 个专业智能体、符合 EU AI Act 第 50 条（C2PA 签名）、覆盖含 Google AI Mode 在内的 6 个平台的 AEO/GEO。"
     },
     {
       "id": "adapt",
@@ -1192,7 +1195,8 @@
       "sourcePath": ".claude/skills/add-agent-adapter",
       "contentHash": "9ad62ddd34efa7d7",
       "descriptionKo": "Gryph는 AI 코딩 에이전트를 위한 보안 레이어입니다. Claude Code에 연결되어 실시간으로 작업을 차단, 경고 또는 안내하는 YAML 정책 규칙을 적용한 다음 검토 및 감사를 위해 모든 이벤트를 로컬 SQLite 데이터베이스에 기록합니다.",
-      "descriptionJa": "Gryph は、AI コーディング エージェントのセキュリティ層です。クロード コードにフックして、リアルタイムでアクションをブロック、警告、またはガイドする YAML ポリシー ルールを適用し、レビューと監査のためにすべてのイベントをローカル SQLite データベースに記録します。"
+      "descriptionJa": "Gryph は、AI コーディング エージェントのセキュリティ層です。クロード コードにフックして、リアルタイムでアクションをブロック、警告、またはガイドする YAML ポリシー ルールを適用し、レビューと監査のためにすべてのイベントをローカル SQLite データベースに記録します。",
+      "descriptionZh": "Gryph 是面向 AI 编码智能体的安全层。它挂钩到 Claude Code，通过 YAML 策略规则实时阻止、警告或引导操作，并将每个事件记录到本地 SQLite 数据库以供复查和审计。"
     },
     {
       "id": "add-command",
@@ -1217,7 +1221,8 @@
       "sourcePath": ".claude/skills/add-command",
       "contentHash": "b5ad6249d323e1d1",
       "descriptionKo": "파괴적인 작업을 요청하는 동시에 AST 기반 구문 분석을 사용하여 안전한 bash 명령을 자동 승인합니다. 안전을 훼손하지 않고 허가 피로를 해결합니다. Claude Code, Gemini CLI 및 커서를 지원합니다.",
-      "descriptionJa": "破壊的な操作を求めるプロンプトを表示しながら、AST ベースの解析を使用して安全な bash コマンドを自動承認します。安全性を損なうことなく、許可の疲労を解決します。クロード コード、Gemini CLI、およびカーソルをサポートします。"
+      "descriptionJa": "破壊的な操作を求めるプロンプトを表示しながら、AST ベースの解析を使用して安全な bash コマンドを自動承認します。安全性を損なうことなく、許可の疲労を解決します。クロード コード、Gemini CLI、およびカーソルをサポートします。",
+      "descriptionZh": "基于 AST 解析自动批准安全的 bash 命令，同时对破坏性操作弹出确认。在不牺牲安全性的前提下解决权限疲劳。支持 Claude Code、Gemini CLI 和 Cursor。"
     },
     {
       "id": "add-integration",
@@ -1241,7 +1246,8 @@
       "sourcePath": "skills/add-integration",
       "contentHash": "94eae487d84685d9",
       "descriptionKo": "150개 기술 참여 방법론 — 12개 부분으로 구성된 전략 흐름, 25명의 전문 에이전트, EU AI Act Article 50 준비(C2PA 서명), 6개 플랫폼 AEO/GEO 포함 구글 AI 모드",
-      "descriptionJa": "150 のスキル エンゲージメント方法論 — 12 部構成の戦略フロー、25 の専門エージェント、EU AI 法第 50 条対応 (C2PA 署名)、6 プラットフォーム AEO/GEO (C2PA を含む) Google AIモード"
+      "descriptionJa": "150 のスキル エンゲージメント方法論 — 12 部構成の戦略フロー、25 の専門エージェント、EU AI 法第 50 条対応 (C2PA 署名)、6 プラットフォーム AEO/GEO (C2PA を含む) Google AIモード",
+      "descriptionZh": "150 项技能的落地方法论——12 部分策略流程、25 个专业智能体、符合 EU AI Act 第 50 条（C2PA 签名）、覆盖含 Google AI Mode 在内的 6 个平台的 AEO/GEO。"
     },
     {
       "id": "add-pattern",
@@ -1508,7 +1514,8 @@
       "sourcePath": "skills/aeo-audit",
       "contentHash": "723cb4591391a4d3",
       "descriptionKo": "150개 기술 참여 방법론 — 12개 부분으로 구성된 전략 흐름, 25명의 전문 에이전트, EU AI Act Article 50 준비(C2PA 서명), 6개 플랫폼 AEO/GEO 포함 구글 AI 모드",
-      "descriptionJa": "150 のスキル エンゲージメント方法論 — 12 部構成の戦略フロー、25 の専門エージェント、EU AI 法第 50 条対応 (C2PA 署名)、6 プラットフォーム AEO/GEO (C2PA を含む) Google AIモード"
+      "descriptionJa": "150 のスキル エンゲージメント方法論 — 12 部構成の戦略フロー、25 の専門エージェント、EU AI 法第 50 条対応 (C2PA 署名)、6 プラットフォーム AEO/GEO (C2PA を含む) Google AIモード",
+      "descriptionZh": "150 项技能的落地方法论——12 部分策略流程、25 个专业智能体、符合 EU AI Act 第 50 条（C2PA 签名）、覆盖含 Google AI Mode 在内的 6 个平台的 AEO/GEO。"
     },
     {
       "id": "aeo-geo",
@@ -1536,7 +1543,8 @@
       "sourcePath": "skills/aeo-geo",
       "contentHash": "155d34ca525ff881",
       "descriptionKo": "150개 기술 참여 방법론 — 12개 부분으로 구성된 전략 흐름, 25명의 전문 에이전트, EU AI Act Article 50 준비(C2PA 서명), 6개 플랫폼 AEO/GEO 포함 구글 AI 모드",
-      "descriptionJa": "150 のスキル エンゲージメント方法論 — 12 部構成の戦略フロー、25 の専門エージェント、EU AI 法第 50 条対応 (C2PA 署名)、6 プラットフォーム AEO/GEO (C2PA を含む) Google AIモード"
+      "descriptionJa": "150 のスキル エンゲージメント方法論 — 12 部構成の戦略フロー、25 の専門エージェント、EU AI 法第 50 条対応 (C2PA 署名)、6 プラットフォーム AEO/GEO (C2PA を含む) Google AIモード",
+      "descriptionZh": "150 项技能的落地方法论——12 部分策略流程、25 个专业智能体、符合 EU AI Act 第 50 条（C2PA 签名）、覆盖含 Google AI Mode 在内的 6 个平台的 AEO/GEO。"
     },
     {
       "id": "aeon",
@@ -1663,7 +1671,8 @@
       "sourcePath": "skills/agency-dashboard",
       "contentHash": "7ac1555d8859a4d0",
       "descriptionKo": "150개 기술 참여 방법론 — 12개 부분으로 구성된 전략 흐름, 25명의 전문 에이전트, EU AI Act Article 50 준비(C2PA 서명), 6개 플랫폼 AEO/GEO 포함 구글 AI 모드",
-      "descriptionJa": "150 のスキル エンゲージメント方法論 — 12 部構成の戦略フロー、25 の専門エージェント、EU AI 法第 50 条対応 (C2PA 署名)、6 プラットフォーム AEO/GEO (C2PA を含む) Google AIモード"
+      "descriptionJa": "150 のスキル エンゲージメント方法論 — 12 部構成の戦略フロー、25 の専門エージェント、EU AI 法第 50 条対応 (C2PA 署名)、6 プラットフォーム AEO/GEO (C2PA を含む) Google AIモード",
+      "descriptionZh": "150 项技能的落地方法论——12 部分策略流程、25 个专业智能体、符合 EU AI Act 第 50 条（C2PA 签名）、覆盖含 Google AI Mode 在内的 6 个平台的 AEO/GEO。"
     },
     {
       "id": "agent",
@@ -2040,7 +2049,8 @@
       "sourcePath": "skills/agent-output-reconciler",
       "contentHash": "f9f33cbe927b927f",
       "descriptionKo": "다중 에이전트 협업을 위한 Claude Code 마켓플레이스 — 작업 분할기, 출력 조정기, 적대적 토론, 공유 메모리, 승인 게이트. codex-delegate / gemini-delegate로 구성합니다.",
-      "descriptionJa": "マルチエージェント コラボレーションのための Claude Code マーケットプレイス - タスク スプリッター、出力調整機能、敵対的議論、共有メモリ、アクセプタンス ゲート。 codex-delegate / gemini-delegate で構成します。"
+      "descriptionJa": "マルチエージェント コラボレーションのための Claude Code マーケットプレイス - タスク スプリッター、出力調整機能、敵対的議論、共有メモリ、アクセプタンス ゲート。 codex-delegate / gemini-delegate で構成します。",
+      "descriptionZh": "用于多智能体协作的 Claude Code 市场——任务拆分、输出调和、对抗式辩论、共享内存、验收门禁。可与 codex-delegate / gemini-delegate 组合使用。"
     },
     {
       "id": "agent-payment-x402",
@@ -2089,7 +2099,8 @@
       "sourcePath": "skills/agent-plan-act-reflect",
       "contentHash": "86a281288dbe1dad",
       "descriptionKo": "다중 에이전트 협업을 위한 Claude Code 마켓플레이스 — 작업 분할기, 출력 조정기, 적대적 토론, 공유 메모리, 승인 게이트. codex-delegate / gemini-delegate로 구성합니다.",
-      "descriptionJa": "マルチエージェント コラボレーションのための Claude Code マーケットプレイス - タスク スプリッター、出力調整機能、敵対的議論、共有メモリ、アクセプタンス ゲート。 codex-delegate / gemini-delegate で構成します。"
+      "descriptionJa": "マルチエージェント コラボレーションのための Claude Code マーケットプレイス - タスク スプリッター、出力調整機能、敵対的議論、共有メモリ、アクセプタンス ゲート。 codex-delegate / gemini-delegate で構成します。",
+      "descriptionZh": "用于多智能体协作的 Claude Code 市场——任务拆分、输出调和、对抗式辩论、共享内存、验收门禁。可与 codex-delegate / gemini-delegate 组合使用。"
     },
     {
       "id": "agent-platform-skill-registry",
@@ -2145,7 +2156,8 @@
       "sourcePath": "skills/agent-shared-memory",
       "contentHash": "c7ccb4952e003163",
       "descriptionKo": "다중 에이전트 협업을 위한 Claude Code 마켓플레이스 — 작업 분할기, 출력 조정기, 적대적 토론, 공유 메모리, 승인 게이트. codex-delegate / gemini-delegate로 구성합니다.",
-      "descriptionJa": "マルチエージェント コラボレーションのための Claude Code マーケットプレイス - タスク スプリッター、出力調整機能、敵対的議論、共有メモリ、アクセプタンス ゲート。 codex-delegate / gemini-delegate で構成します。"
+      "descriptionJa": "マルチエージェント コラボレーションのための Claude Code マーケットプレイス - タスク スプリッター、出力調整機能、敵対的議論、共有メモリ、アクセプタンス ゲート。 codex-delegate / gemini-delegate で構成します。",
+      "descriptionZh": "用于多智能体协作的 Claude Code 市场——任务拆分、输出调和、对抗式辩论、共享内存、验收门禁。可与 codex-delegate / gemini-delegate 组合使用。"
     },
     {
       "id": "agent-sort",
@@ -2323,7 +2335,8 @@
       "sourcePath": "skills/agentcairn-setup",
       "contentHash": "882cc83ef7a7bbd8",
       "descriptionKo": "AI 코딩 에이전트를 위한 장기 프로젝트 간 메모리입니다. 진실의 원천인 당신만의 흑요석 금고. 데몬이 없고 불투명한 데이터베이스가 없으면 메모리는 귀하의 것입니다.",
-      "descriptionJa": "AI コーディング エージェントのプロジェクト間での長期的なメモリ。真実の源としてのあなた自身の黒曜石の保管庫。デーモンや不透明なデータベースがなければ、あなたの記憶はあなたのものになります。"
+      "descriptionJa": "AI コーディング エージェントのプロジェクト間での長期的なメモリ。真実の源としてのあなた自身の黒曜石の保管庫。デーモンや不透明なデータベースがなければ、あなたの記憶はあなたのものになります。",
+      "descriptionZh": "面向 AI 编码智能体的长期、跨项目记忆。以你自己的 Obsidian 仓库作为唯一事实来源。无守护进程、无不透明数据库——记忆属于你自己。"
     },
     {
       "id": "agentic-actions-auditor",
@@ -4722,7 +4735,8 @@
       "sourcePath": "skills/ask",
       "contentHash": "234a444795b30095",
       "descriptionKo": "양방향 위키링크를 사용하여 엔터티 유형(배우/사람/팀/주제…) Zettelkasten 그래프를 구축하고 Confluence, Google Docs, GitHub 및 Docling 지원 파일을 수집하여 Obsidian Vault를 구조화된 두 번째 두뇌로 바꾸는 Claude Code 플러그인입니다. Vault 콘텐츠나 경로를 명시적으로 전송하지 않는 양심적인 옵트아웃 오류 보고를 통해 로컬 마크다운에서만 작동합니다.",
-      "descriptionJa": "Claude Code プラグインは、8 つのスキルを介して Obsidian ボールトを構造化された第 2 の脳に変え、双方向のウィキリンクを備えたエンティティ タイプ (アクター/人物/チーム/トピックなど) の Zettelkasten グラフを構築し、Confluence、Google ドキュメント、GitHub、ドックリング対応ファイルを取り込みます。ローカルのマークダウンでのみ動作し、ボールトのコンテンツやパスを明示的に送信しない良心的なオプトアウト エラー レポートを使用します。"
+      "descriptionJa": "Claude Code プラグインは、8 つのスキルを介して Obsidian ボールトを構造化された第 2 の脳に変え、双方向のウィキリンクを備えたエンティティ タイプ (アクター/人物/チーム/トピックなど) の Zettelkasten グラフを構築し、Confluence、Google ドキュメント、GitHub、ドックリング対応ファイルを取り込みます。ローカルのマークダウンでのみ動作し、ボールトのコンテンツやパスを明示的に送信しない良心的なオプトアウト エラー レポートを使用します。",
+      "descriptionZh": "通过 8 个技能把 Obsidian 仓库变成结构化第二大脑的 Claude Code 插件。构建按实体类型（行为者/人物/团队/主题…）分类、带双向 wikilink 的 Zettelkasten 图谱，并可摄入 Confluence、Google Docs、GitHub 及 docling 支持的文件。仅在本地 markdown 上运行，错误报告审慎且可退出，明确绝不传输仓库内容或路径。"
     },
     {
       "id": "aso-audit",
@@ -5720,7 +5734,8 @@
       "sourcePath": ".claude/skills/bdg",
       "contentHash": "8fa6c3c804fd3c00",
       "descriptionKo": "DOM 검사, 브라우저 이벤트, 렌더링된 스타일 및 세부 레이아웃 정보를 포함하여 DevTools 프로토콜을 사용하여 Chrome에서 UI 디버깅을 위한 CLI 및 Claude Code 기술입니다.",
-      "descriptionJa": "DevTools プロトコルを使用して Chrome で UI デバッグを行うための CLI およびクロード コード スキル (DOM 検査、ブラウザ イベント、レンダリングされたスタイル、詳細なレイアウト情報など)。"
+      "descriptionJa": "DevTools プロトコルを使用して Chrome で UI デバッグを行うための CLI およびクロード コード スキル (DOM 検査、ブラウザ イベント、レンダリングされたスタイル、詳細なレイアウト情報など)。",
+      "descriptionZh": "用于在 Chrome 中借助 DevTools 协议调试 UI 的 CLI 兼 Claude Code 技能，包含 DOM 检查、浏览器事件、已渲染样式和详细布局信息。"
     },
     {
       "id": "beachhead-segment",
@@ -8481,7 +8496,8 @@
       "sourcePath": "codex/.codex/skills/breezing",
       "contentHash": "5d4b0c1c2e56dbd9",
       "descriptionKo": "자율적인 계획 -> 작업 -> 검토 주기를 통해 안정적인 고품질 개발을 가능하게 하는 Claude Code 개발 하네스입니다. 잘 문서화되어 있으며 출력 스타일이 포함되어 있습니다.",
-      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。"
+      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。",
+      "descriptionZh": "通过自主的 Plan → Work → Review 循环实现可靠高质量开发的 Claude Code 开发框架。文档完善，并附带 Output Style。"
     },
     {
       "id": "brief",
@@ -8580,7 +8596,8 @@
       "sourcePath": "skills/bug-fix",
       "contentHash": "476e614b16834e8a",
       "descriptionKo": "유용한 Claude Code 하위 에이전트가 포함된 포괄적인 E2E 개발 워크플로는 개인 개발자를 위한 메시지를 표시합니다. 여러 감사자를 동시에 실행하고, 마이크로 체크포인트 프로토콜로 수정 주기를 자동화하고, 브라우저 기반 QA를 수행하세요. AI의 악의적인 행동을 방지하기 위한 엄격한 프로토콜이 포함되어 있습니다.",
-      "descriptionJa": "ソロ開発者にとって役立つ Claude Code サブエージェント プロンプトを備えた包括的な E2E 開発ワークフロー。複数の監査を並行して実行し、マイクロチェックポイント プロトコルで修正サイクルを自動化し、ブラウザベースの QA を実行します。 AI の不正行為を防ぐための厳格なプロトコルが含まれています。"
+      "descriptionJa": "ソロ開発者にとって役立つ Claude Code サブエージェント プロンプトを備えた包括的な E2E 開発ワークフロー。複数の監査を並行して実行し、マイクロチェックポイント プロトコルで修正サイクルを自動化し、ブラウザベースの QA を実行します。 AI の不正行為を防ぐための厳格なプロトコルが含まれています。",
+      "descriptionZh": "为独立开发者提供的、附带实用 Claude Code 子智能体提示词的完整 E2E 开发工作流。可并行运行多个审计器，用微检查点协议自动化修复循环，并进行基于浏览器的 QA。包含防止 AI 失控的严格协议。"
     },
     {
       "id": "bulk-rnaseq",
@@ -9057,7 +9074,8 @@
       "sourcePath": ".agents/skills/captions-overlay",
       "contentHash": "105150dcc44faa4d",
       "descriptionKo": "비디오를 HTML로 작성하고 MP4로 렌더링: HeyGen의 영화, 설명, 캡션, 차트 및 450개 이상의 미리 만들어진 블록 출시",
-      "descriptionJa": "ビデオを HTML として作成し、MP4 にレンダリングします。HeyGen による、フィルム、説明、キャプション、チャート、および 450 以上の既製ブロックを起動します。"
+      "descriptionJa": "ビデオを HTML として作成し、MP4 にレンダリングします。HeyGen による、フィルム、説明、キャプション、チャート、および 450 以上の既製ブロックを起動します。",
+      "descriptionZh": "用 HTML 编写视频并渲染为 MP4：发布影片、讲解视频、字幕、图表以及 450 多个现成模块（由 HeyGen 提供）"
     },
     {
       "id": "capture-environment",
@@ -9284,7 +9302,8 @@
       "sourcePath": "plugins/caveman/skills/cavecrew",
       "contentHash": "40966d5ee902599f",
       "descriptionKo": "단편화된 \"원시인의 말\"(일종의 영리한 압축 형식)로 통신하여 메시지 토큰을 보존하는 플러그인입니다. 이제 메모리 시스템, 원시인 사양 키트, 원시인 에이전트를 포함한 전체 원시인 생태계가 함께 제공됩니다.",
-      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。"
+      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。",
+      "descriptionZh": "通过支离破碎的「原始人语」交流来节省消息 token 的插件——一种巧妙的压缩形式。如今还附带了完整的原始人生态系统，包括记忆系统、原始人规范套件和原始人智能体。"
     },
     {
       "id": "caveman",
@@ -9391,7 +9410,8 @@
       "sourcePath": "skills/caveman-discover",
       "contentHash": "bdcac9c059dee9d8",
       "descriptionKo": "단편화된 \"원시인의 말\"(일종의 영리한 압축 형식)로 통신하여 메시지 토큰을 보존하는 플러그인입니다. 이제 메모리 시스템, 원시인 사양 키트, 원시인 에이전트를 포함한 전체 원시인 생태계가 함께 제공됩니다.",
-      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。"
+      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。",
+      "descriptionZh": "通过支离破碎的「原始人语」交流来节省消息 token 的插件——一种巧妙的压缩形式。如今还附带了完整的原始人生态系统，包括记忆系统、原始人规范套件和原始人智能体。"
     },
     {
       "id": "caveman-evidence-review",
@@ -9415,7 +9435,8 @@
       "sourcePath": "skills/caveman-evidence-review",
       "contentHash": "93fff5b96f192f9b",
       "descriptionKo": "단편화된 \"원시인의 말\"(일종의 영리한 압축 형식)로 통신하여 메시지 토큰을 보존하는 플러그인입니다. 이제 메모리 시스템, 원시인 사양 키트, 원시인 에이전트를 포함한 전체 원시인 생태계가 함께 제공됩니다.",
-      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。"
+      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。",
+      "descriptionZh": "通过支离破碎的「原始人语」交流来节省消息 token 的插件——一种巧妙的压缩形式。如今还附带了完整的原始人生态系统，包括记忆系统、原始人规范套件和原始人智能体。"
     },
     {
       "id": "caveman-explore",
@@ -9518,7 +9539,8 @@
       "sourcePath": "skills/caveman-manage",
       "contentHash": "70ffe22965732db4",
       "descriptionKo": "단편화된 \"원시인의 말\"(일종의 영리한 압축 형식)로 통신하여 메시지 토큰을 보존하는 플러그인입니다. 이제 메모리 시스템, 원시인 사양 키트, 원시인 에이전트를 포함한 전체 원시인 생태계가 함께 제공됩니다.",
-      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。"
+      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。",
+      "descriptionZh": "通过支离破碎的「原始人语」交流来节省消息 token 的插件——一种巧妙的压缩形式。如今还附带了完整的原始人生态系统，包括记忆系统、原始人规范套件和原始人智能体。"
     },
     {
       "id": "caveman-optimize",
@@ -9542,7 +9564,8 @@
       "sourcePath": "skills/caveman-optimize",
       "contentHash": "d5b10341c8a5f9a0",
       "descriptionKo": "단편화된 \"원시인의 말\"(일종의 영리한 압축 형식)로 통신하여 메시지 토큰을 보존하는 플러그인입니다. 이제 메모리 시스템, 원시인 사양 키트, 원시인 에이전트를 포함한 전체 원시인 생태계가 함께 제공됩니다.",
-      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。"
+      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。",
+      "descriptionZh": "通过支离破碎的「原始人语」交流来节省消息 token 的插件——一种巧妙的压缩形式。如今还附带了完整的原始人生态系统，包括记忆系统、原始人规范套件和原始人智能体。"
     },
     {
       "id": "caveman-review",
@@ -9591,7 +9614,8 @@
       "sourcePath": "skills/caveman-setup",
       "contentHash": "1670043877fff60d",
       "descriptionKo": "단편화된 \"원시인의 말\"(일종의 영리한 압축 형식)로 통신하여 메시지 토큰을 보존하는 플러그인입니다. 이제 메모리 시스템, 원시인 사양 키트, 원시인 에이전트를 포함한 전체 원시인 생태계가 함께 제공됩니다.",
-      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。"
+      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。",
+      "descriptionZh": "通过支离破碎的「原始人语」交流来节省消息 token 的插件——一种巧妙的压缩形式。如今还附带了完整的原始人生态系统，包括记忆系统、原始人规范套件和原始人智能体。"
     },
     {
       "id": "caveman-stats",
@@ -9615,7 +9639,8 @@
       "sourcePath": "plugins/caveman/skills/caveman-stats",
       "contentHash": "b271b70b6c6a0a4f",
       "descriptionKo": "단편화된 \"원시인의 말\"(일종의 영리한 압축 형식)로 통신하여 메시지 토큰을 보존하는 플러그인입니다. 이제 메모리 시스템, 원시인 사양 키트, 원시인 에이전트를 포함한 전체 원시인 생태계가 함께 제공됩니다.",
-      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。"
+      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。",
+      "descriptionZh": "通过支离破碎的「原始人语」交流来节省消息 token 的插件——一种巧妙的压缩形式。如今还附带了完整的原始人生态系统，包括记忆系统、原始人规范套件和原始人智能体。"
     },
     {
       "id": "cc-safety-net",
@@ -9664,7 +9689,8 @@
       "sourcePath": "codex/.codex/skills/cc-update-review",
       "contentHash": "42430c6087e68ff1",
       "descriptionKo": "자율적인 계획 -> 작업 -> 검토 주기를 통해 안정적인 고품질 개발을 가능하게 하는 Claude Code 개발 하네스입니다. 잘 문서화되어 있으며 출력 스타일이 포함되어 있습니다.",
-      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。"
+      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。",
+      "descriptionZh": "通过自主的 Plan → Work → Review 循环实现可靠高质量开发的 Claude Code 开发框架。文档完善，并附带 Output Style。"
     },
     {
       "id": "cccl",
@@ -9738,7 +9764,8 @@
       "sourcePath": "skills/cco",
       "contentHash": "a831b82e3d79d18e",
       "descriptionKo": "토큰 사용을 추적하고, 낭비되는 컨텍스트를 식별하고, 나중에 실제로 재사용되는 정보를 추적하여 불필요한 API 비용을 절약하는 Claude Code 플러그인입니다. 시각적 요소에는 히트맵, ROI 보고서, 예산 알림, 효율성 점수, Git 인식 제안이 포함되며 모두 로컬이며 구성이 없습니다. 디자인은 여전히 ​​다소 탐구적이지만 가능성을 보여줍니다.",
-      "descriptionJa": "Claude Code プラグインは、どの情報が後で実際に再利用されるかを追跡することで、トークンの使用状況を追跡し、無駄なコンテキストを特定し、不必要な API コストを節約します。ビジュアルには、ヒートマップ、ROI レポート、予算アラート、効率スコア、Git 対応の提案が含まれており、すべてローカルで設定不要です。このデザインはまだ模索段階ですが、期待できるものです。"
+      "descriptionJa": "Claude Code プラグインは、どの情報が後で実際に再利用されるかを追跡することで、トークンの使用状況を追跡し、無駄なコンテキストを特定し、不必要な API コストを節約します。ビジュアルには、ヒートマップ、ROI レポート、予算アラート、効率スコア、Git 対応の提案が含まれており、すべてローカルで設定不要です。このデザインはまだ模索段階ですが、期待できるものです。",
+      "descriptionZh": "通过追踪哪些信息后续真正被复用来计量 token 用量、识别浪费的上下文并节省不必要的 API 成本。可视化包括热力图、ROI 报告、预算告警、效率评分和 git 感知建议——全部本地运行、零配置。设计仍处于探索阶段，但颇具潜力。"
     },
     {
       "id": "ccpm",
@@ -10468,7 +10495,8 @@
       "sourcePath": "skills/ce-commit",
       "contentHash": "08b526af912755cb",
       "descriptionKo": "과거의 실수와 오류를 미래의 성장과 개선을 위한 교훈과 기회로 전환하는 규율을 기반으로 구축된 잘 설계된 에이전트, 기술 및 명령의 매우 실용적인 세트입니다. 좋은 문서.",
-      "descriptionJa": "過去の間違いやエラーを将来の成長と改善のための教訓と機会に変えるという規律を中心に構築された、よく設計されたエージェント、スキル、コマンドの非常に実用的なセット。良いドキュメント。"
+      "descriptionJa": "過去の間違いやエラーを将来の成長と改善のための教訓と機会に変えるという規律を中心に構築された、よく設計されたエージェント、スキル、コマンドの非常に実用的なセット。良いドキュメント。",
+      "descriptionZh": "一套非常务实、设计良好的智能体、技能与命令，围绕「把过往错误转化为未来成长与改进的教训和机会」这一纪律构建。文档也不错。"
     },
     {
       "id": "ce-commit-push-pr",
@@ -10568,7 +10596,8 @@
       "sourcePath": "skills/ce-compound-refresh",
       "contentHash": "5e67ab85b631c490",
       "descriptionKo": "과거의 실수와 오류를 미래의 성장과 개선을 위한 교훈과 기회로 전환하는 규율을 기반으로 구축된 잘 설계된 에이전트, 기술 및 명령의 매우 실용적인 세트입니다. 좋은 문서.",
-      "descriptionJa": "過去の間違いやエラーを将来の成長と改善のための教訓と機会に変えるという規律を中心に構築された、よく設計されたエージェント、スキル、コマンドの非常に実用的なセット。良いドキュメント。"
+      "descriptionJa": "過去の間違いやエラーを将来の成長と改善のための教訓と機会に変えるという規律を中心に構築された、よく設計されたエージェント、スキル、コマンドの非常に実用的なセット。良いドキュメント。",
+      "descriptionZh": "一套非常务实、设计良好的智能体、技能与命令，围绕「把过往错误转化为未来成长与改进的教训和机会」这一纪律构建。文档也不错。"
     },
     {
       "id": "ce-debug",
@@ -11533,7 +11562,8 @@
       "sourcePath": "skills/ce-worktree",
       "contentHash": "f15f40c110574e4a",
       "descriptionKo": "과거의 실수와 오류를 미래의 성장과 개선을 위한 교훈과 기회로 전환하는 규율을 기반으로 구축된 잘 설계된 에이전트, 기술 및 명령의 매우 실용적인 세트입니다. 좋은 문서.",
-      "descriptionJa": "過去の間違いやエラーを将来の成長と改善のための教訓と機会に変えるという規律を中心に構築された、よく設計されたエージェント、スキル、コマンドの非常に実用的なセット。良いドキュメント。"
+      "descriptionJa": "過去の間違いやエラーを将来の成長と改善のための教訓と機会に変えるという規律を中心に構築された、よく設計されたエージェント、スキル、コマンドの非常に実用的なセット。良いドキュメント。",
+      "descriptionZh": "一套非常务实、设计良好的智能体、技能与命令，围绕「把过往错误转化为未来成长与改进的教训和机会」这一纪律构建。文档也不错。"
     },
     {
       "id": "cellprofiler",
@@ -11860,7 +11890,8 @@
       "sourcePath": ".claude/skills/check-coverage",
       "contentHash": "0dda20ea07325764",
       "descriptionKo": "파괴적인 작업을 요청하는 동시에 AST 기반 구문 분석을 사용하여 안전한 bash 명령을 자동 승인합니다. 안전을 훼손하지 않고 허가 피로를 해결합니다. Claude Code, Gemini CLI 및 커서를 지원합니다.",
-      "descriptionJa": "破壊的な操作を求めるプロンプトを表示しながら、AST ベースの解析を使用して安全な bash コマンドを自動承認します。安全性を損なうことなく、許可の疲労を解決します。クロード コード、Gemini CLI、およびカーソルをサポートします。"
+      "descriptionJa": "破壊的な操作を求めるプロンプトを表示しながら、AST ベースの解析を使用して安全な bash コマンドを自動承認します。安全性を損なうことなく、許可の疲労を解決します。クロード コード、Gemini CLI、およびカーソルをサポートします。",
+      "descriptionZh": "基于 AST 解析自动批准安全的 bash 命令，同时对破坏性操作弹出确认。在不牺牲安全性的前提下解决权限疲劳。支持 Claude Code、Gemini CLI 和 Cursor。"
     },
     {
       "id": "checkpoint",
@@ -11964,7 +11995,8 @@
       "sourcePath": "codex/.codex/skills/ci",
       "contentHash": "1c7df27313471366",
       "descriptionKo": "자율적인 계획 -> 작업 -> 검토 주기를 통해 안정적인 고품질 개발을 가능하게 하는 Claude Code 개발 하네스입니다. 잘 문서화되어 있으며 출력 스타일이 포함되어 있습니다.",
-      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。"
+      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。",
+      "descriptionZh": "通过自主的 Plan → Work → Review 循环实现可靠高质量开发的 Claude Code 开发框架。文档完善，并附带 Output Style。"
     },
     {
       "id": "cicd-pipeline-skill",
@@ -12264,7 +12296,8 @@
       "sourcePath": "examples/drift-demo/baseline/.claude/skills/claude-hook-builder",
       "contentHash": "58774a13f9e372cb",
       "descriptionKo": "AI 스킬 동작을 고정합니다. CI에서 승인되지 않은 드리프트를 차단합니다. 모든 PR에서 무엇이 변경되었는지 정확히 확인하세요.",
-      "descriptionJa": "AI スキルの動作を固定します。 CI で未承認のドリフトをブロックします。すべての PR で何が変更されたかを正確に確認します。"
+      "descriptionJa": "AI スキルの動作を固定します。 CI で未承認のドリフトをブロックします。すべての PR で何が変更されたかを正確に確認します。",
+      "descriptionZh": "固定 AI 技能的行为。在 CI 中拦截未经批准的漂移。精确查看每个 PR 中到底改了什么。"
     },
     {
       "id": "cli-developer",
@@ -13805,7 +13838,8 @@
       "sourcePath": "skills/compress",
       "contentHash": "d8ca7ac531fc0441",
       "descriptionKo": "양방향 위키링크를 사용하여 엔터티 유형(배우/사람/팀/주제…) Zettelkasten 그래프를 구축하고 Confluence, Google Docs, GitHub 및 Docling 지원 파일을 수집하여 Obsidian Vault를 구조화된 두 번째 두뇌로 바꾸는 Claude Code 플러그인입니다. Vault 콘텐츠나 경로를 명시적으로 전송하지 않는 양심적인 옵트아웃 오류 보고를 통해 로컬 마크다운에서만 작동합니다.",
-      "descriptionJa": "Claude Code プラグインは、8 つのスキルを介して Obsidian ボールトを構造化された第 2 の脳に変え、双方向のウィキリンクを備えたエンティティ タイプ (アクター/人物/チーム/トピックなど) の Zettelkasten グラフを構築し、Confluence、Google ドキュメント、GitHub、ドックリング対応ファイルを取り込みます。ローカルのマークダウンでのみ動作し、ボールトのコンテンツやパスを明示的に送信しない良心的なオプトアウト エラー レポートを使用します。"
+      "descriptionJa": "Claude Code プラグインは、8 つのスキルを介して Obsidian ボールトを構造化された第 2 の脳に変え、双方向のウィキリンクを備えたエンティティ タイプ (アクター/人物/チーム/トピックなど) の Zettelkasten グラフを構築し、Confluence、Google ドキュメント、GitHub、ドックリング対応ファイルを取り込みます。ローカルのマークダウンでのみ動作し、ボールトのコンテンツやパスを明示的に送信しない良心的なオプトアウト エラー レポートを使用します。",
+      "descriptionZh": "通过 8 个技能把 Obsidian 仓库变成结构化第二大脑的 Claude Code 插件。构建按实体类型（行为者/人物/团队/主题…）分类、带双向 wikilink 的 Zettelkasten 图谱，并可摄入 Confluence、Google Docs、GitHub 及 docling 支持的文件。仅在本地 markdown 上运行，错误报告审慎且可退出，明确绝不传输仓库内容或路径。"
     },
     {
       "id": "compress-session",
@@ -13888,7 +13922,8 @@
       "sourcePath": "skills/confidence-gate",
       "contentHash": "75732db24b864f70",
       "descriptionKo": "다른 AI 코딩 도구가 해당 컨텍스트를 읽을 수 있도록 MCP 및 AGENTS.md 프로젝션을 사용하여 저장소별 메모리, 결과 원격 측정 및 Claude Code에 대한 보정된 신뢰도 게이트를 제공합니다. 메모는 세션 후에도 유지됩니다. 성공 주장에는 테스트 증거가 필요합니다. 당신의 복귀는 기억됩니다. 로컬 전용, stdlib 런타임.",
-      "descriptionJa": "リポジトリごとのメモリ、結果テレメトリ、および MCP および AGENTS.md プロジェクションを使用したクロード コードの調整済みの信頼ゲートにより、他の AI コーディング ツールがそのコンテキストを読み取ることができます。メモはセッション中に残ります。成功の主張にはテストの証拠が必要です。あなたの復帰は記憶されています。ローカル専用の stdlib ランタイム。"
+      "descriptionJa": "リポジトリごとのメモリ、結果テレメトリ、および MCP および AGENTS.md プロジェクションを使用したクロード コードの調整済みの信頼ゲートにより、他の AI コーディング ツールがそのコンテキストを読み取ることができます。メモはセッション中に残ります。成功の主張にはテストの証拠が必要です。あなたの復帰は記憶されています。ローカル専用の stdlib ランタイム。",
+      "descriptionZh": "为 Claude Code 提供按仓库的内存、成果遥测和校准置信度门禁，并通过 MCP 与 AGENTS.md 投影让其他 AI 编码工具也能读取其上下文。笔记跨会话留存；声称成功需要测试证据；你的回滚也会被记住。仅本地运行，只依赖标准库。"
     },
     {
       "id": "configure-ecc",
@@ -14455,7 +14490,8 @@
       "sourcePath": "skills/contribution-ethics",
       "contentHash": "a384185731796ec4",
       "descriptionKo": "엔드투엔드 오픈소스 기여 관리자입니다. GitHub 전체에서 기여 가능한 문제를 발견하고, 여러 저장소에서 PR을 추적하고, CI 오류를 진단하고, 유지관리자 응답 초안을 작성합니다. GitHub 기여자를 위한 훌륭한 기술 및 에이전트 컬렉션과 세련된 대시보드, 독립형 CLI 및 MCP 서버가 포함되어 있습니다.",
-      "descriptionJa": "エンドツーエンドのオープンソース コントリビューション マネージャー。 GitHub 全体で原因となり得る問題を発見し、複数のリポジトリ全体で PR を追跡し、CI 障害を診断し、メンテナの応答を草案します。 GitHub コントリビューター向けの優れたスキルとエージェントのコレクションに加え、洗練されたダッシュボード、スタンドアロン CLI、MCP サーバーも備えています。"
+      "descriptionJa": "エンドツーエンドのオープンソース コントリビューション マネージャー。 GitHub 全体で原因となり得る問題を発見し、複数のリポジトリ全体で PR を追跡し、CI 障害を診断し、メンテナの応答を草案します。 GitHub コントリビューター向けの優れたスキルとエージェントのコレクションに加え、洗練されたダッシュボード、スタンドアロン CLI、MCP サーバーも備えています。",
+      "descriptionZh": "端到端的开源贡献管理器。在 GitHub 上发现可贡献的 issue，跨多个仓库追踪 PR，诊断 CI 失败，并起草给维护者的回复。除了面向 GitHub 贡献者的优秀技能与智能体合集，还配有精致的仪表盘、独立 CLI 和 MCP 服务器。"
     },
     {
       "id": "conversion-path-builder",
@@ -16472,7 +16508,8 @@
       "sourcePath": "codex/.codex/skills/cursor-ask",
       "contentHash": "9d7ba91bd685225b",
       "descriptionKo": "자율적인 계획 -> 작업 -> 검토 주기를 통해 안정적인 고품질 개발을 가능하게 하는 Claude Code 개발 하네스입니다. 잘 문서화되어 있으며 출력 스타일이 포함되어 있습니다.",
-      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。"
+      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。",
+      "descriptionZh": "通过自主的 Plan → Work → Review 循环实现可靠高质量开发的 Claude Code 开发框架。文档完善，并附带 Output Style。"
     },
     {
       "id": "cursor-do",
@@ -16521,7 +16558,8 @@
       "sourcePath": "codex/.codex/skills/cursor-review",
       "contentHash": "7b61b2d3e7179810",
       "descriptionKo": "자율적인 계획 -> 작업 -> 검토 주기를 통해 안정적인 고품질 개발을 가능하게 하는 Claude Code 개발 하네스입니다. 잘 문서화되어 있으며 출력 스타일이 포함되어 있습니다.",
-      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。"
+      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。",
+      "descriptionZh": "通过自主的 Plan → Work → Review 循环实现可靠高质量开发的 Claude Code 开发框架。文档完善，并附带 Output Style。"
     },
     {
       "id": "cursor-setup",
@@ -16545,7 +16583,8 @@
       "sourcePath": "codex/.codex/skills/cursor-setup",
       "contentHash": "248f6b8bc57d2681",
       "descriptionKo": "자율적인 계획 -> 작업 -> 검토 주기를 통해 안정적인 고품질 개발을 가능하게 하는 Claude Code 개발 하네스입니다. 잘 문서화되어 있으며 출력 스타일이 포함되어 있습니다.",
-      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。"
+      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。",
+      "descriptionZh": "通过自主的 Plan → Work → Review 循环实现可靠高质量开发的 Claude Code 开发框架。文档完善，并附带 Output Style。"
     },
     {
       "id": "custom-product-pages",
@@ -17451,7 +17490,8 @@
       "sourcePath": ".claude/skills/debug",
       "contentHash": "6baafde73856d913",
       "descriptionKo": "파괴적인 작업을 요청하는 동시에 AST 기반 구문 분석을 사용하여 안전한 bash 명령을 자동 승인합니다. 안전을 훼손하지 않고 허가 피로를 해결합니다. Claude Code, Gemini CLI 및 커서를 지원합니다.",
-      "descriptionJa": "破壊的な操作を求めるプロンプトを表示しながら、AST ベースの解析を使用して安全な bash コマンドを自動承認します。安全性を損なうことなく、許可の疲労を解決します。クロード コード、Gemini CLI、およびカーソルをサポートします。"
+      "descriptionJa": "破壊的な操作を求めるプロンプトを表示しながら、AST ベースの解析を使用して安全な bash コマンドを自動承認します。安全性を損なうことなく、許可の疲労を解決します。クロード コード、Gemini CLI、およびカーソルをサポートします。",
+      "descriptionZh": "基于 AST 解析自动批准安全的 bash 命令，同时对破坏性操作弹出确认。在不牺牲安全性的前提下解决权限疲劳。支持 Claude Code、Gemini CLI 和 Cursor。"
     },
     {
       "id": "debug-like-expert",
@@ -17665,7 +17705,8 @@
       "sourcePath": "harnesses/codex/skills/deeplake-memory",
       "contentHash": "086f8aef7e62fbea",
       "descriptionKo": "Hivemind는 추적을 에이전트 전체에서 재사용 가능한 기술로 전환합니다.",
-      "descriptionJa": "Activeloop を活用したグローバルなチームと組織のメモリ。情報を呼び出すときは、必ず内蔵メモリと Hivemind メモリの両方を確認してください。"
+      "descriptionJa": "Activeloop を活用したグローバルなチームと組織のメモリ。情報を呼び出すときは、必ず内蔵メモリと Hivemind メモリの両方を確認してください。",
+      "descriptionZh": "由 Activeloop 提供的全球团队与组织记忆。回忆信息时务必同时检查内置记忆和 Hivemind 记忆。"
     },
     {
       "id": "deepspot-m",
@@ -19899,7 +19940,8 @@
       "sourcePath": "skills/doc-digest",
       "contentHash": "9b8d20f251b84da7",
       "descriptionKo": "토큰 사용을 추적하고, 낭비되는 컨텍스트를 식별하고, 나중에 실제로 재사용되는 정보를 추적하여 불필요한 API 비용을 절약하는 Claude Code 플러그인입니다. 시각적 요소에는 히트맵, ROI 보고서, 예산 알림, 효율성 점수, Git 인식 제안이 포함되며 모두 로컬이며 구성이 없습니다. 디자인은 여전히 ​​다소 탐구적이지만 가능성을 보여줍니다.",
-      "descriptionJa": "Claude Code プラグインは、どの情報が後で実際に再利用されるかを追跡することで、トークンの使用状況を追跡し、無駄なコンテキストを特定し、不必要な API コストを節約します。ビジュアルには、ヒートマップ、ROI レポート、予算アラート、効率スコア、Git 対応の提案が含まれており、すべてローカルで設定不要です。このデザインはまだ模索段階ですが、期待できるものです。"
+      "descriptionJa": "Claude Code プラグインは、どの情報が後で実際に再利用されるかを追跡することで、トークンの使用状況を追跡し、無駄なコンテキストを特定し、不必要な API コストを節約します。ビジュアルには、ヒートマップ、ROI レポート、予算アラート、効率スコア、Git 対応の提案が含まれており、すべてローカルで設定不要です。このデザインはまだ模索段階ですが、期待できるものです。",
+      "descriptionZh": "通过追踪哪些信息后续真正被复用来计量 token 用量、识别浪费的上下文并节省不必要的 API 成本。可视化包括热力图、ROI 报告、预算告警、效率评分和 git 感知建议——全部本地运行、零配置。设计仍处于探索阶段，但颇具潜力。"
     },
     {
       "id": "doca-aes-gcm",
@@ -23324,7 +23366,8 @@
       "sourcePath": ".agents/skills/error-tracking",
       "contentHash": "a89c691229033c61",
       "descriptionKo": "Skills 작업에 대한 놀랍도록 혁신적인 접근 방식으로, Claude가 현재 상황에서 적절한 Skill을 지능적으로 선택하고 활성화하도록 후크를 활용하는 기술이 핵심입니다. 잘 문서화되어 있으며 다양한 프로젝트와 워크플로우에 적응할 수 있습니다.",
-      "descriptionJa": "スキルを操作するための驚くほど革新的なアプローチ。その中心となるのは、フックを活用して、クロードが現在のコンテキストに応じて適切なスキルをインテリジェントに選択してアクティブ化できるようにする技術です。十分に文書化されており、さまざまなプロジェクトやワークフローに適応できます。"
+      "descriptionJa": "スキルを操作するための驚くほど革新的なアプローチ。その中心となるのは、フックを活用して、クロードが現在のコンテキストに応じて適切なスキルをインテリジェントに選択してアクティブ化できるようにする技術です。十分に文書化されており、さまざまなプロジェクトやワークフローに適応できます。",
+      "descriptionZh": "一种极为创新的 Skills 使用方式，其核心是一种利用钩子确保 Claude 根据当前上下文智能选择并激活合适 Skill 的技术。文档完善，可适配不同的项目和工作流。"
     },
     {
       "id": "esm",
@@ -25362,7 +25405,8 @@
       "sourcePath": "skills/finding-duplicate-functions",
       "contentHash": "4c8b16b238ae2653",
       "descriptionKo": "'Claude Code Superpowers'에 대한 실험적 기술(위 참조)",
-      "descriptionJa": "「クロード コード スーパーパワー」の実験的スキル (上記を参照)"
+      "descriptionJa": "「クロード コード スーパーパワー」の実験的スキル (上記を参照)",
+      "descriptionZh": "`Claude Code Superpowers` 的实验性技能（见上文）"
     },
     {
       "id": "fine-tuning-expert",
@@ -26200,7 +26244,8 @@
       "sourcePath": "skills/fresh-start",
       "contentHash": "e2120b003d03f38d",
       "descriptionKo": "토큰 사용을 추적하고, 낭비되는 컨텍스트를 식별하고, 나중에 실제로 재사용되는 정보를 추적하여 불필요한 API 비용을 절약하는 Claude Code 플러그인입니다. 시각적 요소에는 히트맵, ROI 보고서, 예산 알림, 효율성 점수, Git 인식 제안이 포함되며 모두 로컬이며 구성이 없습니다. 디자인은 여전히 ​​다소 탐구적이지만 가능성을 보여줍니다.",
-      "descriptionJa": "Claude Code プラグインは、どの情報が後で実際に再利用されるかを追跡することで、トークンの使用状況を追跡し、無駄なコンテキストを特定し、不必要な API コストを節約します。ビジュアルには、ヒートマップ、ROI レポート、予算アラート、効率スコア、Git 対応の提案が含まれており、すべてローカルで設定不要です。このデザインはまだ模索段階ですが、期待できるものです。"
+      "descriptionJa": "Claude Code プラグインは、どの情報が後で実際に再利用されるかを追跡することで、トークンの使用状況を追跡し、無駄なコンテキストを特定し、不必要な API コストを節約します。ビジュアルには、ヒートマップ、ROI レポート、予算アラート、効率スコア、Git 対応の提案が含まれており、すべてローカルで設定不要です。このデザインはまだ模索段階ですが、期待できるものです。",
+      "descriptionZh": "通过追踪哪些信息后续真正被复用来计量 token 用量、识别浪费的上下文并节省不必要的 API 成本。可视化包括热力图、ROI 报告、预算告警、效率评分和 git 感知建议——全部本地运行、零配置。设计仍处于探索阶段，但颇具潜力。"
     },
     {
       "id": "friction-log",
@@ -26502,7 +26547,8 @@
       "sourcePath": "skills/full-audit",
       "contentHash": "68315c0dd782b1c3",
       "descriptionKo": "유용한 Claude Code 하위 에이전트가 포함된 포괄적인 E2E 개발 워크플로는 개인 개발자를 위한 메시지를 표시합니다. 여러 감사자를 동시에 실행하고, 마이크로 체크포인트 프로토콜로 수정 주기를 자동화하고, 브라우저 기반 QA를 수행하세요. AI의 악의적인 행동을 방지하기 위한 엄격한 프로토콜이 포함되어 있습니다.",
-      "descriptionJa": "ソロ開発者にとって役立つ Claude Code サブエージェント プロンプトを備えた包括的な E2E 開発ワークフロー。複数の監査を並行して実行し、マイクロチェックポイント プロトコルで修正サイクルを自動化し、ブラウザベースの QA を実行します。 AI の不正行為を防ぐための厳格なプロトコルが含まれています。"
+      "descriptionJa": "ソロ開発者にとって役立つ Claude Code サブエージェント プロンプトを備えた包括的な E2E 開発ワークフロー。複数の監査を並行して実行し、マイクロチェックポイント プロトコルで修正サイクルを自動化し、ブラウザベースの QA を実行します。 AI の不正行為を防ぐための厳格なプロトコルが含まれています。",
+      "descriptionZh": "为独立开发者提供的、附带实用 Claude Code 子智能体提示词的完整 E2E 开发工作流。可并行运行多个审计器，用微检查点协议自动化修复循环，并进行基于浏览器的 QA。包含防止 AI 失控的严格协议。"
     },
     {
       "id": "full-funnel-campaign-orchestrator",
@@ -28610,7 +28656,8 @@
       "sourcePath": ".claude/skills/gryph-policy-authoring",
       "contentHash": "662ce2b7878ba3ed",
       "descriptionKo": "Gryph는 AI 코딩 에이전트를 위한 보안 레이어입니다. Claude Code에 연결되어 실시간으로 작업을 차단, 경고 또는 안내하는 YAML 정책 규칙을 적용한 다음 검토 및 감사를 위해 모든 이벤트를 로컬 SQLite 데이터베이스에 기록합니다.",
-      "descriptionJa": "Gryph は、AI コーディング エージェントのセキュリティ層です。クロード コードにフックして、リアルタイムでアクションをブロック、警告、またはガイドする YAML ポリシー ルールを適用し、レビューと監査のためにすべてのイベントをローカル SQLite データベースに記録します。"
+      "descriptionJa": "Gryph は、AI コーディング エージェントのセキュリティ層です。クロード コードにフックして、リアルタイムでアクションをブロック、警告、またはガイドする YAML ポリシー ルールを適用し、レビューと監査のためにすべてのイベントをローカル SQLite データベースに記録します。",
+      "descriptionZh": "Gryph 是面向 AI 编码智能体的安全层。它挂钩到 Claude Code，通过 YAML 策略规则实时阻止、警告或引导操作，并将每个事件记录到本地 SQLite 数据库以供复查和审计。"
     },
     {
       "id": "gstack",
@@ -28993,7 +29040,8 @@
       "sourcePath": "claude/skills/harden",
       "contentHash": "f4dd141d8674ad2e",
       "descriptionKo": "개발자급 Claude Code + Codex 구성: 비용 계층 하위 에이전트, 워크플로 명령, 가드레일 후크, MCP 패리티 및 설치 가능한 플러그인/마켓플레이스.",
-      "descriptionJa": "開発者グレードの Claude Code + Codex 構成: コスト階層型サブエージェント、ワークフロー コマンド、ガードレール フック、MCP パリティ、およびインストール可能なプラグイン/マーケットプレイス。"
+      "descriptionJa": "開発者グレードの Claude Code + Codex 構成: コスト階層型サブエージェント、ワークフロー コマンド、ガードレール フック、MCP パリティ、およびインストール可能なプラグイン/マーケットプレイス。",
+      "descriptionZh": "开发者级的 Claude Code + Codex 配置：按成本分级的子智能体、工作流命令、护栏钩子、MCP 对等能力，以及可安装的插件/市场。"
     },
     {
       "id": "harden-2",
@@ -29126,7 +29174,8 @@
       "sourcePath": "codex/.codex/skills/harness-loop",
       "contentHash": "8e9621f4a1dbd502",
       "descriptionKo": "자율적인 계획 -> 작업 -> 검토 주기를 통해 안정적인 고품질 개발을 가능하게 하는 Claude Code 개발 하네스입니다. 잘 문서화되어 있으며 출력 스타일이 포함되어 있습니다.",
-      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。"
+      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。",
+      "descriptionZh": "通过自主的 Plan → Work → Review 循环实现可靠高质量开发的 Claude Code 开发框架。文档完善，并附带 Output Style。"
     },
     {
       "id": "harness-plan",
@@ -29329,7 +29378,8 @@
       "sourcePath": "codex/.codex/skills/harness-sync",
       "contentHash": "448ab6ecd3c3bdb9",
       "descriptionKo": "자율적인 계획 -> 작업 -> 검토 주기를 통해 안정적인 고품질 개발을 가능하게 하는 Claude Code 개발 하네스입니다. 잘 문서화되어 있으며 출력 스타일이 포함되어 있습니다.",
-      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。"
+      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。",
+      "descriptionZh": "通过自主的 Plan → Work → Review 循环实现可靠高质量开发的 Claude Code 开发框架。文档完善，并附带 Output Style。"
     },
     {
       "id": "harness-work",
@@ -29555,7 +29605,8 @@
       "sourcePath": "skills/healthcheck",
       "contentHash": "2e1e7f3484127da1",
       "descriptionKo": "양방향 위키링크를 사용하여 엔터티 유형(배우/사람/팀/주제…) Zettelkasten 그래프를 구축하고 Confluence, Google Docs, GitHub 및 Docling 지원 파일을 수집하여 Obsidian Vault를 구조화된 두 번째 두뇌로 바꾸는 Claude Code 플러그인입니다. Vault 콘텐츠나 경로를 명시적으로 전송하지 않는 양심적인 옵트아웃 오류 보고를 통해 로컬 마크다운에서만 작동합니다.",
-      "descriptionJa": "Claude Code プラグインは、8 つのスキルを介して Obsidian ボールトを構造化された第 2 の脳に変え、双方向のウィキリンクを備えたエンティティ タイプ (アクター/人物/チーム/トピックなど) の Zettelkasten グラフを構築し、Confluence、Google ドキュメント、GitHub、ドックリング対応ファイルを取り込みます。ローカルのマークダウンでのみ動作し、ボールトのコンテンツやパスを明示的に送信しない良心的なオプトアウト エラー レポートを使用します。"
+      "descriptionJa": "Claude Code プラグインは、8 つのスキルを介して Obsidian ボールトを構造化された第 2 の脳に変え、双方向のウィキリンクを備えたエンティティ タイプ (アクター/人物/チーム/トピックなど) の Zettelkasten グラフを構築し、Confluence、Google ドキュメント、GitHub、ドックリング対応ファイルを取り込みます。ローカルのマークダウンでのみ動作し、ボールトのコンテンツやパスを明示的に送信しない良心的なオプトアウト エラー レポートを使用します。",
+      "descriptionZh": "通过 8 个技能把 Obsidian 仓库变成结构化第二大脑的 Claude Code 插件。构建按实体类型（行为者/人物/团队/主题…）分类、带双向 wikilink 的 Zettelkasten 图谱，并可摄入 Confluence、Google Docs、GitHub 及 docling 支持的文件。仅在本地 markdown 上运行，错误报告审慎且可退出，明确绝不传输仓库内容或路径。"
     },
     {
       "id": "helm-generator",
@@ -32588,7 +32639,8 @@
       "sourcePath": "codex/.codex/skills/japanese-writing-drafter",
       "contentHash": "af542ab15784cf4c",
       "descriptionKo": "자율적인 계획 -&gt; 작업 -&gt; 검토 주기를 통해 신뢰할 수 있는 고품질 개발을 가능하게 하는 Claude Code 개발 하네스입니다. 잘 문서화되어 있으며 출력 스타일이 포함되어 있습니다.",
-      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。"
+      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。",
+      "descriptionZh": "通过自主的 Plan → Work → Review 循环实现可靠高质量开发的 Claude Code 开发框架。文档完善，并附带 Output Style。"
     },
     {
       "id": "jasmine-skill",
@@ -35487,7 +35539,8 @@
       "sourcePath": "skills/learn",
       "contentHash": "5cb9235ed041692d",
       "descriptionKo": "8가지 기능을 통해 Obsidian Vault를 체계적인 제2의 두뇌로 전환하는 Claude Code 플러그인입니다. 양방향 위키링크가 있는 개체 유형(행위자/사람/팀/주제…)의 제틀카스텐 그래프를 구축하고 Confluence, Google 문서, GitHub 및 Docling에서 지원하는 파일을 수집합니다. 로컬 마크다운에서만 작동하며, 볼트 콘텐츠나 경로를 명시적으로 절대 전송하지 않는 신중한 옵트아웃 오류 보고 기능을 갖추고 있습니다.",
-      "descriptionJa": "Claude Code プラグインは、8 つのスキルを介して Obsidian ボールトを構造化された第 2 の脳に変え、双方向のウィキリンクを備えたエンティティ タイプ (アクター/人物/チーム/トピックなど) の Zettelkasten グラフを構築し、Confluence、Google ドキュメント、GitHub、ドックリング対応ファイルを取り込みます。ローカルのマークダウンでのみ動作し、ボールトのコンテンツやパスを明示的に送信しない良心的なオプトアウト エラー レポートを使用します。"
+      "descriptionJa": "Claude Code プラグインは、8 つのスキルを介して Obsidian ボールトを構造化された第 2 の脳に変え、双方向のウィキリンクを備えたエンティティ タイプ (アクター/人物/チーム/トピックなど) の Zettelkasten グラフを構築し、Confluence、Google ドキュメント、GitHub、ドックリング対応ファイルを取り込みます。ローカルのマークダウンでのみ動作し、ボールトのコンテンツやパスを明示的に送信しない良心的なオプトアウト エラー レポートを使用します。",
+      "descriptionZh": "通过 8 个技能把 Obsidian 仓库变成结构化第二大脑的 Claude Code 插件。构建按实体类型（行为者/人物/团队/主题…）分类、带双向 wikilink 的 Zettelkasten 图谱，并可摄入 Confluence、Google Docs、GitHub 及 docling 支持的文件。仅在本地 markdown 上运行，错误报告审慎且可退出，明确绝不传输仓库内容或路径。"
     },
     {
       "id": "learn-2",
@@ -36623,7 +36676,8 @@
       "sourcePath": "internal/parser/claude/testdata/malformed-frontmatter",
       "contentHash": "fd742aa89feb03cf",
       "descriptionKo": "AI 스킬 동작을 고정합니다. CI에서 승인되지 않은 드리프트를 차단합니다. 모든 PR에서 정확히 무엇이 변경되었는지 확인하세요.",
-      "descriptionJa": "AI スキルの動作を固定します。 CI で未承認のドリフトをブロックします。すべての PR で何が変更されたかを正確に確認します。"
+      "descriptionJa": "AI スキルの動作を固定します。 CI で未承認のドリフトをブロックします。すべての PR で何が変更されたかを正確に確認します。",
+      "descriptionZh": "固定 AI 技能的行为。在 CI 中拦截未经批准的漂移。精确查看每个 PR 中到底改了什么。"
     },
     {
       "id": "mama-context",
@@ -37391,7 +37445,8 @@
       "sourcePath": "skills/mcp-cli",
       "contentHash": "2550140aeb5bb6c4",
       "descriptionKo": "'Claude Code Superpowers'를 위한 실험적 기능(위 참조)",
-      "descriptionJa": "「クロード コード スーパーパワー」の実験的スキル (上記を参照)"
+      "descriptionJa": "「クロード コード スーパーパワー」の実験的スキル (上記を参照)",
+      "descriptionZh": "`Claude Code Superpowers` 的实验性技能（见上文）"
     },
     {
       "id": "mcp-dependency-review",
@@ -37678,7 +37733,8 @@
       "sourcePath": "plugins/caveman/skills/megacave",
       "contentHash": "cb67956de9fd2171",
       "descriptionKo": "단편화된 \"원시인의 말\"(일종의 영리한 압축 형식)로 통신하여 메시지 토큰을 보존하는 플러그인입니다. 이제 메모리 시스템, 원시인 사양 키트, 원시인 에이전트를 포함한 전체 원시인 생태계가 함께 제공됩니다.",
-      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。"
+      "descriptionJa": "断片化された「穴居人の話」 (賢い圧縮形式の一種) で通信することでメッセージ トークンを節約するプラグイン。メモリ システム、穴居人スペック キット、穴居人エージェントを含む穴居人のエコシステム全体が付属するようになりました。",
+      "descriptionZh": "通过支离破碎的「原始人语」交流来节省消息 token 的插件——一种巧妙的压缩形式。如今还附带了完整的原始人生态系统，包括记忆系统、原始人规范套件和原始人智能体。"
     },
     {
       "id": "memory",
@@ -37707,7 +37763,8 @@
       "sourcePath": "codex/.codex/skills/memory",
       "contentHash": "96fa3c10b327275b",
       "descriptionKo": "자율적인 계획 -> 작업 -> 검토 주기를 통해 안정적인 고품질 개발을 가능하게 하는 Claude Code 개발 하네스입니다. 잘 문서화되어 있으며 출력 스타일이 포함되어 있습니다.",
-      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。"
+      "descriptionJa": "自律的な計画 -> 作業 -> レビュー サイクルを通じて、信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。十分に文書化されており、出力スタイルも含まれています。",
+      "descriptionZh": "通过自主的 Plan → Work → Review 循环实现可靠高质量开发的 Claude Code 开发框架。文档完善，并附带 Output Style。"
     },
     {
       "id": "memory-usage-optimization",
@@ -38099,7 +38156,8 @@
       "sourcePath": "internal/parser/claude/testdata/minimal",
       "contentHash": "022c5cb04af2a484",
       "descriptionKo": "AI 스킬 동작을 고정합니다. CI에서 승인되지 않은 드리프트를 차단합니다. 모든 PR에서 무엇이 변경되었는지 정확히 확인하세요.",
-      "descriptionJa": "AI スキルの動作を固定します。 CI で未承認のドリフトをブロックします。すべての PR で何が変更されたかを正確に確認します。"
+      "descriptionJa": "AI スキルの動作を固定します。 CI で未承認のドリフトをブロックします。すべての PR で何が変更されたかを正確に確認します。",
+      "descriptionZh": "固定 AI 技能的行为。在 CI 中拦截未经批准的漂移。精确查看每个 PR 中到底改了什么。"
     },
     {
       "id": "minimal-2",
@@ -38573,7 +38631,8 @@
       "sourcePath": "internal/parser/claude/testdata/missing-version",
       "contentHash": "e735afc1666fe0cd",
       "descriptionKo": "AI 스킬 동작을 고정합니다. CI에서 승인되지 않은 드리프트를 차단합니다. 모든 PR에서 무엇이 변경되었는지 정확히 확인하세요.",
-      "descriptionJa": "AI スキルの動作を固定します。 CI で未承認のドリフトをブロックします。すべての PR で何が変更されたかを正確に確認します。"
+      "descriptionJa": "AI スキルの動作を固定します。 CI で未承認のドリフトをブロックします。すべての PR で何が変更されたかを正確に確認します。",
+      "descriptionZh": "固定 AI 技能的行为。在 CI 中拦截未经批准的漂移。精确查看每个 PR 中到底改了什么。"
     },
     {
       "id": "mission-slice-sop",
@@ -39105,7 +39164,8 @@
       "sourcePath": "claude/skills/morning-triage",
       "contentHash": "8d42b7066978f648",
       "descriptionKo": "개발자급 Claude Code + Codex 구성: 비용 계층 하위 에이전트, 워크플로 명령, 가드레일 후크, MCP 패리티 및 설치 가능한 플러그인/마켓플레이스.",
-      "descriptionJa": "開発者グレードの Claude Code + Codex 構成: コスト階層型サブエージェント、ワークフロー コマンド、ガードレール フック、MCP パリティ、およびインストール可能なプラグイン/マーケットプレイス。"
+      "descriptionJa": "開発者グレードの Claude Code + Codex 構成: コスト階層型サブエージェント、ワークフロー コマンド、ガードレール フック、MCP パリティ、およびインストール可能なプラグイン/マーケットプレイス。",
+      "descriptionZh": "开发者级的 Claude Code + Codex 配置：按成本分级的子智能体、工作流命令、护栏钩子、MCP 对等能力，以及可安装的插件/市场。"
     },
     {
       "id": "motion-advanced",
@@ -40223,7 +40283,8 @@
       "sourcePath": "skills/new-feature",
       "contentHash": "e3bcc0c3d4109cd8",
       "descriptionKo": "유용한 Claude Code 하위 에이전트가 포함된 포괄적인 E2E 개발 워크플로는 개인 개발자를 위한 메시지를 표시합니다. 여러 감사자를 동시에 실행하고, 마이크로 체크포인트 프로토콜로 수정 주기를 자동화하고, 브라우저 기반 QA를 수행하세요. AI의 악의적인 행동을 방지하기 위한 엄격한 프로토콜이 포함되어 있습니다.",
-      "descriptionJa": "ソロ開発者にとって役立つ Claude Code サブエージェント プロンプトを備えた包括的な E2E 開発ワークフロー。複数の監査を並行して実行し、マイクロチェックポイント プロトコルで修正サイクルを自動化し、ブラウザベースの QA を実行します。 AI の不正行為を防ぐための厳格なプロトコルが含まれています。"
+      "descriptionJa": "ソロ開発者にとって役立つ Claude Code サブエージェント プロンプトを備えた包括的な E2E 開発ワークフロー。複数の監査を並行して実行し、マイクロチェックポイント プロトコルで修正サイクルを自動化し、ブラウザベースの QA を実行します。 AI の不正行為を防ぐための厳格なプロトコルが含まれています。",
+      "descriptionZh": "为独立开发者提供的、附带实用 Claude Code 子智能体提示词的完整 E2E 开发工作流。可并行运行多个审计器，用微检查点协议自动化修复循环，并进行基于浏览器的 QA。包含防止 AI 失控的严格协议。"
     },
     {
       "id": "new-film",
@@ -40371,7 +40432,8 @@
       "sourcePath": ".claude/skills/next",
       "contentHash": "7528998e445f4926",
       "descriptionKo": "LLM 토큰 사용을 위한 초고속 토큰 및 비용 추적기(예: Claude Code)",
-      "descriptionJa": "LLM トークン使用量の超高速トークンとコスト トラッカー (Claude Code など)"
+      "descriptionJa": "LLM トークン使用量の超高速トークンとコスト トラッカー (Claude Code など)",
+      "descriptionZh": "面向 LLM token 用量（如 Claude Code）的超高速 token 与成本追踪器"
     },
     {
       "id": "next-step",
@@ -41291,7 +41353,8 @@
       "sourcePath": ".claude/skills/onevcat-jj",
       "contentHash": "22a4d3413d50134b",
       "descriptionKo": "Claude Code와 Anthropic API 사이에 있는 투명한 HTTP 프록시 및 실시간 대시보드입니다. 구성 없이 모든 요청과 응답을 캡처하여 세션 그룹화, 토큰/비용 추적 및 컨텍스트 창 시각화를 통해 Miller 열 인터페이스에 표시합니다.",
-      "descriptionJa": "Claude CodeとAnthropic APIの間に配置される、透過的なHTTPプロキシとリアルタイムダッシュボード。設定なしで すべてのリクエストとレスポンスをキャプチャし、セッションのグループ化、トークン/コストの追跡、コンテキストウィンドウの視覚化を備えたミラーカラムインターフェースで表示します。"
+      "descriptionJa": "Claude CodeとAnthropic APIの間に配置される、透過的なHTTPプロキシとリアルタイムダッシュボード。設定なしで すべてのリクエストとレスポンスをキャプチャし、セッションのグループ化、トークン/コストの追跡、コンテキストウィンドウの視覚化を備えたミラーカラムインターフェースで表示します。",
+      "descriptionZh": "置于 Claude Code 与 Anthropic API 之间的透明 HTTP 代理和实时仪表盘。无需配置即可捕获每个请求和响应，并以 Miller 列界面呈现，支持会话分组、token/成本追踪和上下文窗口可视化。"
     },
     {
       "id": "ontology-term-resolution",
@@ -41733,7 +41796,8 @@
       "sourcePath": ".claude/skills/openspec-apply-change",
       "contentHash": "0f46f024758ebd07",
       "descriptionKo": "Claude Code와 Anthropic API 사이에 있는 투명한 HTTP 프록시 및 실시간 대시보드입니다. 구성 없이 모든 요청과 응답을 캡처하여 세션 그룹화, 토큰/비용 추적 및 컨텍스트 창 시각화를 통해 Miller 열 인터페이스에 표시합니다.",
-      "descriptionJa": "Claude CodeとAnthropic APIの間に配置される、透過的なHTTPプロキシとリアルタイムダッシュボード。設定なしで すべてのリクエストとレスポンスをキャプチャし、セッションのグループ化、トークン/コストの追跡、コンテキストウィンドウの視覚化を備えたミラーカラムインターフェースで表示します。"
+      "descriptionJa": "Claude CodeとAnthropic APIの間に配置される、透過的なHTTPプロキシとリアルタイムダッシュボード。設定なしで すべてのリクエストとレスポンスをキャプチャし、セッションのグループ化、トークン/コストの追跡、コンテキストウィンドウの視覚化を備えたミラーカラムインターフェースで表示します。",
+      "descriptionZh": "置于 Claude Code 与 Anthropic API 之间的透明 HTTP 代理和实时仪表盘。无需配置即可捕获每个请求和响应，并以 Miller 列界面呈现，支持会话分组、token/成本追踪和上下文窗口可视化。"
     },
     {
       "id": "openspec-archive-change",
@@ -41757,7 +41821,8 @@
       "sourcePath": ".claude/skills/openspec-archive-change",
       "contentHash": "97b2cfca272e2d5f",
       "descriptionKo": "Claude Code와 Anthropic API 사이에 있는 투명한 HTTP 프록시 및 실시간 대시보드입니다. 구성 없이 모든 요청과 응답을 캡처하여 세션 그룹화, 토큰/비용 추적 및 컨텍스트 창 시각화를 통해 Miller 열 인터페이스에 표시합니다.",
-      "descriptionJa": "Claude CodeとAnthropic APIの間に配置される、透過的なHTTPプロキシとリアルタイムダッシュボード。設定なしで すべてのリクエストとレスポンスをキャプチャし、セッションのグループ化、トークン/コストの追跡、コンテキストウィンドウの視覚化を備えたミラーカラムインターフェースで表示します。"
+      "descriptionJa": "Claude CodeとAnthropic APIの間に配置される、透過的なHTTPプロキシとリアルタイムダッシュボード。設定なしで すべてのリクエストとレスポンスをキャプチャし、セッションのグループ化、トークン/コストの追跡、コンテキストウィンドウの視覚化を備えたミラーカラムインターフェースで表示します。",
+      "descriptionZh": "置于 Claude Code 与 Anthropic API 之间的透明 HTTP 代理和实时仪表盘。无需配置即可捕获每个请求和响应，并以 Miller 列界面呈现，支持会话分组、token/成本追踪和上下文窗口可视化。"
     },
     {
       "id": "openspec-continue-change",
@@ -41781,7 +41846,8 @@
       "sourcePath": ".claude/skills/openspec-continue-change",
       "contentHash": "e2e3d85148cc8258",
       "descriptionKo": "Claude Code와 Anthropic API 사이에 있는 투명한 HTTP 프록시 및 실시간 대시보드입니다. 구성 없이 모든 요청과 응답을 캡처하여 세션 그룹화, 토큰/비용 추적 및 컨텍스트 창 시각화를 통해 Miller 열 인터페이스에 표시합니다.",
-      "descriptionJa": "Claude CodeとAnthropic APIの間に配置される、透過的なHTTPプロキシとリアルタイムダッシュボード。設定なしで すべてのリクエストとレスポンスをキャプチャし、セッションのグループ化、トークン/コストの追跡、コンテキストウィンドウの視覚化を備えたミラーカラムインターフェースで表示します。"
+      "descriptionJa": "Claude CodeとAnthropic APIの間に配置される、透過的なHTTPプロキシとリアルタイムダッシュボード。設定なしで すべてのリクエストとレスポンスをキャプチャし、セッションのグループ化、トークン/コストの追跡、コンテキストウィンドウの視覚化を備えたミラーカラムインターフェースで表示します。",
+      "descriptionZh": "置于 Claude Code 与 Anthropic API 之间的透明 HTTP 代理和实时仪表盘。无需配置即可捕获每个请求和响应，并以 Miller 列界面呈现，支持会话分组、token/成本追踪和上下文窗口可视化。"
     },
     {
       "id": "openspec-explore",
@@ -41805,7 +41871,8 @@
       "sourcePath": ".claude/skills/openspec-explore",
       "contentHash": "73c90d2a0d0f7995",
       "descriptionKo": "Claude Code와 Anthropic API 사이에 있는 투명한 HTTP 프록시 및 실시간 대시보드입니다. 구성 없이 모든 요청과 응답을 캡처하여 세션 그룹화, 토큰/비용 추적 및 컨텍스트 창 시각화를 통해 Miller 열 인터페이스에 표시합니다.",
-      "descriptionJa": "Claude CodeとAnthropic APIの間に配置される、透過的なHTTPプロキシとリアルタイムダッシュボード。設定なしで すべてのリクエストとレスポンスをキャプチャし、セッションのグループ化、トークン/コストの追跡、コンテキストウィンドウの視覚化を備えたミラーカラムインターフェースで表示します。"
+      "descriptionJa": "Claude CodeとAnthropic APIの間に配置される、透過的なHTTPプロキシとリアルタイムダッシュボード。設定なしで すべてのリクエストとレスポンスをキャプチャし、セッションのグループ化、トークン/コストの追跡、コンテキストウィンドウの視覚化を備えたミラーカラムインターフェースで表示します。",
+      "descriptionZh": "置于 Claude Code 与 Anthropic API 之间的透明 HTTP 代理和实时仪表盘。无需配置即可捕获每个请求和响应，并以 Miller 列界面呈现，支持会话分组、token/成本追踪和上下文窗口可视化。"
     },
     {
       "id": "openspec-propose",
@@ -41829,7 +41896,8 @@
       "sourcePath": ".claude/skills/openspec-propose",
       "contentHash": "260ed92d5392c729",
       "descriptionKo": "Claude Code와 Anthropic API 사이에 있는 투명한 HTTP 프록시 및 실시간 대시보드입니다. 구성 없이 모든 요청과 응답을 캡처하여 세션 그룹화, 토큰/비용 추적 및 컨텍스트 창 시각화를 통해 Miller 열 인터페이스에 표시합니다.",
-      "descriptionJa": "Claude CodeとAnthropic APIの間に配置される、透過的なHTTPプロキシとリアルタイムダッシュボード。設定なしで すべてのリクエストとレスポンスをキャプチャし、セッションのグループ化、トークン/コストの追跡、コンテキストウィンドウの視覚化を備えたミラーカラムインターフェースで表示します。"
+      "descriptionJa": "Claude CodeとAnthropic APIの間に配置される、透過的なHTTPプロキシとリアルタイムダッシュボード。設定なしで すべてのリクエストとレスポンスをキャプチャし、セッションのグループ化、トークン/コストの追跡、コンテキストウィンドウの視覚化を備えたミラーカラムインターフェースで表示します。",
+      "descriptionZh": "置于 Claude Code 与 Anthropic API 之间的透明 HTTP 代理和实时仪表盘。无需配置即可捕获每个请求和响应，并以 Miller 列界面呈现，支持会话分组、token/成本追踪和上下文窗口可视化。"
     },
     {
       "id": "openspec-sync-specs",
@@ -41853,7 +41921,8 @@
       "sourcePath": ".claude/skills/openspec-sync-specs",
       "contentHash": "0a5863d11201cbd9",
       "descriptionKo": "Claude Code와 Anthropic API 사이에 있는 투명한 HTTP 프록시 및 실시간 대시보드입니다. 구성 없이 모든 요청과 응답을 캡처하여 세션 그룹화, 토큰/비용 추적 및 컨텍스트 창 시각화를 통해 Miller 열 인터페이스에 표시합니다.",
-      "descriptionJa": "Claude CodeとAnthropic APIの間に配置される、透過的なHTTPプロキシとリアルタイムダッシュボード。設定なしで すべてのリクエストとレスポンスをキャプチャし、セッションのグループ化、トークン/コストの追跡、コンテキストウィンドウの視覚化を備えたミラーカラムインターフェースで表示します。"
+      "descriptionJa": "Claude CodeとAnthropic APIの間に配置される、透過的なHTTPプロキシとリアルタイムダッシュボード。設定なしで すべてのリクエストとレスポンスをキャプチャし、セッションのグループ化、トークン/コストの追跡、コンテキストウィンドウの視覚化を備えたミラーカラムインターフェースで表示します。",
+      "descriptionZh": "置于 Claude Code 与 Anthropic API 之间的透明 HTTP 代理和实时仪表盘。无需配置即可捕获每个请求和响应，并以 Miller 列界面呈现，支持会话分组、token/成本追踪和上下文窗口可视化。"
     },
     {
       "id": "opentrons-integration",
@@ -42281,7 +42350,8 @@
       "sourcePath": "skills/oss-contribution",
       "contentHash": "3d92ed1882b51191",
       "descriptionKo": "엔드투엔드 오픈소스 기여 관리자입니다. GitHub 전체에서 기여 가능한 문제를 발견하고, 여러 저장소에서 PR을 추적하고, CI 오류를 진단하고, 유지관리자 응답 초안을 작성합니다. GitHub 기여자를 위한 훌륭한 기술 및 에이전트 컬렉션과 세련된 대시보드, 독립형 CLI 및 MCP 서버가 포함되어 있습니다.",
-      "descriptionJa": "エンドツーエンドのオープンソースコントリビューションマネージャー。GitHub全体でコントリビュート可能なイシューを検出、複数のリポジトリにわたってPRを追跡、CIの失敗を診断、メンテナーの応答をドラフトします。GitHubコントリビューター向けのスキルとエージェントの優れたコレクションに加え、洗練されたダッシュボード、スタンドアロンのCLI、MCPサーバーを備えています。"
+      "descriptionJa": "エンドツーエンドのオープンソースコントリビューションマネージャー。GitHub全体でコントリビュート可能なイシューを検出、複数のリポジトリにわたってPRを追跡、CIの失敗を診断、メンテナーの応答をドラフトします。GitHubコントリビューター向けのスキルとエージェントの優れたコレクションに加え、洗練されたダッシュボード、スタンドアロンのCLI、MCPサーバーを備えています。",
+      "descriptionZh": "端到端的开源贡献管理器。在 GitHub 上发现可贡献的 issue，跨多个仓库追踪 PR，诊断 CI 失败，并起草给维护者的回复。除了面向 GitHub 贡献者的优秀技能与智能体合集，还配有精致的仪表盘、独立 CLI 和 MCP 服务器。"
     },
     {
       "id": "ossfuzz",
@@ -42417,7 +42487,8 @@
       "sourcePath": "skills/outcome-check",
       "contentHash": "8fd45129dc52cf78",
       "descriptionKo": "다른 AI 코딩 도구가 해당 컨텍스트를 읽을 수 있도록 MCP 및 AGENTS.md 프로젝션을 사용하여 저장소별 메모리, 결과 원격 측정 및 Claude Code에 대한 보정된 신뢰도 게이트를 제공합니다. 메모는 세션 후에도 유지됩니다. 성공 주장에는 테스트 증거가 필요합니다. 당신의 복귀는 기억됩니다. 로컬 전용, stdlib 런타임.",
-      "descriptionJa": "リポジトリごとのメモリ、結果テレメトリ、およびClaude Code用のキャリブレーション済み信頼性ゲート。MCPとAGENTS.mdのプロジェクションにより、他のAIコーディングツールがそのコンテキストを読み取ることができます。メモはセッションをまたいで保持されます。成功の主張にはテストによる証拠が必要です。元に戻す操作は記憶されます。ローカルのみ、stdlibランタイム。"
+      "descriptionJa": "リポジトリごとのメモリ、結果テレメトリ、およびClaude Code用のキャリブレーション済み信頼性ゲート。MCPとAGENTS.mdのプロジェクションにより、他のAIコーディングツールがそのコンテキストを読み取ることができます。メモはセッションをまたいで保持されます。成功の主張にはテストによる証拠が必要です。元に戻す操作は記憶されます。ローカルのみ、stdlibランタイム。",
+      "descriptionZh": "为 Claude Code 提供按仓库的内存、成果遥测和校准置信度门禁，并通过 MCP 与 AGENTS.md 投影让其他 AI 编码工具也能读取其上下文。笔记跨会话留存；声称成功需要测试证据；你的回滚也会被记住。仅本地运行，只依赖标准库。"
     },
     {
       "id": "outcome-roadmap",
@@ -42490,7 +42561,8 @@
       "sourcePath": ".agents/skills/oversized-cursor",
       "contentHash": "20eb66854b54de22",
       "descriptionKo": "비디오를 HTML로 작성하고 MP4로 렌더링: HeyGen의 영화, 설명, 캡션, 차트 및 450개 이상의 미리 만들어진 블록 출시",
-      "descriptionJa": "動画をHTMLとして書き出し、MP4にレンダリング：ローンチフィルム、説明動画、キャプション、チャート、450種類以上の既成ブロックをHeyGenが提供"
+      "descriptionJa": "動画をHTMLとして書き出し、MP4にレンダリング：ローンチフィルム、説明動画、キャプション、チャート、450種類以上の既成ブロックをHeyGenが提供",
+      "descriptionZh": "用 HTML 编写视频并渲染为 MP4：发布影片、讲解视频、字幕、图表以及 450 多个现成模块（由 HeyGen 提供）"
     },
     {
       "id": "pacer",
@@ -42542,7 +42614,8 @@
       "sourcePath": ".claude/skills/pacer-owner",
       "contentHash": "91cde91a90217062",
       "descriptionKo": "Claude Code 사용을 추적하기 위한 기본 macOS 앱(토큰, 비용, 속도 제한 속도, 프로젝트별 분석) SwiftUI + SwiftData.",
-      "descriptionJa": "Claude Codeの使用状況（トークン、コスト、レート制限のペース、プロジェクトごとの内訳）を追跡するためのネイティブmacOSアプリ。SwiftUI + SwiftData。"
+      "descriptionJa": "Claude Codeの使用状況（トークン、コスト、レート制限のペース、プロジェクトごとの内訳）を追跡するためのネイティブmacOSアプリ。SwiftUI + SwiftData。",
+      "descriptionZh": "用于追踪 Claude Code 用量（token、成本、速率限制节奏、按项目细分）的原生 macOS 应用。基于 SwiftUI + SwiftData。"
     },
     {
       "id": "pacsomatic",
@@ -43663,7 +43736,8 @@
       "sourcePath": "apps/kiro-cli/skills/plannotator-annotate",
       "contentHash": "ce2777126620b3c5",
       "descriptionKo": "후크를 통해 ExitPlanMode를 가로채는 대화형 검토 UI로, 자세한 피드백을 통해 승인하거나 거부하기 전에 계획에 주석, 삭제 및 대체 항목을 시각적으로 주석으로 표시할 수 있습니다. 이후 코드 및 차이점 검토, PR 및 렌더링된 HTML 아티팩트를 다루도록 성장했으며 피드백은 에이전트에 직접 전송되었습니다. Claude Code와 함께 여러 코딩 에이전트를 지원합니다.",
-      "descriptionJa": "ExitPlanModeをフック経由でインターセプトするインタラクティブなレビューUI。詳細なフィードバックを添えて承認または却下する前に、コメント、削除、置換でプランに視覚的に注釈を付けることができます。その後、コードと差分のレビュー、PR、レンダリングされたHTMLアーティファクトをカバーするようになり、フィードバックはエージェントに直接返送されます。Claude Codeに加えて、複数のコーディングエージェントをサポートしています。"
+      "descriptionJa": "ExitPlanModeをフック経由でインターセプトするインタラクティブなレビューUI。詳細なフィードバックを添えて承認または却下する前に、コメント、削除、置換でプランに視覚的に注釈を付けることができます。その後、コードと差分のレビュー、PR、レンダリングされたHTMLアーティファクトをカバーするようになり、フィードバックはエージェントに直接返送されます。Claude Codeに加えて、複数のコーディングエージェントをサポートしています。",
+      "descriptionZh": "通过钩子拦截 ExitPlanMode 的交互式评审界面，让你能在批准或拒绝之前，用评论、删除和替换对计划做可视化标注。之后扩展到代码与 diff 评审、PR 以及渲染后的 HTML 产物，反馈会直接回传给智能体。除 Claude Code 外还支持多种编码智能体。"
     },
     {
       "id": "plannotator-compound",
@@ -43714,7 +43788,8 @@
       "sourcePath": "apps/skills/claude/plannotator-inbox",
       "contentHash": "e8677c7bbe2b75dc",
       "descriptionKo": "후크를 통해 ExitPlanMode를 가로채는 대화형 검토 UI로, 자세한 피드백을 통해 승인하거나 거부하기 전에 계획에 주석, 삭제 및 대체 항목을 시각적으로 주석으로 표시할 수 있습니다. 이후 코드 및 차이점 검토, PR 및 렌더링된 HTML 아티팩트를 다루도록 성장했으며 피드백은 에이전트에 직접 전송되었습니다. Claude Code와 함께 여러 코딩 에이전트를 지원합니다.",
-      "descriptionJa": "ExitPlanModeをフック経由でインターセプトするインタラクティブなレビューUI。詳細なフィードバックを添えて承認または却下する前に、コメント、削除、置換でプランに視覚的に注釈を付けることができます。その後、コードと差分のレビュー、PR、レンダリングされたHTMLアーティファクトを対象に拡張され、フィードバックがエージェントに直接送信されるようになりました。Claude Codeに加えて、複数のコーディングエージェントをサポートしています。"
+      "descriptionJa": "ExitPlanModeをフック経由でインターセプトするインタラクティブなレビューUI。詳細なフィードバックを添えて承認または却下する前に、コメント、削除、置換でプランに視覚的に注釈を付けることができます。その後、コードと差分のレビュー、PR、レンダリングされたHTMLアーティファクトを対象に拡張され、フィードバックがエージェントに直接送信されるようになりました。Claude Codeに加えて、複数のコーディングエージェントをサポートしています。",
+      "descriptionZh": "通过钩子拦截 ExitPlanMode 的交互式评审界面，让你能在批准或拒绝之前，用评论、删除和替换对计划做可视化标注。之后扩展到代码与 diff 评审、PR 以及渲染后的 HTML 产物，反馈会直接回传给智能体。除 Claude Code 外还支持多种编码智能体。"
     },
     {
       "id": "plannotator-last",
@@ -43738,7 +43813,8 @@
       "sourcePath": "apps/qwen-code/skills/plannotator-last",
       "contentHash": "b833d6513c68da1a",
       "descriptionKo": "후크를 통해 ExitPlanMode를 가로채는 대화형 검토 UI로, 자세한 피드백을 통해 승인하거나 거부하기 전에 계획에 주석, 삭제 및 대체 항목을 시각적으로 주석으로 표시할 수 있습니다. 이후 코드 및 차이점 검토, PR 및 렌더링된 HTML 아티팩트를 다루도록 성장했으며 피드백은 에이전트에 직접 전송되었습니다. Claude Code와 함께 여러 코딩 에이전트를 지원합니다.",
-      "descriptionJa": "フックを介してExitPlanModeをインターセプトするインタラクティブなレビューUI。詳細なフィードバックとともに承認または却下する前に、コメント、削除、置換を使用してプランに視覚的に注釈を付けることができます。その後、コードと差分のレビュー、PR、レンダリングされたHTMLアーティファクトをカバーするように拡張され、フィードバックはエージェントに直接返送されます。Claude Codeに加えて、複数のコーディングエージェントをサポートしています。"
+      "descriptionJa": "フックを介してExitPlanModeをインターセプトするインタラクティブなレビューUI。詳細なフィードバックとともに承認または却下する前に、コメント、削除、置換を使用してプランに視覚的に注釈を付けることができます。その後、コードと差分のレビュー、PR、レンダリングされたHTMLアーティファクトをカバーするように拡張され、フィードバックはエージェントに直接返送されます。Claude Codeに加えて、複数のコーディングエージェントをサポートしています。",
+      "descriptionZh": "通过钩子拦截 ExitPlanMode 的交互式评审界面，让你能在批准或拒绝之前，用评论、删除和替换对计划做可视化标注。之后扩展到代码与 diff 评审、PR 以及渲染后的 HTML 产物，反馈会直接回传给智能体。除 Claude Code 外还支持多种编码智能体。"
     },
     {
       "id": "plannotator-review",
@@ -43762,7 +43838,8 @@
       "sourcePath": "apps/kiro-cli/skills/plannotator-review",
       "contentHash": "04fff5da0a914787",
       "descriptionKo": "후크를 통해 ExitPlanMode를 가로채는 대화형 검토 UI로, 자세한 피드백을 통해 승인하거나 거부하기 전에 계획에 주석, 삭제 및 대체 항목을 시각적으로 주석으로 표시할 수 있습니다. 이후 코드 및 차이점 검토, PR 및 렌더링된 HTML 아티팩트를 다루도록 성장했으며 피드백은 에이전트에 직접 전송되었습니다. Claude Code와 함께 여러 코딩 에이전트를 지원합니다.",
-      "descriptionJa": "ExitPlanModeをフック経由でインターセプトするインタラクティブなレビューUI。詳細なフィードバックを添えて承認または却下する前に、コメント、削除、置換でプランに視覚的に注釈を付けることができます。その後、コードと差分のレビュー、PR、レンダリングされたHTMLアーティファクトをカバーするようになり、フィードバックはエージェントに直接送信されます。Claude Codeに加えて、複数のコーディングエージェントをサポートしています。"
+      "descriptionJa": "ExitPlanModeをフック経由でインターセプトするインタラクティブなレビューUI。詳細なフィードバックを添えて承認または却下する前に、コメント、削除、置換でプランに視覚的に注釈を付けることができます。その後、コードと差分のレビュー、PR、レンダリングされたHTMLアーティファクトをカバーするようになり、フィードバックはエージェントに直接送信されます。Claude Codeに加えて、複数のコーディングエージェントをサポートしています。",
+      "descriptionZh": "通过钩子拦截 ExitPlanMode 的交互式评审界面，让你能在批准或拒绝之前，用评论、删除和替换对计划做可视化标注。之后扩展到代码与 diff 评审、PR 以及渲染后的 HTML 产物，反馈会直接回传给智能体。除 Claude Code 外还支持多种编码智能体。"
     },
     {
       "id": "plannotator-setup-goal",
@@ -44911,7 +44988,8 @@
       "sourcePath": "skills/pr-etiquette",
       "contentHash": "05bd9835990bc38d",
       "descriptionKo": "엔드투엔드 오픈소스 기여 관리자입니다. GitHub 전체에서 기여 가능한 문제를 발견하고, 여러 저장소에서 PR을 추적하고, CI 오류를 진단하고, 유지관리자 응답 초안을 작성합니다. GitHub 기여자를 위한 훌륭한 기술 및 에이전트 컬렉션과 세련된 대시보드, 독립형 CLI 및 MCP 서버가 포함되어 있습니다.",
-      "descriptionJa": "エンドツーエンドのオープンソースコントリビューションマネージャー。GitHub全体でコントリビュート可能なイシューを検出、複数のリポジトリにわたるPRを追跡、CIの失敗を診断、メンテナーの応答の下書きを作成します。GitHubコントリビューター向けのスキルとエージェントの優れたコレクションに加えて、洗練されたダッシュボード、スタンドアロンのCLI、およびMCPサーバーを備えています。"
+      "descriptionJa": "エンドツーエンドのオープンソースコントリビューションマネージャー。GitHub全体でコントリビュート可能なイシューを検出、複数のリポジトリにわたるPRを追跡、CIの失敗を診断、メンテナーの応答の下書きを作成します。GitHubコントリビューター向けのスキルとエージェントの優れたコレクションに加えて、洗練されたダッシュボード、スタンドアロンのCLI、およびMCPサーバーを備えています。",
+      "descriptionZh": "端到端的开源贡献管理器。在 GitHub 上发现可贡献的 issue，跨多个仓库追踪 PR，诊断 CI 失败，并起草给维护者的回复。除了面向 GitHub 贡献者的优秀技能与智能体合集，还配有精致的仪表盘、独立 CLI 和 MCP 服务器。"
     },
     {
       "id": "pr-improver",
@@ -44986,7 +45064,8 @@
       "sourcePath": "claude/skills/pr-shepherd",
       "contentHash": "2c7dac97bd1bd9e2",
       "descriptionKo": "개발자급 Claude Code + Codex 구성: 비용 계층 하위 에이전트, 워크플로 명령, 가드레일 후크, MCP 패리티 및 설치 가능한 플러그인/마켓플레이스.",
-      "descriptionJa": "開発者レベルのClaude Code + Codex構成：コスト階層化されたサブエージェント、ワークフローコマンド、ガードレールフック、MCPパリティ、インストール可能なプラグイン/マーケットプレイス。"
+      "descriptionJa": "開発者レベルのClaude Code + Codex構成：コスト階層化されたサブエージェント、ワークフローコマンド、ガードレールフック、MCPパリティ、インストール可能なプラグイン/マーケットプレイス。",
+      "descriptionZh": "开发者级的 Claude Code + Codex 配置：按成本分级的子智能体、工作流命令、护栏钩子、MCP 对等能力，以及可安装的插件/市场。"
     },
     {
       "id": "pragmatic-writing",
@@ -45065,7 +45144,8 @@
       "sourcePath": "skills/pre-commit",
       "contentHash": "781575f6e88e1425",
       "descriptionKo": "유용한 Claude Code 하위 에이전트가 포함된 포괄적인 E2E 개발 워크플로는 개인 개발자를 위한 메시지를 표시합니다. 여러 감사자를 동시에 실행하고, 마이크로 체크포인트 프로토콜로 수정 주기를 자동화하고, 브라우저 기반 QA를 수행하세요. AI의 악의적인 행동을 방지하기 위한 엄격한 프로토콜이 포함되어 있습니다.",
-      "descriptionJa": "ソロ開発者向けの、役立つClaude Codeサブエージェントプロンプトを備えた包括的なE2E開発ワークフロー。複数の監査ツールを並行して実行し、マイクロチェックポイントプロトコルで修正サイクルを自動化し、ブラウザーベースのQAを実施します。AIが暴走するのを防ぐための厳格なプロトコルが含まれています。"
+      "descriptionJa": "ソロ開発者向けの、役立つClaude Codeサブエージェントプロンプトを備えた包括的なE2E開発ワークフロー。複数の監査ツールを並行して実行し、マイクロチェックポイントプロトコルで修正サイクルを自動化し、ブラウザーベースのQAを実施します。AIが暴走するのを防ぐための厳格なプロトコルが含まれています。",
+      "descriptionZh": "为独立开发者提供的、附带实用 Claude Code 子智能体提示词的完整 E2E 开发工作流。可并行运行多个审计器，用微检查点协议自动化修复循环，并进行基于浏览器的 QA。包含防止 AI 失控的严格协议。"
     },
     {
       "id": "pre-deploy",
@@ -45089,7 +45169,8 @@
       "sourcePath": "skills/pre-deploy",
       "contentHash": "cf992ddd53e12fe1",
       "descriptionKo": "유용한 Claude Code 하위 에이전트가 포함된 포괄적인 E2E 개발 워크플로는 개인 개발자를 위한 메시지를 표시합니다. 여러 감사자를 동시에 실행하고, 마이크로 체크포인트 프로토콜로 수정 주기를 자동화하고, 브라우저 기반 QA를 수행하세요. AI의 악의적인 행동을 방지하기 위한 엄격한 프로토콜이 포함되어 있습니다.",
-      "descriptionJa": "ソロ開発者向けの、役立つClaude Codeサブエージェントプロンプトを備えた包括的なE2E開発ワークフロー。複数の監査ツールを並行して実行し、マイクロチェックポイントプロトコルで修正サイクルを自動化し、ブラウザーベースのQAを実施します。AIが暴走するのを防ぐための厳格なプロトコルが含まれています。"
+      "descriptionJa": "ソロ開発者向けの、役立つClaude Codeサブエージェントプロンプトを備えた包括的なE2E開発ワークフロー。複数の監査ツールを並行して実行し、マイクロチェックポイントプロトコルで修正サイクルを自動化し、ブラウザーベースのQAを実施します。AIが暴走するのを防ぐための厳格なプロトコルが含まれています。",
+      "descriptionZh": "为独立开发者提供的、附带实用 Claude Code 子智能体提示词的完整 E2E 开发工作流。可并行运行多个审计器，用微检查点协议自动化修复循环，并进行基于浏览器的 QA。包含防止 AI 失控的严格协议。"
     },
     {
       "id": "pre-mortem",
@@ -45240,7 +45321,8 @@
       "sourcePath": "skills/preserve",
       "contentHash": "3955f33bdff2a0ed",
       "descriptionKo": "양방향 위키링크를 사용하여 엔터티 유형(배우/사람/팀/주제…) Zettelkasten 그래프를 구축하고 Confluence, Google Docs, GitHub 및 Docling 지원 파일을 수집하여 Obsidian Vault를 구조화된 두 번째 두뇌로 바꾸는 Claude Code 플러그인입니다. Vault 콘텐츠나 경로를 명시적으로 전송하지 않는 양심적인 옵트아웃 오류 보고를 통해 로컬 마크다운에서만 작동합니다.",
-      "descriptionJa": "8つのスキルを活用してObsidianのボールトを構造化されたセカンドブレインに変えるClaude Codeプラグインです。双方向のWikiリンクを備えたエンティティ型（アクター/人物/チーム/トピックなど）のツェッテルカステングラフを構築し、Confluence、Googleドキュメント、GitHub、およびDoclingがサポートするファイルをインジェストします。ローカルのMarkdownでのみ動作し、慎重なオプトアウト型のエラー報告機能を備えています。この機能は、ボールトの内容やパスを一切送信しないよう明示的に設計されています。"
+      "descriptionJa": "8つのスキルを活用してObsidianのボールトを構造化されたセカンドブレインに変えるClaude Codeプラグインです。双方向のWikiリンクを備えたエンティティ型（アクター/人物/チーム/トピックなど）のツェッテルカステングラフを構築し、Confluence、Googleドキュメント、GitHub、およびDoclingがサポートするファイルをインジェストします。ローカルのMarkdownでのみ動作し、慎重なオプトアウト型のエラー報告機能を備えています。この機能は、ボールトの内容やパスを一切送信しないよう明示的に設計されています。",
+      "descriptionZh": "通过 8 个技能把 Obsidian 仓库变成结构化第二大脑的 Claude Code 插件。构建按实体类型（行为者/人物/团队/主题…）分类、带双向 wikilink 的 Zettelkasten 图谱，并可摄入 Confluence、Google Docs、GitHub 及 docling 支持的文件。仅在本地 markdown 上运行，错误报告审慎且可退出，明确绝不传输仓库内容或路径。"
     },
     {
       "id": "press-and-pr",
@@ -46459,7 +46541,8 @@
       "sourcePath": "skills/project-context",
       "contentHash": "36fb8a890562d8dd",
       "descriptionKo": "토큰 사용을 추적하고, 낭비되는 컨텍스트를 식별하고, 나중에 실제로 재사용되는 정보를 추적하여 불필요한 API 비용을 절약하는 Claude Code 플러그인입니다. 시각적 요소에는 히트맵, ROI 보고서, 예산 알림, 효율성 점수, Git 인식 제안이 포함되며 모두 로컬이며 구성이 없습니다. 디자인은 여전히 ​​다소 탐구적이지만 가능성을 보여줍니다.",
-      "descriptionJa": "Claude Codeプラグインは、トークンの使用状況を追跡し、無駄なコンテキストを特定し、実際に後で再利用される情報を追跡することで、不要なAPIコストを削減します。ビジュアルには、ヒートマップ、ROIレポート、予算アラート、効率スコア、Git対応の提案などが含まれます。これらはすべてローカルで、設定は不要です。設計はまだ試行段階ですが、有望な兆しが見られます。"
+      "descriptionJa": "Claude Codeプラグインは、トークンの使用状況を追跡し、無駄なコンテキストを特定し、実際に後で再利用される情報を追跡することで、不要なAPIコストを削減します。ビジュアルには、ヒートマップ、ROIレポート、予算アラート、効率スコア、Git対応の提案などが含まれます。これらはすべてローカルで、設定は不要です。設計はまだ試行段階ですが、有望な兆しが見られます。",
+      "descriptionZh": "通过追踪哪些信息后续真正被复用来计量 token 用量、识别浪费的上下文并节省不必要的 API 成本。可视化包括热力图、ROI 报告、预算告警、效率评分和 git 感知建议——全部本地运行、零配置。设计仍处于探索阶段，但颇具潜力。"
     },
     {
       "id": "project-model",
@@ -46483,7 +46566,8 @@
       "sourcePath": "skills/project-model",
       "contentHash": "457c2d852e1d7524",
       "descriptionKo": "다른 AI 코딩 도구가 해당 컨텍스트를 읽을 수 있도록 MCP 및 AGENTS.md 프로젝션을 사용하여 저장소별 메모리, 결과 원격 측정 및 Claude Code에 대한 보정된 신뢰도 게이트를 제공합니다. 메모는 세션 후에도 유지됩니다. 성공 주장에는 테스트 증거가 필요합니다. 당신의 복귀는 기억됩니다. 로컬 전용, stdlib 런타임.",
-      "descriptionJa": "リポジトリごとのメモリ、結果テレメトリ、およびClaude Code用のキャリブレーション済み信頼性ゲート。MCPとAGENTS.mdのプロジェクションにより、他のAIコーディングツールがそのコンテキストを読み取ることができます。メモはセッションをまたいで保持されます。成功の主張にはテストによる証拠が必要です。元に戻す操作は記憶されます。ローカルのみ、stdlibランタイム。"
+      "descriptionJa": "リポジトリごとのメモリ、結果テレメトリ、およびClaude Code用のキャリブレーション済み信頼性ゲート。MCPとAGENTS.mdのプロジェクションにより、他のAIコーディングツールがそのコンテキストを読み取ることができます。メモはセッションをまたいで保持されます。成功の主張にはテストによる証拠が必要です。元に戻す操作は記憶されます。ローカルのみ、stdlibランタイム。",
+      "descriptionZh": "为 Claude Code 提供按仓库的内存、成果遥测和校准置信度门禁，并通过 MCP 与 AGENTS.md 投影让其他 AI 编码工具也能读取其上下文。笔记跨会话留存；声称成功需要测试证据；你的回滚也会被记住。仅本地运行，只依赖标准库。"
     },
     {
       "id": "project-wiki",
@@ -48110,7 +48194,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "qualitylayer/src/skills/ql-artifact",
       "contentHash": "04fb1f966a4c3be4",
-      "descriptionKo": "사양 기반 워크플로, TDD 적용, 세션 간 메모리, 의미 검색, 품질 후크 및 모듈식 규칙 통합을 갖춘 Claude Code용 전문 개발 환경입니다. 약간 \"무거움\"이지만 기능이 풍부하고 적용 범위가 넓습니다."
+      "descriptionKo": "사양 기반 워크플로, TDD 적용, 세션 간 메모리, 의미 검색, 품질 후크 및 모듈식 규칙 통합을 갖춘 Claude Code용 전문 개발 환경입니다. 약간 \"무거움\"이지만 기능이 풍부하고 적용 범위가 넓습니다.",
+      "descriptionJa": "仕様駆動ワークフロー、TDD 強制、セッション横断メモリ、セマンティック検索、品質フック、モジュール式ルール統合を備えた Claude Code 用のプロフェッショナルな開発環境。やや「重量級」だが機能充実でカバー範囲も広い。",
+      "descriptionZh": "为 Claude Code 打造的专业开发环境，具备规范驱动工作流、TDD 强制、跨会话记忆、语义搜索、质量钩子和模块化规则集成。略显「厚重」，但功能丰富、覆盖面广。"
     },
     {
       "id": "ql-chat",
@@ -48133,7 +48219,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "qualitylayer/src/skills/ql-chat",
       "contentHash": "ae65412276c611c8",
-      "descriptionKo": "사양 기반 워크플로, TDD 적용, 세션 간 메모리, 의미 검색, 품질 후크 및 모듈식 규칙 통합을 갖춘 Claude Code용 전문 개발 환경입니다. 약간 \"무거움\"이지만 기능이 풍부하고 적용 범위가 넓습니다."
+      "descriptionKo": "사양 기반 워크플로, TDD 적용, 세션 간 메모리, 의미 검색, 품질 후크 및 모듈식 규칙 통합을 갖춘 Claude Code용 전문 개발 환경입니다. 약간 \"무거움\"이지만 기능이 풍부하고 적용 범위가 넓습니다.",
+      "descriptionJa": "仕様駆動ワークフロー、TDD 強制、セッション横断メモリ、セマンティック検索、品質フック、モジュール式ルール統合を備えた Claude Code 用のプロフェッショナルな開発環境。やや「重量級」だが機能充実でカバー範囲も広い。",
+      "descriptionZh": "为 Claude Code 打造的专业开发环境，具备规范驱动工作流、TDD 强制、跨会话记忆、语义搜索、质量钩子和模块化规则集成。略显「厚重」，但功能丰富、覆盖面广。"
     },
     {
       "id": "ql-manage",
@@ -48156,7 +48244,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "qualitylayer/src/skills/ql-manage",
       "contentHash": "62505db57b935659",
-      "descriptionKo": "사양 기반 워크플로, TDD 적용, 세션 간 메모리, 의미 검색, 품질 후크 및 모듈식 규칙 통합을 갖춘 Claude Code용 전문 개발 환경입니다. 약간 \"무거움\"이지만 기능이 풍부하고 적용 범위가 넓습니다."
+      "descriptionKo": "사양 기반 워크플로, TDD 적용, 세션 간 메모리, 의미 검색, 품질 후크 및 모듈식 규칙 통합을 갖춘 Claude Code용 전문 개발 환경입니다. 약간 \"무거움\"이지만 기능이 풍부하고 적용 범위가 넓습니다.",
+      "descriptionJa": "仕様駆動ワークフロー、TDD 強制、セッション横断メモリ、セマンティック検索、品質フック、モジュール式ルール統合を備えた Claude Code 用のプロフェッショナルな開発環境。やや「重量級」だが機能充実でカバー範囲も広い。",
+      "descriptionZh": "为 Claude Code 打造的专业开发环境，具备规范驱动工作流、TDD 强制、跨会话记忆、语义搜索、质量钩子和模块化规则集成。略显「厚重」，但功能丰富、覆盖面广。"
     },
     {
       "id": "ql-quality",
@@ -48179,7 +48269,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "qualitylayer/src/skills/ql-quality",
       "contentHash": "2bf16268e44e1e82",
-      "descriptionKo": "사양 기반 워크플로, TDD 적용, 세션 간 메모리, 의미 검색, 품질 후크 및 모듈식 규칙 통합을 갖춘 Claude Code용 전문 개발 환경입니다. 약간 \"무거움\"이지만 기능이 풍부하고 적용 범위가 넓습니다."
+      "descriptionKo": "사양 기반 워크플로, TDD 적용, 세션 간 메모리, 의미 검색, 품질 후크 및 모듈식 규칙 통합을 갖춘 Claude Code용 전문 개발 환경입니다. 약간 \"무거움\"이지만 기능이 풍부하고 적용 범위가 넓습니다.",
+      "descriptionJa": "仕様駆動ワークフロー、TDD 強制、セッション横断メモリ、セマンティック検索、品質フック、モジュール式ルール統合を備えた Claude Code 用のプロフェッショナルな開発環境。やや「重量級」だが機能充実でカバー範囲も広い。",
+      "descriptionZh": "为 Claude Code 打造的专业开发环境，具备规范驱动工作流、TDD 强制、跨会话记忆、语义搜索、质量钩子和模块化规则集成。略显「厚重」，但功能丰富、覆盖面广。"
     },
     {
       "id": "ql-workflow",
@@ -48202,7 +48294,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "qualitylayer/src/skills/ql-workflow",
       "contentHash": "b50cbf531dd72ccc",
-      "descriptionKo": "사양 기반 워크플로, TDD 적용, 세션 간 메모리, 의미 검색, 품질 후크 및 모듈식 규칙 통합을 갖춘 Claude Code용 전문 개발 환경입니다. 약간 \"무거움\"이지만 기능이 풍부하고 적용 범위가 넓습니다."
+      "descriptionKo": "사양 기반 워크플로, TDD 적용, 세션 간 메모리, 의미 검색, 품질 후크 및 모듈식 규칙 통합을 갖춘 Claude Code용 전문 개발 환경입니다. 약간 \"무거움\"이지만 기능이 풍부하고 적용 범위가 넓습니다.",
+      "descriptionJa": "仕様駆動ワークフロー、TDD 強制、セッション横断メモリ、セマンティック検索、品質フック、モジュール式ルール統合を備えた Claude Code 用のプロフェッショナルな開発環境。やや「重量級」だが機能充実でカバー範囲も広い。",
+      "descriptionZh": "为 Claude Code 打造的专业开发环境，具备规范驱动工作流、TDD 强制、跨会话记忆、语义搜索、质量钩子和模块化规则集成。略显「厚重」，但功能丰富、覆盖面广。"
     },
     {
       "id": "quarkus-patterns",
@@ -49482,7 +49576,9 @@
       "source": "awesome-claude-code",
       "sourcePath": ".claude/skills/release",
       "contentHash": "b28d3384e37efd10",
-      "descriptionKo": "파괴적인 작업을 요청하는 동시에 AST 기반 구문 분석을 사용하여 안전한 bash 명령을 자동 승인합니다. 안전을 훼손하지 않고 허가 피로를 해결합니다. Claude Code, Gemini CLI 및 커서를 지원합니다."
+      "descriptionKo": "파괴적인 작업을 요청하는 동시에 AST 기반 구문 분석을 사용하여 안전한 bash 명령을 자동 승인합니다. 안전을 훼손하지 않고 허가 피로를 해결합니다. Claude Code, Gemini CLI 및 커서를 지원합니다.",
+      "descriptionJa": "AST ベースの解析で安全な bash コマンドを自動承認し、破壊的な操作では確認を促す。安全性を無効化せずに権限疲れを解消する。Claude Code、Gemini CLI、Cursor に対応。",
+      "descriptionZh": "基于 AST 解析自动批准安全的 bash 命令，同时对破坏性操作弹出确认。在不牺牲安全性的前提下解决权限疲劳。支持 Claude Code、Gemini CLI 和 Cursor。"
     },
     {
       "id": "release-2",
@@ -49531,7 +49627,9 @@
       "source": "awesome-claude-code",
       "sourcePath": ".claude/skills/release",
       "contentHash": "96fe0c4cee9488aa",
-      "descriptionKo": "Claude Code와 Anthropic API 사이에 있는 투명한 HTTP 프록시 및 실시간 대시보드입니다. 구성 없이 모든 요청과 응답을 캡처하여 세션 그룹화, 토큰/비용 추적 및 컨텍스트 창 시각화를 통해 Miller 열 인터페이스에 표시합니다."
+      "descriptionKo": "Claude Code와 Anthropic API 사이에 있는 투명한 HTTP 프록시 및 실시간 대시보드입니다. 구성 없이 모든 요청과 응답을 캡처하여 세션 그룹화, 토큰/비용 추적 및 컨텍스트 창 시각화를 통해 Miller 열 인터페이스에 표시합니다.",
+      "descriptionJa": "Claude Code と Anthropic API の間に置かれる透過的な HTTP プロキシとリアルタイムダッシュボード。設定なしですべてのリクエストとレスポンスを捕捉し、Miller 列インターフェースでセッション単位のグループ化、トークン/コスト追跡、コンテキストウィンドウの可視化を提示する。",
+      "descriptionZh": "置于 Claude Code 与 Anthropic API 之间的透明 HTTP 代理和实时仪表盘。无需配置即可捕获每个请求和响应，并以 Miller 列界面呈现，支持会话分组、token/成本追踪和上下文窗口可视化。"
     },
     {
       "id": "release-bump",
@@ -49579,7 +49677,9 @@
       "source": "awesome-claude-code",
       "sourcePath": ".claude/skills/release-helper",
       "contentHash": "564494ddaaceabdb",
-      "descriptionKo": "AI 스킬 동작을 고정합니다. CI에서 승인되지 않은 드리프트를 차단합니다. 모든 PR에서 무엇이 변경되었는지 정확히 확인하세요."
+      "descriptionKo": "AI 스킬 동작을 고정합니다. CI에서 승인되지 않은 드리프트를 차단합니다. 모든 PR에서 무엇이 변경되었는지 정확히 확인하세요.",
+      "descriptionJa": "AI スキルの挙動を固定化する。CI で未承認のドリフトをブロックする。すべての PR で何が変更されたかを正確に把握できる。",
+      "descriptionZh": "固定 AI 技能的行为。在 CI 中拦截未经批准的漂移。精确查看每个 PR 中到底改了什么。"
     },
     {
       "id": "release-notes",
@@ -49649,7 +49749,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "skills/release-prep",
       "contentHash": "afb9e3d17280d062",
-      "descriptionKo": "유용한 Claude Code 하위 에이전트가 포함된 포괄적인 E2E 개발 워크플로는 개인 개발자를 위한 메시지를 표시합니다. 여러 감사자를 동시에 실행하고, 마이크로 체크포인트 프로토콜로 수정 주기를 자동화하고, 브라우저 기반 QA를 수행하세요. AI의 악의적인 행동을 방지하기 위한 엄격한 프로토콜이 포함되어 있습니다."
+      "descriptionKo": "유용한 Claude Code 하위 에이전트가 포함된 포괄적인 E2E 개발 워크플로는 개인 개발자를 위한 메시지를 표시합니다. 여러 감사자를 동시에 실행하고, 마이크로 체크포인트 프로토콜로 수정 주기를 자동화하고, 브라우저 기반 QA를 수행하세요. AI의 악의적인 행동을 방지하기 위한 엄격한 프로토콜이 포함되어 있습니다.",
+      "descriptionJa": "ソロ開発者のための、有用な Claude Code サブエージェントプロンプトを備えた包括的な E2E 開発ワークフロー。複数の監査役を並列で実行し、マイクロチェックポイントプロトコルで修正サイクルを自動化し、ブラウザベースの QA を行う。AI の暴走を防ぐ厳格なプロトコルを含む。",
+      "descriptionZh": "为独立开发者提供的、附带实用 Claude Code 子智能体提示词的完整 E2E 开发工作流。可并行运行多个审计器，用微检查点协议自动化修复循环，并进行基于浏览器的 QA。包含防止 AI 失控的严格协议。"
     },
     {
       "id": "relevance-feedback",
@@ -50569,7 +50671,9 @@
       "source": "awesome-claude-code",
       "sourcePath": ".claude/skills/review",
       "contentHash": "0af699a819f7cb8e",
-      "descriptionKo": "LLM 토큰 사용을 위한 초고속 토큰 및 비용 추적기(예: Claude Code)"
+      "descriptionKo": "LLM 토큰 사용을 위한 초고속 토큰 및 비용 추적기(예: Claude Code)",
+      "descriptionJa": "LLM トークン使用量（例：Claude Code）のための超高速トークン＆コストトラッカー",
+      "descriptionZh": "面向 LLM token 用量（如 Claude Code）的超高速 token 与成本追踪器"
     },
     {
       "id": "review-implementation",
@@ -50745,7 +50849,9 @@
       "source": "awesome-claude-code",
       "sourcePath": ".agents/skills/review-renovate",
       "contentHash": "99f58ea9b1c134ee",
-      "descriptionKo": "후크를 통해 ExitPlanMode를 가로채는 대화형 검토 UI로, 자세한 피드백을 통해 승인하거나 거부하기 전에 계획에 주석, 삭제 및 대체 항목을 시각적으로 주석으로 표시할 수 있습니다. 이후 코드 및 차이점 검토, PR 및 렌더링된 HTML 아티팩트를 다루도록 성장했으며 피드백은 에이전트에 직접 전송되었습니다. Claude Code와 함께 여러 코딩 에이전트를 지원합니다."
+      "descriptionKo": "후크를 통해 ExitPlanMode를 가로채는 대화형 검토 UI로, 자세한 피드백을 통해 승인하거나 거부하기 전에 계획에 주석, 삭제 및 대체 항목을 시각적으로 주석으로 표시할 수 있습니다. 이후 코드 및 차이점 검토, PR 및 렌더링된 HTML 아티팩트를 다루도록 성장했으며 피드백은 에이전트에 직접 전송되었습니다. Claude Code와 함께 여러 코딩 에이전트를 지원합니다.",
+      "descriptionJa": "フック経由で ExitPlanMode を寸断し、承認または拒否する前にコメント・削除・置換で計画に視覚的に注釈を入れられるインタラクティブなレビュー UI。その後、コードと diff のレビュー、PR、レンダリングされた HTML アーティファクトまで対応し、フィードバックはそのままエージェントへ返される。Claude Code 以外のコーディングエージェントにも対応。",
+      "descriptionZh": "通过钩子拦截 ExitPlanMode 的交互式评审界面，让你能在批准或拒绝之前，用评论、删除和替换对计划做可视化标注。之后扩展到代码与 diff 评审、PR 以及渲染后的 HTML 产物，反馈会直接回传给智能体。除 Claude Code 外还支持多种编码智能体。"
     },
     {
       "id": "review-resume",
@@ -51055,7 +51161,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "claude/skills/route",
       "contentHash": "a0d658f4baffb3bf",
-      "descriptionKo": "개발자급 Claude Code + Codex 구성: 비용 계층 하위 에이전트, 워크플로 명령, 가드레일 후크, MCP 패리티 및 설치 가능한 플러그인/마켓플레이스."
+      "descriptionKo": "개발자급 Claude Code + Codex 구성: 비용 계층 하위 에이전트, 워크플로 명령, 가드레일 후크, MCP 패리티 및 설치 가능한 플러그인/마켓플레이스.",
+      "descriptionJa": "開発者向けの Claude Code + Codex 構成：コスト段階別サブエージェント、ワークフローコマンド、ガードレールフック、MCP 互換、およびインストール可能なプラグイン/マーケットプレイス。",
+      "descriptionZh": "开发者级的 Claude Code + Codex 配置：按成本分级的子智能体、工作流命令、护栏钩子、MCP 对等能力，以及可安装的插件/市场。"
     },
     {
       "id": "rowan",
@@ -52438,7 +52546,9 @@
       "source": "awesome-agent-skills",
       "sourcePath": ".agents/skills/seam-craft",
       "contentHash": "c926511e2ea22a40",
-      "descriptionKo": "비디오를 HTML로 작성하고 MP4로 렌더링: HeyGen의 영화, 설명, 캡션, 차트 및 450개 이상의 미리 만들어진 블록 출시"
+      "descriptionKo": "비디오를 HTML로 작성하고 MP4로 렌더링: HeyGen의 영화, 설명, 캡션, 차트 및 450개 이상의 미리 만들어진 블록 출시",
+      "descriptionJa": "HTML として動画を書き MP4 にレンダリングする：ローンチフィルム、説明動画、キャプション、チャート、そして 450 以上の既製ブロック（HeyGen 提供）",
+      "descriptionZh": "用 HTML 编写视频并渲染为 MP4：发布影片、讲解视频、字幕、图表以及 450 多个现成模块（由 HeyGen 提供）"
     },
     {
       "id": "search-first",
@@ -54125,7 +54235,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "codex/.codex/skills/session-send",
       "contentHash": "028493dbd23c65c3",
-      "descriptionKo": "자율적인 계획 -> 작업 -> 검토 주기를 통해 안정적인 고품질 개발을 가능하게 하는 Claude Code 개발 하네스입니다. 잘 문서화되어 있으며 출력 스타일이 포함되어 있습니다."
+      "descriptionKo": "자율적인 계획 -> 작업 -> 검토 주기를 통해 안정적인 고품질 개발을 가능하게 하는 Claude Code 개발 하네스입니다. 잘 문서화되어 있으며 출력 스타일이 포함되어 있습니다.",
+      "descriptionJa": "自律的な Plan → Work → Review サイクルによって信頼性の高い高品質な開発を可能にする Claude Code 開発ハーネス。ドキュメントが充実しており、Output Style も含まれる。",
+      "descriptionZh": "通过自主的 Plan → Work → Review 循环实现可靠高质量开发的 Claude Code 开发框架。文档完善，并附带 Output Style。"
     },
     {
       "id": "session-source-fork",
@@ -54173,7 +54285,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "skills/setup",
       "contentHash": "d32d96f4f35ac90b",
-      "descriptionKo": "양방향 위키링크를 사용하여 엔터티 유형(배우/사람/팀/주제…) Zettelkasten 그래프를 구축하고 Confluence, Google Docs, GitHub 및 Docling 지원 파일을 수집하여 Obsidian Vault를 구조화된 두 번째 두뇌로 바꾸는 Claude Code 플러그인입니다. Vault 콘텐츠나 경로를 명시적으로 전송하지 않는 양심적인 옵트아웃 오류 보고를 통해 로컬 마크다운에서만 작동합니다."
+      "descriptionKo": "양방향 위키링크를 사용하여 엔터티 유형(배우/사람/팀/주제…) Zettelkasten 그래프를 구축하고 Confluence, Google Docs, GitHub 및 Docling 지원 파일을 수집하여 Obsidian Vault를 구조화된 두 번째 두뇌로 바꾸는 Claude Code 플러그인입니다. Vault 콘텐츠나 경로를 명시적으로 전송하지 않는 양심적인 옵트아웃 오류 보고를 통해 로컬 마크다운에서만 작동합니다.",
+      "descriptionJa": "8 つのスキルを通じて Obsidian ボールトを構造化されたセカンドブレインへと変える Claude Code プラグイン。エンティティ種別（実行者/人/チーム/トピック…）の Zettelkasten グラフを双方向 wikilink で構築し、Confluence、Google Docs、GitHub、docling 対応ファイルを取り込む。ローカルの markdown 上でのみ動作し、ボールトの内容やパスを一切送信しない、 慎重でオプトアウト可能なエラー報告を備える。",
+      "descriptionZh": "通过 8 个技能把 Obsidian 仓库变成结构化第二大脑的 Claude Code 插件。构建按实体类型（行为者/人物/团队/主题…）分类、带双向 wikilink 的 Zettelkasten 图谱，并可摄入 Confluence、Google Docs、GitHub 及 docling 支持的文件。仅在本地 markdown 上运行，错误报告审慎且可退出，明确绝不传输仓库内容或路径。"
     },
     {
       "id": "setup-2",
@@ -54529,7 +54643,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "skills/sharpen-prompt",
       "contentHash": "2287e653039cebd5",
-      "descriptionKo": "토큰 사용을 추적하고, 낭비되는 컨텍스트를 식별하고, 나중에 실제로 재사용되는 정보를 추적하여 불필요한 API 비용을 절약하는 Claude Code 플러그인입니다. 시각적 요소에는 히트맵, ROI 보고서, 예산 알림, 효율성 점수, Git 인식 제안이 포함되며 모두 로컬이며 구성이 없습니다. 디자인은 여전히 ​​다소 탐구적이지만 가능성을 보여줍니다."
+      "descriptionKo": "토큰 사용을 추적하고, 낭비되는 컨텍스트를 식별하고, 나중에 실제로 재사용되는 정보를 추적하여 불필요한 API 비용을 절약하는 Claude Code 플러그인입니다. 시각적 요소에는 히트맵, ROI 보고서, 예산 알림, 효율성 점수, Git 인식 제안이 포함되며 모두 로컬이며 구성이 없습니다. 디자인은 여전히 ​​다소 탐구적이지만 가능성을 보여줍니다.",
+      "descriptionJa": "どの情報が後で実際に再利用されたかを追跡することで、トークン使用量を計測し、無駄なコンテキストを特定し、不要な API コストを削減する Claude Code プラグイン。ヒートマップ、ROI レポート、予算アラート、効率スコア、git を考慮した提案などを可視化——すべてローカルで設定不要。デザインはまだ模索段階だが、可能性を感じさせる。",
+      "descriptionZh": "通过追踪哪些信息后续真正被复用来计量 token 用量、识别浪费的上下文并节省不必要的 API 成本。可视化包括热力图、ROI 报告、预算告警、效率评分和 git 感知建议——全部本地运行、零配置。设计仍处于探索阶段，但颇具潜力。"
     },
     {
       "id": "ship",
@@ -54565,7 +54681,9 @@
       "source": "awesome-claude-code",
       "sourcePath": ".claude/skills/ship",
       "contentHash": "a56923d7fd8b39d8",
-      "descriptionKo": "DOM 검사, 브라우저 이벤트, 렌더링된 스타일 및 세부 레이아웃 정보를 포함하여 DevTools 프로토콜을 사용하여 Chrome에서 UI 디버깅을 위한 CLI 및 Claude Code 기술입니다."
+      "descriptionKo": "DOM 검사, 브라우저 이벤트, 렌더링된 스타일 및 세부 레이아웃 정보를 포함하여 DevTools 프로토콜을 사용하여 Chrome에서 UI 디버깅을 위한 CLI 및 Claude Code 기술입니다.",
+      "descriptionJa": "DevTools プロトコルを使って Chrome で UI デバッグを行うための CLI かつ Claude Code スキル。DOM 検査、ブラウザイベント、レンダリング済みスタイル、詳細なレイアウト情報を含む。",
+      "descriptionZh": "用于在 Chrome 中借助 DevTools 协议调试 UI 的 CLI 兼 Claude Code 技能，包含 DOM 检查、浏览器事件、已渲染样式和详细布局信息。"
     },
     {
       "id": "ship-3",
@@ -54588,7 +54706,9 @@
       "source": "awesome-claude-code",
       "sourcePath": ".claude/skills/ship",
       "contentHash": "f994ffd665c16bed",
-      "descriptionKo": "Claude Code 사용을 추적하기 위한 기본 macOS 앱(토큰, 비용, 속도 제한 속도, 프로젝트별 분석) SwiftUI + SwiftData."
+      "descriptionKo": "Claude Code 사용을 추적하기 위한 기본 macOS 앱(토큰, 비용, 속도 제한 속도, 프로젝트별 분석) SwiftUI + SwiftData.",
+      "descriptionJa": "Claude Code の使用量（トークン、コスト、レート制限のペース、プロジェクト別内訳）を追跡するためのネイティブ macOS アプリ。SwiftUI + SwiftData 製。",
+      "descriptionZh": "用于追踪 Claude Code 用量（token、成本、速率限制节奏、按项目细分）的原生 macOS 应用。基于 SwiftUI + SwiftData。"
     },
     {
       "id": "shopify-expert",
@@ -55201,7 +55321,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "harnesses/openclaw/skills",
       "contentHash": "ab2ec2e15518a20a",
-      "descriptionKo": "Hivemind는 추적을 에이전트 전체에서 재사용 가능한 기술로 전환합니다."
+      "descriptionKo": "Hivemind는 추적을 에이전트 전체에서 재사용 가능한 기술로 전환합니다.",
+      "descriptionJa": "Activeloop が提供するグローバルなチームおよび組織メモリ。情報を想起する際は、組み込みメモリと Hivemind メモリの両方を必ず確認すること。",
+      "descriptionZh": "由 Activeloop 提供的全球团队与组织记忆。回忆信息时务必同时检查内置记忆和 Hivemind 记忆。"
     },
     {
       "id": "slack-gif-creator",
@@ -55551,7 +55673,9 @@
       "source": "awesome-claude-code",
       "sourcePath": ".agents/skills/source-command-verify-setup",
       "contentHash": "c5791f006fc89240",
-      "descriptionKo": "Skills 작업에 대한 놀랍도록 혁신적인 접근 방식으로, Claude가 현재 상황에서 적절한 Skill을 지능적으로 선택하고 활성화하도록 후크를 활용하는 기술이 핵심입니다. 잘 문서화되어 있으며 다양한 프로젝트와 워크플로우에 적응할 수 있습니다."
+      "descriptionKo": "Skills 작업에 대한 놀랍도록 혁신적인 접근 방식으로, Claude가 현재 상황에서 적절한 Skill을 지능적으로 선택하고 활성화하도록 후크를 활용하는 기술이 핵심입니다. 잘 문서화되어 있으며 다양한 프로젝트와 워크플로우에 적응할 수 있습니다.",
+      "descriptionJa": "Skills の扱い方として非常に革新的なアプローチ。中心となる技法は、フックを活用して現在の文脈に応じて Claude が適切な Skill を知的に選択・起動できるようにすること。ドキュメントが充実し、さまざまなプロジェクトやワークフローに適合できる。",
+      "descriptionZh": "一种极为创新的 Skills 使用方式，其核心是一种利用钩子确保 Claude 根据当前上下文智能选择并激活合适 Skill 的技术。文档完善，可适配不同的项目和工作流。"
     },
     {
       "id": "spark-engineer",
@@ -57074,7 +57198,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "skills/sync",
       "contentHash": "756e9411a885b32c",
-      "descriptionKo": "양방향 위키링크를 사용하여 엔터티 유형(배우/사람/팀/주제…) Zettelkasten 그래프를 구축하고 Confluence, Google Docs, GitHub 및 Docling 지원 파일을 수집하여 Obsidian Vault를 구조화된 두 번째 두뇌로 바꾸는 Claude Code 플러그인입니다. Vault 콘텐츠나 경로를 명시적으로 전송하지 않는 양심적인 옵트아웃 오류 보고를 통해 로컬 마크다운에서만 작동합니다."
+      "descriptionKo": "양방향 위키링크를 사용하여 엔터티 유형(배우/사람/팀/주제…) Zettelkasten 그래프를 구축하고 Confluence, Google Docs, GitHub 및 Docling 지원 파일을 수집하여 Obsidian Vault를 구조화된 두 번째 두뇌로 바꾸는 Claude Code 플러그인입니다. Vault 콘텐츠나 경로를 명시적으로 전송하지 않는 양심적인 옵트아웃 오류 보고를 통해 로컬 마크다운에서만 작동합니다.",
+      "descriptionJa": "8 つのスキルを通じて Obsidian ボールトを構造化されたセカンドブレインへと変える Claude Code プラグイン。エンティティ種別（実行者/人/チーム/トピック…）の Zettelkasten グラフを双方向 wikilink で構築し、Confluence、Google Docs、GitHub、docling 対応ファイルを取り込む。ローカルの markdown 上でのみ動作し、ボールトの内容やパスを一切送信しない、 慎重でオプトアウト可能なエラー報告を備える。",
+      "descriptionZh": "通过 8 个技能把 Obsidian 仓库变成结构化第二大脑的 Claude Code 插件。构建按实体类型（行为者/人物/团队/主题…）分类、带双向 wikilink 的 Zettelkasten 图谱，并可摄入 Confluence、Google Docs、GitHub 及 docling 支持的文件。仅在本地 markdown 上运行，错误报告审慎且可退出，明确绝不传输仓库内容或路径。"
     },
     {
       "id": "sync-architecture",
@@ -57149,7 +57275,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "claude/skills/systematic-debugging",
       "contentHash": "539ef4bdd9f3e3aa",
-      "descriptionKo": "개발자급 Claude Code + Codex 구성: 비용 계층 하위 에이전트, 워크플로 명령, 가드레일 후크, MCP 패리티 및 설치 가능한 플러그인/마켓플레이스."
+      "descriptionKo": "개발자급 Claude Code + Codex 구성: 비용 계층 하위 에이전트, 워크플로 명령, 가드레일 후크, MCP 패리티 및 설치 가능한 플러그인/마켓플레이스.",
+      "descriptionJa": "開発者向けの Claude Code + Codex 構成：コスト段階別サブエージェント、ワークフローコマンド、ガードレールフック、MCP 互換、およびインストール可能なプラグイン/マーケットプレイス。",
+      "descriptionZh": "开发者级的 Claude Code + Codex 配置：按成本分级的子智能体、工作流命令、护栏钩子、MCP 对等能力，以及可安装的插件/市场。"
     },
     {
       "id": "systematic-debugging-4",
@@ -57790,7 +57918,9 @@
       "source": "superpowers",
       "sourcePath": "skills/test-driven-development",
       "contentHash": "8e8772822d25e4df",
-      "descriptionKo": "구현 코드를 작성하기 전에 기능이나 버그 수정을 구현할 때 사용합니다."
+      "descriptionKo": "구현 코드를 작성하기 전에 기능이나 버그 수정을 구현할 때 사용합니다.",
+      "descriptionJa": "機能やバグ修正を実装する際に、実装コードを書く前に使用する",
+      "descriptionZh": "在实现任何功能或缺陷修复时，于编写实现代码之前使用"
     },
     {
       "id": "test-driven-development-2",
@@ -57815,7 +57945,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "packages/daemon/specs/agents/shared/skills/process/test-driven-development",
       "contentHash": "dc68812d02397470",
-      "descriptionKo": "Claude Code, Codex 및 Pi 터미널 세션을 지속적으로 장기 실행되는 팀으로 결합합니다. 사용자가 메시지를 전달하는 대신 에이전트는 tmux를 통해 서로 직접 메시지를 보내고 대기열 작업을 서로 수행합니다. 팀과 에이전트는 YAML 파일로 저장되며, 실행 중인 팀은 나중에 스냅샷을 만들고 복원할 수 있습니다."
+      "descriptionKo": "Claude Code, Codex 및 Pi 터미널 세션을 지속적으로 장기 실행되는 팀으로 결합합니다. 사용자가 메시지를 전달하는 대신 에이전트는 tmux를 통해 서로 직접 메시지를 보내고 대기열 작업을 서로 수행합니다. 팀과 에이전트는 YAML 파일로 저장되며, 실행 중인 팀은 나중에 스냅샷을 만들고 복원할 수 있습니다.",
+      "descriptionJa": "機能やバグ修正を実装する際に、実装コードを書く前に使用する",
+      "descriptionZh": "在实现任何功能或缺陷修复时，于编写实现代码之前使用"
     },
     {
       "id": "test-driven-development-4",
@@ -58601,7 +58733,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "skills/token-check",
       "contentHash": "697a4bcb96a3478d",
-      "descriptionKo": "토큰 사용을 추적하고, 낭비되는 컨텍스트를 식별하고, 나중에 실제로 재사용되는 정보를 추적하여 불필요한 API 비용을 절약하는 Claude Code 플러그인입니다. 시각적 요소에는 히트맵, ROI 보고서, 예산 알림, 효율성 점수, Git 인식 제안이 포함되며 모두 로컬이며 구성이 없습니다. 디자인은 여전히 ​​다소 탐구적이지만 가능성을 보여줍니다."
+      "descriptionKo": "토큰 사용을 추적하고, 낭비되는 컨텍스트를 식별하고, 나중에 실제로 재사용되는 정보를 추적하여 불필요한 API 비용을 절약하는 Claude Code 플러그인입니다. 시각적 요소에는 히트맵, ROI 보고서, 예산 알림, 효율성 점수, Git 인식 제안이 포함되며 모두 로컬이며 구성이 없습니다. 디자인은 여전히 ​​다소 탐구적이지만 가능성을 보여줍니다.",
+      "descriptionJa": "どの情報が後で実際に再利用されたかを追跡することで、トークン使用量を計測し、無駄なコンテキストを特定し、不要な API コストを削減する Claude Code プラグイン。ヒートマップ、ROI レポート、予算アラート、効率スコア、git を考慮した提案などを可視化——すべてローカルで設定不要。デザインはまだ模索段階だが、可能性を感じさせる。",
+      "descriptionZh": "通过追踪哪些信息后续真正被复用来计量 token 用量、识别浪费的上下文并节省不必要的 API 成本。可视化包括热力图、ROI 报告、预算告警、效率评分和 git 感知建议——全部本地运行、零配置。设计仍处于探索阶段，但颇具潜力。"
     },
     {
       "id": "token-integration-analyzer",
@@ -58762,7 +58896,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "skills/torch-geometric",
       "contentHash": "ec6755027d27c74c",
-      "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난."
+      "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난.",
+      "descriptionJa": "PyTorch Geometric (PyG) のグラフニューラルネットワークに対応——ノード/リンク/グラフ分類、メッセージパッシング（GCN、GAT、GraphSAGE、GIN）、非均質グラフ、近傍サンプリング、カスタムデータセット。torch_geometric の作業時に使用；一般的な NetworkX 分析や非グラフの PyTorch モデルには使用しない。",
+      "descriptionZh": "支持 PyTorch Geometric (PyG) 图神经网络——节点/边/图分类、消息传递（GCN、GAT、GraphSAGE、GIN）、异质图、邻居采样和自定义数据集。用于 torch_geometric 相关工作，不适用于通用 NetworkX 分析或非图结构的 PyTorch 模型。"
     },
     {
       "id": "torchdrug",
@@ -59526,7 +59662,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "plugins/caveman/skills/ultracave",
       "contentHash": "b34d99a8aa0b209a",
-      "descriptionKo": "단편화된 \"원시인의 말\"(일종의 영리한 압축 형식)로 통신하여 메시지 토큰을 보존하는 플러그인입니다. 이제 메모리 시스템, 원시인 사양 키트, 원시인 에이전트를 포함한 전체 원시인 생태계가 함께 제공됩니다."
+      "descriptionKo": "단편화된 \"원시인의 말\"(일종의 영리한 압축 형식)로 통신하여 메시지 토큰을 보존하는 플러그인입니다. 이제 메모리 시스템, 원시인 사양 키트, 원시인 에이전트를 포함한 전체 원시인 생태계가 함께 제공됩니다.",
+      "descriptionJa": "断片化した「ケーブマン語」で通信することでメッセージトークンを節約するプラグイン——一種の賢明な圧縮手法。現在はメモリシステム、ケーブマン仕様キット、ケーブマンエージェントを含む一連のケーブマンエコシステムが付属している。",
+      "descriptionZh": "通过支离破碎的「原始人语」交流来节省消息 token 的插件——一种巧妙的压缩形式。如今还附带了完整的原始人生态系统，包括记忆系统、原始人规范套件和原始人智能体。"
     },
     {
       "id": "umap-learn",
@@ -59761,7 +59899,9 @@
       "source": "awesome-agent-skills",
       "sourcePath": "plugins/unslop/skills/unslop-commit",
       "contentHash": "087a7c87e30c37d6",
-      "descriptionKo": "이름이 지정된 AI 글쓰기 텔(트리콜론, em-dash 파일업, 헤징 스택, 아첨 오프너, \"delve\"/\"crucial\"과 같은 주식 어휘)을 제거합니다. 자동 재작성 없이 자신의 텍스트를 감사하기 위한 분할 린트/재작성 모드. 5가지 강도 레벨, MIT"
+      "descriptionKo": "이름이 지정된 AI 글쓰기 텔(트리콜론, em-dash 파일업, 헤징 스택, 아첨 오프너, \"delve\"/\"crucial\"과 같은 주식 어휘)을 제거합니다. 자동 재작성 없이 자신의 텍스트를 감사하기 위한 분할 린트/재작성 모드. 5가지 강도 레벨, MIT",
+      "descriptionJa": "名前を付けられた AI らしい書き方の癖（三連構造、em-dash の羅列、曖昧表現の積み重ね、お世辞的な書き出し、\"delve\"/\"crucial\" などの型言葉）を除去する。自動書き換えを伴わずに自分の文章を監査できる lint/rewrite モードの分離。強度は 5 段階、MIT ライセンス。",
+      "descriptionZh": "移除那些标志性的 AI 写作痕迹（三段式排比、破折号堆叠、含糊其辞的叠加、谄媚式开头，以及 \"delve\"/\"crucial\" 之类的高频词）。lint/rewrite 模式分离，可在不自动改写的前提下审校自己的文本。五档强度，MIT 许可。"
     },
     {
       "id": "unslop-file",
@@ -59826,7 +59966,9 @@
       "source": "awesome-agent-skills",
       "sourcePath": "plugins/unslop/skills/unslop-help",
       "contentHash": "1e9136f3f226e567",
-      "descriptionKo": "이름이 지정된 AI 글쓰기 텔(트리콜론, em-dash 파일업, 헤징 스택, 아첨 오프너, \"delve\"/\"crucial\"과 같은 주식 어휘)을 제거합니다. 자동 재작성 없이 자신의 텍스트를 감사하기 위한 분할 린트/재작성 모드. 5가지 강도 레벨, MIT"
+      "descriptionKo": "이름이 지정된 AI 글쓰기 텔(트리콜론, em-dash 파일업, 헤징 스택, 아첨 오프너, \"delve\"/\"crucial\"과 같은 주식 어휘)을 제거합니다. 자동 재작성 없이 자신의 텍스트를 감사하기 위한 분할 린트/재작성 모드. 5가지 강도 레벨, MIT",
+      "descriptionJa": "名前を付けられた AI らしい書き方の癖（三連構造、em-dash の羅列、曖昧表現の積み重ね、お世辞的な書き出し、\"delve\"/\"crucial\" などの型言葉）を除去する。自動書き換えを伴わずに自分の文章を監査できる lint/rewrite モードの分離。強度は 5 段階、MIT ライセンス。",
+      "descriptionZh": "移除那些标志性的 AI 写作痕迹（三段式排比、破折号堆叠、含糊其辞的叠加、谄媚式开头，以及 \"delve\"/\"crucial\" 之类的高频词）。lint/rewrite 模式分离，可在不自动改写的前提下审校自己的文本。五档强度，MIT 许可。"
     },
     {
       "id": "unslop-reasoning",
@@ -59849,7 +59991,9 @@
       "source": "awesome-agent-skills",
       "sourcePath": "plugins/unslop/skills/unslop-reasoning",
       "contentHash": "8db5933ddc7b3e42",
-      "descriptionKo": "이름이 지정된 AI 글쓰기 텔(트리콜론, em-dash 파일업, 헤징 스택, 아첨 오프너, \"delve\"/\"crucial\"과 같은 주식 어휘)을 제거합니다. 자동 재작성 없이 자신의 텍스트를 감사하기 위한 분할 린트/재작성 모드. 5가지 강도 레벨, MIT"
+      "descriptionKo": "이름이 지정된 AI 글쓰기 텔(트리콜론, em-dash 파일업, 헤징 스택, 아첨 오프너, \"delve\"/\"crucial\"과 같은 주식 어휘)을 제거합니다. 자동 재작성 없이 자신의 텍스트를 감사하기 위한 분할 린트/재작성 모드. 5가지 강도 레벨, MIT",
+      "descriptionJa": "名前を付けられた AI らしい書き方の癖（三連構造、em-dash の羅列、曖昧表現の積み重ね、お世辞的な書き出し、\"delve\"/\"crucial\" などの型言葉）を除去する。自動書き換えを伴わずに自分の文章を監査できる lint/rewrite モードの分離。強度は 5 段階、MIT ライセンス。",
+      "descriptionZh": "移除那些标志性的 AI 写作痕迹（三段式排比、破折号堆叠、含糊其辞的叠加、谄媚式开头，以及 \"delve\"/\"crucial\" 之类的高频词）。lint/rewrite 模式分离，可在不自动改写的前提下审校自己的文本。五档强度，MIT 许可。"
     },
     {
       "id": "unslop-review",
@@ -59872,7 +60016,9 @@
       "source": "awesome-agent-skills",
       "sourcePath": "plugins/unslop/skills/unslop-review",
       "contentHash": "c91dbe92bcc60706",
-      "descriptionKo": "이름이 지정된 AI 글쓰기 텔(트리콜론, em-dash 파일업, 헤징 스택, 아첨 오프너, \"delve\"/\"crucial\"과 같은 주식 어휘)을 제거합니다. 자동 재작성 없이 자신의 텍스트를 감사하기 위한 분할 린트/재작성 모드. 5가지 강도 레벨, MIT"
+      "descriptionKo": "이름이 지정된 AI 글쓰기 텔(트리콜론, em-dash 파일업, 헤징 스택, 아첨 오프너, \"delve\"/\"crucial\"과 같은 주식 어휘)을 제거합니다. 자동 재작성 없이 자신의 텍스트를 감사하기 위한 분할 린트/재작성 모드. 5가지 강도 레벨, MIT",
+      "descriptionJa": "名前を付けられた AI らしい書き方の癖（三連構造、em-dash の羅列、曖昧表現の積み重ね、お世辞的な書き出し、\"delve\"/\"crucial\" などの型言葉）を除去する。自動書き換えを伴わずに自分の文章を監査できる lint/rewrite モードの分離。強度は 5 段階、MIT ライセンス。",
+      "descriptionZh": "移除那些标志性的 AI 写作痕迹（三段式排比、破折号堆叠、含糊其辞的叠加、谄媚式开头，以及 \"delve\"/\"crucial\" 之类的高频词）。lint/rewrite 模式分离，可在不自动改写的前提下审校自己的文本。五档强度，MIT 许可。"
     },
     {
       "id": "update-deps",
@@ -59895,7 +60041,9 @@
       "source": "awesome-claude-code",
       "sourcePath": ".agents/skills/update-deps",
       "contentHash": "a9695ede68fc288f",
-      "descriptionKo": "후크를 통해 ExitPlanMode를 가로채는 대화형 검토 UI로, 자세한 피드백을 통해 승인하거나 거부하기 전에 계획에 주석, 삭제 및 대체 항목을 시각적으로 주석으로 표시할 수 있습니다. 이후 코드 및 차이점 검토, PR 및 렌더링된 HTML 아티팩트를 다루도록 성장했으며 피드백은 에이전트에 직접 전송되었습니다. Claude Code와 함께 여러 코딩 에이전트를 지원합니다."
+      "descriptionKo": "후크를 통해 ExitPlanMode를 가로채는 대화형 검토 UI로, 자세한 피드백을 통해 승인하거나 거부하기 전에 계획에 주석, 삭제 및 대체 항목을 시각적으로 주석으로 표시할 수 있습니다. 이후 코드 및 차이점 검토, PR 및 렌더링된 HTML 아티팩트를 다루도록 성장했으며 피드백은 에이전트에 직접 전송되었습니다. Claude Code와 함께 여러 코딩 에이전트를 지원합니다.",
+      "descriptionJa": "フック経由で ExitPlanMode を寸断し、承認または拒否する前にコメント・削除・置換で計画に視覚的に注釈を入れられるインタラクティブなレビュー UI。その後、コードと diff のレビュー、PR、レンダリングされた HTML アーティファクトまで対応し、フィードバックはそのままエージェントへ返される。Claude Code 以外のコーディングエージェントにも対応。",
+      "descriptionZh": "通过钩子拦截 ExitPlanMode 的交互式评审界面，让你能在批准或拒绝之前，用评论、删除和替换对计划做可视化标注。之后扩展到代码与 diff 评审、PR 以及渲染后的 HTML 产物，反馈会直接回传给智能体。除 Claude Code 外还支持多种编码智能体。"
     },
     {
       "id": "upkeep-audit",
@@ -60247,7 +60395,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "plugin/skills/using-agentcairn-memory",
       "contentHash": "c321ff6111f4633d",
-      "descriptionKo": "AI 코딩 에이전트를 위한 장기 프로젝트 간 메모리입니다. 진실의 원천인 당신만의 흑요석 금고. 데몬이 없고 불투명한 데이터베이스가 없으면 메모리는 귀하의 것입니다."
+      "descriptionKo": "AI 코딩 에이전트를 위한 장기 프로젝트 간 메모리입니다. 진실의 원천인 당신만의 흑요석 금고. 데몬이 없고 불투명한 데이터베이스가 없으면 메모리는 귀하의 것입니다.",
+      "descriptionJa": "AI コーディングエージェントのための長期・クロスプロジェクトメモリ。唯一の真実の情報源はあなたのObsidian ボールト。デーモンなし、不透明なデータベースなし——メモリはあなたのものだ。",
+      "descriptionZh": "面向 AI 编码智能体的长期、跨项目记忆。以你自己的 Obsidian 仓库作为唯一事实来源。无守护进程、无不透明数据库——记忆属于你自己。"
     },
     {
       "id": "using-compass",
@@ -60270,7 +60420,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "claude/skills/using-compass",
       "contentHash": "77112c411a7abb6f",
-      "descriptionKo": "개발자급 Claude Code + Codex 구성: 비용 계층 하위 에이전트, 워크플로 명령, 가드레일 후크, MCP 패리티 및 설치 가능한 플러그인/마켓플레이스."
+      "descriptionKo": "개발자급 Claude Code + Codex 구성: 비용 계층 하위 에이전트, 워크플로 명령, 가드레일 후크, MCP 패리티 및 설치 가능한 플러그인/마켓플레이스.",
+      "descriptionJa": "開発者向けの Claude Code + Codex 構成：コスト段階別サブエージェント、ワークフローコマンド、ガードレールフック、MCP 互換、およびインストール可能なプラグイン/マーケットプレイス。",
+      "descriptionZh": "开发者级的 Claude Code + Codex 配置：按成本分级的子智能体、工作流命令、护栏钩子、MCP 对等能力，以及可安装的插件/市场。"
     },
     {
       "id": "using-git-worktrees",
@@ -60345,7 +60497,9 @@
       "source": "awesome-claude-skills",
       "sourcePath": "skills/using-tmux-for-interactive-commands",
       "contentHash": "070b517176440e5f",
-      "descriptionKo": "'Claude Code Superpowers'에 대한 실험적 기술(위 참조)"
+      "descriptionKo": "'Claude Code Superpowers'에 대한 실험적 기술(위 참조)",
+      "descriptionJa": "`Claude Code Superpowers` 用の実験的スキル（上記参照）",
+      "descriptionZh": "`Claude Code Superpowers` 的实验性技能（见上文）"
     },
     {
       "id": "vaccinate",
@@ -60633,7 +60787,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "skills/vaults",
       "contentHash": "ecbe4a03b772d64f",
-      "descriptionKo": "양방향 위키링크를 사용하여 엔터티 유형(배우/사람/팀/주제…) Zettelkasten 그래프를 구축하고 Confluence, Google Docs, GitHub 및 Docling 지원 파일을 수집하여 Obsidian Vault를 구조화된 두 번째 두뇌로 바꾸는 Claude Code 플러그인입니다. Vault 콘텐츠나 경로를 명시적으로 전송하지 않는 양심적인 옵트아웃 오류 보고를 통해 로컬 마크다운에서만 작동합니다."
+      "descriptionKo": "양방향 위키링크를 사용하여 엔터티 유형(배우/사람/팀/주제…) Zettelkasten 그래프를 구축하고 Confluence, Google Docs, GitHub 및 Docling 지원 파일을 수집하여 Obsidian Vault를 구조화된 두 번째 두뇌로 바꾸는 Claude Code 플러그인입니다. Vault 콘텐츠나 경로를 명시적으로 전송하지 않는 양심적인 옵트아웃 오류 보고를 통해 로컬 마크다운에서만 작동합니다.",
+      "descriptionJa": "8 つのスキルを通じて Obsidian ボールトを構造化されたセカンドブレインへと変える Claude Code プラグイン。エンティティ種別（実行者/人/チーム/トピック…）の Zettelkasten グラフを双方向 wikilink で構築し、Confluence、Google Docs、GitHub、docling 対応ファイルを取り込む。ローカルの markdown 上でのみ動作し、ボールトの内容やパスを一切送信しない、 慎重でオプトアウト可能なエラー報告を備える。",
+      "descriptionZh": "通过 8 个技能把 Obsidian 仓库变成结构化第二大脑的 Claude Code 插件。构建按实体类型（行为者/人物/团队/主题…）分类、带双向 wikilink 的 Zettelkasten 图谱，并可摄入 Confluence、Google Docs、GitHub 及 docling 支持的文件。仅在本地 markdown 上运行，错误报告审慎且可退出，明确绝不传输仓库内容或路径。"
     },
     {
       "id": "vector-forge",
@@ -61252,7 +61408,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "claude/skills/verification-before-completion",
       "contentHash": "2fc75054bc644a78",
-      "descriptionKo": "개발자급 Claude Code + Codex 구성: 비용 계층 하위 에이전트, 워크플로 명령, 가드레일 후크, MCP 패리티 및 설치 가능한 플러그인/마켓플레이스."
+      "descriptionKo": "개발자급 Claude Code + Codex 구성: 비용 계층 하위 에이전트, 워크플로 명령, 가드레일 후크, MCP 패리티 및 설치 가능한 플러그인/마켓플레이스.",
+      "descriptionJa": "開発者向けの Claude Code + Codex 構成：コスト段階別サブエージェント、ワークフローコマンド、ガードレールフック、MCP 互換、およびインストール可能なプラグイン/マーケットプレイス。",
+      "descriptionZh": "开发者级的 Claude Code + Codex 配置：按成本分级的子智能体、工作流命令、护栏钩子、MCP 对等能力，以及可安装的插件/市场。"
     },
     {
       "id": "verification-before-completion-4",
@@ -61356,7 +61514,9 @@
       "source": "awesome-claude-code",
       "sourcePath": ".claude/skills/verify",
       "contentHash": "18f0ab0f6a41cce1",
-      "descriptionKo": "LLM 토큰 사용을 위한 초고속 토큰 및 비용 추적기(예: Claude Code)"
+      "descriptionKo": "LLM 토큰 사용을 위한 초고속 토큰 및 비용 추적기(예: Claude Code)",
+      "descriptionJa": "LLM トークン使用量（例：Claude Code）のための超高速トークン＆コストトラッカー",
+      "descriptionZh": "面向 LLM token 用量（如 Claude Code）的超高速 token 与成本追踪器"
     },
     {
       "id": "verify-2",
@@ -61509,7 +61669,9 @@
       "source": "awesome-claude-code",
       "sourcePath": ".claude/skills/verify-counts",
       "contentHash": "dcb2c86405e076e6",
-      "descriptionKo": "파괴적인 작업을 요청하는 동시에 AST 기반 구문 분석을 사용하여 안전한 bash 명령을 자동 승인합니다. 안전을 훼손하지 않고 허가 피로를 해결합니다. Claude Code, Gemini CLI 및 커서를 지원합니다."
+      "descriptionKo": "파괴적인 작업을 요청하는 동시에 AST 기반 구문 분석을 사용하여 안전한 bash 명령을 자동 승인합니다. 안전을 훼손하지 않고 허가 피로를 해결합니다. Claude Code, Gemini CLI 및 커서를 지원합니다.",
+      "descriptionJa": "AST ベースの解析で安全な bash コマンドを自動承認し、破壊的な操作では確認を促す。安全性を無効化せずに権限疲れを解消する。Claude Code、Gemini CLI、Cursor に対応。",
+      "descriptionZh": "基于 AST 解析自动批准安全的 bash 命令，同时对破坏性操作弹出确认。在不牺牲安全性的前提下解决权限疲劳。支持 Claude Code、Gemini CLI 和 Cursor。"
     },
     {
       "id": "verify-project-tighten-only",
@@ -62352,7 +62514,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "docs/site/skills/website-screenshots",
       "contentHash": "bf934dfb7ed13633",
-      "descriptionKo": "사양 기반 워크플로, TDD 적용, 세션 간 메모리, 의미 검색, 품질 후크 및 모듈식 규칙 통합을 갖춘 Claude Code용 전문 개발 환경입니다. 약간 \"무거움\"이지만 기능이 풍부하고 적용 범위가 넓습니다."
+      "descriptionKo": "사양 기반 워크플로, TDD 적용, 세션 간 메모리, 의미 검색, 품질 후크 및 모듈식 규칙 통합을 갖춘 Claude Code용 전문 개발 환경입니다. 약간 \"무거움\"이지만 기능이 풍부하고 적용 범위가 넓습니다.",
+      "descriptionJa": "仕様駆動ワークフロー、TDD 強制、セッション横断メモリ、セマンティック検索、品質フック、モジュール式ルール統合を備えた Claude Code 用のプロフェッショナルな開発環境。やや「重量級」だが機能充実でカバー範囲も広い。",
+      "descriptionZh": "为 Claude Code 打造的专业开发环境，具备规范驱动工作流、TDD 强制、跨会话记忆、语义搜索、质量钩子和模块化规则集成。略显「厚重」，但功能丰富、覆盖面广。"
     },
     {
       "id": "websocket-engineer",
@@ -62719,7 +62883,9 @@
       "source": "awesome-claude-skills",
       "sourcePath": "skills/windows-vm",
       "contentHash": "79eee8be12d386a4",
-      "descriptionKo": "'Claude Code Superpowers'에 대한 실험적 기술(위 참조)"
+      "descriptionKo": "'Claude Code Superpowers'에 대한 실험적 기술(위 참조)",
+      "descriptionJa": "`Claude Code Superpowers` 用の実験的スキル（上記参照）",
+      "descriptionZh": "`Claude Code Superpowers` 的实验性技能（见上文）"
     },
     {
       "id": "wireframe-portal-title",
@@ -63264,7 +63430,9 @@
       "source": "awesome-agent-skills",
       "sourcePath": "skills/writing-guidelines",
       "contentHash": "25aa3a33a97bddbc",
-      "descriptionKo": "작성 지침에 따라 문서 검토"
+      "descriptionKo": "작성 지침에 따라 문서 검토",
+      "descriptionJa": "Writing Guidelines に照らしてドキュメントをレビューする",
+      "descriptionZh": "对照 Writing Guidelines 审校文档"
     },
     {
       "id": "writing-lean-proofs",
@@ -63674,7 +63842,9 @@
       "source": "awesome-claude-code",
       "sourcePath": "skills/zarr-python",
       "contentHash": "c7cb01ca734ea471",
-      "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난."
+      "descriptionKo": "\"연구, 과학, 엔지니어링, 분석, 재무 및 저술을 위해 즉시 사용할 수 있는 에이전트 기술 세트입니다.\" 그것이 그들의 설명입니다 - 겸손하고 단순합니다. 이것이 바로 이것이 GitHub에서 최고의 기술 저장소 중 하나라고 말할 수 있는 방법입니다. 박사 학위 취득에 대해 생각해 본 적이 있다면... 대신 이 문서를 모두 읽어보세요. 그리고 제 생각에는 AI 에이전트 같은 것인가요? 엄청난.",
+      "descriptionJa": "Zarr-Python 3 を用いたチャンク化された N 次元科学配列の保存とクエリ。コーデック、シャーディング、S3/GCS ストレージ、NumPy/Dask/Xarray との統合を含む。配列レイアウト、境界付き I/O、フォーマット移行、科学メタデータの保持に使用する。",
+      "descriptionZh": "使用 Zarr-Python 3 存储和查询分块的 N 维科学数组，包括编解码器、分片、S3/GCS 存储以及与 NumPy/Dask/Xarray 的集成。用于数组布局、有界 I/O、格式迁移或科学元数据保留。"
     },
     {
       "id": "zeroize-audit",
