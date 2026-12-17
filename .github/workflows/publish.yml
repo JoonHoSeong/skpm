@@ -1,11 +1,11 @@
 name: Publish CLI to npm
 
 on:
-  # cli-v0.1.0 형태의 태그를 push 하면 해당 버전으로 npm 배포
+  # cli-v0.2.1 형태의 태그를 push 하거나 수동 실행(workflow_dispatch)으로 npm 배포
   push:
     tags:
       - "cli-v*"
-
+  workflow_dispatch: {}
 
 jobs:
   publish:
@@ -33,12 +33,14 @@ jobs:
           pnpm --filter @skillbrew/cli typecheck
           pnpm --filter @skillbrew/cli build
 
-      - name: Smoke test before publish
+      - name: Test & smoke test before publish
         run: |
+          node --test packages/cli/scripts/*.test.mjs
           node packages/cli/dist/index.js --version
           node packages/cli/dist/index.js search commit
 
       - name: Check tag matches package version
+        if: github.ref_type == 'tag'
         run: |
           PKG_VERSION=$(node -p "require('./packages/cli/package.json').version")
           TAG_VERSION="${GITHUB_REF_NAME#cli-v}"
@@ -49,4 +51,10 @@ jobs:
 
       - name: Publish @skillbrew/cli
         working-directory: packages/cli
-        run: npm publish --access public --ignore-scripts
+        env:
+          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          if [ -n "$NPM_TOKEN" ]; then
+            printf '//registry.npmjs.org/:_authToken=%s\n' "$NPM_TOKEN" > ~/.npmrc
+          fi
+          npm publish --access public --ignore-scripts

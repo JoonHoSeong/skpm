@@ -60,8 +60,11 @@ test("reject conflicting flags, edited files and symlinks", t => {
   assert.equal(run("init", "--all").status, 1);
   assert.equal(readFileSync(edited, "utf8"), "local");
   assert.ok(!existsSync(join(cwd, ".agents")));
+  assert.equal(run("init", "--target", "cursor", "--force").status, 0);
+  assert.match(readFileSync(edited, "utf8"), /^---\nname: skillbrew\ndescription:/);
   symlinkSync(home, join(cwd, ".claude"), "dir");
   assert.equal(run("init", "--target", "claude").status, 1);
+  assert.equal(run("init", "--target", "claude", "--force").status, 1);
   assert.ok(!existsSync(join(home, skill)));
 });
 
@@ -95,4 +98,20 @@ test("global init registers all 13 agents, aliases and Antigravity detection", t
   assert.ok(existsSync(join(cwd, ".kiro", skill)));
   assert.equal(run("init", "--target", "hermess", "--global").status, 0);
   assert.ok(existsSync(join(home, ".hermes", skill)));
+});
+
+test("doctor reports detected agents and detects outdated meta-skill", t => {
+  const { cwd, run } = setup(t);
+  mkdirSync(join(cwd, ".gemini", "config"), { recursive: true });
+  assert.equal(run("init").status, 0);
+  const okDoc = run("doctor");
+  assert.equal(okDoc.status, 0, okDoc.stderr);
+  assert.match(okDoc.stdout, /antigravity/);
+  assert.match(okDoc.stdout, /✓ 최신/);
+
+  writeFileSync(join(cwd, ".agents", skill), "outdated");
+  const warnDoc = run("doctor");
+  assert.equal(warnDoc.status, 0, warnDoc.stderr);
+  assert.match(warnDoc.stdout, /갱신 필요/);
+  assert.match(warnDoc.stdout, /--force/);
 });

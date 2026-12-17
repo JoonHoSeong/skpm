@@ -1,8 +1,9 @@
 import chalk from "chalk";
-import { resolveInstallPaths, TARGET_PATHS, type Target } from "@skillbrew/registry";
+import { PORTABLE_SKILL_TARGETS, resolveInstallPaths, TARGET_PATHS, type Target } from "@skillbrew/registry";
+import { detectLocale, localizedDescription } from "../lib/locale.js";
 import { activeRegistry } from "../lib/remote.js";
 
-export async function runInfo(id: string): Promise<void> {
+export async function runInfo(id: string, opts: { lang?: string } = {}): Promise<void> {
   const { registry } = await activeRegistry();
   const skill = registry.skills.find(s => s.id === id);
   if (!skill) {
@@ -12,7 +13,13 @@ export async function runInfo(id: string): Promise<void> {
   }
 
   console.log(chalk.bold(`\n📦 ${skill.name} `) + chalk.dim(`v${skill.version} · by ${skill.author}`));
-  console.log(`\n  ${skill.description}\n`);
+  const loc = localizedDescription(skill, detectLocale(opts.lang));
+  if (loc) {
+    console.log(`\n  ${chalk.bold(loc.label)} ${loc.text}`);
+    console.log(`  ${chalk.dim("EN")} ${skill.description}\n`);
+  } else {
+    console.log(`\n  ${skill.description}\n`);
+  }
   if (skill.longDescription) {
     console.log(indent(skill.longDescription, 4) + "\n");
   }
@@ -23,6 +30,12 @@ export async function runInfo(id: string): Promise<void> {
     chalk.bold("  Targets  ") +
       skill.targets.map((t) => (t === "claude" ? chalk.green(t) : t)).join(", ")
   );
+  if (skill.files.includes("SKILL.md")) {
+    const extraPortable = PORTABLE_SKILL_TARGETS.filter((t) => !skill.targets.includes(t));
+    if (extraPortable.length > 0) {
+      console.log(chalk.bold("  Portable ") + extraPortable.join(", ") + chalk.dim(" (SKILL.md 호환)"));
+    }
+  }
 
   console.log(chalk.bold("\n  Files (원본)"));
   for (const f of skill.files) console.log("   - " + f);

@@ -33,10 +33,25 @@ export function canonicalTarget(name: string) {
   return TARGET_ALIASES[name] ?? name;
 }
 
+export function detectAgents(base: string, includeGlobalOnly = false): string[] {
+  const available = agents.filter(a => a.name !== "hermes" || includeGlobalOnly);
+  return available
+    .filter(({ markers }) => markers.some(marker => existsSync(join(base, marker))))
+    .map(a => a.name);
+}
+
+export function readMetaSkillTemplate(): string {
+  return readFileSync(
+    new URL(import.meta.url.endsWith(".ts") ? "../../../meta-skill/SKILL.md" : "./SKILL.md", import.meta.url),
+    "utf8"
+  );
+}
+
 interface InitOptions {
   target?: string;
   all?: boolean;
   global?: boolean;
+  force?: boolean;
 }
 
 export function runInit(opts: InitOptions, version: string) {
@@ -44,9 +59,10 @@ export function runInit(opts: InitOptions, version: string) {
   const target = canonicalTarget(opts.target ?? "");
   if (target === "hermes" && !opts.global) throw new Error("Hermes Agent 등록에는 --global이 필요합니다.");
   const available = agents.filter(a => a.name !== "hermes" || opts.global);
-  const detect = (base: string) => available.filter(({ markers }) =>
-    markers.some(marker => existsSync(join(base, marker)))
-  );
+  const detect = (base: string) => {
+    const names = new Set(detectAgents(base, Boolean(opts.global)));
+    return available.filter(a => names.has(a.name));
+  };
   let selected = target ? available.filter(a => a.name === target)
     : opts.all ? available : detect(root);
   if (!selected.length && !opts.global && !opts.target) selected = detect(homedir());
@@ -64,7 +80,7 @@ export function runInit(opts: InitOptions, version: string) {
     throw new Error("기존 설치 기록을 확인하세요: " + log);
   }
 
-  const template = readFileSync(new URL(import.meta.url.endsWith(".ts") ? "../../../meta-skill/SKILL.md" : "./SKILL.md", import.meta.url), "utf8");
+  const template = readMetaSkillTemplate();
   // Check every destination before writing so a conflict cannot leave --all half installed.
   const plans = selected.map(({ name }) => {
     let file = root;
@@ -85,21 +101,24 @@ export function runInit(opts: InitOptions, version: string) {
       }
     }
     const exists = existsSync(file);
-    if (exists && readFileSync(file, "utf8") !== template) {
-      throw new Error("기존 파일을 보호하기 위해 등록을 중단했습니다: " + file);
+    const overwrite = exists && readFileSync(file, "utf8") !== template;
+    if (overwrite && !opts.force) {
+      throw new Error(
+        `기존 파일을 보호하기 위해 등록을 중단했습니다: ${file} (최신 버전으로 갱신하려면 --force를 사용하세요)`
+      );
     }
-    return { name, file, exists };
+    return { name, file, exists, overwrite };
   });
 
   const written = new Set<string>();
-  for (const { name, file, exists } of plans) {
-    if (exists) {
+  for (const { name, file, exists, overwrite } of plans) {
+    if (exists && !overwrite) {
       console.log(name + " 기존 파일 유지 · " + file);
       continue;
     }
     if (!written.has(file)) {
       mkdirSync(dirname(file), { recursive: true });
-      writeFileSync(file, template, { flag: "wx" });
+      writeFileSync(file, template, { flag: overwrite ? "w" : "wx" });
       written.add(file);
     }
     const entry = {
@@ -109,7 +128,7 @@ export function runInit(opts: InitOptions, version: string) {
     };
     if (opts.global) upsertGlobalInstalled(entry);
     else upsertInstalled(root, entry);
-    console.log(name + " 등록 완료 · " + file);
+    console.log(name + (overwrite ? " 갱신 완료 · " : " 등록 완료 · ") + file);
   }
   console.log('새 에이전트 세션에서 "Skillbrew로 Terraform 스킬 찾아줘"라고 요청해 보세요.');
 }

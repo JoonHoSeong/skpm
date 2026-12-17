@@ -53,6 +53,21 @@ export function selectRegistry(url: string) {
   save(config, JSON.stringify({ ...readConfig(), registryUrl: url }, null, 2));
 }
 
+export function cachedRegistryInfo(): {
+  url: string;
+  cached: boolean;
+  updatedAt?: string;
+  skillCount?: number;
+} {
+  const url = readConfig().registryUrl ?? DEFAULT_URL;
+  try {
+    const registry = RegistrySchema.parse(JSON.parse(readFileSync(indexPath(url), "utf8")));
+    return { url, cached: true, updatedAt: registry.updatedAt, skillCount: registry.skills.length };
+  } catch {
+    return { url, cached: false };
+  }
+}
+
 export async function activeRegistry() {
   const url = readConfig().registryUrl ?? DEFAULT_URL;
   let registry: Registry;
