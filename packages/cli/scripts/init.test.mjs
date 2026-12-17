@@ -29,10 +29,10 @@ test("detect project agents, repeat safely and remove all targets", t => {
   assert.equal(run("init", "--all").status, 0);
   const log = () => readFileSync(join(cwd, ".skpm.json"), "utf8");
   const before = log();
-  assert.equal(JSON.parse(before).skills.length, 5);
+  assert.equal(JSON.parse(before).skills.length, 11);
   assert.equal(run("init", "--all").status, 0);
   assert.equal(log(), before);
-  for (const dir of [".agents", ".claude", ".cursor", ".kiro", ".pi"]) {
+  for (const dir of [".agents", ".claude", ".cursor", ".windsurf", ".gemini", ".github", ".opencode", ".cline", ".roo", ".kiro", ".pi"]) {
     assert.match(readFileSync(join(cwd, dir, skill), "utf8"), /^---\nname: skillbrew\ndescription:/);
   }
   assert.equal(run("remove", "skillbrew").status, 0);
@@ -65,20 +65,32 @@ test("reject conflicting flags, edited files and symlinks", t => {
   assert.ok(!existsSync(join(home, skill)));
 });
 
-test("global init registers all six agents and respects Pi and Hermes scopes", t => {
+test("global init registers all 13 agents, aliases and Antigravity detection", t => {
   const { cwd, home, run } = setup(t);
   assert.equal(run("init", "--target", "hermes").status, 1);
   assert.equal(existsSync(join(cwd, ".hermes")), false);
   mkdirSync(join(home, ".hermes"));
   mkdirSync(join(home, ".pi"));
+  mkdirSync(join(home, ".gemini", "config"), { recursive: true });
   assert.equal(run("init", "--global").status, 0);
   assert.ok(existsSync(join(home, ".hermes", skill)));
   assert.ok(existsSync(join(home, ".pi/agent", skill)));
+  assert.ok(existsSync(join(home, ".gemini/config", skill)));
+  assert.equal(existsSync(join(home, ".gemini", skill)), false);
   assert.equal(run("init", "--all", "--global").status, 0);
-  const dirs = [".agents", ".claude", ".cursor", ".kiro", ".pi/agent", ".hermes"];
-  for (const dir of dirs) assert.ok(existsSync(join(home, dir, skill)));
+  const dirs = [
+    ".agents", ".claude", ".cursor", ".codeium/windsurf", ".gemini/config",
+    ".gemini", ".copilot", ".config/opencode", ".cline", ".roo", ".kiro", ".pi/agent", ".hermes",
+  ];
+  for (const dir of dirs) assert.ok(existsSync(join(home, dir, skill)), dir);
   assert.equal(run("remove", "skillbrew", "--global").status, 0);
-  for (const dir of dirs) assert.ok(!existsSync(join(home, dir, skill)));
+  for (const dir of dirs) assert.ok(!existsSync(join(home, dir, skill)), dir);
+  assert.equal(run("init", "--target", "agy").status, 0);
+  assert.ok(existsSync(join(cwd, ".agents", skill)));
+  assert.equal(run("init", "--target", "agy", "--global").status, 0);
+  assert.ok(existsSync(join(home, ".gemini/config", skill)));
+  assert.equal(run("init", "--target", "gemini-cli").status, 0);
+  assert.ok(existsSync(join(cwd, ".gemini", skill)));
   assert.equal(run("init", "--target", "kiro-cli").status, 0);
   assert.ok(existsSync(join(cwd, ".kiro", skill)));
   assert.equal(run("init", "--target", "hermess", "--global").status, 0);

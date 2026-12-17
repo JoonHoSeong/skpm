@@ -11,6 +11,7 @@ import {
   TARGET_PATHS,
   GLOBAL_TARGET_PATHS,
   SUPPORTED_TARGETS,
+  PORTABLE_SKILL_TARGETS,
 } from "./schema";
 
 /**
@@ -45,6 +46,7 @@ export {
   TARGET_PATHS,
   GLOBAL_TARGET_PATHS,
   SUPPORTED_TARGETS,
+  PORTABLE_SKILL_TARGETS,
 };
 export type { Registry, Skill, Target };
 

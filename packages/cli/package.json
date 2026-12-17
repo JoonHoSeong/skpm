@@ -1,6 +1,6 @@
 {
   "name": "@skillbrew/cli",
-  "version": "0.1.3",
+  "version": "0.2.0",
   "description": "AI Agent Skill Package Manager — 검색, 조회, 설치, 목록",
   "license": "MIT",
   "type": "module",

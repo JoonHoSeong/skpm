@@ -19,7 +19,7 @@ description: Skillbrew로 AI 에이전트 스킬을 검색, 비교, 추천, 설�
 - 설치할 ID, 대상, 범위를 확인한다. 명시적으로 요청한 범위 안에서 설치하고, 추천만 요청한 경우 설치 전에 승인을 받는다.
 - `skillbrew add terraform-engineer --target claude`처럼 실제 ID와 지원 대상을 지정한다. 프로젝트 루트에서 실행하며 모든 프로젝트에서 사용할 때만 `--global`을 붙인다.
 - Codex의 .agents/skills 또는 Cursor의 .cursor/skills에 설치하려면 `--target custom --dir .agents/skills` 또는 `--target custom --dir .cursor/skills`를 사용한다. 전역 custom 설치는 절대 경로를 지정한다. 대상에 맞는 SKILL.md가 포함되는지 먼저 확인한다.
-- Kiro CLI는 `--target kiro`, Pi는 `--target pi`를 사용한다. Hermes Agent는 `--target hermes --global`만 지원하므로 사용자 홈에 설치할 의사를 먼저 확인한다. 세 대상은 루트에 SKILL.md가 필요하며, 개별 스킬의 도구 의존성도 확인한다.
+- Antigravity(`--target antigravity` 또는 `agy`), Gemini CLI(`--target gemini` 또는 `gemini-cli`), GitHub Copilot(`--target copilot`), OpenCode(`--target opencode`), Cline(`--target cline`), Roo Code(`--target roo`), Kiro CLI(`--target kiro`), Pi(`--target pi`), Hermes Agent(`--target hermes --global`)를 지원한다. Hermes Agent는 전역 전용이므로 사용자 홈에 설치할 의사를 먼저 확인한다. 이 대상들은 루트에 SKILL.md가 필요하며, 개별 스킬의 도구 의존성도 확인한다.
 - 기존 파일을 덮어쓰는 `--force` 옵션은 사용자 동의 없이 사용하지 않는다.
 - `skillbrew list`로 설치 결과를 확인하고, 실제 경로와 필요한 세션 재시작을 안내한다.
 - 제거할 때는 ID와 범위를 확인한다. `skillbrew remove <id>`는 해당 범위에서 같은 ID의 모든 대상 설치본을 제거한다. 전역 설치본은 `--global`을 붙인다.

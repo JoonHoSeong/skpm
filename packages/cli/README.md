@@ -46,6 +46,13 @@ skillbrew init
 skillbrew init --target codex
 skillbrew init --target claude
 skillbrew init --target cursor
+skillbrew init --target windsurf
+skillbrew init --target antigravity   # 또는 agy
+skillbrew init --target gemini        # 또는 gemini-cli
+skillbrew init --target copilot
+skillbrew init --target opencode
+skillbrew init --target cline
+skillbrew init --target roo
 skillbrew init --target kiro-cli
 skillbrew init --target pi
 skillbrew init --target hermes --global
@@ -53,18 +60,25 @@ skillbrew init --all
 skillbrew init --all --global
 ```
 
-기본 명령은 프로젝트의 에이전트 설정을 감지합니다. 단서가 없으면 홈 디렉터리에서 감지하고, 감지된 도구 모두에 현재 프로젝트 기준으로 등록합니다. `--all`은 감지 여부와 관계없이 프로젝트용 다섯 도구를 설정합니다. `--all --global`은 Hermes Agent까지 여섯 도구에 등록합니다. 사용자 홈에 등록하려면 `skillbrew init --target codex --global`처럼 실행하세요.
+기본 명령은 프로젝트의 에이전트 설정을 감지합니다. 단서가 없으면 홈 디렉터리에서 감지하고, 감지된 도구 모두에 현재 프로젝트 기준으로 등록합니다. `--all`은 감지 여부와 관계없이 프로젝트용 12개 도구를 설정합니다. `--all --global`은 Hermes Agent까지 13개 도구에 등록합니다. 사용자 홈에 등록하려면 `skillbrew init --target antigravity --global`처럼 실행하세요.
 
 | 대상 | 등록 경로 |
 | --- | --- |
 | Codex | `.agents/skills/skillbrew/SKILL.md` |
 | Claude Code | `.claude/skills/skillbrew/SKILL.md` |
 | Cursor | `.cursor/skills/skillbrew/SKILL.md` |
+| Windsurf | `.windsurf/skills/skillbrew/SKILL.md` 또는 전역 `~/.codeium/windsurf/skills/skillbrew/SKILL.md` |
+| Antigravity | `.agents/skills/skillbrew/SKILL.md` 또는 전역 `~/.gemini/config/skills/skillbrew/SKILL.md` |
+| Gemini CLI | `.gemini/skills/skillbrew/SKILL.md` |
+| GitHub Copilot | `.github/skills/skillbrew/SKILL.md` 또는 전역 `~/.copilot/skills/skillbrew/SKILL.md` |
+| OpenCode | `.opencode/skills/skillbrew/SKILL.md` 또는 전역 `~/.config/opencode/skills/skillbrew/SKILL.md` |
+| Cline | `.cline/skills/skillbrew/SKILL.md` |
+| Roo Code | `.roo/skills/skillbrew/SKILL.md` |
 | Kiro CLI | `.kiro/skills/skillbrew/SKILL.md` |
 | Pi | `.pi/skills/skillbrew/SKILL.md` 또는 전역 `~/.pi/agent/skills/skillbrew/SKILL.md` |
 | Hermes Agent | `~/.hermes/skills/skillbrew/SKILL.md` (전역 전용) |
 
-`add`에서도 `--target kiro` 또는 `--target kiro-cli`, `--target pi`, `--target hermes --global`을 사용할 수 있습니다. 세 대상은 루트에 `SKILL.md`가 있는 스킬을 설치할 수 있습니다. 설치 전 도구별 요구 사항을 확인하세요.
+`add`에서도 `--target antigravity`(`agy`), `--target gemini`(`gemini-cli`), `--target copilot`, `--target opencode`, `--target cline`, `--target roo`, `--target kiro`(`kiro-cli`), `--target pi`, `--target hermes --global`을 사용할 수 있습니다. 이 대상들은 루트에 `SKILL.md`가 있는 스킬을 설치할 수 있습니다. 설치 전 도구별 요구 사항을 확인하세요.
 
 등록은 오프라인에서 실행되며 기존 파일을 덮어쓰지 않습니다. 새 에이전트 세션에서 “Skillbrew로 Terraform 관련 스킬을 찾아서 추천해 줘”라고 요청하세요. 에이전트가 셸에서 CLI를 실행할 수 있어야 합니다.
 
@@ -91,7 +105,7 @@ skillbrew add terraform-engineer --target cursor --global
 skillbrew remove terraform-engineer --global
 ```
 
-지원 대상은 `claude`, `cursor`, `windsurf`, `codex`, `kiro`, `pi`, `hermes`, `harness`, `custom`입니다. 스킬마다 지원하는 대상이 다릅니다. `custom`은 `--dir`로 경로를 지정하세요. `--force`는 기존 파일을 덮어쓸 수 있습니다.
+지원 대상은 `claude`, `cursor`, `windsurf`, `codex`, `antigravity`, `gemini`, `copilot`, `opencode`, `cline`, `roo`, `kiro`, `pi`, `hermes`, `harness`, `custom`입니다. 스킬마다 지원하는 대상이 다릅니다. `custom`은 `--dir`로 경로를 지정하세요. `--force`는 기존 파일을 덮어쓸 수 있습니다.
 
 ## 레지스트리 갱신
 

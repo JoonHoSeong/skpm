@@ -6,6 +6,12 @@ export const SUPPORTED_TARGETS = [
   "cursor",
   "windsurf",
   "codex",
+  "antigravity",
+  "gemini",
+  "copilot",
+  "opencode",
+  "cline",
+  "roo",
   "kiro",
   "pi",
   "hermes",
@@ -16,12 +22,31 @@ export const SUPPORTED_TARGETS = [
 export const TargetSchema = z.enum(SUPPORTED_TARGETS);
 export type Target = z.infer<typeof TargetSchema>;
 
+/** SKILL.md 기반 포터블 설치를 지원하는 타깃 목록 */
+export const PORTABLE_SKILL_TARGETS: readonly Exclude<Target, "custom">[] = [
+  "antigravity",
+  "gemini",
+  "copilot",
+  "opencode",
+  "cline",
+  "roo",
+  "kiro",
+  "pi",
+  "hermes",
+];
+
 /** 타깃 도구별 스킬 설치 표준 경로 (프로젝트 루트 기준) */
 export const TARGET_PATHS: Record<Exclude<Target, "custom">, string> = {
   claude: ".claude/skills",
   cursor: ".cursor/rules",
   windsurf: ".windsurf/rules",
   codex: ".codex/skills",
+  antigravity: ".agents/skills",
+  gemini: ".gemini/skills",
+  copilot: ".github/skills",
+  opencode: ".opencode/skills",
+  cline: ".cline/skills",
+  roo: ".roo/skills",
   kiro: ".kiro/skills",
   pi: ".pi/skills",
   hermes: ".hermes/skills",
@@ -34,6 +59,12 @@ export const GLOBAL_TARGET_PATHS: Record<Exclude<Target, "custom">, string> = {
   cursor: ".cursor/rules",
   windsurf: ".windsurf/rules",
   codex: ".codex/skills",
+  antigravity: ".gemini/config/skills",
+  gemini: ".gemini/skills",
+  copilot: ".copilot/skills",
+  opencode: ".config/opencode/skills",
+  cline: ".cline/skills",
+  roo: ".roo/skills",
   kiro: ".kiro/skills",
   pi: ".pi/agent/skills",
   hermes: ".hermes/skills",

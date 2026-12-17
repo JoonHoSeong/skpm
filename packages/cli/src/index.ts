@@ -13,7 +13,7 @@ const program = new Command();
 program
   .name("skillbrew")
   .description("AI Agent Skill Package Manager — 검색, 조회, 설치, 목록")
-  .version("0.1.3");
+  .version("0.2.0");
 
 program
   .command("init")
@@ -39,7 +39,7 @@ program
   .command("add")
   .description("스킬 설치 (다중 ID 가능, --global 로 전역 설치)")
   .argument("<skill-ids...>", "스킬 ID (공백으로 여러 개)")
-  .option("-t, --target <target>", "설치 타깃 (claude|cursor|windsurf|codex|kiro|kiro-cli|pi|hermes|harness|custom)", "claude")
+  .option("-t, --target <target>", "설치 타깃 (claude|cursor|windsurf|codex|antigravity|agy|gemini|copilot|opencode|cline|roo|kiro|kiro-cli|pi|hermes|harness|custom)", "claude")
   .option("-g, --global", "전역(사용자 홈) 설치 — 모든 프로젝트에서 사용", false)
   .option("--dir <path>", "custom 타깃의 설치 기준 디렉터리")
   .option("-f, --force", "미지원 타깃/기존 파일 덮어쓰기 허용", false)

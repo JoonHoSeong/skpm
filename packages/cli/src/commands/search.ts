@@ -33,5 +33,5 @@ export async function runSearch(keyword: string): Promise<void> {
       ])
     )
   );
-  console.log(chalk.dim(`\n상세: skillbrew info <id> | 설치: skillbrew add <id> --target <claude|cursor|windsurf|codex|kiro|pi|hermes|custom>\n`));
+  console.log(chalk.dim(`\n상세: skillbrew info <id> | 설치: skillbrew add <id> --target <claude|cursor|windsurf|codex|antigravity|gemini|copilot|opencode|cline|roo|kiro|pi|hermes|harness|custom>\n`));
 }

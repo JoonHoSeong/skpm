@@ -41,6 +41,10 @@ test("remote-only package validates before writing and reuses cached files", t =
   }
   assert.equal(run("offline", "add", "commit-crafter", "--target", "hermes").status, 1);
   for (const [target, dir, ...scope] of [
+    ["antigravity", ".agents"], ["agy", ".gemini/config", "--global"],
+    ["gemini", ".gemini"], ["copilot", ".github"], ["copilot", ".copilot", "--global"],
+    ["opencode", ".opencode"], ["opencode", ".config/opencode", "--global"],
+    ["cline", ".cline"], ["roo", ".roo"],
     ["kiro-cli", ".kiro"], ["pi", ".pi"], ["pi", ".pi/agent", "--global"],
     ["hermes", ".hermes", "--global"],
   ]) {

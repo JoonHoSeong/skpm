@@ -4,6 +4,7 @@ import {
   GLOBAL_TARGET_PATHS,
   TARGET_PATHS,
   SUPPORTED_TARGETS,
+  PORTABLE_SKILL_TARGETS,
   type Target,
 } from "@skillbrew/registry";
 import { lstatSync, mkdirSync, existsSync, writeFileSync } from "node:fs";
@@ -86,7 +87,7 @@ export async function runAdd(ids: string[], opts: AddOptions): Promise<void> {
       continue;
     }
 
-    const portable = ["kiro", "pi", "hermes"].includes(target) && skill.files.includes("SKILL.md");
+    const portable = (PORTABLE_SKILL_TARGETS as readonly string[]).includes(target) && skill.files.includes("SKILL.md");
     if (target !== "custom" && !portable && !skill.targets.includes(target) && !opts.force) {
       console.error(
         chalk.yellow(

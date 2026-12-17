@@ -42,12 +42,32 @@ const ALL_TARGETS = [
   "cursor",
   "windsurf",
   "codex",
+  "antigravity",
+  "gemini",
+  "copilot",
+  "opencode",
+  "cline",
+  "roo",
   "kiro",
   "pi",
   "hermes",
   "harness",
   "custom",
 ] as const;
+
+/** SKILL.md 기반 포터블/커스텀 타깃 (공식 targets 미포함 시에도 --force 불필요) */
+const PORTABLE_OR_CUSTOM = new Set([
+  "custom",
+  "antigravity",
+  "gemini",
+  "copilot",
+  "opencode",
+  "cline",
+  "roo",
+  "kiro",
+  "pi",
+  "hermes",
+]);
 
 /**
  * 한국어 → 영어 검색 키워드 매핑
@@ -329,7 +349,7 @@ function GeneratePanel({
   }
 
   function commandFor(t: string): string {
-    const needsForce = !["custom", "kiro", "pi", "hermes"].includes(t) && selected.some((s) => !s.targets.includes(t));
+    const needsForce = !PORTABLE_OR_CUSTOM.has(t) && selected.some((s) => !s.targets.includes(t));
     return (
       `npx @skillbrew/cli add ${ids}` +
       ` --target ${t}` +
@@ -479,11 +499,11 @@ function GeneratePanel({
             <div className="space-y-2">
               {orderedTargets.map((t, idx) => {
                 const needsForce =
-                  !["custom", "kiro", "pi", "hermes"].includes(t) && selected.some((s) => !s.targets.includes(t));
+                  !PORTABLE_OR_CUSTOM.has(t) && selected.some((s) => !s.targets.includes(t));
                 return (
                   <div key={t}>
                     <div className="flex items-center gap-2 rounded-md bg-zinc-950 px-3 py-2 dark:bg-black">
-                      <span className="mono w-14 shrink-0 text-[10px] text-zinc-500">
+                      <span className="mono min-w-20 shrink-0 text-[10px] text-zinc-500">
                         [{t}]
                       </span>
                       <code className="mono flex-1 overflow-x-auto whitespace-nowrap text-xs text-emerald-400">
