@@ -5,10 +5,13 @@ on:
   push:
     tags:
       - "cli-v*"
-  workflow_dispatch: {}
+
 
 jobs:
   publish:
+    permissions:
+      contents: read
+      id-token: write
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -19,17 +22,16 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
+          node-version: 24
           cache: pnpm
-          registry-url: "https://registry.npmjs.org/"
 
       - run: pnpm install --frozen-lockfile
 
       - name: Validate + build
         run: |
-          pnpm --filter @skpm/registry test
-          pnpm --filter @skpm/cli typecheck
-          pnpm --filter @skpm/cli build
+          pnpm --filter @skillbrew/registry test
+          pnpm --filter @skillbrew/cli typecheck
+          pnpm --filter @skillbrew/cli build
 
       - name: Smoke test before publish
         run: |
@@ -37,7 +39,6 @@ jobs:
           node packages/cli/dist/index.js search commit
 
       - name: Check tag matches package version
-        if: startsWith(github.ref, 'refs/tags/cli-v')
         run: |
           PKG_VERSION=$(node -p "require('./packages/cli/package.json').version")
           TAG_VERSION="${GITHUB_REF_NAME#cli-v}"
@@ -46,7 +47,6 @@ jobs:
             exit 1
           fi
 
-      - name: Publish @skpm/cli
-        run: pnpm --filter @skpm/cli publish --access public --no-git-checks
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Publish @skillbrew/cli
+        working-directory: packages/cli
+        run: npm publish --access public --ignore-scripts

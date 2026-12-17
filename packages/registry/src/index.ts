@@ -29,7 +29,7 @@ function resolveRegistryPath(): string {
   for (let i = 0; i < 8; i++) {
     const candidate = join(dir, "registry.json");
     if (existsSync(candidate)) return candidate;
-    const nm = join(dir, "node_modules/@skpm/registry/registry.json");
+    const nm = join(dir, "node_modules/@skillbrew/registry/registry.json");
     if (existsSync(nm)) return nm;
     dir = dirname(dir);
   }

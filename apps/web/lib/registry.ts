@@ -4,7 +4,7 @@
  */
 import { existsSync } from "node:fs";
 import { dirname, join } from "node:path";
-import { loadRegistry, type Skill } from "@skpm/registry";
+import { loadRegistry, type Skill } from "@skillbrew/registry";
 
 function registryRoot(): string {
   if (process.env.SKPM_REGISTRY_DIR) return process.env.SKPM_REGISTRY_DIR;

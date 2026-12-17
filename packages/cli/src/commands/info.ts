@@ -1,14 +1,12 @@
 import chalk from "chalk";
-import { resolveInstallPaths, TARGET_PATHS, type Target } from "@skpm/registry";
-import { findSkill } from "../lib/remote.js";
-import { existsSync, readFileSync } from "node:fs";
-import { join } from "node:path";
-import { resolveSkillsDir } from "../lib/skills-dir.js";
+import { resolveInstallPaths, TARGET_PATHS, type Target } from "@skillbrew/registry";
+import { activeRegistry } from "../lib/remote.js";
 
-export function runInfo(id: string): void {
-  const skill = findSkill(id);
+export async function runInfo(id: string): Promise<void> {
+  const { registry } = await activeRegistry();
+  const skill = registry.skills.find(s => s.id === id);
   if (!skill) {
-    console.error(chalk.red(`✗ "${id}" 스킬을 찾을 수 없습니다. skpm search 로 검색해 보세요.`));
+    console.error(chalk.red(`✗ "${id}" 스킬을 찾을 수 없습니다. skillbrew search 로 검색해 보세요.`));
     process.exitCode = 1;
     return;
   }
@@ -27,15 +25,7 @@ export function runInfo(id: string): void {
   );
 
   console.log(chalk.bold("\n  Files (원본)"));
-  const skillsDir = resolveSkillsDir();
-  for (const f of skill.files) {
-    const abs = join(skillsDir, skill.id, f);
-    const size = existsSync(abs)
-      ? `${(readFileSync(abs).byteLength / 1024).toFixed(1)}KB`
-      : chalk.red("missing");
-    console.log(`   - ${f}  ${chalk.dim(`(${size})`)}`);
-  }
-
+  for (const f of skill.files) console.log("   - " + f);
   console.log(chalk.bold("\n  설치 시 기록될 경로"));
   for (const target of skill.targets) {
     const base = target === "custom" ? ".skpm/skills" : TARGET_PATHS[target as Exclude<Target, "custom">];
@@ -45,7 +35,7 @@ export function runInfo(id: string): void {
     }
   }
   console.log(
-    chalk.dim(`\n  설치: npx skpm add ${skill.id} --target ${skill.targets[0]}\n`)
+    chalk.dim(`\n  설치: npx @skillbrew/cli add ${skill.id} --target ${skill.targets[0]}\n`)
   );
 }
 

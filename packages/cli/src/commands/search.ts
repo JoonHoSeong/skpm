@@ -1,14 +1,13 @@
 import chalk from "chalk";
-import { activeRegistry, searchSkillsLocal } from "../lib/remote.js";
+import { activeRegistry } from "../lib/remote.js";
 import { renderTable, truncate } from "../lib/table.js";
 
-export function runSearch(keyword: string): void {
-  const { source } = activeRegistry();
-  if (source === "remote-cache") {
-    console.log(chalk.dim("(원격 캐시 레지스트리 사용 — 최신 상태는 skpm update 로 갱신 가능)"));
-  }
-  const results = searchSkillsLocal(keyword);
-
+export async function runSearch(keyword: string): Promise<void> {
+  const { registry } = await activeRegistry();
+  const q = keyword.toLowerCase();
+  const results = registry.skills.filter(s =>
+    [s.name, s.description, s.descriptionKo, ...s.tags].some(value => value?.toLowerCase().includes(q))
+  );
   if (results.length === 0) {
     console.log(chalk.yellow(`"${keyword}" 에 해당하는 스킬이 없습니다.`));
     process.exitCode = 1;
@@ -34,5 +33,5 @@ export function runSearch(keyword: string): void {
       ])
     )
   );
-  console.log(chalk.dim(`\n상세: skpm info <id> | 설치: skpm add <id> --target <claude|cursor|windsurf|codex|custom>\n`));
+  console.log(chalk.dim(`\n상세: skillbrew info <id> | 설치: skillbrew add <id> --target <claude|cursor|windsurf|codex|kiro|pi|hermes|custom>\n`));
 }

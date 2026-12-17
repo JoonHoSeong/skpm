@@ -8,6 +8,7 @@ export const SUPPORTED_TARGETS = [
   "codex",
   "kiro",
   "pi",
+  "hermes",
   "harness",
   "custom",
 ] as const;
@@ -21,8 +22,9 @@ export const TARGET_PATHS: Record<Exclude<Target, "custom">, string> = {
   cursor: ".cursor/rules",
   windsurf: ".windsurf/rules",
   codex: ".codex/skills",
-  kiro: ".kiro/steering",
+  kiro: ".kiro/skills",
   pi: ".pi/skills",
+  hermes: ".hermes/skills",
   harness: ".agents/skills",
 };
 
@@ -32,8 +34,9 @@ export const GLOBAL_TARGET_PATHS: Record<Exclude<Target, "custom">, string> = {
   cursor: ".cursor/rules",
   windsurf: ".windsurf/rules",
   codex: ".codex/skills",
-  kiro: ".kiro/steering",
+  kiro: ".kiro/skills",
   pi: ".pi/agent/skills",
+  hermes: ".hermes/skills",
   harness: ".agents/skills",
 };
 

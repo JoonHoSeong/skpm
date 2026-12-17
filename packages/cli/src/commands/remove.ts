@@ -18,8 +18,8 @@ function cleanEmptyDirs(dir: string): void {
 }
 
 /**
- * skpm remove — 설치된 스킬 파일과 기록 제거
- *   skpm remove <skill-id...> [--global]
+ * skillbrew remove — 설치된 스킬 파일과 기록 제거
+ *   skillbrew remove <skill-id...> [--global]
  */
 export function runRemove(ids: string[], opts: RemoveOptions): void {
   const projectRoot = process.cwd();

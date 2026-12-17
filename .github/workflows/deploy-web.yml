@@ -44,7 +44,7 @@ jobs:
 
       - name: Build (SSG — registry.json 포함)
         if: steps.web.outputs.exists == 'true'
-        run: pnpm --filter @skpm/registry test && pnpm --filter @skpm/web build
+        run: pnpm --filter @skillbrew/registry test && pnpm --filter @skillbrew/web build
 
       - name: Check Vercel secrets
         if: steps.web.outputs.exists == 'true'

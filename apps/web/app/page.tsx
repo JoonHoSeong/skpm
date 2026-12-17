@@ -1,5 +1,5 @@
 import { getSkills } from "@/lib/registry";
-import { SUPPORTED_TARGETS } from "@skpm/registry";
+import { SUPPORTED_TARGETS } from "@skillbrew/registry";
 import type { SkillCard } from "@/components/SkillSearch";
 import { HomeContent } from "@/components/HomeContent";
 

@@ -1,18 +1,18 @@
 {
-  "name": "@skpm/cli",
-  "version": "0.1.0",
+  "name": "@skillbrew/cli",
+  "version": "0.1.3",
   "description": "AI Agent Skill Package Manager — 검색, 조회, 설치, 목록",
   "license": "MIT",
   "type": "module",
   "bin": {
-    "skpm": "dist/index.js"
+    "skillbrew": "dist/index.js"
   },
   "files": [
     "dist"
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/joonhoseong/skpm.git",
+    "url": "git+https://github.com/JoonHoSeong/skpm.git",
     "directory": "packages/cli"
   },
   "publishConfig": {
@@ -39,7 +39,7 @@
     "commander": "^12.1.0"
   },
   "devDependencies": {
-    "@skpm/registry": "workspace:*",
+    "@skillbrew/registry": "workspace:*",
     "@types/node": "^22.10.0",
     "esbuild": "^0.24.0",
     "tsx": "^4.19.2",

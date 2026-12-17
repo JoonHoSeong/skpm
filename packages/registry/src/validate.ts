@@ -1,5 +1,5 @@
 /**
- * registry.json 검증 스크립트 — `pnpm --filter @skpm/registry test`
+ * registry.json 검증 스크립트 — `pnpm --filter @skillbrew/registry test`
  */
 import { readFileSync, existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";

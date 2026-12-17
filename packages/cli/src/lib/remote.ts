@@ -1,134 +1,102 @@
-/**
- * 원격 레지스트리 지원
- *
- * - ~/.skpm/config.json 에 registryUrl 을 등록하면 `skpm update` 로 최신 메타데이터를
- *   ~/.skpm/cache/registry.json 에 받아온다. 이후 search/info/add 는 캐시를 우선 사용.
- * - add 시 스킬 파일이 로컬 번들에 없으면 업스트림 GitHub raw 에서 내려받아
- *   ~/.skpm/cache/files/ 에 캐시한다 (npm 재배포 없이 새 스킬 설치 가능).
- */
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { createHash, randomUUID } from "node:crypto";
+import { mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import { dirname, join } from "node:path";
-import { loadRegistry, RegistrySchema, type Registry, type Skill } from "@skpm/registry";
-import { resolveSkillsDir } from "./skills-dir.js";
+import { RegistrySchema, type Registry, type Skill } from "@skillbrew/registry";
 
-const SKPM_HOME = join(homedir(), ".skpm");
-const CONFIG_FILE = join(SKPM_HOME, "config.json");
-const CACHE_DIR = join(SKPM_HOME, "cache");
+export const DEFAULT_URL = "https://raw.githubusercontent.com/JoonHoSeong/skpm/main/packages/registry/registry.json";
+const home = join(homedir(), ".skpm");
+const config = join(home, "config.json");
+const cache = join(home, "cache", "v2");
+const key = (text: string) => createHash("sha256").update(text).digest("hex");
+const indexPath = (url: string) => join(cache, key(url), "registry.json");
 
-export interface SkpmConfig {
-  /** 원격 registry.json URL (GitHub raw 등) */
-  registryUrl?: string;
+// The original curated entries predate contentHash in the public registry.
+const curated = new Map([
+  ["code-reviewer", "508ec0967023fc6ef2b0c36c77afb479ca027321387a830011d3aa8098ab1441"],
+  ["commit-crafter", "1616057e2f64349bf710de1692f9efb0a8709da91aad43980e89c63881cd8c7b"],
+  ["ts-strict-guard", "3d41d2f4780324212b39424cd50e6f545c4826b6e12bd12ae5899092e713da70"],
+]);
+
+function save(path: string, data: string | Buffer) {
+  mkdirSync(dirname(path), { recursive: true });
+  const tmp = path + "." + randomUUID();
+  writeFileSync(tmp, data, { mode: 0o600 });
+  renameSync(tmp, path);
 }
 
-export function readConfig(): SkpmConfig {
+function readConfig(): { registryUrl?: string } {
+  try { return JSON.parse(readFileSync(config, "utf8")); }
+  catch (e) {
+    if ((e as NodeJS.ErrnoException).code === "ENOENT") return {};
+    throw e;
+  }
+}
+
+async function request(url: string) {
+  const parsed = new URL(url);
+  if (parsed.protocol !== "https:" || parsed.username || parsed.password) {
+    throw new Error("인증 정보가 없는 HTTPS 레지스트리 주소를 사용하세요.");
+  }
+  const response = await fetch(parsed, { signal: AbortSignal.timeout(30000), redirect: "error" });
+  if (!response.ok) throw new Error(`HTTP ${response.status}: ${parsed.pathname}`);
+  return response;
+}
+
+export async function refresh(url = readConfig().registryUrl ?? DEFAULT_URL) {
+  const registry = RegistrySchema.parse(await (await request(url)).json());
+  save(indexPath(url), JSON.stringify(registry));
+  return registry;
+}
+
+export function selectRegistry(url: string) {
+  save(config, JSON.stringify({ ...readConfig(), registryUrl: url }, null, 2));
+}
+
+export async function activeRegistry() {
+  const url = readConfig().registryUrl ?? DEFAULT_URL;
+  let registry: Registry;
   try {
-    if (existsSync(CONFIG_FILE)) {
-      return JSON.parse(readFileSync(CONFIG_FILE, "utf8")) as SkpmConfig;
+    registry = RegistrySchema.parse(JSON.parse(readFileSync(indexPath(url), "utf8")));
+  } catch {
+    registry = await refresh(url);
+  }
+  return { registry, url };
+}
+
+function matches(files: Map<string, Buffer>, expected: string) {
+  const hash = createHash("sha256");
+  for (const rel of [...files.keys()].sort((a, b) => a.localeCompare(b, "en"))) {
+    hash.update(rel + "\0").update(files.get(rel)!).update("\0");
+  }
+  return hash.digest("hex").slice(0, expected.length) === expected;
+}
+
+export async function getSkillFiles(url: string, skill: Skill) {
+  const expected = skill.contentHash ?? (url === DEFAULT_URL ? curated.get(skill.id) : undefined);
+  if (!expected || !/^(?:[a-f0-9]{16}|[a-f0-9]{64})$/.test(expected)) {
+    throw new Error(`${skill.id}: 유효한 contentHash가 없습니다.`);
+  }
+  const dir = join(cache, key(url), skill.id, expected);
+  const files = new Map<string, Buffer>();
+  for (const rel of skill.files) {
+    if (rel.split("/").some(p => !p || p === "." || p === ".." || /[\\:\x00]/.test(p))) {
+      throw new Error(`잘못된 파일 경로: ${rel}`);
     }
-  } catch {
-    // 손상 시 기본값
+    try { files.set(rel, readFileSync(join(dir, key(rel)))); }
+    catch (e) { if ((e as NodeJS.ErrnoException).code !== "ENOENT") throw e; }
   }
-  return {};
-}
+  if (files.size === skill.files.length && matches(files, expected)) return files;
 
-export function writeConfig(cfg: SkpmConfig): void {
-  mkdirSync(SKPM_HOME, { recursive: true });
-  writeFileSync(CONFIG_FILE, JSON.stringify(cfg, null, 2) + "\n");
-}
-
-function cacheFile(): string {
-  return join(CACHE_DIR, "registry.json");
-}
-
-/** 원격 registry.json 을 받아 검증 후 캐시에 저장 */
-export async function fetchRemoteRegistry(url: string): Promise<Registry> {
-  const res = await fetch(url, {
-    headers: { "User-Agent": "skpm-cli" },
-    signal: AbortSignal.timeout(30_000),
-  });
-  if (!res.ok) throw new Error(`원격 레지스트리 응답 오류 (${res.status})`);
-  const parsed = RegistrySchema.safeParse(await res.json());
-  if (!parsed.success) {
-    throw new Error("원격 registry.json 이 skpm 스키마와 맞지 않습니다.");
+  files.clear();
+  for (const rel of skill.files) {
+    const path = rel.split("/").map(encodeURIComponent).join("/");
+    const source = new URL(`skills/${skill.id}/${path}`, url);
+    files.set(rel, Buffer.from(await (await request(source.href)).arrayBuffer()));
   }
-  mkdirSync(CACHE_DIR, { recursive: true });
-  writeFileSync(cacheFile(), JSON.stringify(parsed.data, null, 2) + "\n");
-  return parsed.data;
-}
-
-function loadCachedRegistry(): Registry | null {
-  try {
-    if (!existsSync(cacheFile())) return null;
-    return RegistrySchema.parse(JSON.parse(readFileSync(cacheFile(), "utf8")));
-  } catch {
-    return null;
+  if (!matches(files, expected)) {
+    throw new Error(`${skill.id}: 파일 해시 불일치. skillbrew update 후 다시 시도하세요.`);
   }
-}
-
-/** 활성 레지스트리: 원격 캐시(있으면) > 로컬 번들 스냅샷 */
-export function activeRegistry(): { registry: Registry; source: "remote-cache" | "bundled" } {
-  const cfg = readConfig();
-  if (cfg.registryUrl) {
-    const cached = loadCachedRegistry();
-    if (cached) return { registry: cached, source: "remote-cache" };
-  }
-  return { registry: loadRegistry(), source: "bundled" };
-}
-
-export function findSkill(id: string): Skill | undefined {
-  return activeRegistry().registry.skills.find((s) => s.id === id);
-}
-
-export function searchSkillsLocal(keyword: string): Skill[] {
-  const q = keyword.toLowerCase();
-  return activeRegistry().registry.skills.filter(
-    (s) =>
-      s.name.toLowerCase().includes(q) ||
-      s.description.toLowerCase().includes(q) ||
-      (s.descriptionKo ?? "").includes(q) ||
-      s.tags.some((t) => t.toLowerCase().includes(q))
-  );
-}
-
-/**
- * 스킬 파일 내용 확보 — 로컬 번들 → 파일 캐시 → 업스트림 GitHub raw 순
- */
-export async function getSkillFile(skill: Skill, rel: string): Promise<string | null> {
-  // 1. 로컬 번들 (npm 패키지에 동봉된 스냅샷)
-  try {
-    const local = join(resolveSkillsDir(), skill.id, rel);
-    if (existsSync(local)) return readFileSync(local, "utf8");
-  } catch {
-    // 번들 미동봉 환경 무시
-  }
-
-  // 2. 파일 캐시
-  const cachePath = join(CACHE_DIR, "files", skill.id, rel);
-  if (existsSync(cachePath)) return readFileSync(cachePath, "utf8");
-
-  // 3. 업스트림 GitHub raw
-  if (!skill.sourcePath) return null;
-  const ownerRepo = skill.repoUrl
-    .replace(/^https?:\/\/github\.com\//, "")
-    .replace(/\.git$/, "");
-  const branches = [skill.sourceBranch, "main", "master"].filter(Boolean) as string[];
-  for (const b of branches) {
-    const url = `https://raw.githubusercontent.com/${ownerRepo}/${b}/${skill.sourcePath}/${rel}`;
-    try {
-      const r = await fetch(url, {
-        headers: { "User-Agent": "skpm-cli" },
-        signal: AbortSignal.timeout(20_000),
-      });
-      if (r.ok) {
-        const text = await r.text();
-        mkdirSync(dirname(cachePath), { recursive: true });
-        writeFileSync(cachePath, text);
-        return text;
-      }
-    } catch {
-      // 다음 브랜치 시도
-    }
-  }
-  return null;
+  for (const [rel, data] of files) save(join(dir, key(rel)), data);
+  return files;
 }

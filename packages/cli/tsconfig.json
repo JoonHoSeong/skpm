@@ -9,7 +9,7 @@
     "types": ["node"],
     "baseUrl": ".",
     "paths": {
-      "@skpm/registry": ["../registry/src/index.ts"]
+      "@skillbrew/registry": ["../registry/src/index.ts"]
     }
   },
   "include": ["src", "../registry/src"]

@@ -29,7 +29,7 @@ jobs:
       - name: Run upstream sync
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pnpm --filter @skpm/registry sync
+        run: pnpm --filter @skillbrew/registry sync
 
       - name: Dedupe registry
         run: node packages/registry/scripts/dedupe.mjs
@@ -45,7 +45,7 @@ jobs:
           node packages/registry/scripts/translate.mjs --target zh --backend google --limit 300 || true
 
       - name: Validate registry
-        run: pnpm --filter @skpm/registry test
+        run: pnpm --filter @skillbrew/registry test
 
       - name: Commit changes
         id: commit
@@ -71,8 +71,8 @@ jobs:
             자동 수집 결과입니다.
 
             - 소스: awesome-claude-skills (primary), anthropics/skills, obra/superpowers (backup)
-            - 실행: `pnpm --filter @skpm/registry sync`
-            - 검증: `pnpm --filter @skpm/registry test` 통과
+            - 실행: `pnpm --filter @skillbrew/registry sync`
+            - 검증: `pnpm --filter @skillbrew/registry test` 통과
 
             변경된 스킬의 SKILL.md 원문을 확인한 후 머지해 주세요.
           delete-branch: true

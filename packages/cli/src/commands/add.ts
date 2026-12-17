@@ -1,11 +1,13 @@
+import { canonicalTarget } from "./init.js";
 import chalk from "chalk";
 import {
+  GLOBAL_TARGET_PATHS,
   TARGET_PATHS,
   SUPPORTED_TARGETS,
   type Target,
-} from "@skpm/registry";
-import { copyFileSync, mkdirSync, existsSync, writeFileSync } from "node:fs";
-import { findSkill, getSkillFile } from "../lib/remote.js";
+} from "@skillbrew/registry";
+import { lstatSync, mkdirSync, existsSync, writeFileSync } from "node:fs";
+import { activeRegistry, getSkillFiles } from "../lib/remote.js";
 import { homedir } from "node:os";
 import { dirname, join, resolve } from "node:path";
 import { readLog, upsertInstalled, upsertGlobalInstalled } from "../lib/install-log.js";
@@ -25,17 +27,16 @@ function baseDirFor(target: Target, opts: AddOptions, projectRoot: string): stri
     if (opts.global && !p.startsWith("/") && !p.startsWith("~")) return "";
     return p.startsWith("~") ? join(homedir(), p.slice(1)) : resolve(p);
   }
-  const rel = opts.global
-    ? { claude: ".claude/skills", cursor: ".cursor/rules", windsurf: ".windsurf/rules", codex: ".codex/skills", kiro: ".kiro/steering", pi: ".pi/agent/skills", harness: ".agents/skills" }[target]
-    : TARGET_PATHS[target as Exclude<Target, "custom">];
-  return opts.global ? join(homedir(), rel!) : join(projectRoot, rel!);
+  const rel = (opts.global ? GLOBAL_TARGET_PATHS : TARGET_PATHS)[target];
+  return join(opts.global ? homedir() : projectRoot, rel);
 }
 
 export async function runAdd(ids: string[], opts: AddOptions): Promise<void> {
   const projectRoot = process.cwd();
 
   // --- 타깃 검증 ---
-  const target = (opts.target ?? "claude") as Target;
+  const target = canonicalTarget(opts.target ?? "claude") as Target;
+  if (target === "hermes" && !opts.global) throw new Error("Hermes Agent 설치에는 --global이 필요합니다.");
   if (!SUPPORTED_TARGETS.includes(target)) {
     console.error(
       chalk.red(`✗ 알 수 없는 타깃 "${target}" 입니다. 지원 타깃: ${SUPPORTED_TARGETS.join(", ")}`)
@@ -76,16 +77,17 @@ export async function runAdd(ids: string[], opts: AddOptions): Promise<void> {
   let okCount = 0;
   let failCount = 0;
 
+  const { registry, url } = await activeRegistry();
   for (const id of ids) {
-    const skill = findSkill(id);
+    const skill = registry.skills.find(s => s.id === id);
     if (!skill) {
       console.error(chalk.red(`✗ "${id}" 스킬을 찾을 수 없습니다.`));
       failCount++;
       continue;
     }
 
-    // 미지원 타깃 확인 (custom 은 탈출구이므로 예외)
-    if (target !== "custom" && !skill.targets.includes(target) && !opts.force) {
+    const portable = ["kiro", "pi", "hermes"].includes(target) && skill.files.includes("SKILL.md");
+    if (target !== "custom" && !portable && !skill.targets.includes(target) && !opts.force) {
       console.error(
         chalk.yellow(
           `⚠ "${skill.id}" 스킬은 ${target} 타깃을 공식 지원하지 않습니다. (지원: ${skill.targets.join(", ")})\n` +
@@ -97,30 +99,26 @@ export async function runAdd(ids: string[], opts: AddOptions): Promise<void> {
     }
 
     const installedFiles: string[] = [];
-    let failed = false;
-    for (const rel of skill.files) {
-      // 파일 확보: 로컬 번들 → 캐시 → 업스트림 GitHub raw 순
-      const content = await getSkillFile(skill, rel);
-      if (content == null) {
-        console.error(chalk.red(`✗ [${skill.id}] 파일을 확보할 수 없습니다: ${rel}`));
-        failed = true;
-        break;
+    try {
+      const files = await getSkillFiles(url, skill);
+      for (const rel of files.keys()) {
+        let dest = join(baseDir, skill.id);
+        for (const part of ["", ...rel.split("/")]) {
+          dest = join(dest, part);
+          if (lstatSync(dest, { throwIfNoEntry: false })?.isSymbolicLink()) {
+            throw new Error("심볼릭 링크 설치 경로: " + dest);
+          }
+        }
+        if (existsSync(dest) && !opts.force) throw new Error("이미 존재: " + dest);
       }
-      const destDir = join(baseDir, skill.id, dirname(rel));
-      mkdirSync(destDir, { recursive: true });
-      const dest = join(baseDir, skill.id, rel);
-
-      if (existsSync(dest) && !opts.force) {
-        console.error(
-          chalk.yellow(`⚠ 이미 존재: ${dest}\n  덮어쓰려면 --force 를 붙이세요.`)
-        );
-        failed = true;
-        break;
+      for (const [rel, content] of files) {
+        const dest = join(baseDir, skill.id, rel);
+        mkdirSync(dirname(dest), { recursive: true });
+        writeFileSync(dest, content, { flag: opts.force ? "w" : "wx" });
+        installedFiles.push(dest);
       }
-      writeFileSync(dest, content);
-      installedFiles.push(dest);
-    }
-    if (failed) {
+    } catch (error) {
+      console.error(chalk.red(`[${id}] ${(error as Error).message}`));
       failCount++;
       continue;
     }
@@ -143,8 +141,8 @@ export async function runAdd(ids: string[], opts: AddOptions): Promise<void> {
   console.log(
     chalk.dim(
       `\n완료: ${okCount}개 성공${failCount ? chalk.red(`, ${failCount}개 실패`) : ""}` +
-        (opts.global ? chalk.dim(` · 전역 목록: skpm list\n`) : chalk.dim(` · 목록: skpm list\n`))
+        (opts.global ? chalk.dim(` · 전역 목록: skillbrew list\n`) : chalk.dim(` · 목록: skillbrew list\n`))
     )
   );
-  if (okCount === 0) process.exitCode = 1;
+  if (failCount > 0) process.exitCode = 1;
 }

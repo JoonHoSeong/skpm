@@ -43,12 +43,12 @@ const ko: Dict = {
   "stats.sources": "검증된 출처",
   "stats.sources.tip": "스킬을 수집한 GitHub 출처의 수입니다. awesome 리스트, 공식 레포(Anthropic, NVIDIA 등)만 등록해 두었으며, 매주 자동으로 동기화됩니다.",
   "stats.targets": "설치 가능 도구",
-  "stats.targets.tip": "claude, cursor, windsurf, codex, kiro, pi, harness — 도구별 표준 경로에 자동 설치됩니다. 설치 명령어는 카드 선택 후 생성할 수 있습니다.",
+  "stats.targets.tip": "claude, cursor, windsurf, codex, kiro, pi, hermes, harness — 도구별 표준 경로에 자동 설치됩니다. 설치 명령어는 카드 선택 후 생성할 수 있습니다.",
   "stats.price": "이용 요금",
   "stats.price.value": "무료",
   "stats.price.tip": "오픈소스 프로젝트로 모든 기능이 무료입니다. 레지스트리는 매주 자동으로 업데이트됩니다.",
 
-  "disclaimer": "⚠️ 이 레지스트리의 스킬은 커뮤니티 및 제3자가 작성한 것으로, skpm은 원본 저장소의 파일을 그대로 전달합니다. 설치 전 반드시 GitHub에서 원문(SKILL.md)을 확인하시고, 스킬의 선택과 설치·사용에 따른 책임은 사용자 본인에게 있습니다.",
+  "disclaimer": "⚠️ 이 레지스트리의 스킬은 커뮤니티 및 제3자가 작성한 것으로, Skillbrew은 원본 저장소의 파일을 그대로 전달합니다. 설치 전 반드시 GitHub에서 원문(SKILL.md)을 확인하시고, 스킬의 선택과 설치·사용에 따른 책임은 사용자 본인에게 있습니다.",
   "banner.title": "🤖 AI 에이전트 사용자라면 — 메타 스킬을 설치하세요",
   "banner.desc": "이 스킬을 에이전트에게 주면, 사용자 요청만으로 search → info → 승인 → add 워크플로우를 스스로 수행합니다.",
   "banner.cta": "메타 스킬 가이드 →",
@@ -141,7 +141,7 @@ const ko: Dict = {
   "settings.saved": "✓ 저장 완료 — AI 검색이 등록한 LLM을 사용합니다.",
   "settings.note": "참고: 등록한 키가 없으면 AI 검색은 Chrome 내장 AI(로컬 처리)로 동작합니다. 일반 검색(한글 동의어 포함)은 로그인과 무관하게 항상 사용 가능합니다.",
 
-  "footer": "skpm — 오픈소스 AI 에이전트 스킬 패키지 매니저",
+  "footer": "Skillbrew — 오픈소스 AI 에이전트 스킬 패키지 매니저",
   "back": "← 레지스트리로 돌아가기",
 };
 
@@ -164,12 +164,12 @@ const en: Dict = {
   "stats.sources": "Verified sources",
   "stats.sources.tip": "Number of GitHub sources we collect from. Only awesome lists and official repos (Anthropic, NVIDIA, …) are registered, synced automatically every week.",
   "stats.targets": "Installable tools",
-  "stats.targets.tip": "claude, cursor, windsurf, codex, kiro, pi, harness — installed into each tool's standard path. Build install commands after selecting cards.",
+  "stats.targets.tip": "claude, cursor, windsurf, codex, kiro, pi, hermes, harness — installed into each tool's standard path. Build install commands after selecting cards.",
   "stats.price": "Price",
   "stats.price.value": "Free",
   "stats.price.tip": "Open source — every feature is free. The registry updates automatically every week.",
 
-  "disclaimer": "⚠️ Skills in this registry are written by the community and third parties; skpm passes through files from the original repositories as-is. Always review the source (SKILL.md) on GitHub before installing — you are responsible for choosing, installing, and using any skill.",
+  "disclaimer": "⚠️ Skills in this registry are written by the community and third parties; Skillbrew passes through files from the original repositories as-is. Always review the source (SKILL.md) on GitHub before installing — you are responsible for choosing, installing, and using any skill.",
   "banner.title": "🤖 Using an AI agent? Install the meta skill",
   "banner.desc": "Give this skill to your agent and it runs the search → info → approve → add workflow on its own from a single request.",
   "banner.cta": "Meta skill guide →",
@@ -262,7 +262,7 @@ const en: Dict = {
   "settings.saved": "✓ Saved — AI search now uses your LLM.",
   "settings.note": "Note: without a registered key, AI search falls back to Chrome built-in AI (local). Regular search (including Korean synonyms) always works without signing in.",
 
-  "footer": "skpm — open source AI agent skill package manager",
+  "footer": "Skillbrew — open source AI agent skill package manager",
   "back": "← Back to registry",
 };
 
@@ -285,12 +285,12 @@ const ja: Dict = {
   "stats.sources": "検証済みソース",
   "stats.sources.tip": "収集元の GitHub ソース数です。Awesome リストと公式リポジトリのみを登録し、毎週自動同期します。",
   "stats.targets": "インストール可能ツール",
-  "stats.targets.tip": "claude, cursor, windsurf, codex, kiro, pi, harness — 各ツールの標準パスに自動インストールされます。",
+  "stats.targets.tip": "claude, cursor, windsurf, codex, kiro, pi, hermes, harness — 各ツールの標準パスに自動インストールされます。",
   "stats.price": "利用料金",
   "stats.price.value": "無料",
   "stats.price.tip": "オープンソースプロジェクトです。すべての機能が無料で、レジストリは毎週自動更新されます。",
 
-  "disclaimer": "⚠️ このレジストリのスキルはコミュニティおよび第三者によるものであり、skpm は元リポジトリのファイルをそのまま配信します。インストール前に必ず GitHub で原文 (SKILL.md) をご確認ください。スキルの選択・インストール・使用に伴う責任はユーザー本人にあります。",
+  "disclaimer": "⚠️ このレジストリのスキルはコミュニティおよび第三者によるものであり、Skillbrew は元リポジトリのファイルをそのまま配信します。インストール前に必ず GitHub で原文 (SKILL.md) をご確認ください。スキルの選択・インストール・使用に伴う責任はユーザー本人にあります。",
   "banner.title": "🤖 AI エージェント用户は — メタスキルをインストール",
   "banner.desc": "このスキルをエージェントに渡すと、リクエストだけで search → info → 承認 → add のワークフローを自律的に実行します。",
   "banner.cta": "メタスキルガイド →",
@@ -383,7 +383,7 @@ const ja: Dict = {
   "settings.saved": "✓ 保存しました — AI 検索が登録した LLMを使用します。",
   "settings.note": "注: キーがない場合、AI 検索は Chrome 内蔵 AI（ローカル処理）で動作します。通常検索（韓国語同義語を含む）はログインなしでも常に使えます。",
 
-  "footer": "skpm — オープンソース AI エージェントスキル パッケージマネージャー",
+  "footer": "Skillbrew — オープンソース AI エージェントスキル パッケージマネージャー",
   "back": "← レジストリに戻る",
 };
 
@@ -406,12 +406,12 @@ const zh: Dict = {
   "stats.sources": "已验证来源",
   "stats.sources.tip": "收集技能的 GitHub 来源数量。仅登记 awesome 列表和官方仓库（Anthropic、NVIDIA 等），每周自动同步。",
   "stats.targets": "可安装工具",
-  "stats.targets.tip": "claude、cursor、windsurf、codex、kiro、pi、harness — 自动安装到各工具的标准路径。选择卡片后可生成安装命令。",
+  "stats.targets.tip": "claude、cursor、windsurf、codex、kiro、pi、hermes、harness — 自动安装到各工具的标准路径。选择卡片后可生成安装命令。",
   "stats.price": "使用费用",
   "stats.price.value": "免费",
   "stats.price.tip": "开源项目，所有功能免费。注册表每周自动更新。",
 
-  "disclaimer": "⚠️ 本注册表中的技能由社区和第三方编写，skpm 仅原样转发原始仓库的文件。安装前请务必在 GitHub 查看原文（SKILL.md）——选择、安装和使用技能的责任由用户本人承担。",
+  "disclaimer": "⚠️ 本注册表中的技能由社区和第三方编写，Skillbrew 仅原样转发原始仓库的文件。安装前请务必在 GitHub 查看原文（SKILL.md）——选择、安装和使用技能的责任由用户本人承担。",
   "banner.title": "🤖 如果你在使用 AI 智能体 — 请安装元技能",
   "banner.desc": "把这个技能交给你的智能体，它就能仅凭一句请求自动完成 search → info → 批准 → add 流程。",
   "banner.cta": "元技能指南 →",
@@ -504,7 +504,7 @@ const zh: Dict = {
   "settings.saved": "✓ 已保存 — AI 搜索将使用你注册的 LLM。",
   "settings.note": "注意：没有注册密钥时，AI 搜索回退到 Chrome 内置 AI（本地处理）。普通搜索（含韩语同义词）无需登录即可使用。",
 
-  "footer": "skpm — 开源 AI 智能体技能包管理器",
+  "footer": "Skillbrew — 开源 AI 智能体技能包管理器",
   "back": "← 返回注册表",
 };
 

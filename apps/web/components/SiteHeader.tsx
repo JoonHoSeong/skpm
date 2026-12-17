@@ -15,14 +15,14 @@ export function SiteHeader() {
           href="/"
           className="mono text-sm font-bold tracking-tight hover:text-blue-600 dark:hover:text-blue-400"
         >
-          <span className="text-blue-600 dark:text-blue-400">skpm</span>
+          <span className="text-blue-600 dark:text-blue-400">Skillbrew</span>
           <span className="ml-2 font-normal text-zinc-500 dark:text-zinc-400">
             registry
           </span>
         </Link>
         <div className="flex items-center gap-2 sm:gap-3">
           <a
-            href="https://www.npmjs.com/package/@skpm/cli"
+            href="https://www.npmjs.com/package/@skillbrew/cli"
             className="mono hidden text-xs text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 sm:block"
           >
             {t("nav.npm")}

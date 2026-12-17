@@ -38,7 +38,7 @@ export function HomeContent({
       {/* 히어로 */}
       <section className="pb-10 pt-6 text-center">
         <h1 className="mono text-4xl font-black tracking-tight">
-          <span className="text-blue-600 dark:text-blue-400">skpm</span>
+          <span className="text-blue-600 dark:text-blue-400">Skillbrew</span>
         </h1>
         <p className="mt-3 text-lg text-zinc-600 dark:text-zinc-300">
           {t("hero.title")}

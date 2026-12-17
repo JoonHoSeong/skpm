@@ -5,11 +5,11 @@ import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
   title: {
-    default: "skpm — AI Agent Skill Registry",
-    template: "%s · skpm",
+    default: "Skillbrew — AI Agent Skill Registry",
+    template: "%s · Skillbrew",
   },
   description:
-    "AI 에이전트 스킬 패키지 매니저 skpm의 공개 레지스트리. 검색하고, 확인하고, 한 줄로 설치하세요.",
+    "AI 에이전트 스킬 패키지 매니저 Skillbrew의 공개 레지스트리. 검색하고, 확인하고, 한 줄로 설치하세요.",
 };
 
 /** 플래시 방지: 하이드레이션 전에 테마 클래스 적용 */

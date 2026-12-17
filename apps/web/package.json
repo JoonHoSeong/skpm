@@ -1,5 +1,5 @@
 {
-  "name": "@skpm/web",
+  "name": "@skillbrew/web",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@libsql/client": "^0.18.0",
-    "@skpm/registry": "workspace:*",
+    "@skillbrew/registry": "workspace:*",
     "next": "^15.1.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"

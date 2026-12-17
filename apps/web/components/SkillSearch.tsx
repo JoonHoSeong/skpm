@@ -44,6 +44,7 @@ const ALL_TARGETS = [
   "codex",
   "kiro",
   "pi",
+  "hermes",
   "harness",
   "custom",
 ] as const;
@@ -206,7 +207,7 @@ function SkillDetailModal({
   const { t: tr, locale } = useI18n();
   const desc = localizedDescription(skill, locale);
   const isTranslated = desc !== skill.description;
-  const command = `npx @skpm/cli add ${skill.id} --target ${skill.targets[0]}`;
+  const command = `npx @skillbrew/cli add ${skill.id} --target ${skill.targets[0]}`;
 
   return (
     <div
@@ -328,11 +329,11 @@ function GeneratePanel({
   }
 
   function commandFor(t: string): string {
-    const needsForce = t !== "custom" && selected.some((s) => !s.targets.includes(t));
+    const needsForce = !["custom", "kiro", "pi", "hermes"].includes(t) && selected.some((s) => !s.targets.includes(t));
     return (
-      `npx @skpm/cli add ${ids}` +
+      `npx @skillbrew/cli add ${ids}` +
       ` --target ${t}` +
-      (isGlobal ? " --global" : "") +
+      (isGlobal || t === "hermes" ? " --global" : "") +
       (t === "custom" ? ` --dir ${dir}` : "") +
       (needsForce ? " --force" : "")
     );
@@ -396,7 +397,7 @@ function GeneratePanel({
                 }`}
               >
                 {targets.has(t) ? "✓ " : ""}
-                {t}
+                {t === "hermes" ? "hermes (--global)" : t}
               </button>
             ))}
           </div>
@@ -478,7 +479,7 @@ function GeneratePanel({
             <div className="space-y-2">
               {orderedTargets.map((t, idx) => {
                 const needsForce =
-                  t !== "custom" && selected.some((s) => !s.targets.includes(t));
+                  !["custom", "kiro", "pi", "hermes"].includes(t) && selected.some((s) => !s.targets.includes(t));
                 return (
                   <div key={t}>
                     <div className="flex items-center gap-2 rounded-md bg-zinc-950 px-3 py-2 dark:bg-black">
@@ -708,7 +709,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
               </div>
               <div className="mt-2.5 flex items-center justify-between gap-2">
                 <CopyButton
-                  command={`npx @skpm/cli add ${s.id} --target ${s.targets[0]}`}
+                  command={`npx @skillbrew/cli add ${s.id} --target ${s.targets[0]}`}
                 />
                 <a
                   href={s.repoUrl}

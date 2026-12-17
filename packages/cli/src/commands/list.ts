@@ -26,7 +26,7 @@ export function runList(): void {
     console.log(
       chalk.yellow("\n설치된 스킬이 없습니다.\n") +
         chalk.dim(
-          "설치: npx @skpm/cli add <skill-id> --target <target> [--global]\n"
+          "설치: npx @skillbrew/cli add <skill-id> --target <target> [--global]\n"
         )
     );
     return;

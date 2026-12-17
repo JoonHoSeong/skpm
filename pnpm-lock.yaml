@@ -13,7 +13,7 @@ importers:
       '@libsql/client':
         specifier: ^0.18.0
         version: 0.18.0
-      '@skpm/registry':
+      '@skillbrew/registry':
         specifier: workspace:*
         version: link:../../packages/registry
       next:
@@ -54,7 +54,7 @@ importers:
         specifier: ^12.1.0
         version: 12.1.0
     devDependencies:
-      '@skpm/registry':
+      '@skillbrew/registry':
         specifier: workspace:*
         version: link:../registry
       '@types/node':
