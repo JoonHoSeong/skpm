@@ -40,6 +40,25 @@ per wave: the one read of Pacer, which writes a state file. Every subagent runs
 `pacer status`, a file read, and obeys it. A stale verdict is re-gated by one
 reader for all of them, so a hundred lanes cost one read.
 
+0. **At session start, and again after each resume, arm a wake-up:** run
+   `${CLAUDE_SKILL_DIR}/pacer wait --through-next-pause` with
+   `run_in_background: true`. While there is room it only watches, quietly,
+   re-gating every `--interval`. Once the gate trips it holds the pause exactly
+   as `wait` does, and exits when room is back with one line:
+   `… Resume. Re-arm …`. Why: a step that runs past its GO, or a burst from
+   other sessions on the same login, can reach the real limit mid-step, and a
+   session stopped there cannot run anything, so nothing would wake it. The
+   armed wait already running is what does. Its exit codes are `wait`'s.
+   **When other sessions share this login,** also run
+   `${CLAUDE_SKILL_DIR}/pacer wait --until-pause` in the background. It is
+   silent while there is room and exits 10 the moment the gate would pause,
+   with the gate's PAUSE line: a session gates once per wave, and the others'
+   work can fill the login between two gates. Its exit is the moment to
+   checkpoint (step 2), then run a plain `wait` (step 3). Not a fresh
+   `--through-next-pause`: started after the pause, one that first sees room
+   (a switch landed, the window reset) waits for the *next* pause to begin
+   and end. Re-arm both after each resume. Exit 20 means it watched for
+   `--max-wait` with no pause: re-arm it.
 1. **Before each wave or long step:** `pacer gate --model <the model it runs>`.
    - exit 0 (`pace: GO.`) → dispatch the wave, as wide as the task calls for,
      and give every subagent the clause in §2.
@@ -54,13 +73,21 @@ reader for all of them, so a hundred lanes cost one read.
      wait** — it does not draw on the limit, and its results are ready when
      you resume;
    - tell the user what the pause line said.
+
+   A tool call refused with `Pacer: … Checkpoint your work now` is the same
+   pause, pushed into the turn by the plugin's opt-in tool gate
+   (`PACER_TOOL_GATE=1`): checkpoint (reading and writing files, `git`, `gh`
+   and `pacer` still run, and so does reporting back to your caller or the
+   user), then step 3.
 3. **Wait without burning turns:** run `${CLAUDE_SKILL_DIR}/pacer wait`
-   with `run_in_background: true`. It judges by the gate's own settings,
+   with `run_in_background: true`, a plain one, even with the armed wait from
+   step 0 still running: that one can miss a pause that ends between two of
+   its looks, and then waits for the next. It judges by the gate's own settings,
    blocks across turns, and **exits when there is room again — which
    re-invokes you**: `pace: room is back — … Resume.` A switch to a login with
    room ends it within seconds. Then read the manifest, re-dispatch the
    in-flight and pending items (in-flight ones resume from their checkpoint
-   commits), and carry on.
+   commits), re-arm step 0, and carry on.
    - **Exit 20:** the limit resets further out than a wait sleeps through
      (`--max-wait`, 6 h) and no switch is coming. Do not sleep: leave the
      manifest, tell the user when it resets, and stop. When an account
@@ -74,6 +101,7 @@ Exit codes:
 | `gate` | go | pause | — | — | no Pacer | misconfigured | bad `--window` |
 | `status` | go | pause | unknown / stale | — | — | — | — |
 | `wait` | resume | — | — | checkpoint & stop | no Pacer | misconfigured | bad `--window` |
+| `wait --until-pause` | no pause in `--max-wait`: re-arm | pause | — | — | no Pacer | misconfigured | bad `--window` |
 
 - **2, no Pacer** — nothing to read. No signal, not no budget: proceed ungated.
 - **4, misconfigured** — Pacer rejected the request, almost always a token set

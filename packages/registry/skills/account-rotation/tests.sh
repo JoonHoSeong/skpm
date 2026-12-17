@@ -200,7 +200,103 @@ t "10e reserve when nothing else has room" 'WOULD SWITCH → 3 .*\[reserve: 1 at
   1 "1:95:26:63:ok 3:0:-:92:ok $SPENT" 'RESERVE_SLOT=3'
 t "10f reserve past its cap: ERROR + HOLD" '^[0-9:]{8} HOLD 3 at 95%' \
   3 "1:94:26:63:ok 3:95:100:97:ok $SPENT" 'RESERVE_SLOT=3' "" \
-  'ERROR reserve 3 at 7d 97% \(cap 97%\)'
+  'ERROR reserve 3 at 5h 95%, 7d 97% \(caps 99% / 97%\)'
+# --- the reserve as a bridge only (owner, 2026-12-09: a Team seat kept for other work) ---
+RS="2:0:-:99:ok 4:0:-:100:ok"
+t "R1 the reserve is never a normal target, even with the most room" 'WOULD SWITCH → 4 .*\[limit: 1 at 95%' \
+  1 "1:95:26:63:ok 3:0:-:20:ok 4:30:200:50:ok 2:0:-:99:ok" 'RESERVE_SLOT=3'
+t "R1' nothing else has room: the reserve bridges" 'WOULD SWITCH → 3 .*\[reserve: 1 at 95% \(7d 63%\)' \
+  1 "1:95:26:63:ok 3:0:-:20:ok $RS" 'RESERVE_SLOT=3'
+t "R2 a 7d limit with no 5h window also bridges" 'WOULD SWITCH → 3 .*\[reserve: 1 at 0% \(7d 91%\)' \
+  1 "1:null:-:91:ok 3:0:-:20:ok $RS" 'RESERVE_SLOT=3'
+t "R3 off the reserve as soon as a normal account has room" 'WOULD SWITCH → 4 .*\[off the reserve: 4 at 10%' \
+  3 "3:30:200:40:ok 1:95:26:63:ok 4:10:250:40:ok 2:0:-:99:ok" 'RESERVE_SLOT=3'
+t "R4 the reserve's 5h cap: 40 of 50 is too little room" '^[0-9:]{8} HOLD 1 at 95%' \
+  1 "1:95:26:63:ok 3:40:200:20:ok $RS" $'RESERVE_SLOT=3\nRESERVE_5H_MAX=50' "" \
+  '3: 5h 40% .*reserve to 5h 50 7d 97'
+t "R4' the reserve's 5h cap: 30 of 50 bridges" 'WOULD SWITCH → 3 .*\[reserve: 1 at 95%.*3 at 30% of 50' \
+  1 "1:95:26:63:ok 3:30:200:20:ok $RS" $'RESERVE_SLOT=3\nRESERVE_5H_MAX=50'
+t "R5 on the reserve past its 5h cap, nowhere to go: ERROR" '^[0-9:]{8} no switch: 3 at 52%' \
+  3 "3:52:200:20:ok 1:95:26:63:ok $RS" $'RESERVE_SLOT=3\nRESERVE_5H_MAX=50' "" \
+  'ERROR reserve 3 at 5h 52%, 7d 20% \(caps 50% / 97%\)'
+t "R6 the reserve's weekly cap: 60 of 50 is not a bridge" '^[0-9:]{8} HOLD 1 at 95%' \
+  1 "1:95:26:63:ok 3:0:-:60:ok $RS" $'RESERVE_SLOT=3\nRESERVE_WEEK_MAX=50'
+# --- spend first (owner, 2026-12-09: use up the Team seat's week before its reset) ---
+QS="2:0:-:99:ok 4:0:-:100:ok"
+QC="PREFER_SLOT=5
+PREFER_UNTIL=$(( NOW + 86400 ))"
+t "Q1 spend first: the slot with room takes the login" 'WOULD SWITCH → 5 .*\[spend first: 5 at 0%, 7d 40%, until ' \
+  1 "1:null:-:20:ok 5:0:-:40:ok $QS" "$QC" "" ' 5: 5h 0% .*spend first until '
+t "Q2 spend first ends at PREFER_UNTIL" '^[0-9:]{8} no switch: 1 at 0%' \
+  1 "1:null:-:20:ok 5:0:-:40:ok $QS" "PREFER_SLOT=5
+PREFER_UNTIL=$(( NOW - 60 ))"
+t "Q3 spend first needs room on the slot" '^[0-9:]{8} no switch: 1 at 0%' \
+  1 "1:null:-:20:ok 5:95:100:40:ok $QS" "$QC"
+t "Q4 on the spend-first slot, no stagger to an idle account" '^[0-9:]{8} no switch: 5 at 50%' \
+  5 "5:50:100:40:ok 1:0:-:20:ok $QS" "$QC"
+t "Q4' without spend first, the same is a stagger" 'WOULD SWITCH → 1 .*\[stagger: 1 is idle' \
+  5 "5:50:100:40:ok 1:0:-:20:ok $QS"
+t "Q5 on the spend-first slot at its 5h limit: limit switch off it" 'WOULD SWITCH → 1 .*\[limit: 5 at 96%' \
+  5 "5:96:100:40:ok 1:0:-:20:ok $QS" "$QC"
+t "Q6 spend first waits for the slot's window to reset after leaving it" '^[0-9:]{8} no switch: 1 at 0%' \
+  1 "1:null:-:20:ok 5:96:100:40:ok $QS" "$QC" "$(( NOW - 120 )) 5 - 96 1"
+t "Q7 spend first outranks being the reserve while it lasts" 'WOULD SWITCH → 5 .*\[spend first: 5 at 0%' \
+  1 "1:null:-:20:ok 5:0:-:40:ok $QS" "$QC
+RESERVE_SLOT=5
+RESERVE_5H_MAX=50
+RESERVE_WEEK_MAX=50"
+t "Q7' once it ends, the same slot is the reserve again" '^[0-9:]{8} no switch: 1 at 0%' \
+  1 "1:null:-:20:ok 5:0:-:40:ok $QS" "PREFER_SLOT=5
+PREFER_UNTIL=$(( NOW - 60 ))
+RESERVE_SLOT=5
+RESERVE_5H_MAX=50
+RESERVE_WEEK_MAX=50" "" ' 5: 5h 0% .*reserve to 5h 50 7d 50'
+t "Q8 on the spend-first slot that is also the reserve: no off-the-reserve" '^[0-9:]{8} no switch: 5 at 30%' \
+  5 "5:30:200:40:ok 1:0:-:20:ok $QS" "$QC
+RESERVE_SLOT=5"
+# --- earliest weekly reset first (WEEK_EDF; owner, 2026-12-11) ---
+WS="2:0:-:99:ok 4:0:-:100:ok"
+t "EDF1 earliest reset: move to the week that resets first" 'WOULD SWITCH → 3 .*\[earliest reset: 3.s week resets in 1d00h \(7d 40%\)' \
+  1 "1:null:-:50:ok:8640 3:null:-:40:ok:1440 $WS" 'WEEK_EDF=1'
+t "EDF1' without WEEK_EDF: stays" '^[0-9:]{8} no switch: 1 at 0%' \
+  1 "1:null:-:50:ok:8640 3:null:-:40:ok:1440 $WS"
+t "EDF2 a reset under EDF_MARGIN sooner is no reason to move" '^[0-9:]{8} no switch: 1 at 0%' \
+  1 "1:null:-:50:ok:1500 3:null:-:40:ok:1470 $WS" 'WEEK_EDF=1'
+t "EDF3 no stagger onto an account that resets later" '^[0-9:]{8} no switch: 6 at 50%' \
+  6 "6:50:100:40:ok:1440 1:null:-:20:ok:8640 $WS" 'WEEK_EDF=1'
+t "EDF4 at a 7d limit EDF picks the soonest weekly reset" 'WOULD SWITCH → 3 .*\[7-day: 1 at 91%' \
+  1 "1:null:-:91:ok:8640 6:30:30:20:ok:8000 3:null:-:40:ok:1440 $WS" 'WEEK_EDF=1'
+t "EDF4' the same without EDF picks the running 5h window" 'WOULD SWITCH → 6 .*\[7-day: 1 at 91%' \
+  1 "1:null:-:91:ok:8640 6:30:30:20:ok:8000 3:null:-:40:ok:1440 $WS"
+t "EDF5 a reserve with zero caps never bridges" '^[0-9:]{8} HOLD 1 ' \
+  1 "1:null:-:91:ok 5:0:-:0:ok $WS" $'RESERVE_SLOT=5\nRESERVE_5H_MAX=0\nRESERVE_WEEK_MAX=0'
+t "EDF6 on a zero-cap reserve: off it as soon as another has room" 'WOULD SWITCH → 1 .*\[off the reserve' \
+  5 "5:10:200:10:ok 1:null:-:20:ok $WS" $'RESERVE_SLOT=5\nRESERVE_5H_MAX=0\nRESERVE_WEEK_MAX=0\nWEEK_EDF=1'
+# --- NEVER: a slot that is never the active login (owner, 2026-12-11: the Team seat) ---
+NS="2:0:-:99:ok 4:0:-:100:ok"
+t "N1 a NEVER slot with room is not a target: HOLD" '^[0-9:]{8} HOLD 1 at 0%' \
+  1 "1:null:-:91:ok 5:0:-:0:ok $NS" 'NEVER=5' "" '5: 0% room 93, idle, 7d 0% \[never: not for Claude Code\]'
+t "N2 on a NEVER slot: off it as soon as another has room" 'WOULD SWITCH → 1 .*\[off a NEVER slot: 1' \
+  5 "5:10:200:10:ok 1:null:-:20:ok $NS" 'NEVER=5' "" ' 5: 5h 10% .*; never\)'
+t "N3 a NEVER slot named as the reserve never bridges" '^[0-9:]{8} HOLD 1 at 0%' \
+  1 "1:null:-:91:ok 5:0:-:0:ok $NS" $'NEVER=5\nRESERVE_SLOT=5'
+t "N4 a NEVER slot named spend-first is ignored" '^[0-9:]{8} no switch: 1 at 0%' \
+  1 "1:null:-:20:ok 5:0:-:0:ok $NS" "NEVER=5
+PREFER_SLOT=5
+PREFER_UNTIL=$(( NOW + 86400 ))"
+FOREIGN=1 t "N5 repair never switches onto a NEVER slot: hold" \
+  '^[0-9:]{8} WARN the live credential is not active account 1.s' \
+  1 "1:null:-:79:ok 5:0:-:0:ok 4:null:-:0:ok" 'NEVER=5' "$(( NOW - 3600 )) 1 - - 5"
+# --- a login about to end is not a target, and the Mac leaves it (LOGIN_LEAD) ---
+LS="2:0:-:99:ok 4:0:-:100:ok"
+t "LG1 a target whose login ends within LOGIN_LEAD is passed over: HOLD" '^[0-9:]{8} HOLD 1 ' \
+  1 "1:null:-:91:ok 3:null:-:0:ok:8640:30 $LS" "" "" '3: 0% room 93, idle, 7d 0% \[login ends in 0h30m\]'
+t "LG2 on an account whose login ends within LOGIN_LEAD: off it" 'WOULD SWITCH → 1 .*\[off an ending login: 3.s login ends in 0h30m' \
+  3 "3:null:-:10:ok:8640:30 1:null:-:0:ok $LS"
+t "LG3 a login ending in 2 h is still fine" '^[0-9:]{8} no switch: 3 at 0%' \
+  3 "3:null:-:10:ok:8640:120 1:null:-:0:ok $LS"
+t "LG4 an already-ended login is not a target either" '^[0-9:]{8} HOLD 1 ' \
+  1 "1:null:-:91:ok 3:null:-:0:ok:8640:-10 $LS" "" "" '3: 0% room 93, idle, 7d 0% \[login ended\]'
 t "10g 7-day rule" 'WOULD SWITCH → 2 .*\[7-day: 1 at 91% on its 7d' \
   1 "1:30:200:91:ok 2:50:120:10:ok 3:0:-:99:ok 4:0:-:100:ok"
 t "10h a passed 7d reset counts as 0%" 'WOULD SWITCH → 2 .*\[limit:' \
