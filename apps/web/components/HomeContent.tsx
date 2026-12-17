@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { SkillSearch, type SkillCard } from "./SkillSearch";
 import { StatsBar } from "./StatsBar";
@@ -20,6 +21,17 @@ export function HomeContent({
   stats: Stats;
 }) {
   const { t, locale } = useI18n();
+  const [initCopied, setInitCopied] = useState(false);
+
+  function copyInit() {
+    navigator.clipboard
+      .writeText("npx @skillbrew/cli init")
+      .then(() => {
+        setInitCopied(true);
+        setTimeout(() => setInitCopied(false), 1500);
+      })
+      .catch(() => {});
+  }
 
   return (
     <div className="pt-8">
@@ -59,12 +71,32 @@ export function HomeContent({
               {t("banner.desc")}
             </p>
           </div>
-          <a
-            href="https://github.com/joonhoseong/skpm/tree/main/packages/meta-skill"
-            className="mono shrink-0 rounded-md bg-blue-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-blue-700"
-          >
-            {t("banner.cta")}
-          </a>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <div className="flex items-center gap-2 rounded-md bg-zinc-950 px-2.5 py-1.5 dark:bg-black">
+              <code className="mono text-xs text-emerald-400">
+                <span className="select-none text-zinc-500">$ </span>
+                npx @skillbrew/cli init
+              </code>
+              <button
+                onClick={copyInit}
+                className={`mono rounded px-2 py-0.5 text-[11px] font-medium transition ${
+                  initCopied
+                    ? "bg-emerald-600 text-white"
+                    : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
+                }`}
+              >
+                {initCopied ? "✓" : t("gen.copy")}
+              </button>
+            </div>
+            <a
+              href="https://github.com/joonhoseong/skpm/tree/main/packages/meta-skill"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mono shrink-0 rounded-md bg-blue-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-blue-700"
+            >
+              {t("banner.cta")}
+            </a>
+          </div>
         </div>
       </section>
 

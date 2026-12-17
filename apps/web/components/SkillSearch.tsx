@@ -225,9 +225,10 @@ function SkillDetailModal({
   onClose: () => void;
 }) {
   const { t: tr, locale } = useI18n();
+  const [copied, setCopied] = useState(false);
   const desc = localizedDescription(skill, locale);
   const isTranslated = desc !== skill.description;
-  const command = `npx @skillbrew/cli add ${skill.id} --target ${skill.targets[0]}`;
+  const command = `npx @skillbrew/cli add ${skill.id}`;
 
   return (
     <div
@@ -258,6 +259,12 @@ function SkillDetailModal({
         <p className="mt-3 whitespace-pre-line text-sm leading-relaxed text-zinc-700 dark:text-zinc-300">
           {desc}
         </p>
+        {isTranslated && (
+          <div className="mt-2 rounded-md bg-zinc-50 px-3 py-2 text-xs leading-relaxed text-zinc-500 dark:bg-zinc-800/70 dark:text-zinc-400">
+            <span className="mono mr-1.5 font-semibold text-zinc-400">EN</span>
+            {skill.description}
+          </div>
+        )}
         {skill.longDescription && (
           <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
             {skill.longDescription}
@@ -296,10 +303,22 @@ function SkillDetailModal({
             {command}
           </code>
           <button
-            onClick={() => navigator.clipboard.writeText(command).catch(() => {})}
-            className="mono shrink-0 rounded-md bg-zinc-800 px-2 py-1 text-xs text-zinc-300 transition hover:bg-zinc-700"
+            onClick={() =>
+              navigator.clipboard
+                .writeText(command)
+                .then(() => {
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 1500);
+                })
+                .catch(() => {})
+            }
+            className={`mono shrink-0 rounded-md px-2 py-1 text-xs font-medium transition ${
+              copied
+                ? "bg-emerald-600 text-white"
+                : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
+            }`}
           >
-            {tr("gen.copy")}
+            {copied ? "✓" : tr("gen.copy")}
           </button>
         </div>
         <p className="mt-1.5 text-[10px] text-zinc-400">
@@ -360,6 +379,22 @@ function GeneratePanel({
   }
 
   const orderedTargets = ALL_TARGETS.filter((t) => targets.has(t));
+
+  const combinedCommand = (() => {
+    if (orderedTargets.length <= 1) return null;
+    if (orderedTargets.includes("custom")) return null;
+    if (orderedTargets.includes("hermes") && !isGlobal) return null;
+    const forceFlags = orderedTargets.map(
+      (t) => !PORTABLE_OR_CUSTOM.has(t) && selected.some((s) => !s.targets.includes(t))
+    );
+    if (new Set(forceFlags).size !== 1) return null;
+    return (
+      `npx @skillbrew/cli add ${ids}` +
+      ` --target ${orderedTargets.join(",")}` +
+      (isGlobal ? " --global" : "") +
+      (forceFlags[0] ? " --force" : "")
+    );
+  })();
 
   async function copy(text: string, idx: number) {
     try {
@@ -497,6 +532,26 @@ function GeneratePanel({
             </p>
           ) : (
             <div className="space-y-2">
+              {combinedCommand && (
+                <div className="flex items-center gap-2 rounded-md border border-blue-800/60 bg-zinc-950 px-3 py-2 dark:bg-black">
+                  <span className="mono min-w-20 shrink-0 text-[10px] font-semibold text-blue-400">
+                    [all]
+                  </span>
+                  <code className="mono flex-1 overflow-x-auto whitespace-nowrap text-xs text-emerald-400">
+                    {combinedCommand}
+                  </code>
+                  <button
+                    onClick={() => copy(combinedCommand, -2)}
+                    className={`mono shrink-0 rounded-md px-2 py-1 text-xs font-medium transition ${
+                      copiedIdx === -2
+                        ? "bg-emerald-600 text-white"
+                        : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
+                    }`}
+                  >
+                    {copiedIdx === -2 ? "✓" : tr("gen.copy")}
+                  </button>
+                </div>
+              )}
               {orderedTargets.map((t, idx) => {
                 const needsForce =
                   !PORTABLE_OR_CUSTOM.has(t) && selected.some((s) => !s.targets.includes(t));
