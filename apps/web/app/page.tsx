@@ -12,6 +12,19 @@ function isUpdatedWithinSyncDay(skillUpdatedAt: string | undefined, registryUpda
   return Number.isFinite(diff) && diff >= 0 && diff <= 86_400_000;
 }
 
+const OFFICIAL_ORGS = new Set([
+  "anthropics", "google", "google-gemini", "nvidia", "vercel", "vercel-labs",
+  "cloudflare", "openai", "microsoft", "github", "stripe", "supabase",
+  "resend", "redis", "qdrant", "angular", "cypress-io", "firecrawl",
+  "hashicorp", "aws", "expo", "sentry", "getsentry", "huggingface",
+  "prisma", "neondatabase", "databricks", "linear", "figma", "docker",
+  "better-auth", "clerk", "posthog", "skpm-team",
+]);
+
+const FEATURED_AUTHORS = new Set([
+  "obra", "trailofbits", "affaan-m", "k-dense-ai", "everyinc", "jeffallan",
+]);
+
 /**
  * 서버 컴포넌트 — 레지스트리 데이터를 읽어 통계/카드를 계산해 클라이언트에 전달
  * (번역은 HomeContent의 I18n 컨텍스트에서 처리)
@@ -19,22 +32,38 @@ function isUpdatedWithinSyncDay(skillUpdatedAt: string | undefined, registryUpda
 export default function Home() {
   const { skills, updatedAt: registryUpdatedAt } = getRegistry();
 
-  const cards: SkillCard[] = skills.map((s) => ({
-    id: s.id,
-    name: s.name,
-    description: s.description,
-    descriptionKo: s.descriptionKo,
-    descriptionJa: s.descriptionJa,
-    descriptionZh: s.descriptionZh,
-    longDescription: s.longDescription,
-    tags: s.tags,
-    version: s.version,
-    author: s.author,
-    targets: s.targets,
-    repoUrl: s.repoUrl,
-    updatedAt: s.updatedAt,
-    isUpdatedToday: isUpdatedWithinSyncDay(s.updatedAt, registryUpdatedAt),
-  }));
+  const cards: SkillCard[] = skills.map((s) => {
+    const authorLower = s.author.toLowerCase();
+    const isOfficial =
+      s.source === "anthropics-skills" ||
+      s.tags.includes("official") ||
+      s.tags.includes("official-skills-by") ||
+      OFFICIAL_ORGS.has(authorLower);
+    const isFeatured =
+      s.source === "superpowers" ||
+      s.source === "curated" ||
+      FEATURED_AUTHORS.has(authorLower) ||
+      (s.stars ?? 0) >= 500;
+    return {
+      id: s.id,
+      name: s.name,
+      description: s.description,
+      descriptionKo: s.descriptionKo,
+      descriptionJa: s.descriptionJa,
+      descriptionZh: s.descriptionZh,
+      longDescription: s.longDescription,
+      tags: s.tags,
+      version: s.version,
+      author: s.author,
+      targets: s.targets,
+      repoUrl: s.repoUrl,
+      stars: s.stars,
+      updatedAt: s.updatedAt,
+      isUpdatedToday: isUpdatedWithinSyncDay(s.updatedAt, registryUpdatedAt),
+      isOfficial,
+      isFeatured,
+    };
+  });
 
   const stats = {
     skillCount: skills.length,

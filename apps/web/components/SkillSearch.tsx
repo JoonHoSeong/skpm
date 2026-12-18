@@ -19,8 +19,11 @@ export interface SkillCard {
   author: string;
   targets: string[];
   repoUrl: string;
+  stars?: number;
   updatedAt?: string;
   isUpdatedToday?: boolean;
+  isOfficial?: boolean;
+  isFeatured?: boolean;
 }
 
 const PAGE = 48;
@@ -243,7 +246,24 @@ function SkillDetailModal({
       >
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
-            <h3 className="text-base font-bold">{skill.name}</h3>
+            <div className="flex flex-wrap items-center gap-1.5">
+              <h3 className="text-base font-bold">{skill.name}</h3>
+              {skill.isOfficial && (
+                <span className="rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                  {tr("badge.official")}
+                </span>
+              )}
+              {!skill.isOfficial && skill.isFeatured && (
+                <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700 dark:bg-amber-950 dark:text-amber-300">
+                  {tr("badge.featured")}
+                </span>
+              )}
+              {skill.isUpdatedToday && (
+                <span className="rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                  {tr("badge.updatedToday")}
+                </span>
+              )}
+            </div>
             <p className="mono mt-0.5 text-[11px] text-zinc-400 dark:text-zinc-500">
               {skill.id} · v{skill.version} · {skill.author}
               {skill.updatedAt ? ` · ${skill.updatedAt.slice(0, 10)}` : ""}
@@ -607,7 +627,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
   const { t: tr, locale } = useI18n();
   const [q, setQ] = useState("");
   const [tag, setTag] = useState<string | null>(null);
-  const [onlyUpdatedToday, setOnlyUpdatedToday] = useState(false);
+  const [quickFilter, setQuickFilter] = useState<"all" | "updated" | "official" | "featured">("all");
   const [limit, setLimit] = useState(PAGE);
   const [selected, setSelected] = useState<Map<string, SkillCard>>(new Map());
   const [showGenerator, setShowGenerator] = useState(false);
@@ -631,12 +651,22 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
     () => skills.filter((s) => s.isUpdatedToday).length,
     [skills]
   );
+  const officialCount = useMemo(
+    () => skills.filter((s) => s.isOfficial).length,
+    [skills]
+  );
+  const featuredCount = useMemo(
+    () => skills.filter((s) => s.isFeatured).length,
+    [skills]
+  );
 
   const filtered = useMemo(() => {
     const tokens = q.trim().split(/\s+/).filter(Boolean);
     const hasQuery = tokens.length > 0 || aiKeywords.length > 0;
     return skills.filter((s) => {
-      if (onlyUpdatedToday && !s.isUpdatedToday) return false;
+      if (quickFilter === "updated" && !s.isUpdatedToday) return false;
+      if (quickFilter === "official" && !s.isOfficial) return false;
+      if (quickFilter === "featured" && !s.isFeatured) return false;
       if (tag && !s.tags.includes(tag)) return false;
       if (!hasQuery) return true;
       const haystack = (
@@ -658,7 +688,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
       if (aiKeywords.some((k) => matchesTerm(haystack, k))) return true;
       return false;
     });
-  }, [skills, q, tag, onlyUpdatedToday, aiKeywords]);
+  }, [skills, q, tag, quickFilter, aiKeywords]);
 
   const visible = filtered.slice(0, limit);
 
@@ -696,11 +726,11 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
           <button
             onClick={() => {
               setTag(null);
-              setOnlyUpdatedToday(false);
+              setQuickFilter("all");
               setLimit(PAGE);
             }}
             className={`rounded-full px-2.5 py-0.5 text-xs transition ${
-              tag === null && !onlyUpdatedToday
+              tag === null && quickFilter === "all"
                 ? "bg-blue-600 text-white"
                 : "bg-zinc-200 text-zinc-600 hover:bg-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
             }`}
@@ -709,16 +739,42 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
           </button>
           <button
             onClick={() => {
-              setOnlyUpdatedToday((v) => !v);
+              setQuickFilter((f) => (f === "updated" ? "all" : "updated"));
               setLimit(PAGE);
             }}
             className={`rounded-full px-2.5 py-0.5 text-xs transition ${
-              onlyUpdatedToday
+              quickFilter === "updated"
                 ? "bg-emerald-600 text-white"
                 : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60"
             }`}
           >
             ✨ {tr("search.updatedToday", { count: updatedTodayCount.toLocaleString(locale) })}
+          </button>
+          <button
+            onClick={() => {
+              setQuickFilter((f) => (f === "official" ? "all" : "official"));
+              setLimit(PAGE);
+            }}
+            className={`rounded-full px-2.5 py-0.5 text-xs transition ${
+              quickFilter === "official"
+                ? "bg-indigo-600 text-white"
+                : "bg-indigo-50 text-indigo-700 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-300 dark:hover:bg-indigo-900/60"
+            }`}
+          >
+            🏛 {tr("search.official", { count: officialCount.toLocaleString(locale) })}
+          </button>
+          <button
+            onClick={() => {
+              setQuickFilter((f) => (f === "featured" ? "all" : "featured"));
+              setLimit(PAGE);
+            }}
+            className={`rounded-full px-2.5 py-0.5 text-xs transition ${
+              quickFilter === "featured"
+                ? "bg-amber-600 text-white"
+                : "bg-amber-50 text-amber-700 hover:bg-amber-100 dark:bg-amber-950/60 dark:text-amber-300 dark:hover:bg-amber-900/60"
+            }`}
+          >
+            ⭐ {tr("search.featured", { count: featuredCount.toLocaleString(locale) })}
           </button>
           {topTags.map((t) => (
             <button
@@ -780,6 +836,16 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
                     <h3 className="truncate text-sm font-semibold group-hover:text-blue-600 dark:group-hover:text-blue-400">
                       {s.name}
                     </h3>
+                    {s.isOfficial && (
+                      <span className="shrink-0 rounded bg-indigo-100 px-1.5 py-0.5 text-[10px] font-medium text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">
+                        {tr("badge.official")}
+                      </span>
+                    )}
+                    {!s.isOfficial && s.isFeatured && (
+                      <span className="shrink-0 rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-medium text-amber-700 dark:bg-amber-950 dark:text-amber-300">
+                        {tr("badge.featured")}
+                      </span>
+                    )}
                     {s.isUpdatedToday && (
                       <span className="shrink-0 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
                         {tr("badge.updatedToday")}
