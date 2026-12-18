@@ -2,7 +2,7 @@
  * 서버 사이드 시크릿 헬퍼 — API 키 암호화 저장용
  * AUTH_SECRET 환경변수로 암호화 키를 파생 (미설정 시 개발용 기본값 + 경고)
  */
-import { createCipheriv, createDecipheriv, randomBytes, scryptSync } from "node:crypto";
+import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 
 function getSecret(): string {
   const s = process.env.AUTH_SECRET;
@@ -12,8 +12,9 @@ function getSecret(): string {
   return s ?? "skpm-dev-secret-change-me";
 }
 
+/** SHA-256 키 파생 (<1ms CPU — Cloudflare Workers 무료 10ms CPU 한도 안전) */
 function deriveKey(): Buffer {
-  return scryptSync(getSecret(), "skpm-llm-enc", 32);
+  return createHash("sha256").update(`${getSecret()}:skpm-llm-enc`).digest();
 }
 
 /** AES-256-GCM 암호화 → "iv:tag:ciphertext" (base64) */

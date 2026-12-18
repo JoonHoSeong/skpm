@@ -1,11 +1,8 @@
 name: Deploy Web Registry
 
-# apps/web (Next.js) 빌드 + 배포 파이프라인
-# - VERCEL_TOKEN 미설정 시: 빌드만 수행하고 배포는 스킵 (CI는 성공으로 유지)
+# apps/web (Next.js + @opennextjs/cloudflare) 빌드 + Cloudflare Workers 배포 파이프라인
+# - CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID 미설정 시: 빌드만 검증하고 배포는 스킵
 # - secret 설정 후: main push 시 자동 프로덕션 배포
-#
-# 주의: hashFiles() 는 job-level if 에서 쓸 수 없어(워크플로우 파싱 실패)
-#       step-level 셸 체크로 apps/web 존재 여부를 판단한다.
 on:
   push:
     branches: [main]
@@ -17,52 +14,37 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check apps/web exists
-        id: web
-        run: |
-          if [ -f apps/web/package.json ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::apps/web 없음 — 웹 배포 워크플로우 스킵"
-          fi
-
       - uses: pnpm/action-setup@v4
-        if: steps.web.outputs.exists == 'true'
         with:
           version: 9.15.0
 
       - uses: actions/setup-node@v4
-        if: steps.web.outputs.exists == 'true'
         with:
           node-version: 22
           cache: pnpm
 
       - name: Install
-        if: steps.web.outputs.exists == 'true'
         run: pnpm install --frozen-lockfile
 
-      - name: Build (SSG — registry.json 포함)
-        if: steps.web.outputs.exists == 'true'
-        run: pnpm --filter @skillbrew/registry test && pnpm --filter @skillbrew/web build
-
-      - name: Check Vercel secrets
-        if: steps.web.outputs.exists == 'true'
-        id: vercel
+      - name: Build (OpenNext Cloudflare — SSG + Workers)
         run: |
-          if [ -n "${{ secrets.VERCEL_TOKEN }}" ]; then
+          pnpm --filter @skillbrew/registry test
+          pnpm --filter @skillbrew/web typecheck
+          pnpm --filter @skillbrew/web build:cf
+
+      - name: Check Cloudflare secrets
+        id: cf
+        run: |
+          if [ -n "${{ secrets.CLOUDFLARE_API_TOKEN }}" ] && [ -n "${{ secrets.CLOUDFLARE_ACCOUNT_ID }}" ]; then
             echo "has_token=true" >> "$GITHUB_OUTPUT"
           else
             echo "has_token=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::VERCEL_TOKEN 미설정 — 배포 단계는 스킵됩니다 (빌드는 통과 확인)"
+            echo "::notice::CLOUDFLARE_API_TOKEN / CLOUDFLARE_ACCOUNT_ID 미설정 — 배포 단계는 스킵됩니다 (빌드는 통과 확인)"
           fi
 
-      - name: Deploy to Vercel
-        if: steps.web.outputs.exists == 'true' && steps.vercel.outputs.has_token == 'true'
-        run: |
-          npx vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-          npx vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
-          npx vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - name: Deploy to Cloudflare Workers
+        if: github.ref == 'refs/heads/main' && steps.cf.outputs.has_token == 'true'
+        run: pnpm --filter @skillbrew/web deploy:cf
         env:
-          VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-          VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}

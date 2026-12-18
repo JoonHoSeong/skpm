@@ -5,6 +5,8 @@ node_modules/
 /apps/*/dist/
 /.next/
 /apps/web/.next/
+.open-next/
+.wrangler/
 /out/
 /coverage/
 *.tsbuildinfo

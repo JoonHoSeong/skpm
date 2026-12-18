@@ -1,18 +1,19 @@
 /**
- * 인증 — Turso DB 사용자 저장 + HMAC 서명 세션 쿠키
+ * 인증 — Cloudflare D1 사용자 저장 + HMAC 서명 세션 쿠키
  *
- * - 비밀번호: scrypt (salt 포함)
+ * - 비밀번호: Web Crypto PBKDF2 (SHA-256, 100,000회 — Workers 네이티브 하드웨어 가속)
  * - 세션: HMAC-SHA256 서명 토큰, httpOnly 쿠키 (7일) — 서버리스에서도 동작하는 stateless 방식
- * - 사용자/LLM 설정: Turso DB (로컬은 파일 DB, 프로덕션은 원격)
+ * - 사용자/LLM 설정: Cloudflare D1 (로컬은 에뮬레이터, 프로덕션은 원격 D1)
  * - API 키: AES-256-GCM 암호화 저장 (AUTH_SECRET 파생 키)
  */
-import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { ensureSchema, getDb } from "./db";
 import { decrypt, encrypt } from "./secret";
 
 const COOKIE = "skpm_session";
 const SESSION_DAYS = 7;
+const PBKDF2_ITERATIONS = 100_000;
 
 export interface LlmConfig {
   url: string; // OpenAI 호환 베이스 URL (예: https://api.openai.com/v1)
@@ -21,24 +22,44 @@ export interface LlmConfig {
 }
 
 // ---------------------------------------------------------------
-// 비밀번호 해시
+// 비밀번호 해시 (Web Crypto PBKDF2)
 // ---------------------------------------------------------------
-function hashPassword(pw: string): string {
-  const salt = randomBytes(16).toString("hex");
-  const key = scryptSync(pw, salt, 32).toString("hex");
-  return `scrypt:${salt}:${key}`;
+async function derivePbkdf2(pw: string, salt: Uint8Array<ArrayBuffer>): Promise<Buffer> {
+  const keyMaterial = await crypto.subtle.importKey(
+    "raw",
+    new TextEncoder().encode(pw),
+    "PBKDF2",
+    false,
+    ["deriveBits"]
+  );
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", salt, iterations: PBKDF2_ITERATIONS, hash: "SHA-256" },
+    keyMaterial,
+    256
+  );
+  return Buffer.from(bits);
 }
 
-function verifyPassword(pw: string, stored: string): boolean {
-  const [, salt, key] = stored.split(":");
-  if (!salt || !key) return false;
-  const candidate = scryptSync(pw, salt, 32);
-  const expected = Buffer.from(key, "hex");
+async function hashPassword(pw: string): Promise<string> {
+  const salt = new Uint8Array(new ArrayBuffer(16));
+  crypto.getRandomValues(salt);
+  const derived = await derivePbkdf2(pw, salt);
+  return `pbkdf2:${Buffer.from(salt).toString("hex")}:${derived.toString("hex")}`;
+}
+
+async function verifyPassword(pw: string, stored: string): Promise<boolean> {
+  const [scheme, saltHex, keyHex] = stored.split(":");
+  if (scheme !== "pbkdf2" || !saltHex || !keyHex) return false;
+  const saltBuf = Buffer.from(saltHex, "hex");
+  const salt = new Uint8Array(new ArrayBuffer(saltBuf.length));
+  salt.set(saltBuf);
+  const candidate = await derivePbkdf2(pw, salt);
+  const expected = Buffer.from(keyHex, "hex");
   return candidate.length === expected.length && timingSafeEqual(candidate, expected);
 }
 
 // ---------------------------------------------------------------
-// 사용자 (DB)
+// 사용자 (D1)
 // ---------------------------------------------------------------
 export async function createUser(
   name: string,
@@ -51,31 +72,32 @@ export async function createUser(
     return { ok: false, error: "비밀번호는 8자 이상이어야 합니다." };
   }
   await ensureSchema();
-  const db = getDb();
+  const db = await getDb();
 
-  const existing = await db.execute({
-    sql: "SELECT username FROM users WHERE username = ?",
-    args: [name],
-  });
-  if (existing.rows.length > 0) {
+  const existing = await db
+    .prepare("SELECT username FROM users WHERE username = ?")
+    .bind(name)
+    .first<{ username: string }>();
+  if (existing) {
     return { ok: false, error: "이미 존재하는 아이디입니다." };
   }
 
-  await db.execute({
-    sql: "INSERT INTO users (username, pass_hash, created_at) VALUES (?, ?, ?)",
-    args: [name, hashPassword(password), new Date().toISOString()],
-  });
+  await db
+    .prepare("INSERT INTO users (username, pass_hash, created_at) VALUES (?, ?, ?)")
+    .bind(name, await hashPassword(password), new Date().toISOString())
+    .run();
   return { ok: true };
 }
 
 export async function verifyLogin(name: string, password: string): Promise<boolean> {
   await ensureSchema();
-  const res = await getDb().execute({
-    sql: "SELECT pass_hash FROM users WHERE username = ?",
-    args: [name],
-  });
-  if (res.rows.length === 0) return false;
-  return verifyPassword(password, String(res.rows[0].pass_hash));
+  const db = await getDb();
+  const row = await db
+    .prepare("SELECT pass_hash FROM users WHERE username = ?")
+    .bind(name)
+    .first<{ pass_hash: string }>();
+  if (!row) return false;
+  return verifyPassword(password, String(row.pass_hash));
 }
 
 // ---------------------------------------------------------------
@@ -135,32 +157,34 @@ export async function setLlmConfig(
   if (!cfg.apiKey.trim()) return { ok: false, error: "API 키를 입력하세요." };
 
   await ensureSchema();
-  const db = getDb();
+  const db = await getDb();
 
-  const user = await db.execute({
-    sql: "SELECT username FROM users WHERE username = ?",
-    args: [username],
-  });
-  if (user.rows.length === 0) {
+  const user = await db
+    .prepare("SELECT username FROM users WHERE username = ?")
+    .bind(username)
+    .first<{ username: string }>();
+  if (!user) {
     return { ok: false, error: "사용자를 찾을 수 없습니다." };
   }
 
-  await db.execute({
-    sql: `INSERT INTO llm_configs (username, url, model, api_key_enc, updated_at)
-          VALUES (?, ?, ?, ?, ?)
-          ON CONFLICT(username) DO UPDATE SET
-            url = excluded.url,
-            model = excluded.model,
-            api_key_enc = excluded.api_key_enc,
-            updated_at = excluded.updated_at`,
-    args: [
+  await db
+    .prepare(
+      `INSERT INTO llm_configs (username, url, model, api_key_enc, updated_at)
+       VALUES (?, ?, ?, ?, ?)
+       ON CONFLICT(username) DO UPDATE SET
+         url = excluded.url,
+         model = excluded.model,
+         api_key_enc = excluded.api_key_enc,
+         updated_at = excluded.updated_at`
+    )
+    .bind(
       username,
       cfg.url.replace(/\/$/, ""),
       cfg.model.trim(),
       encrypt(cfg.apiKey.trim()),
-      new Date().toISOString(),
-    ],
-  });
+      new Date().toISOString()
+    )
+    .run();
   return { ok: true };
 }
 
@@ -168,16 +192,17 @@ export async function getLlmConfig(
   username: string
 ): Promise<LlmConfig | null> {
   await ensureSchema();
-  const res = await getDb().execute({
-    sql: "SELECT url, model, api_key_enc FROM llm_configs WHERE username = ?",
-    args: [username],
-  });
-  if (res.rows.length === 0) return null;
+  const db = await getDb();
+  const row = await db
+    .prepare("SELECT url, model, api_key_enc FROM llm_configs WHERE username = ?")
+    .bind(username)
+    .first<{ url: string; model: string; api_key_enc: string }>();
+  if (!row) return null;
   try {
     return {
-      url: String(res.rows[0].url),
-      model: String(res.rows[0].model),
-      apiKey: decrypt(String(res.rows[0].api_key_enc)),
+      url: String(row.url),
+      model: String(row.model),
+      apiKey: decrypt(String(row.api_key_enc)),
     };
   } catch {
     return null; // 시크릿 변경 등으로 복호화 실패

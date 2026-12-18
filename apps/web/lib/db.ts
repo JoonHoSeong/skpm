@@ -1,49 +1,52 @@
 /**
- * Turso(libSQL) 데이터베이스 클라이언트
+ * Cloudflare D1 데이터베이스 클라이언트
  *
- * - 로컬 개발: TURSO_DATABASE_URL 미설정 시 파일 DB(apps/web/data/skpm-local.db) 사용
- * - 프로덕션(Vercel): TURSO_DATABASE_URL + TURSO_AUTH_TOKEN 설정 → 원격 DB
+ * - 로컬(next dev / preview): wrangler.jsonc의 DB 바인딩을 로컬 D1 에뮬레이터로 자동 연결
+ * - 프로덕션(Cloudflare Workers): Cloudflare D1 바인딩(env.DB) 사용
  *
  * 스키마는 첫 연결 시 CREATE TABLE IF NOT EXISTS로 자동 생성된다.
  */
-import { mkdirSync } from "node:fs";
-import { dirname } from "node:path";
-import { createClient, type Client } from "@libsql/client";
+import { getCloudflareContext } from "@opennextjs/cloudflare";
 
-let client: Client | null = null;
+export interface D1PreparedStatement {
+  bind(...values: unknown[]): D1PreparedStatement;
+  first<T = Record<string, unknown>>(colName?: string): Promise<T | null>;
+  run(): Promise<{ success: boolean }>;
+}
+
+export interface D1Database {
+  prepare(query: string): D1PreparedStatement;
+  batch<T = unknown>(statements: D1PreparedStatement[]): Promise<T[]>;
+}
+
 let schemaReady = false;
 
-const SCHEMA = `
-CREATE TABLE IF NOT EXISTS users (
-  username TEXT PRIMARY KEY,
-  pass_hash TEXT NOT NULL,
-  created_at TEXT NOT NULL
-);
-CREATE TABLE IF NOT EXISTS llm_configs (
-  username TEXT PRIMARY KEY REFERENCES users(username) ON DELETE CASCADE,
-  url TEXT NOT NULL,
-  model TEXT NOT NULL,
-  api_key_enc TEXT NOT NULL,
-  updated_at TEXT NOT NULL
-);
-`;
-
-export function getDb(): Client {
-  if (client) return client;
-
-  const url = process.env.TURSO_DATABASE_URL ?? "file:./data/skpm-local.db";
-  if (url.startsWith("file:")) {
-    // 로컬 파일 DB면 디렉터리 확보
-    mkdirSync(dirname(url.replace(/^file:/, "")), { recursive: true });
+export async function getDb(): Promise<D1Database> {
+  const { env } = await getCloudflareContext({ async: true });
+  const db = (env as { DB?: D1Database }).DB;
+  if (!db) {
+    throw new Error("Cloudflare D1 바인딩(DB)이 설정되지 않았습니다.");
   }
-  const authToken = process.env.TURSO_AUTH_TOKEN;
-  client = createClient({ url, ...(authToken ? { authToken } : {}) });
-  return client;
+  return db;
 }
 
 /** 테이블 생성 (콜드스타트마다 1회, 멱등) */
 export async function ensureSchema(): Promise<void> {
   if (schemaReady) return;
-  await getDb().executeMultiple(SCHEMA);
+  const db = await getDb();
+  await db.batch([
+    db.prepare(`CREATE TABLE IF NOT EXISTS users (
+      username TEXT PRIMARY KEY,
+      pass_hash TEXT NOT NULL,
+      created_at TEXT NOT NULL
+    )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS llm_configs (
+      username TEXT PRIMARY KEY REFERENCES users(username) ON DELETE CASCADE,
+      url TEXT NOT NULL,
+      model TEXT NOT NULL,
+      api_key_enc TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )`),
+  ]);
   schemaReady = true;
 }
