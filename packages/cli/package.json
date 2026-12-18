@@ -1,6 +1,6 @@
 {
   "name": "@skillbrew/cli",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "AI Agent Skill Package Manager — 검색, 조회, 설치, 목록",
   "license": "MIT",
   "type": "module",
@@ -29,6 +29,7 @@
     "cli"
   ],
   "scripts": {
+    "test": "pnpm build && node --import tsx --test test/*.test.mts && node --test scripts/*.test.mjs",
     "dev": "tsx src/index.ts",
     "build": "node ./scripts/build.mjs",
     "prepublishOnly": "pnpm build",

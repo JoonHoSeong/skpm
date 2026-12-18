@@ -1,13 +1,13 @@
 /**
  * 서버 사이드 시크릿 헬퍼 — API 키 암호화 저장용
- * AUTH_SECRET 환경변수로 암호화 키를 파생 (미설정 시 개발용 기본값 + 경고)
+ * AUTH_SECRET 환경변수로 암호화 키를 파생 (개발 환경에서만 기본값 허용)
  */
 import { createCipheriv, createDecipheriv, createHash, randomBytes } from "node:crypto";
 
 function getSecret(): string {
   const s = process.env.AUTH_SECRET;
   if (!s && process.env.NODE_ENV === "production") {
-    console.warn("⚠️ AUTH_SECRET 미설정 — 개발용 기본 시크릿 사용 중. 설정하세요.");
+    throw new Error("AUTH_SECRET required");
   }
   return s ?? "skpm-dev-secret-change-me";
 }

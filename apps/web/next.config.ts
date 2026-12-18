@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
-initOpenNextCloudflareForDev();
+if (process.env.NODE_ENV === "development") {
+  const path = process.env.SKILLBREW_DEV_STATE;
+  initOpenNextCloudflareForDev(path ? { persist: { path } } : undefined);
+}
 
 const nextConfig: NextConfig = {
   transpilePackages: ["@skillbrew/registry"],

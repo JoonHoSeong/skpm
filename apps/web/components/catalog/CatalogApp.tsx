@@ -1,0 +1,351 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect,useState } from "react";
+import { Definition, accessSummary, keyOf, mappedLegacy, withPackageId, kinds, SUPPORTED_TARGETS, type Channel,type Kind,type Manifest,type Target } from "@skillbrew/registry/contracts";
+import { compatibility } from "@skillbrew/registry/hosts";
+import { api,button,code,input,muted,panel,primary,request,saveFile,useLabel,type Detail,type Legacy,type Result,type Selected,type Workspace } from "./ui";
+import type { FollowupState } from "@/lib/followup";
+import Editor,{emptyDefinition} from "./Editor";
+import Importer from "./Importer";
+
+const pageSize=16;
+const names:Record<Kind,string>={skill:"Skills",agent:"Agents",rule:"Rules",command:"Commands",hook:"Hooks",mcp:"MCP",bundle:"Bundles",profile:"Profiles"};
+function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],meta?:Manifest) {
+  const byId=new Map<string,Result>();
+  const mapped=new Map<string,string>();
+  for(const s of legacy) {
+    const ref="legacy:skill:"+s.id;
+    const v2=mappedLegacy(s);
+    if(v2)mapped.set(v2,ref);
+    byId.set(ref,{...s,kind:"skill",source:s.source,ref,upstream:s.repoUrl,date:s.updatedAt,legacy:s,permissions:[]});
+  }
+  if(!ws)return [...byId.values()];
+  function add(m:Manifest,url?:string,date="",publisher?:string) {
+    const ref=keyOf(m);
+    const old=byId.get(mapped.get(ref)??"");
+    if(m.kind==="skill"&&old&&old.upstream===m.upstream&&m.upstream)byId.delete(old.ref);
+    byId.set(ref,{...m,permissions:accessSummary(m),ref,manifest:m,url,date,publisher,files:Object.keys(m.hashes)});
+  }
+  for(const m of ws.bundled)add(m);
+  if(meta)add(meta,"/api/meta");
+  for(const ch of new Set(["stable",channel])){
+    for(const w of ws.feed.withdrawn)if(w.channel===ch){byId.delete(w.key);byId.delete(mapped.get(w.key)??"")}
+    for(const m of ws.feed.releases)if(m.channel===ch)add(m,m.url,m.publishedAt,m.publisher);
+  }
+  return [...byId.values()];
+}
+
+export default function CatalogApp(){
+  const l=useLabel();
+  const [ws,setWs]=useState<Workspace|null>(null),[legacy,setLegacy]=useState<Legacy[]>([]);
+  const [meta,setMeta]=useState<Manifest>();
+  const [kind,setKind]=useState<Kind>("skill"),[view,setView]=useState("catalog"),[page,setPage]=useState(0);
+  const [channel,setChannel]=useState<Channel>("stable"),[search,setSearch]=useState(""),[sort,setSort]=useState("source");
+  const [target,setTarget]=useState<Target>("codex"),[scope,setScope]=useState<"global"|"project">("project");
+  const [current,setCurrent]=useState<Result|null>(null),[checked,setChecked]=useState<string[]>([]);
+  const [selection,setSelection]=useState<Selected|null>(null);
+  const [stopReason,setStopReason]=useState(""),[asSkill,setAsSkill]=useState(false);
+  const [error,setError]=useState(""),[loading,setLoading]=useState(true),[copied,setCopied]=useState(false);
+  const [raw,setRaw]=useState<Definition|null>(null);
+  const [followup,setFollowup]=useState<FollowupState|null>(null);
+  const [colName,setColName]=useState(""),[colVis,setColVis]=useState<"private"|"team">("private"),[colTeam,setColTeam]=useState("");
+  const [teamSlug,setTeamSlug]=useState(""),[teamName,setTeamName]=useState(""),[memberInputs,setMemberInputs]=useState<Record<string,string>>({});
+  const [teamPkgTeam,setTeamPkgTeam]=useState(""),[teamPkgKey,setTeamPkgKey]=useState(""),[teamPkgTitle,setTeamPkgTitle]=useState(""),[teamPkgKind,setTeamPkgKind]=useState<Kind>("skill"),[teamPkgVersion,setTeamPkgVersion]=useState("1.0.0"),[teamPkgDesc,setTeamPkgDesc]=useState("");
+  async function loadFollowup(){
+    try{setFollowup(await request<FollowupState>("/api/followup"))}
+    catch{setFollowup(null)}
+  }
+  async function postFollowup(body:Record<string,unknown>){
+    setError("");
+    try{
+      await request("/api/followup",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+      await loadFollowup();
+    }catch(e){setError(String(e))}
+  }
+  async function reload(){
+    setError("");
+    try{
+      const next=await request<Workspace>("/api/catalog");
+      setWs(next);
+      if(next.username)await loadFollowup(); else setFollowup(null);
+    }catch(e){setError(String(e));setWs(null);setFollowup(null)}
+  }
+  async function start(){
+    setLoading(true);
+    await reload();
+    try{const lib=await request<{skills:Legacy[];meta:Manifest}>("/api/library");setLegacy(lib.skills);setMeta(lib.meta)}
+    catch(e){setError(String(e))}
+    finally{setLoading(false)}
+  }
+  useEffect(()=>{void start()},[]);
+  const all=results(ws,channel,legacy,meta);
+  const admin=ws?.role==="admin";
+  const active=all.filter(m=>m.kind===kind);
+  const terms=search.trim().toLowerCase().split(/\s+/);
+  const entries=active.filter(m=>terms.every(t=>[m.ref,m.description,m.author,m.source,...m.targets].some(s=>s.toLowerCase().includes(t))));
+  if(sort==="name")entries.sort((a,b)=>a.id.localeCompare(b.id));
+  else if(sort==="date")entries.sort((a,b)=>b.date.localeCompare(a.date));
+  else entries.sort((a,b)=>Number(!!b.manifest)-Number(!!a.manifest));
+  const totalPages=Math.max(1,Math.ceil(entries.length/pageSize));
+  const index=Math.min(totalPages-1,page);
+  const selected=active.filter(m=>checked.includes(m.ref));
+  const chosen=selected.length?selected:current?[current]:[];
+  const collection=kind==="profile"||kind==="bundle";
+  const fallback=kind==="agent"&&compatibility(kind,target,scope).level==="unsupported"&&chosen.length>0&&
+    chosen.every(m=>m.targets.includes(target)&&m.manifest?.agent&&!m.manifest.agent.restricted&&!m.manifest.agent.model&&!m.manifest.agent.skills.length&&!m.manifest.agent.extra.length&&!m.manifest.permissions.length);
+  const supported=collection||fallback&&asSkill||chosen.every(m=>(m.targets.includes(target)||!!m.legacy)&&compatibility(kind,target,scope).level!=="unsupported");
+  const release=ws?.feed.releases.find(m=>keyOf(m)===current?.ref&&m.channel===channel);
+  const commands=(collection?chosen:chosen.slice(0,1)).map(m=>{
+    const command=m.kind==="skill"?"":m.kind+" ";
+    const verb=m.kind==="bundle"||m.kind==="profile"?"apply":"add";
+    return "skillbrew "+command+verb+" "+(collection?m.ref:chosen.map(item=>item.ref).join(" "))+(verb==="add"?" --target "+target+" --"+scope:"")+(fallback&&asSkill?" --as-skill":"")+" --channel "+channel+" --dry-run --json";
+  }).join("\n");
+  function reset(){
+    setAsSkill(false);setStopReason("");setPage(0);setCurrent(null);setRaw(null);setChecked([]);setCopied(false);
+  }
+  function navigate(next:string){
+    setView(next);setSelection(null);reset();setSearch("");
+  }
+  function edit(def:Definition,detail?:Detail){
+    navigate("edit");setSelection({def,detail});
+  }
+  async function openDraft(key:string){
+    try{const d=await request<Detail>("/api/catalog?key="+encodeURIComponent(key));edit(d.def,d)}
+    catch(e){setError(String(e))}
+  }
+  async function getDefinition(m:Result){
+    if(m.legacy)throw Error("Import the original files for a legacy entry");
+    return Definition.parse(await request(m.url??"/api/catalog?starter="+encodeURIComponent(m.ref)));
+  }
+  async function show(m:Result){
+    setStopReason("");setAsSkill(false);setCurrent(m);setRaw(null);setCopied(false);
+    if(m.manifest)try{
+      const def=await getDefinition(m);
+      setRaw(def);
+    }catch(e){setError(String(e))}
+  }
+  async function stopPublic(){
+    if(!release||!stopReason.trim())return;
+    try{
+      await api({action:"stopPublic",key:keyOf(release),digest:release.digest,reason:stopReason,channel,base:0});
+      reset();await reload();
+    }catch(e){setError(String(e))}
+  }
+  const tabs=[
+    ["catalog",l("패키지","Packages","パッケージ","软件包")],
+    ["library",l("즐겨찾기·컬렉션","Favorites & Collections","お気に入り・コレクション","收藏与合集")],
+    ["teams",l("팀 레지스트리","Team Registry","チームレジストリ","团队仓库")],
+    ["drafts",l("등록 관리","Workspace","登録管理","注册管理")],
+    ["tools",l("설치와 호환성","Installation","インストール","安装与兼容性")],
+    ["activity",l("활동 기록","Activity","履歴","活动记录")],
+  ];
+  const drafts=ws?.drafts??[];
+  const disconnect=l("로컬 미연결","Device not connected","ローカル未接続","本地未连接");
+  const headings=[l("전체 패키지","Packages","全件","全部"),"Agents",l("승인 대기","Pending review","審査待ち","待审批"),l("설치 및 업데이트","Installs and updates","導入と更新","安装和更新")];
+  return <div className="space-y-5 pt-7">
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <div><p className="mono mb-1 text-sm font-medium text-blue-600 dark:text-blue-400">Skillbrew</p>
+        <h1 className="text-3xl font-bold tracking-tight">{l("패키지 카탈로그","Package catalog","パッケージ一覧","软件包目录")}</h1>
+      </div>
+      <div className="flex gap-2">
+        <select aria-label="Channel" className={input} value={channel} onChange={e=>{setChannel(e.target.value as Channel);reset()}}><option>stable</option><option>beta</option></select>
+        {ws?.username?<button className={primary} onClick={()=>edit(emptyDefinition(ws,kind))}>{l("새 패키지","New package","新規作成","新建")}</button>:
+          <Link className={button} href="/settings">{l("로그인","Sign in","ログイン","登录")}</Link>}
+      </div>
+    </div>
+    <dl className="grid grid-cols-2 gap-2 md:grid-cols-4">
+      {[all.length,all.filter(m=>m.kind==="agent").length,ws?.username?drafts.filter(d=>d.status==="submitted").length:"—",disconnect].map((v,i)=>
+        <div key={i} className={panel}><dt className={muted}>{headings[i]}</dt><dd className={typeof v==="number"?"mono mt-2 text-2xl font-bold":"mt-2 text-sm font-medium"}>{typeof v==="number"&&loading?"…":v}</dd></div>)}
+    </dl>
+    <nav className="flex flex-wrap items-center gap-1 border-b border-zinc-200 pb-2 dark:border-zinc-800">
+      {tabs.map(([k,name])=><button key={k} className={view===k||view==="edit"&&k==="drafts"?primary:button}
+        aria-pressed={view===k} onClick={()=>navigate(k)}>{name}</button>)}
+      <Link href="/settings" className="ml-auto px-2 text-sm hover:underline">{ws?.role==="admin"?"Admin · ":""}{l("설정","Settings","設定","设置")}</Link>
+    </nav>
+    {error&&<div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-red-700 dark:text-red-300">
+      {error}<button className={button} onClick={start}>{l("다시 시도","Retry","再試行","重试")}</button>
+    </div>}
+    {view==="catalog"&&<>
+      <div className="flex flex-wrap gap-x-4 gap-y-2">
+        {kinds.map(k=><button key={k} aria-pressed={k===kind} className={"border-b-2 py-1 text-sm font-semibold "+(kind===k?"border-blue-600 text-blue-600 dark:text-blue-400":"border-transparent text-zinc-500")}
+          onClick={()=>{setKind(k);reset();setSearch("")}}>{names[k]} <span className="mono text-xs">{all.filter(p=>p.kind===k).length}</span></button>)}
+      </div>
+      <div className="flex flex-wrap gap-2">
+        <input type="search" aria-label="Search" className={input+" flex-1 basis-48"} value={search} onChange={e=>{setSearch(e.target.value);setPage(0)}} placeholder={l("이름, 설명, 출처, 호스트로 검색","Search packages, authors and hosts","名前やツールで検索","搜索名称、来源、工具")}/>
+        <select className={input} aria-label="Sort" value={sort} onChange={e=>{setSort(e.target.value);setPage(0)}}>
+          <option value="source">{l("등록 패키지 우선","Managed first","登録順","已注册优先")}</option>
+          <option value="name">{l("이름순","Name","名前順","名称")}</option>
+          <option value="date">{l("최근 변경순","Recently updated","更新順","最近更新")}</option>
+        </select>
+      </div>
+      {chosen.length>0&&<section className={panel+" space-y-3"}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="mono break-all font-bold">{current?.ref??selected.length+" "+names[kind]}</h2>
+          <button className={button} onClick={reset}>{l("선택 해제","Clear","解除","清除")}</button>
+        </div>
+        {current&&<>
+          <p className="break-words text-sm leading-6">{current.description}</p>
+          <p className={muted}>{current.author} · {current.source} · {current.publisher??"—"} · {channel} · v{current.version} · {current.date.slice(0,10)} · {disconnect}</p>
+          {current.upstream?.startsWith("https://")&&<a className="break-all text-sm text-blue-600 underline" rel="noreferrer" target="_blank" href={current.upstream}>{current.upstream}</a>}
+          <p className={muted}>{current.targets.join(", ")} · {current.permissions.join(", ")||l("권한은 설치 계획에서 확인","Check permissions in preview","権限は計画で確認","预览中确认权限")}</p>
+          <details><summary className="cursor-pointer text-sm">{l("파일과 버전 정보","Files and release","ファイルとバージョン","文件和版本")}</summary>
+            <pre className={code}>{JSON.stringify(current.manifest??current.legacy,null,2)}</pre>
+          </details>
+          {raw&&keyOf(raw)===current.ref&&<div className="space-y-2">
+            {Object.entries(raw.files).map(([name,content])=><details key={name}>
+              <summary className="mono cursor-pointer break-words text-xs">{name}</summary><pre className={code}>{content}</pre></details>)}
+            <div className="flex flex-wrap gap-2">
+              <button className={button} onClick={()=>saveFile(raw.id+".json",raw)}>{l("내보내기","Export","書き出し","导出")}</button>
+              {ws?.personal&&<button className={button} onClick={()=>edit(withPackageId({...raw,source:ws.personal!,version:"1.0.0"},raw.id.slice(0,104).replace(/-$/,"")+"-copy"))}>{l("개인 복제","Clone privately","個人用に複製","个人副本")}</button>}
+              {admin&&(!release||drafts.some(d=>d.key===current.ref))&&<button className={button} onClick={()=>drafts.some(d=>d.key===current.ref)?openDraft(current.ref):edit({...raw,version:raw.version.split(".").map((n,i)=>i===2?String(Number(n)+1):n).join(".")})}>{l("관리자 편집","Edit as admin","管理者編集","管理员编辑")}</button>}
+            </div>
+            {admin&&release&&!drafts.some(d=>d.key===current.ref)&&<details>
+              <summary>{l("공개본 배포 중단","Withdraw public release","公開版を停止","停止公开发布")}</summary>
+              <p className={muted}>{release.channel} · {release.version} · {release.publisher}</p>
+              <label>{l("중단 사유","Reason","理由","原因")}<input className={input} value={stopReason} onChange={e=>setStopReason(e.target.value)}/></label>
+              <button className={button} disabled={!stopReason.trim()} onClick={stopPublic}>{l("이 버전 배포 중단","Withdraw this version","配布停止","停止此版本")}</button>
+            </details>}
+          </div>}
+        </>}
+        <div className="flex flex-wrap items-center gap-2">
+          {!collection&&<><select className={input} aria-label="Host" value={target} onChange={e=>{setTarget(e.target.value as Target);setCopied(false)}}>
+            {SUPPORTED_TARGETS.filter(t=>t!=="custom").map(t=><option key={t}>{t}</option>)}
+          </select>
+          <select className={input} aria-label="Scope" value={scope} onChange={e=>{setScope(e.target.value as typeof scope);setCopied(false)}}>
+            <option>project</option><option>global</option>
+          </select>
+          {fallback&&<label className={muted}><input type="checkbox" checked={asSkill} onChange={e=>{setAsSkill(e.target.checked);setCopied(false)}}/> {l("지침만 설치. 독립 에이전트 호출 불가","Instructions only. No independent agent.","指示のみ。独立実行不可","仅安装指令，无法独立调用")}</label>}
+          <span className={muted}>{supported?(fallback?"partial":compatibility(kind,target,scope).level):l("지원 대상 확인 필요","Check compatibility","互換性を確認","请确认兼容性")}</span></>}
+          <button className={button} disabled={!supported} onClick={()=>navigator.clipboard.writeText(commands).then(()=>setCopied(true)).catch(()=>setError("Clipboard unavailable"))}>
+            {copied?l("복사됨","Copied","コピー済み","已复制"):l("미리보기 명령 복사","Copy preview commands","プレビューコマンドをコピー","复制预览命令")}</button>
+        </div>
+        {supported&&<pre className={code}>{commands}</pre>}
+      </section>}
+      <p className={muted} role="status">{loading?l("불러오는 중","Loading","読み込み中","加载中"):entries.length?entries.length+" · "+(index+1)+" / "+totalPages:l("검색 결과가 없습니다.","No matches.","該当なし","没有结果")}</p>
+      <div className="grid gap-3 md:grid-cols-2">
+        {entries.slice(index*pageSize,index*pageSize+pageSize).map(m=><article key={m.ref} className={panel}>
+          <div className="flex items-start gap-3">
+            <input type="checkbox" aria-label={m.ref} className="mt-1" checked={checked.includes(m.ref)} onChange={e=>{
+              setCopied(false);setChecked(e.target.checked?[...checked,m.ref]:checked.filter(k=>k!==m.ref));
+            }}/>
+            <button className="mono flex-1 break-all text-left text-sm font-bold text-blue-700 hover:underline dark:text-blue-300" onClick={()=>{setChecked([]);void show(m);window.scrollTo(0,180)}}>{m.id}</button>
+            {ws?.username&&<button aria-label={"Favorite "+m.ref} className="text-sm text-amber-500 hover:scale-110" onClick={()=>void postFollowup({action:"toggleFavorite",packageKey:m.ref})}>{followup?.favorites.includes(m.ref)?"★":"☆"}</button>}
+            <span className={muted}>v{m.version}</span>
+          </div>
+          <p className="my-3 line-clamp-3 break-words text-sm leading-6">{m.description}</p>
+          {m.permissions.length>0&&<p className={muted+" break-words"}>{m.permissions.join(", ")}</p>}
+          <p className={muted+" break-words"}>{m.source} · {m.author} · {m.targets.slice(0,4).join(", ")} · {m.date.slice(0,10)}</p>
+        </article>)}
+      </div>
+      <div className="flex items-center justify-center gap-3">
+        <button className={button} disabled={index===0} onClick={()=>setPage(index-1)}>{l("이전","Previous","前へ","上一页")}</button>
+        <span className="mono text-sm">{index+1} / {totalPages}</span>
+        <button className={button} disabled={index+1>=totalPages} onClick={()=>setPage(index+1)}>{l("다음","Next","次へ","下一页")}</button>
+      </div>
+    </>}
+    {view==="edit"&&selection&&ws&&<Editor key={keyOf(selection.def)} selection={selection} workspace={ws} exit={()=>navigate("drafts")} refresh={reload} channel={channel}/>}
+    {view==="drafts"&&ws?.username&&<>
+      <Importer admin={admin} refresh={reload} open={def=>edit(def)}/>
+      <p className={muted}>{l("내 초안과 검토 요청","My drafts and review requests","下書きと審査依頼","我的草稿和审查请求")} · {drafts.length}</p>
+      {drafts.map(d=><button key={d.key} className={panel+" grid w-full gap-1 text-left hover:border-blue-500"} onClick={()=>openDraft(d.key)}>
+        <span className="mono break-all text-sm font-semibold">{d.key}</span>
+        <span className={muted}>{d.owner} · {d.status} · r{d.rev} · {d.updated_at.slice(0,10)} · {d.reason}</span>
+      </button>)}
+    </>}
+    {view==="tools"&&<div className={panel+" space-y-3"}>
+      <h2 className="font-semibold">{disconnect}</h2>
+      <p className={muted}>{l("설치 버전과 프로젝트별 상태는 로컬 UI에서 확인하세요. 공개 웹은 기기 파일에 접근하지 않습니다.","Use the local UI for installed versions and project status. This site has no local access.","導入済みの版と状態はローカル UI で確認できます。","请在本地 UI 查看已安装版本和状态。")}</p>
+      <pre className={code}>{"skillbrew ui\\nskillbrew source list\\nskillbrew profile list\\nskillbrew compatibility\\nskillbrew history".replaceAll("\\n","\n")}</pre>
+      <div className="grid gap-2 md:grid-cols-2">{SUPPORTED_TARGETS.map(t=><div className="break-all" key={t}>
+        <span className="mono text-sm">{t}</span>
+        <p className={muted}>{(["project","global"] as const).map(s=>s+" · "+compatibility(kind,t,s).level+" "+compatibility(kind,t,s).base).join(" / ")}</p>
+      </div>)}</div>
+    </div>}
+    {view==="library"&&ws?.username&&<div className="space-y-4">
+      <section className={panel+" space-y-2"}>
+        <h2 className="font-semibold">{l("즐겨찾기","Favorites","お気に入り","收藏")} · {followup?.favorites.length??0}</h2>
+        {!followup?.favorites.length?<p className={muted}>{l("패키지 목록에서 ☆를 눌러 즐겨찾기에 추가하세요.","Click ☆ on any package to favorite it.","一覧で ☆ を押すと追加されます。","在列表中点击 ☆ 即可收藏。")}</p>:
+          <div className="flex flex-wrap gap-2">{followup.favorites.map(k=><span key={k} className="mono inline-flex items-center gap-2 rounded border border-zinc-300 px-2 py-1 text-xs dark:border-zinc-700">
+            {k}<button aria-label={"Unfavorite "+k} onClick={()=>void postFollowup({action:"toggleFavorite",packageKey:k})}>×</button>
+          </span>)}</div>}
+      </section>
+      <section className={panel+" space-y-3"}>
+        <h2 className="font-semibold">{l("컬렉션","Collections","コレクション","合集")} · {followup?.collections.length??0}</h2>
+        <div className="flex flex-wrap gap-2">
+          <input className={input} placeholder={l("새 컬렉션 이름","Collection name","コレクション名","合集名称")} value={colName} onChange={e=>setColName(e.target.value)}/>
+          <select className={input} value={colVis} onChange={e=>setColVis(e.target.value as "private"|"team")}>
+            <option value="private">{l("개인","Private","個人","私有")}</option>
+            <option value="team">{l("팀 공유","Team","チーム","团队")}</option>
+          </select>
+          {colVis==="team"&&<select className={input} value={colTeam} onChange={e=>setColTeam(e.target.value)}>
+            <option value="">{l("팀 선택","Select team","チーム選択","选择团队")}</option>
+            {(followup?.teams??[]).map(t=><option key={t.slug} value={t.slug}>{t.name} ({t.slug})</option>)}
+          </select>}
+          <button className={primary} disabled={!colName.trim()||(colVis==="team"&&!colTeam)} onClick={async()=>{await postFollowup({action:"createCollection",name:colName,visibility:colVis,teamSlug:colVis==="team"?colTeam:undefined});setColName("")}}>{l("생성","Create","作成","创建")}</button>
+        </div>
+        {(followup?.collections??[]).map(c=><div key={c.id} className={panel+" space-y-2"}>
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="font-semibold">{c.name} <span className={muted}>({c.visibility}{c.teamSlug?" · "+c.teamSlug:""})</span></span>
+            {c.owner===ws.username&&<button className={button} onClick={()=>void postFollowup({action:"deleteCollection",id:c.id})}>{l("삭제","Delete","削除","删除")}</button>}
+          </div>
+          {current&&<button className={button} onClick={()=>void postFollowup({action:"setCollectionItem",collectionId:c.id,packageKey:current.ref,include:!c.items.includes(current.ref)})}>
+            {c.items.includes(current.ref)?l("선택 패키지 제거: ","Remove ","除外: ","移除 ")+current.ref:l("선택 패키지 추가: ","Add ","追加: ","添加 ")+current.ref}
+          </button>}
+          <div className="flex flex-wrap gap-2">{c.items.map(k=><span key={k} className="mono inline-flex items-center gap-2 rounded border border-zinc-300 px-2 py-1 text-xs dark:border-zinc-700">
+            {k}<button onClick={()=>void postFollowup({action:"setCollectionItem",collectionId:c.id,packageKey:k,include:false})}>×</button>
+          </span>)}</div>
+        </div>)}
+      </section>
+    </div>}
+    {view==="teams"&&ws?.username&&<div className="space-y-4">
+      <section className={panel+" space-y-2"}>
+        <h2 className="font-semibold">{l("팀 생성","Create team","チーム作成","创建团队")}</h2>
+        <div className="flex flex-wrap gap-2">
+          <input className={input} placeholder="team-slug" value={teamSlug} onChange={e=>setTeamSlug(e.target.value)}/>
+          <input className={input} placeholder={l("팀 이름","Team name","チーム名","团队名称")} value={teamName} onChange={e=>setTeamName(e.target.value)}/>
+          <button className={primary} disabled={!teamSlug.trim()||!teamName.trim()} onClick={async()=>{await postFollowup({action:"createTeam",slug:teamSlug,name:teamName});setTeamSlug("");setTeamName("")}}>{l("팀 만들기","Create","作成","创建")}</button>
+        </div>
+      </section>
+      {(followup?.teams??[]).map(t=><section key={t.slug} className={panel+" space-y-3"}>
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="font-semibold">{t.name} <span className="mono text-xs text-zinc-500">({t.slug}) · {t.role}</span></h3>
+        </div>
+        <p className={muted}>{l("멤버","Members","メンバー","成员")}: {t.members.map(m=>`${m.username}(${m.role})`).join(", ")}</p>
+        {t.role==="owner"&&<div className="flex flex-wrap gap-2">
+          <input className={input} placeholder={l("추가할 사용자 아이디","Username to add","ユーザー名","用户名")} value={memberInputs[t.slug]??""} onChange={e=>setMemberInputs({...memberInputs,[t.slug]:e.target.value})}/>
+          <button className={button} disabled={!(memberInputs[t.slug]??"").trim()} onClick={async()=>{await postFollowup({action:"addTeamMember",teamSlug:t.slug,memberUsername:memberInputs[t.slug]});setMemberInputs({...memberInputs,[t.slug]:""})}}>{l("멤버 추가","Add member","追加","添加成员")}</button>
+        </div>}
+        <div className="space-y-1">
+          <p className={muted}>{l("팀 비공개 패키지","Team private packages","非公開パッケージ","团队私有包")} · {t.packages.length}</p>
+          {t.packages.map(p=><div key={p.packageKey} className="flex flex-wrap items-center justify-between gap-2 rounded border border-zinc-200 px-3 py-2 text-xs dark:border-zinc-800">
+            <span className="mono">{p.packageKey} · {p.kind} · v{p.version} ({p.title})</span>
+            <button className={button} onClick={()=>void postFollowup({action:"removeTeamPackage",teamSlug:t.slug,packageKey:p.packageKey})}>{l("제거","Remove","削除","移除")}</button>
+          </div>)}
+        </div>
+      </section>)}
+      {(followup?.teams.length??0)>0&&<section className={panel+" space-y-2"}>
+        <h2 className="font-semibold">{l("팀 비공개 패키지 등록","Publish private package to team","チームパッケージ登録","发布团队私有包")}</h2>
+        <div className="flex flex-wrap gap-2">
+          <select className={input} value={teamPkgTeam} onChange={e=>setTeamPkgTeam(e.target.value)}>
+            <option value="">{l("팀 선택","Select team","チーム選択","选择团队")}</option>
+            {(followup?.teams??[]).map(t=><option key={t.slug} value={t.slug}>{t.name}</option>)}
+          </select>
+          <select className={input} value={teamPkgKind} onChange={e=>setTeamPkgKind(e.target.value as Kind)}>
+            {kinds.map(k=><option key={k}>{k}</option>)}
+          </select>
+          <input className={input} placeholder="package-key" value={teamPkgKey} onChange={e=>setTeamPkgKey(e.target.value)}/>
+          <input className={input} placeholder={l("제목","Title","タイトル","标题")} value={teamPkgTitle} onChange={e=>setTeamPkgTitle(e.target.value)}/>
+          <input className={input} placeholder="1.0.0" value={teamPkgVersion} onChange={e=>setTeamPkgVersion(e.target.value)}/>
+          <input className={input} placeholder={l("설명","Description","説明","说明")} value={teamPkgDesc} onChange={e=>setTeamPkgDesc(e.target.value)}/>
+          <button className={primary} disabled={!teamPkgTeam||!teamPkgKey.trim()||!teamPkgTitle.trim()} onClick={async()=>{await postFollowup({action:"publishTeamPackage",teamSlug:teamPkgTeam,packageKey:teamPkgKey,title:teamPkgTitle,kind:teamPkgKind,version:teamPkgVersion,description:teamPkgDesc});setTeamPkgKey("");setTeamPkgTitle("");setTeamPkgDesc("")}}>{l("팀에 게시","Publish","公開","发布")}</button>
+        </div>
+      </section>}
+    </div>}
+    {view==="activity"&&ws?.username&&<div className={panel}>
+      <h2 className="mb-2 font-semibold">{l("최근 활동","Recent activity","最近の操作","最近活动")} · {ws.events.length}</h2>
+      {ws.events.map((e,i)=><p className={muted+" break-all py-1"} key={i}>{e.event_time} · {e.actor} · {e.action} · {e.key} · {e.reason}</p>)}
+    </div>}
+    {["library","teams","drafts","activity"].includes(view)&&!ws?.username&&<Link href="/settings" className="text-blue-600 underline">{l("로그인 후 이용하세요.","Sign in to continue.","ログインしてください。","请先登录。")}</Link>}
+  </div>;
+}

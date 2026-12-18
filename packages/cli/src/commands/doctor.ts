@@ -1,79 +1,34 @@
-import chalk from "chalk";
-import { existsSync, readFileSync } from "node:fs";
-import { homedir } from "node:os";
-import { isAbsolute, join } from "node:path";
-import { readGlobalLog, readLog, type InstalledSkill } from "../lib/install-log.js";
+import { existsSync } from "node:fs";
+import { join, delimiter, dirname } from "node:path";
+import { SUPPORTED_TARGETS, compatibility, kinds, type Target, type Scope } from "@skillbrew/registry/v2";
+import { detectAgents } from "./init.js";
+import { installed } from "../engine/planner.js";
+import { type Context, pending } from "../engine/transaction.js";
 import { cachedRegistryInfo } from "../lib/remote.js";
-import { detectAgents, readMetaSkillTemplate } from "./init.js";
+import { catalog } from "../engine/catalog.js";
+import { bundledMeta } from "../engine/resolver.js";
 
-function inspectMetaSkills(
-  entries: InstalledSkill[],
-  baseRoot: string,
-  template: string,
-  scopeLabel: string,
-  globalFlag: string
-) {
-  const meta = entries.filter((e) => e.id === "skillbrew");
-  if (meta.length === 0) {
-    console.log(`  ${scopeLabel}: ${chalk.dim("미등록")} (등록: skillbrew init${globalFlag})`);
-    return;
-  }
-  const outdated: string[] = [];
-  for (const entry of meta) {
-    const file = entry.files[0];
-    if (!file) {
-      outdated.push(entry.target);
-      continue;
-    }
-    const abs = isAbsolute(file) ? file : join(baseRoot, file);
-    if (!existsSync(abs) || readFileSync(abs, "utf8") !== template) {
-      outdated.push(entry.target);
-    }
-  }
-  if (outdated.length === 0) {
-    console.log(
-      `  ${scopeLabel}: ${chalk.green(`✓ 최신 (${meta.map((m) => m.target).join(", ")})`)}`
-    );
-  } else {
-    console.log(
-      `  ${scopeLabel}: ${chalk.yellow(`⚠ 갱신 필요 (${outdated.join(", ")})`)} → skillbrew init${globalFlag} --force`
-    );
-  }
+const commands:Partial<Record<Target,string>>={cursor:"cursor-agent",antigravity:"agy",kiro:"kiro-cli",copilot:"copilot"};
+export function detect(ctx:Context) {
+  const markers=[".git","pnpm-workspace.yaml","package.json","pyproject.toml","go.mod","Cargo.toml"];
+  const projects:string[]=[];
+  for(let dir=ctx.project;dirname(dir)!==dir;dir=dirname(dir))
+    if(markers.some(m=>existsSync(join(dir,m))))projects.push(dir);
+  const binaries=SUPPORTED_TARGETS.filter(t=>!["custom","harness"].includes(t)&&(process.env.PATH??"").split(delimiter).filter(Boolean)
+    .some(d=>(process.platform==="win32"?[".exe",".cmd"]:[""]).some(ext=>existsSync(join(d,(commands[t]??t)+ext)))));
+  return {project:detectAgents(ctx.project),global:detectAgents(ctx.global,true),binaries,projects};
 }
-
-export function runDoctor(cliVersion: string): void {
-  const projectRoot = process.cwd();
-  const home = homedir();
-  const projectAgents = detectAgents(projectRoot, false);
-  const globalAgents = detectAgents(home, true);
-  const projectSkills = readLog(projectRoot).skills;
-  const globalSkills = readGlobalLog().skills;
-  const template = readMetaSkillTemplate();
-  const cache = cachedRegistryInfo();
-
-  console.log(chalk.bold(`\n🩺 Skillbrew Doctor (CLI v${cliVersion})\n`));
-
-  console.log(chalk.bold("에이전트 감지"));
-  console.log(`  프로젝트 (${projectRoot}): ${projectAgents.length ? chalk.cyan(projectAgents.join(", ")) : chalk.dim("없음")}`);
-  console.log(`  전역 (~): ${globalAgents.length ? chalk.cyan(globalAgents.join(", ")) : chalk.dim("없음")}`);
-
-  console.log(chalk.bold("\n메타 스킬 (skillbrew)"));
-  inspectMetaSkills(projectSkills, projectRoot, template, "프로젝트", "");
-  inspectMetaSkills(globalSkills, home, template, "전역 (~)", " --global");
-
-  const projectPkgCount = projectSkills.filter((s) => s.id !== "skillbrew").length;
-  const globalPkgCount = globalSkills.filter((s) => s.id !== "skillbrew").length;
-  console.log(chalk.bold("\n설치된 스킬"));
-  console.log(`  프로젝트: ${projectPkgCount}개 · 전역: ${globalPkgCount}개`);
-
-  console.log(chalk.bold("\n레지스트리 캐시"));
-  console.log(`  URL: ${cache.url}`);
-  if (cache.cached) {
-    console.log(
-      `  상태: ${chalk.green("✓ 캐시됨")} (${cache.skillCount}개 스킬 · updatedAt: ${cache.updatedAt})`
-    );
-  } else {
-    console.log(`  상태: ${chalk.yellow("미캐시")} (실행: skillbrew update)`);
-  }
-  console.log();
+export function matrix(target?:Target,scope?:Scope) {
+  return (target?[target]:SUPPORTED_TARGETS).flatMap(t=>(scope?[scope]:["project","global"] as Scope[])
+    .flatMap(s=>kinds.map(k=>compatibility(k,t,s))));
+}
+export function doctor(ctx:Context) {
+  const hosts=detect(ctx),entries=installed(ctx);
+  const meta=entries.filter(e=>e.kind==="skill"&&e.id==="skillbrew").map(e=>{
+    const active=catalog(ctx,e.channel).find(x=>x.manifest.kind==="skill"&&x.manifest.id==="skillbrew");
+    const expected=active?.manifest.version??bundledMeta().version;
+    return {target:e.target,scope:e.scope,current:e.version,expected,status:e.status,
+      note:e.version===expected&&e.status==="installed"?"최신":"갱신 필요 · review skillbrew init --force --target "+e.target+" --"+e.scope};
+  });
+  return {hosts,meta,entries,interrupted:pending(ctx),cache:cachedRegistryInfo()};
 }

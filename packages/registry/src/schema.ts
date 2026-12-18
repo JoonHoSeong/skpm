@@ -16,6 +16,8 @@ export const SUPPORTED_TARGETS = [
   "pi",
   "hermes",
   "harness",
+  "qwen",
+  "openclaw",
   "custom",
 ] as const;
 
@@ -33,6 +35,8 @@ export const PORTABLE_SKILL_TARGETS: readonly Exclude<Target, "custom">[] = [
   "kiro",
   "pi",
   "hermes",
+  "qwen",
+  "openclaw",
 ];
 
 /** 타깃 도구별 스킬 설치 표준 경로 (프로젝트 루트 기준) */
@@ -50,6 +54,8 @@ export const TARGET_PATHS: Record<Exclude<Target, "custom">, string> = {
   kiro: ".kiro/skills",
   pi: ".pi/skills",
   hermes: ".hermes/skills",
+  qwen: ".qwen/skills",
+  openclaw: "skills",
   harness: ".agents/skills",
 };
 
@@ -68,6 +74,8 @@ export const GLOBAL_TARGET_PATHS: Record<Exclude<Target, "custom">, string> = {
   kiro: ".kiro/skills",
   pi: ".pi/agent/skills",
   hermes: ".hermes/skills",
+  qwen: ".qwen/skills",
+  openclaw: ".openclaw/skills",
   harness: ".agents/skills",
 };
 
@@ -124,7 +132,7 @@ export type Skill = z.infer<typeof SkillSchema>;
  */
 export const RegistrySchema = z.object({
   /** 레지스트리 스키마 버전 */
-  schemaVersion: z.number().int(),
+  schemaVersion: z.literal(1),
   /** 마지막 갱신 시각 (ISO 8601) */
   updatedAt: z.string(),
   skills: z.array(SkillSchema),

@@ -7,16 +7,22 @@
   "types": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./v2": "./src/v2.ts",
+    "./hosts": "./src/hosts.ts",
+    "./starter": "./src/starter.ts",
+    "./contracts": "./src/contracts.ts",
     "./registry.json": "./registry.json",
     "./skills/*": "./skills/*"
   },
   "scripts": {
     "test": "tsx src/validate.ts",
+    "compare:ecc": "node --import tsx scripts/compare-ecc.mts",
     "sync": "node scripts/sync-upstream.mjs",
     "sync:dry": "node scripts/sync-upstream.mjs --dry-run",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "yaml": "2.9.1",
     "zod": "^3.24.1"
   },
   "devDependencies": {

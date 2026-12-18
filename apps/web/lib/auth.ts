@@ -104,7 +104,8 @@ export async function verifyLogin(name: string, password: string): Promise<boole
 // 세션 쿠키 (stateless — DB 불필요)
 // ---------------------------------------------------------------
 function hmac(data: string): string {
-  return createHmac("sha256", process.env.AUTH_SECRET ?? "skpm-dev-secret-change-me")
+  if (!process.env.AUTH_SECRET && process.env.NODE_ENV === "production") throw new Error("AUTH_SECRET is required");
+  return createHmac("sha256", process.env.AUTH_SECRET || "skpm-dev-secret-change-me")
     .update(data)
     .digest("base64url");
 }
@@ -117,7 +118,7 @@ export function createSessionToken(username: string): string {
 }
 
 export function verifySessionToken(token: string | undefined): string | null {
-  if (!token) return null;
+  if (!token || token.length > 1024 || !/^[A-Za-z0-9_-]+\.[A-Za-z0-9_-]{43}$/.test(token)) return null;
   const [payload, sig] = token.split(".");
   if (!payload || !sig) return null;
   const expected = hmac(payload);
@@ -127,7 +128,7 @@ export function verifySessionToken(token: string | undefined): string | null {
     const data = JSON.parse(
       Buffer.from(payload, "base64url").toString()
     ) as { u: string; exp: number };
-    if (Date.now() > data.exp) return null;
+    if (!Number.isSafeInteger(data.exp) || Date.now() >= data.exp || typeof data.u !== "string" || !/^[A-Za-z0-9_-]{3,20}$/.test(data.u)) return null;
     return data.u;
   } catch {
     return null;

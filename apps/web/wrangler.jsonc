@@ -1,11 +1,17 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "skillbrew-web",
+  "workers_dev": false,
+  "preview_urls": true,
+  "routes": [
+    { "pattern": "skillbrew.slothprogrammer.cloud", "custom_domain": true }
+  ],
   "main": ".open-next/worker.js",
   "compatibility_date": "2025-12-01",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "assets": {
     "directory": ".open-next/assets",
+    "html_handling": "none",
     "binding": "ASSETS"
   },
   "services": [

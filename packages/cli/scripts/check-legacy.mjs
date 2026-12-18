@@ -1,0 +1,31 @@
+import {spawnSync} from "node:child_process";
+import {readFileSync,mkdtempSync,rmSync,mkdirSync} from "node:fs";
+import {join,resolve} from "node:path";
+import {tmpdir} from "node:os";
+import {fileURLToPath} from "node:url";
+import assert from "node:assert/strict";
+if(!process.argv[2])throw new Error("Supply the path of a previously installed CLI 0.2.1 entry point.");
+const old=resolve(process.argv[2]);
+const current=fileURLToPath(new URL("../dist/index.js",import.meta.url));
+const temp=mkdtempSync(join(tmpdir(),"skb-old-"));
+try{
+  const home=join(temp,"home"),cwd=join(temp,"project");
+  [home,cwd].forEach(d=>mkdirSync(d));
+  const env={PATH:process.env.PATH,HOME:home,USERPROFILE:home,SKILLBREW_OFFLINE:"1"};
+  const run=(file,...args)=>spawnSync(process.execPath,[file,...args],{cwd,env,encoding:"utf8"});
+  assert.equal(run(old,"--version").stdout.trim(),"0.2.1");
+  const args=["init","--target","codex"];
+  const file=join(cwd,".agents/skills/skillbrew/SKILL.md"),state=join(cwd,".skpm.json");
+  assert.equal(run(old,...args).status,0);
+  const oldText=readFileSync(file,"utf8");
+  assert.equal(run(current,"migrate","--adopt","--project").status,0);
+  const preview=JSON.parse(run(current,...args,"--project","--dry-run","--json").stdout);
+  assert.equal(preview.ok,true);
+  assert.equal(run(current,...args,"--project","--trust",preview.result.planId).status,0);
+  const text=readFileSync(file,"utf8"),log=readFileSync(state,"utf8");
+  assert.notEqual(oldText,text);
+  assert.notEqual(run(old,...args).status,0);
+  assert.equal(readFileSync(file,"utf8"),text);
+  assert.equal(readFileSync(state,"utf8"),log);
+  console.log("0.2.1 -> 0.3.0 migration verified. Old init refused to overwrite newer bytes and receipts.");
+}finally{rmSync(temp,{force:true,recursive:true})}

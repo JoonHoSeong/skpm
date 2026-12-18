@@ -1,8 +1,12 @@
-import { getRegistry } from "@/lib/registry";
+import { pageMetadata } from "@/lib/site";
+import { mappedLegacy, release } from "@skillbrew/registry/v2";
+import { builtins } from "@skillbrew/registry/starter";
+import { getRegistry, getBundledMeta } from "@/lib/registry";
 import { SUPPORTED_TARGETS } from "@skillbrew/registry";
 import type { SkillCard } from "@/components/SkillSearch";
 import { HomeContent } from "@/components/HomeContent";
 
+export const metadata = pageMetadata("/");
 export const dynamic = "force-static";
 
 function isUpdatedWithinSyncDay(skillUpdatedAt: string | undefined, registryUpdatedAt: string): boolean {
@@ -46,6 +50,7 @@ export default function Home() {
       (s.stars ?? 0) >= 500;
     return {
       id: s.id,
+      mappedKey: mappedLegacy(s),
       name: s.name,
       description: s.description,
       descriptionKo: s.descriptionKo,
@@ -77,5 +82,6 @@ export default function Home() {
     updatedTodayCount: cards.filter((c) => c.isUpdatedToday).length,
   };
 
-  return <HomeContent cards={cards} stats={stats} />;
+  const bundled=[...builtins.filter(m=>m.kind==="skill"),getBundledMeta()].map(release);
+  return <HomeContent cards={cards} stats={stats} bundled={bundled} />;
 }

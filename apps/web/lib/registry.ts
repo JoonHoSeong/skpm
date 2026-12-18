@@ -2,7 +2,8 @@
  * 서버 전용 — packages/registry 의 데이터를 읽는 레이어
  * (빌드 시점 SSG에서만 실행되므로 클라이언트 번들에 포함되지 않는다)
  */
-import { existsSync } from "node:fs";
+import { metaDefinition } from "@skillbrew/registry/starter";
+import { existsSync, readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { loadRegistry, type Skill } from "@skillbrew/registry";
 
@@ -21,11 +22,13 @@ function registryRoot(): string {
 }
 
 export function getRegistry(): { skills: Skill[]; updatedAt: string } {
-  void registryRoot; // 루트 탐색은 loadRegistry 내부에서 수행됨 (에러 메시지 일관성용)
   const reg = loadRegistry();
   return { skills: reg.skills, updatedAt: reg.updatedAt };
 }
 
 export function getSkills(): Skill[] {
   return getRegistry().skills;
+}
+export function getBundledMeta(){
+  return metaDefinition(readFileSync(join(registryRoot(),"../meta-skill/SKILL.md"),"utf8"));
 }

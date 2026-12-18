@@ -15,13 +15,18 @@ export function AuthMenu() {
   const [checked, setChecked] = useState(false);
 
   useEffect(() => {
-    fetch("/api/auth/me")
+    let active=true;
+    const refresh=()=>fetch("/api/auth/me",{cache:"no-store"})
       .then((r) => r.json())
       .then((d: { loggedIn: boolean; username?: string }) => {
+        if(!active)return;
         setUsername(d.loggedIn ? (d.username ?? "") : null);
         setChecked(true);
       })
-      .catch(() => setChecked(true));
+      .catch(() => {if(active)setChecked(true)});
+    void refresh();
+    window.addEventListener("skillbrew:session",refresh);
+    return ()=>{active=false;window.removeEventListener("skillbrew:session",refresh)};
   }, []);
 
   async function logout() {

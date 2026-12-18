@@ -9,6 +9,12 @@ interface Me {
   llm?: { url: string; model: string; apiKeyMasked: string } | null;
 }
 
+interface TelemetryState {
+  enabled: boolean;
+  eventCount: number;
+  scope: string[];
+}
+
 export default function SettingsPage() {
   const { t: tr } = useI18n();
   const [me, setMe] = useState<Me | null>(null);
@@ -23,6 +29,18 @@ export default function SettingsPage() {
   const [model, setModel] = useState("gpt-4o-mini");
   const [apiKey, setApiKey] = useState("");
   const [llmMsg, setLlmMsg] = useState<string | null>(null);
+  const [telemetry, setTelemetry] = useState<TelemetryState | null>(null);
+  const [telemetryMsg, setTelemetryMsg] = useState<string | null>(null);
+
+  async function refreshTelemetry() {
+    const r = await fetch("/api/followup");
+    if (r.ok) {
+      const d = await r.json();
+      setTelemetry(d.telemetry);
+    } else {
+      setTelemetry(null);
+    }
+  }
 
   useEffect(() => {
     fetch("/api/auth/me")
@@ -33,6 +51,7 @@ export default function SettingsPage() {
           setUrl(data.llm.url);
           setModel(data.llm.model);
         }
+        if (data.loggedIn) void refreshTelemetry();
       });
   }, []);
 
@@ -52,7 +71,10 @@ export default function SettingsPage() {
         return;
       }
       const meRes = await fetch("/api/auth/me");
-      setMe(await meRes.json());
+      const nextMe: Me = await meRes.json();
+      setMe(nextMe);
+      if (nextMe.loggedIn) void refreshTelemetry();
+      window.dispatchEvent(new Event("skillbrew:session"));
       setUsername("");
       setPassword("");
     } finally {
@@ -63,6 +85,32 @@ export default function SettingsPage() {
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
     setMe({ loggedIn: false });
+    setTelemetry(null);
+    window.dispatchEvent(new Event("skillbrew:session"));
+  }
+
+  async function updateTelemetry(action: "setTelemetry" | "deleteTelemetry", enabled?: boolean) {
+    setBusy(true);
+    setTelemetryMsg(null);
+    try {
+      const res = await fetch("/api/followup", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(action === "setTelemetry" ? { action, enabled } : { action }),
+      });
+      if (res.ok) {
+        await refreshTelemetry();
+        setTelemetryMsg(
+          action === "deleteTelemetry"
+            ? "모든 사용 통계 데이터를 삭제하고 수집을 비활성화했습니다."
+            : enabled
+              ? "선택적 사용 통계 수집을 활성화했습니다."
+              : "선택적 사용 통계 수집을 비활성화했습니다."
+        );
+      }
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function saveLlm(e: React.FormEvent) {
@@ -200,6 +248,44 @@ export default function SettingsPage() {
             {tr("settings.saveLlm")}
           </button>
         </form>
+      )}
+
+      {me?.loggedIn && telemetry && (
+        <section className="mt-6 rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="flex items-center justify-between gap-2">
+            <h2 className="text-sm font-bold">📊 선택적 사용 통계 (기본 비활성화)</h2>
+            <span className="mono text-xs text-zinc-500">
+              {telemetry.enabled ? "활성화됨" : "비활성화됨"} · 기록 {telemetry.eventCount}건
+            </span>
+          </div>
+          <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
+            명시적으로 동의한 경우에만 수집됩니다. 소스 코드, 비밀값, 로컬 파일 경로는 절대 수집하지 않습니다.
+          </p>
+          <ul className="mt-2 list-disc pl-5 text-[11px] text-zinc-500 dark:text-zinc-400">
+            {telemetry.scope.map((item) => (
+              <li key={item} className="mono">{item}</li>
+            ))}
+          </ul>
+          {telemetryMsg && <p className="mt-2 text-xs text-blue-600 dark:text-blue-400">{telemetryMsg}</p>}
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void updateTelemetry("setTelemetry", !telemetry.enabled)}
+              className="rounded-md bg-zinc-900 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-zinc-700 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-900"
+            >
+              {telemetry.enabled ? "수집 끄기" : "수집 켜기 (Opt-in)"}
+            </button>
+            <button
+              type="button"
+              disabled={busy}
+              onClick={() => void updateTelemetry("deleteTelemetry")}
+              className="rounded-md border border-red-300 px-3 py-1.5 text-xs font-medium text-red-700 transition hover:bg-red-50 disabled:opacity-50 dark:border-red-900 dark:text-red-300 dark:hover:bg-red-950/40"
+            >
+              수집된 통계 모두 삭제
+            </button>
+          </div>
+        </section>
       )}
 
       <p className="mt-6 text-[11px] leading-relaxed text-zinc-400">

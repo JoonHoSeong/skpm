@@ -4,6 +4,7 @@ import { I18nProvider } from "@/lib/i18n";
 import { SiteFooter, SiteHeader } from "@/components/SiteHeader";
 
 export const metadata: Metadata = {
+  icons: { icon: { url: "/skillbrew.svg", type: "image/svg+xml", sizes: "any" } },
   title: {
     default: "Skillbrew — AI Agent Skill Registry",
     template: "%s · Skillbrew",

@@ -41,6 +41,9 @@ importers:
       tailwindcss:
         specifier: ^4.0.0
         version: 4.3.5
+      tsx:
+        specifier: ^4.19.2
+        version: 4.23.15
       typescript:
         specifier: ^5.7.2
         version: 5.9.3
@@ -77,6 +80,9 @@ importers:
 
   packages/registry:
     dependencies:
+      yaml:
+        specifier: 2.9.1
+        version: 2.9.1
       zod:
         specifier: ^3.24.1
         version: 3.25.76

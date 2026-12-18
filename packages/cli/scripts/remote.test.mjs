@@ -18,14 +18,18 @@ test("remote-only package validates before writing and reuses cached files", t =
     globalThis.fetch = async url => {
       const rel = new URL(url).pathname.split("/packages/registry/")[1];
       if (process.env.MODE === "offline") throw Error("unexpected network");
-      if (rel === "registry.json") return new Response(readFileSync(new URL(rel, process.env.REGISTRY)));
+      if (rel === "registry.json") {
+        const reg = JSON.parse(readFileSync(new URL(rel, process.env.REGISTRY)));
+        if(process.env.MODE==="older")reg.skills.find(s=>s.id==="commit-crafter").version="0.0.1";
+        return Response.json(reg);
+      }
       if (rel !== process.env.FILE) throw Error("unexpected file");
       return new Response(process.env.MODE === "bad" ? "altered" : readFileSync(new URL(rel, process.env.REGISTRY)));
     };
     await import(process.env.CLI);
   `, "cli", ...args], {
     cwd, encoding: "utf8",
-    env: { ...process.env, HOME: cwd, MODE: mode, CLI: cli, REGISTRY: registry, FILE: path },
+    env: { ...process.env, HOME: cwd, USERPROFILE: cwd, SKILLBREW_NO_HOSTED: "1", MODE: mode, CLI: cli, REGISTRY: registry, FILE: path },
   });
   const bad = run("bad", "add", "commit-crafter");
   assert.equal(bad.status, 1);
@@ -112,11 +116,10 @@ test("remote-only package validates before writing and reuses cached files", t =
   assert.match(typo.stderr, /commit-crafter/);
 
   // upgrade --check 및 upgrade
+  assert.equal(run("older","update","--legacy-only").status,0);
   assert.equal(run("offline", "add", "commit-crafter", "--target", "claude").status, 0);
   const logPath = join(cwd, ".skpm.json");
-  const logData = JSON.parse(readFileSync(logPath, "utf8"));
-  logData.skills[0].version = "0.0.1";
-  writeFileSync(logPath, JSON.stringify(logData, null, 2));
+  assert.equal(run("online","update","--legacy-only").status,0);
 
   const checkOut = run("offline", "upgrade", "--check");
   assert.equal(checkOut.status, 0, checkOut.stderr);
@@ -147,7 +150,7 @@ test("add auto-detects project agent when --target is omitted", t => {
     await import(process.env.CLI);
   `, "cli", "add", "commit-crafter"], {
     cwd, encoding: "utf8",
-    env: { ...process.env, HOME: cwd, CLI: cli, REGISTRY: registry, FILE: path },
+    env: { ...process.env, HOME: cwd, USERPROFILE: cwd, SKILLBREW_NO_HOSTED: "1", CLI: cli, REGISTRY: registry, FILE: path },
   });
   assert.equal(res.status, 0, res.stderr);
   assert.match(res.stdout, /자동 감지된 타깃: antigravity/);

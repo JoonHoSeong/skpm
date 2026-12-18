@@ -109,6 +109,8 @@ node --test packages/cli/scripts/*.test.mjs
 pnpm build:web
 ```
 
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for Cloudflare Workers + D1 migrations, CLI packaging, legacy `--force` restrictions, security boundaries, and rollback procedures.
+
 ---
 
 ## 한국어
@@ -221,4 +223,4 @@ node --test packages/cli/scripts/*.test.mjs
 pnpm build:web
 ```
 
-[CLI 소스](packages/cli/src) · [웹 소스](apps/web) · [레지스트리 동기화](.github/workflows/sync-registry.yml) · [npm 배포 워크플로](.github/workflows/publish.yml)
+[CLI 소스](packages/cli/src) · [웹 소스](apps/web) · [배포 및 운영 가이드](docs/DEPLOYMENT.md) · [레지스트리 동기화](.github/workflows/sync-registry.yml) · [npm 배포 워크플로](.github/workflows/publish.yml)

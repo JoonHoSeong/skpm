@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skillbrew Local</title>
+<style nonce="__NONCE__">
+[hidden]{display:none!important}
+:root{font:15px/1.6 system-ui;color-scheme:light dark;--fg:#18181b;--bg:#fafafa;--card:white;--line:#ddd;--blue:#155dfc}
+@media(prefers-color-scheme:dark){:root{--fg:#fafafa;--card:#18181b;--bg:#09090b;--line:#444;--blue:#70a9ff}}
+body{margin:auto;max-width:980px;padding:24px;color:var(--fg);background:var(--bg)}
+h1{color:var(--blue);font:700 24px monospace}h2{font-size:18px}article,section{padding:16px;border-radius:12px;border:1px solid var(--line);background:var(--card);margin:12px 0}
+button,input,select{font:inherit;padding:6px 10px;border-radius:6px;border:1px solid var(--line);max-width:100%;box-sizing:border-box;background:var(--card);color:inherit}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:hover:enabled{border-color:var(--blue)}.go{background:#155dfc;color:white}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.between{justify-content:space-between}
+pre,code,#message{white-space:pre-wrap;overflow-wrap:anywhere}pre{max-height:420px;overflow:auto;font-size:13px}
+small{font:12px monospace;color:var(--blue)}label{display:grid;gap:4px;min-width:0;max-width:100%}select,input{min-width:0}#project{width:100%;text-overflow:ellipsis}article,p{overflow-wrap:anywhere}
+@media(max-width:550px){body{padding:14px}section{padding:12px}.row:not(label)>label:not(.row){width:100%}}summary{cursor:pointer}
+</style>
+<header class="row between"><h1>Skillbrew Local</h1><button id="end" hidden>세션 종료</button></header>
+<p id="message" role="status"></p>
+<section id="login">
+<h2>로컬 관리 세션 연결</h2>
+<p>CLI가 표시한 15분 유효 인증 파일을 선택하세요. 파일 선택 창에서 macOS는 Cmd + Shift + G로 경로를 입력할 수 있습니다.</p>
+<input type="file" id="key" aria-label="세션 인증 파일">
+</section>
+<main hidden id="main">
+<section>
+<div class="row between"><label>프로젝트<select id="project"></select></label><button id="reload">새로고침</button></div>
+<p id="session"></p>
+<details><summary>로컬 추천</summary><div id="suggestions"></div></details>
+<details><summary>감지 결과 및 공급원</summary><pre id="detected"></pre></details>
+</section>
+<section>
+<h2>설치 계획</h2>
+<label>프로필 또는 번들<select id="preset"></select></label>
+<pre id="profileInfo"></pre>
+<div id="individual">
+<div class="row">
+<label>작업<select id="action"><option>add</option><option>init</option><option>upgrade</option><option>remove</option><option>disable</option><option>enable</option></select></label>
+<label>공급원과 유형을 포함한 ID<input size="34" id="ref" list="catalog" placeholder="ecc:skill:django-patterns"></label><datalist id="catalog"></datalist>
+<label>호스트<select id="host"></select></label>
+<label>범위<select id="scope"><option>project</option><option>global</option></select></label>
+<label>채널<select id="channel"><option>stable</option><option>beta</option></select></label>
+<label>버전 고정<input id="pin" placeholder="선택 사항" size="10"></label>
+</div>
+<label class="row"><input type="checkbox" id="unpin"> 버전 고정 해제</label>
+<label class="row" id="fallback"><input type="checkbox" id="asSkill"> 독립 에이전트 기능 없이 지침 전용 스킬로 설치</label>
+</div>
+<p><label class="row"><input type="checkbox" id="force"> 변경된 파일의 백업 후 교체 허용</label></p>
+<button id="plan" class="go">변경 미리보기</button>
+<div id="review" hidden><pre id="output"></pre>
+<label id="allow" class="row"><input type="checkbox" id="trust"> 표시된 권한과 실행 코드를 검토하고 이 계획만 신뢰합니다.</label>
+<button class="go" id="apply">검토한 계획 적용</button></div>
+</section>
+<section><h2>설치본</h2><div id="entries"></div></section>
+<section><h2>백업과 복구</h2><div id="history"></div></section>
+</main>
+<script nonce="__NONCE__">
+const $=id=>document.getElementById(id);
+let secret="",preview=null,profiles=[];
+function updateMode(){
+  const chosen=profiles[Number($("preset").value)];
+  $("individual").hidden=!!chosen;
+  $("profileInfo").textContent=chosen?JSON.stringify(chosen,null,2):"";
+  $("fallback").hidden=!$("ref").value.includes(":agent:")||$("action").value!=="add";
+  if($("fallback").hidden)$("asSkill").checked=false;
+  if($("unpin").checked)$("pin").value="";
+  $("pin").disabled=$("unpin").checked;
+}
+const node=(tag,text)=>{const el=document.createElement(tag);el.textContent=text;return el};
+function choices(id,items){
+  $(id).replaceChildren(...items.map(([value,label])=>{const o=node("option",label);o.value=value;return o}));
+}
+choices("host",["codex","claude","cursor","opencode","gemini","antigravity","kiro","copilot","windsurf","cline","roo","pi","hermes","harness","qwen","openclaw"].map(t=>[t,t]));
+async function api(action,data={}){
+  const res=await fetch("/api",{method:"POST",headers:{"content-type":"application/json","x-skillbrew-session":secret},body:JSON.stringify({action,project:Number($("project").value),...data})});
+  const body=await res.json();if(!res.ok)throw Error([body.error,body.next].filter(Boolean).join(" "));return body;
+}
+function reset(){preview=null;$("review").hidden=true;$("trust").checked=false}
+function on(id,event,fn){
+  $(id).addEventListener(event,async()=>{
+    $("message").textContent="";
+    try{await fn()}catch(e){reset();$("message").textContent=e.message}
+  });
+}
+function select(entry,action){
+  reset();$("preset").value="-1";$("unpin").checked=false;$("force").checked=false;$("action").value=action;$("ref").value=[entry.source,entry.kind,entry.id].join(":");
+  for(const id of ["scope","channel","pin"])$(id).value=entry[id]||"";
+  $("host").value=entry.target;updateMode();$("plan").focus();
+}
+async function reload(){
+  reset();
+  const current=$("project").value||"0";
+  const data=await api("state");
+  choices("project",data.roots.map((v,i)=>[String(i),v]));$("project").value=current;
+  profiles=data.profiles;
+  $("session").textContent=(data.offline?"오프라인 · 로컬 캐시 기준":"온라인")+" · "+new Date(data.expires).toLocaleTimeString()+" 세션 만료";
+  choices("preset",[["-1","개별 패키지"],...profiles.map((p,i)=>[String(i),p.ref])]);
+  $("suggestions").replaceChildren();
+  if(!data.recommendations.length)$("suggestions").textContent="확인된 프로젝트 신호가 없습니다.";
+  for(const m of data.recommendations){
+    const row=node("p",m.reasons.join(", ")+" ");
+    const btn=node("button",m.ref);
+    btn.onclick=()=>{reset();$("preset").value="-1";$("ref").value=m.ref;$("action").value="add";updateMode();$("host").focus()};
+    row.append(btn);$("suggestions").append(row);
+  }
+  updateMode();
+  choices("catalog",data.packages.filter(m=>!/^.+:(?:profile|bundle):/.test(m.ref)).map(m=>[m.ref,m.version+" "+m.targets.join(", ")]));
+  $("detected").textContent=JSON.stringify({hosts:data.detected,sources:data.sources,interrupted:data.pending},null,2);
+  $("entries").replaceChildren();
+  if(!data.entries.length)$("entries").textContent="설치 기록이 없습니다.";
+  for(const e of data.entries){
+    const row=node("article","");
+    row.append(node("small",e.scope+" / "+e.target+" / "+e.status),node("p",[e.source,e.kind,e.id].join(":")+" · "+e.version+" · "+e.channel));
+    row.append(node("p","형식 "+e.format+" · 인식 "+e.activation+" · stable "+(e.stable||"확인 불가")+(e.shadowed?" · 양쪽 범위에 설치됨":"")));
+    const details=node("details","");details.append(node("summary","파일 확인"),node("pre",JSON.stringify(e.checks,null,2)));row.append(details);
+    for(const action of ["upgrade","remove",e.disabled?"enable":"disable"]){
+      const b=node("button",action);b.onclick=()=>select(e,action);row.append(b);
+    }
+    $("entries").append(row);
+  }
+  $("history").replaceChildren();
+  for(const item of data.history){
+    const row=node("p",item.time+" · "+item.status+" · "+item.id+" ");
+    if(item.status!=="reverted"){
+      const b=node("button","복구");
+      b.onclick=async()=>{
+        try{
+          const preview=await api("rollback-plan",{id:item.id});
+          const confirmRestore=node("button","위 변경을 확인하고 복구");
+          confirmRestore.onclick=async()=>{
+            confirmRestore.disabled=true;
+            try{
+              await api("rollback",{id:item.id,expected:preview.planId});
+              await reload();$("message").textContent="복구 완료 · "+item.id;
+            }catch(e){$("message").textContent=e.message}
+          };
+          b.replaceWith(node("pre",JSON.stringify(preview.paths,null,2)),confirmRestore);
+        }catch(e){$("message").textContent=e.message}
+      };
+      row.append(b);
+    }
+    $("history").append(row);
+  }
+  $("main").hidden=false;$("end").hidden=false;$("login").hidden=true;
+}
+on("key","change",async()=>{const file=$("key").files[0];if(!file||file.size>100)throw Error("인증 파일을 확인하세요.");secret=(await file.text()).trim();$("key").value="";await reload()});
+on("project","change",reload);on("reload","click",reload);
+for(const id of ["ref","host","scope","channel","action","pin","force","preset","unpin","asSkill"])on(id,"input",()=>{reset();updateMode()});
+on("plan","click",async()=>{
+  reset();const action=$("action").value,ref=action==="init"?"skillbrew:skill:skillbrew":$("ref").value.trim();
+  const op={action,ref,kind:ref.split(":")[1],scope:$("scope").value,target:$("host").value,channel:$("channel").value};
+  if($("pin").value)op.pin=$("pin").value;
+  if($("unpin").checked)op.unpin=true;
+  if($("asSkill").checked)op.asSkill=true;
+  const chosen=profiles[Number($("preset").value)];
+  const payload=chosen?{group:{ref:chosen.ref,kind:chosen.kind},force:$("force").checked}:{ops:[op],force:$("force").checked};
+  const result=await api("plan",payload);preview={payload,result};
+  $("output").textContent=JSON.stringify(result,null,2);$("review").hidden=false;
+  $("allow").hidden=!result.trust.length;$("apply").disabled=!result.paths.length||!!result.trust.length;
+});
+on("trust","change",()=>{$("apply").disabled=!$("trust").checked});
+on("apply","click",async()=>{
+  if(!preview)return;
+  $("apply").disabled=true;
+  const {result,payload}=preview;
+  const applied=await api("apply",{...payload,expected:result.planId,trust:$("trust").checked?result.planId:undefined});
+  await reload();$("message").textContent="적용 완료 · "+applied.transaction;
+});
+on("end","click",async()=>{await api("end");secret="";document.body.replaceChildren(node("p","세션이 종료되었습니다."))});
+</script>
+</html>

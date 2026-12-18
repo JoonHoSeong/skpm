@@ -27,4 +27,6 @@ await build({
   sourcemap: false,
 });
 
+copyFileSync(join(pkgRoot, "ui/index.html"), join(dist, "ui.html"));
 copyFileSync(join(pkgRoot, "../meta-skill/SKILL.md"), join(dist, "SKILL.md"));
+copyFileSync(join(pkgRoot, "../registry/registry.json"), join(dist, "registry.json"));

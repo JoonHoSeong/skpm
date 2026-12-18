@@ -1,9 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { installCli, registerMetaSkill } from "@/lib/commands";
+import Link from "next/link";
+import { homeSkills } from "@/lib/skill-view";
+import { Feed,type Manifest } from "@skillbrew/registry/contracts";
+import { useEffect, useMemo, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 import { SkillSearch, type SkillCard } from "./SkillSearch";
 import { StatsBar } from "./StatsBar";
+
+const setupCommands = [installCli, registerMetaSkill].join("\n");
 
 interface Stats {
   skillCount: number;
@@ -16,18 +22,30 @@ interface Stats {
 }
 
 export function HomeContent({
-  cards,
-  stats,
+  cards: base,
+  bundled,
+  stats: snapshot,
 }: {
   cards: SkillCard[];
   stats: Stats;
+  bundled: Manifest[];
 }) {
   const { t, locale } = useI18n();
+  const [feed,setFeed]=useState<Feed>();
+  const [unavailable,setUnavailable]=useState(false);
+  useEffect(()=>{
+    const controller=new AbortController();
+    fetch("/api/registry",{signal:controller.signal,cache:"no-store"}).then(r=>r.json())
+      .then(f=>setFeed(Feed.parse(f))).catch(()=>{if(!controller.signal.aborted)setUnavailable(true)});
+    return ()=>controller.abort();
+  },[]);
+  const cards=useMemo(()=>homeSkills(base,bundled,feed),[base,bundled,feed]);
+  const stats={...snapshot,skillCount:cards.length};
   const [initCopied, setInitCopied] = useState(false);
 
   function copyInit() {
     navigator.clipboard
-      .writeText("npx @skillbrew/cli init")
+      .writeText(setupCommands)
       .then(() => {
         setInitCopied(true);
         setTimeout(() => setInitCopied(false), 1500);
@@ -70,7 +88,7 @@ export function HomeContent({
 
       {/* 메타 스킬 설치 가이드 배너 */}
       <section className="mb-8 rounded-xl border border-blue-200 bg-blue-50 p-5 dark:border-blue-900 dark:bg-blue-950/40">
-        <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start justify-between gap-4 lg:flex-row lg:items-center">
           <div>
             <h2 className="text-sm font-bold text-blue-900 dark:text-blue-200">
               {t("banner.title")}
@@ -79,11 +97,10 @@ export function HomeContent({
               {t("banner.desc")}
             </p>
           </div>
-          <div className="flex shrink-0 flex-wrap items-center gap-2">
-            <div className="flex items-center gap-2 rounded-md bg-zinc-950 px-2.5 py-1.5 dark:bg-black">
-              <code className="mono text-xs text-emerald-400">
-                <span className="select-none text-zinc-500">$ </span>
-                npx @skillbrew/cli init
+          <div className="flex max-w-full flex-wrap lg:shrink-0 items-center gap-2">
+            <div className="flex max-w-full flex-wrap items-center gap-2 rounded-md bg-zinc-950 px-2.5 py-1.5 dark:bg-black">
+              <code className="mono whitespace-pre-wrap break-all text-xs leading-5 text-emerald-400">
+                {setupCommands}
               </code>
               <button
                 onClick={copyInit}
@@ -96,19 +113,18 @@ export function HomeContent({
                 {initCopied ? "✓" : t("gen.copy")}
               </button>
             </div>
-            <a
-              href="https://github.com/joonhoseong/skpm/tree/main/packages/meta-skill"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              href="/guide"
               className="mono shrink-0 rounded-md bg-blue-600 px-4 py-2 text-xs font-medium text-white transition hover:bg-blue-700"
             >
               {t("banner.cta")}
-            </a>
+            </Link>
           </div>
         </div>
       </section>
 
       {/* 검색 + 카드 그리드 */}
+      {unavailable&&<p role="status" className="text-sm text-amber-700 dark:text-amber-300">{{ko:"게시 목록을 확인할 수 없어 빌드 시점의 목록을 표시합니다.",en:"Showing bundled results. The release feed is unavailable.",ja:"公開一覧を取得できないため同梱版を表示中です。",zh:"无法读取发布列表，当前显示内置结果。"}[locale]}</p>}
       <SkillSearch skills={cards} />
 
       {/* 책임 고지 */}

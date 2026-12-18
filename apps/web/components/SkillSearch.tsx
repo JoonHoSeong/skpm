@@ -3,9 +3,11 @@
 import { useEffect, useMemo, useState } from "react";
 import { AISearch } from "@/components/AISearch";
 import { useI18n, type Locale } from "@/lib/i18n";
+import { customCommandDirectory } from "@/lib/skill-view";
 
 export interface SkillCard {
   id: string;
+  mappedKey?: string;
   name: string;
   description: string;
   /** 사전 번역된 한국어 요약 (없으면 description 표시) */
@@ -57,6 +59,8 @@ const ALL_TARGETS = [
   "pi",
   "hermes",
   "harness",
+  "qwen",
+  "openclaw",
   "custom",
 ] as const;
 
@@ -72,6 +76,8 @@ const PORTABLE_OR_CUSTOM = new Set([
   "kiro",
   "pi",
   "hermes",
+  "qwen",
+  "openclaw",
 ]);
 
 /**
@@ -390,32 +396,27 @@ function GeneratePanel({
     });
   }
 
+  const orderedTargets = ALL_TARGETS.filter((t) => targets.has(t));
+  const validCustomDir = !targets.has("custom") || customCommandDirectory(dir, isGlobal);
+  const copyableTargets = orderedTargets.filter((t) => t !== "custom" || validCustomDir);
+
   function commandFor(t: string): string {
-    const needsForce = !PORTABLE_OR_CUSTOM.has(t) && selected.some((s) => !s.targets.includes(t));
     return (
       `npx @skillbrew/cli add ${ids}` +
       ` --target ${t}` +
       (isGlobal || t === "hermes" ? " --global" : "") +
-      (t === "custom" ? ` --dir ${dir}` : "") +
-      (needsForce ? " --force" : "")
+      (t === "custom" ? ` --dir ${dir}` : "")
     );
   }
-
-  const orderedTargets = ALL_TARGETS.filter((t) => targets.has(t));
 
   const combinedCommand = (() => {
     if (orderedTargets.length <= 1) return null;
     if (orderedTargets.includes("custom")) return null;
     if (orderedTargets.includes("hermes") && !isGlobal) return null;
-    const forceFlags = orderedTargets.map(
-      (t) => !PORTABLE_OR_CUSTOM.has(t) && selected.some((s) => !s.targets.includes(t))
-    );
-    if (new Set(forceFlags).size !== 1) return null;
     return (
       `npx @skillbrew/cli add ${ids}` +
       ` --target ${orderedTargets.join(",")}` +
-      (isGlobal ? " --global" : "") +
-      (forceFlags[0] ? " --force" : "")
+      (isGlobal ? " --global" : "")
     );
   })();
 
@@ -539,9 +540,9 @@ function GeneratePanel({
                 ({tr("gen.targetCount", { count: orderedTargets.length })})
               </span>
             </p>
-            {orderedTargets.length > 1 && (
+            {copyableTargets.length > 1 && (
               <button
-                onClick={() => copy(orderedTargets.map(commandFor).join("\n"), -1)}
+                onClick={() => copy(copyableTargets.map(commandFor).join("\n"), -1)}
                 className="mono rounded border border-zinc-300 px-2 py-0.5 text-[10px] text-zinc-500 transition hover:bg-zinc-100 dark:border-zinc-600 dark:hover:bg-zinc-800"
               >
                 {copiedIdx === -1 ? tr("search.card.copied") : tr("gen.copyAll")}
@@ -576,29 +577,36 @@ function GeneratePanel({
                 </div>
               )}
               {orderedTargets.map((t, idx) => {
-                const needsForce =
+                const hasCompatWarning =
                   !PORTABLE_OR_CUSTOM.has(t) && selected.some((s) => !s.targets.includes(t));
+                const invalidCustom = t === "custom" && !validCustomDir;
                 return (
                   <div key={t}>
-                    <div className="flex items-center gap-2 rounded-md bg-zinc-950 px-3 py-2 dark:bg-black">
-                      <span className="mono min-w-20 shrink-0 text-[10px] text-zinc-500">
-                        [{t}]
-                      </span>
-                      <code className="mono flex-1 overflow-x-auto whitespace-nowrap text-xs text-emerald-400">
-                        {commandFor(t)}
-                      </code>
-                      <button
-                        onClick={() => copy(commandFor(t), idx)}
-                        className={`mono shrink-0 rounded-md px-2 py-1 text-xs font-medium transition ${
-                          copiedIdx === idx
-                            ? "bg-emerald-600 text-white"
-                            : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
-                        }`}
-                      >
-                        {copiedIdx === idx ? "✓" : tr("gen.copy")}
-                      </button>
-                    </div>
-                    {needsForce && (
+                    {invalidCustom ? (
+                      <p className="rounded-md border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300">
+                        {tr("gen.customDirInvalid")}
+                      </p>
+                    ) : (
+                      <div className="flex items-center gap-2 rounded-md bg-zinc-950 px-3 py-2 dark:bg-black">
+                        <span className="mono min-w-20 shrink-0 text-[10px] text-zinc-500">
+                          [{t}]
+                        </span>
+                        <code className="mono flex-1 overflow-x-auto whitespace-nowrap text-xs text-emerald-400">
+                          {commandFor(t)}
+                        </code>
+                        <button
+                          onClick={() => copy(commandFor(t), idx)}
+                          className={`mono shrink-0 rounded-md px-2 py-1 text-xs font-medium transition ${
+                            copiedIdx === idx
+                              ? "bg-emerald-600 text-white"
+                              : "bg-zinc-800 text-zinc-300 hover:bg-zinc-700"
+                          }`}
+                        >
+                          {copiedIdx === idx ? "✓" : tr("gen.copy")}
+                        </button>
+                      </div>
+                    )}
+                    {hasCompatWarning && (
                       <p className="mt-0.5 pl-1 text-[10px] text-amber-600 dark:text-amber-400">
                         {tr("gen.forceWarn", {
                           count: selected.filter((s) => !s.targets.includes(t)).length,

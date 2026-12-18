@@ -1,97 +1,87 @@
-import { initTargets, runInit } from "./commands/init.js";
-import { Command, Option } from "commander";
-import chalk from "chalk";
-import { runSearch } from "./commands/search.js";
-import { runInfo } from "./commands/info.js";
-import { runAdd } from "./commands/add.js";
-import { runList } from "./commands/list.js";
-import { runUpdate } from "./commands/update.js";
-import { runRemove } from "./commands/remove.js";
-import { runUpgrade } from "./commands/upgrade.js";
-import { runDoctor } from "./commands/doctor.js";
+import { observe } from "./engine/activation.js";
+import { list } from "./commands/list.js";
+import { registered, register } from "./engine/projects.js";
+import { registerSelections } from "./commands/profile.js";
+import { localUi } from "./engine/ui.js";
+import { Command, Option, CommanderError } from "commander";
+import { cliVersion, exitCodes, fail, Problem, z } from "@skillbrew/registry/v2";
+import { context, apply, rollback, rollbackPlan, history } from "./engine/transaction.js";
+import { sources, syncSource, detach } from "./engine/catalog.js";
+import { migration } from "./lib/install-log.js";
+import { detect, doctor, matrix } from "./commands/doctor.js";
+import { update } from "./commands/update.js";
+import { registerKind, print, flags, isJson, mutate, scoped, writeFlags, scopeOf, targetsOf, io } from "./interface.js";
 
-const program = new Command();
-
-program
-  .name("skillbrew")
-  .description("AI Agent Skill Package Manager — 검색, 조회, 설치, 목록")
-  .version("0.2.1");
-
-program
-  .command("init")
-  .description("Skillbrew 메타 스킬 등록 (기본값: 현재 프로젝트에서 자동 감지)")
-  .addOption(new Option("-t, --target <agent>", "등록할 에이전트").choices(initTargets).conflicts("all"))
-  .option("--all", "현재 범위의 모든 에이전트에 등록 (Hermes는 --global 필요)")
-  .option("-g, --global", "사용자 홈에 등록")
-  .option("-f, --force", "기존 Skillbrew 메타 스킬을 최신 버전으로 덮어쓰기", false)
-  .action(opts => runInit(opts, program.version()!));
-
-program
-  .command("search")
-  .description("이름·설명·태그로 스킬 검색 (기본 10개, --page/--limit/--all 지원)")
-  .argument("<keywords...>", "검색 키워드 (공백으로 여러 단어 입력 가능)")
-  .option("-l, --limit <number>", "페이지당 출력 개수", "10")
-  .option("-p, --page <number>", "페이지 번호 (1부터 시작)", "1")
-  .option("-a, --all", "전체 결과 한 번에 표시", false)
-  .option("--lang <lang>", "설명 표시 언어 (en|ko|ja|zh, 기본값: 시스템 언어 자동 감지)")
-  .action(runSearch);
-
-program
-  .command("info")
-  .description("스킬 상세 정보 및 설치될 파일 미리보기")
-  .argument("<skill-id>", "스킬 ID")
-  .option("--lang <lang>", "설명 표시 언어 (en|ko|ja|zh, 기본값: 시스템 언어 자동 감지)")
-  .action(runInfo);
-
-program
-  .command("add")
-  .description("스킬 설치 (다중 ID 가능, --global 로 전역 설치)")
-  .argument("<skill-ids...>", "스킬 ID (공백으로 여러 개)")
-  .option("-t, --target <target>", "설치 타깃 (미지정 시 현재 범위의 에이전트 자동 감지, 없으면 claude)")
-  .option("-g, --global", "전역(사용자 홈) 설치 — 모든 프로젝트에서 사용", false)
-  .option("--dir <path>", "custom 타깃의 설치 기준 디렉터리")
-  .option("-f, --force", "미지원 타깃/기존 파일 덮어쓰기 허용", false)
-  .action(runAdd);
-
-program
-  .command("update")
-  .description("원격 레지스트리 메타데이터 갱신 (최신 스킬 검색/설치)")
-  .option("--url <url>", "사용자 지정 HTTPS 레지스트리 주소")
-  .action(runUpdate);
-
-program
-  .command("upgrade")
-  .description("설치된 스킬을 레지스트리 최신 버전으로 업데이트")
-  .argument("[skill-ids...]", "특정 스킬 ID만 업데이트 (생략 시 전체 확인)")
-  .option("-g, --global", "전역 설치본 대상", false)
-  .option("--check", "업데이트 가능한 스킬만 확인 (파일 변경 없음)", false)
-  .action(runUpgrade);
-
-program
-  .command("remove")
-  .description("설치된 스킬 제거")
-  .argument("<skill-ids...>", "스킬 ID")
-  .option("-g, --global", "전역 설치본 제거", false)
-  .action(runRemove);
-
-program
-  .command("list")
-  .description("현재 프로젝트에 설치된 스킬 목록")
-  .action(runList);
-
-program
-  .command("doctor")
-  .description("에이전트 감지, 메타 스킬 상태, 레지스트리 캐시 진단")
-  .action(() => runDoctor(program.version()!));
-
-// 알 수 없는 명령어 → 친절한 에러
-program.on("command:*", (args: string[]) => {
-  console.error(chalk.red(`✗ 알 수 없는 명령어: ${args[0]}`));
-  console.error(chalk.dim("사용 가능: init, search, info, add, list, update, upgrade, remove, doctor"));
-  process.exitCode = 1;
+const program=new Command().name("skillbrew").description("AI Agent Skill Package Manager").version(cliVersion)
+  .option("--json","Machine readable contract v2")
+  .option("--dry-run","Plan without writing any file or cache")
+  .option("--offline","Use only verified local data")
+  .addOption(new Option("--online","Require a fresh hosted index").conflicts("offline"))
+  .option("--root <directory>","Project root").option("--channel <name>","stable or beta")
+  .showHelpAfterError(!isJson).exitOverride().configureOutput({writeErr:s=>{if(!isJson)process.stderr.write(s)}});
+for(const kind of ["skill","agent","rule","command","hook","mcp"] as const)registerKind(program,kind);
+writeFlags(scoped(program.command("init")))
+  .addOption(new Option("--all","Register all supported hosts").conflicts("target"))
+  .action(async(_,c)=>mutate("init","skill",["skillbrew:skill:skillbrew"],flags(c)));
+program.command("update").option("--url <url>").option("--hosted-only").option("--legacy-only")
+  .action(async(opts,c)=>print(await update(context(flags(c).root),{...io(flags(c)),...opts})));
+scoped(program.command("verify <ref>")).option("--observed <outcome>").option("--host-version <version>")
+  .action((ref,{observed,hostVersion},c)=>{
+    const o=flags(c),ctx=context(o.root),scope=scopeOf(o),targets=targetsOf(o);
+    if(!scope||targets?.length!==1||!ref.includes(":"))fail("INPUT","Specify source:kind:id, one target and one scope");
+    const entries=list(ctx,undefined,scope,targets,[ref]);
+    if(entries.length!==1)fail("INPUT","Choose exactly one installed package");
+    if(!observed)return print(entries[0]);
+    if(!hostVersion)fail("INPUT","Provide the tested --host-version");
+    print(observe(ctx,entries[0],observed,hostVersion,o.dryRun));
+  });
+program.command("doctor").action((_,c)=>print(doctor(context(flags(c).root))));
+program.command("detect").action((_,c)=>print(detect(context(flags(c).root))));
+scoped(program.command("compatibility")).action((_,c)=>{
+  const o=flags(c),targets=targetsOf(o);
+  print(targets?targets.flatMap(t=>matrix(t,scopeOf(o))):matrix(undefined,scopeOf(o)));
+});
+program.command("rollback <transaction-id>").option("--expected <digest>").action((id,_,c)=>{
+  const ctx=context(flags(c).root);
+  const reviewed=rollbackPlan(ctx,id);
+  if(!flags(c).dryRun)rollback(ctx,id,flags(c).expected??reviewed.planId);
+  print({...reviewed,preview:Boolean(flags(c).dryRun)});
+});
+program.command("history").action((_,c)=>print(history(context(flags(c).root))));
+scoped(program.command("migrate")).option("--adopt","Confirm ownership of reviewed legacy files").action((opts,c)=>{
+  const o=flags(c),ctx=context(o.root),m=migration(ctx,scopeOf(o)??"project");
+  if(!o.dryRun&&m.unverified.length&&!opts.adopt)fail("TRUST","Inspect migrate --dry-run before --adopt");
+  print({unverified:m.unverified,transaction:o.dryRun?undefined:apply(ctx,m.changes)});
 });
 
-program.parseAsync(process.argv).catch((err: Error) => {
-  console.error(chalk.red(`✗ ${err.message}`));
-  process.exit(1);
+registerSelections(program);
+const project=program.command("project");
+project.command("list").action((_,c)=>print(registered(context(flags(c).root))));
+for(const action of ["register","unregister"])
+  project.command(action).action((_,c)=>print(register(context(flags(c).root),action==="register",flags(c).dryRun)));
+const source=program.command("source");
+source.command("list").action((_,c)=>print(sources(context(flags(c).root)).map(({name,updatedAt,entries,skipped})=>({name,updatedAt,count:entries.length,skipped}))));
+source.command("add <name>").option("--path <directory>").option("--url <url>").option("--checksum <sha256>")
+  .action(async(name,options,c)=>print(await syncSource(context(flags(c).root),name,{...io(flags(c)),...options})));
+source.command("sync <name>").action(async(name,_,c)=>print(await syncSource(context(flags(c).root),name,io(flags(c)))));
+source.command("remove <name>").action((name,_,c)=>print(detach(context(flags(c).root),name,flags(c).dryRun)));
+
+program.command("ui").option("--project-root <paths...>","Additional authorized projects")
+  .action(async(opts,c)=>{
+    const o=flags(c);
+    if(o.dryRun)return print({host:"127.0.0.1",session:"not started"});
+    const ui=await localUi(context(o.root),opts.projectRoot??[],{offline:io(o).offline||!o.online});
+    print({origin:ui.origin,credentialFile:ui.file,expiresMinutes:15});
+    const stop=()=>{void ui.close()};
+    process.once("SIGINT",stop);process.once("SIGTERM",stop);
+  });
+program.parseAsync(process.argv).catch((e:unknown)=>{
+  if(e instanceof CommanderError&&!e.exitCode)return;
+  const code=e instanceof Problem?e.code:e instanceof CommanderError||e instanceof z.ZodError?"INPUT":"VERIFY";
+  const message=e instanceof z.ZodError?e.issues.slice(0,4).map(i=>i.path.join(".")+" "+i.message).join(", "):
+    e instanceof SyntaxError?"Invalid JSON or corrupted state":e instanceof Error?e.message:"Unexpected failure";
+  const next=e instanceof Problem?e.next:"Review input and configuration";
+  process.exitCode=isJson?exitCodes[code]:1;
+  if(isJson)console.log(JSON.stringify({schemaVersion:2,cliVersion,ok:false,exitCode:process.exitCode,error:{code,message,next}}));
+  else console.error(code,message,next);
 });

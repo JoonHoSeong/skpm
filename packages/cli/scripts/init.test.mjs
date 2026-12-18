@@ -14,7 +14,7 @@ function setup(t) {
   mkdirSync(home);
   t.after(() => rmSync(cwd, { recursive: true, force: true }));
   const run = (...args) => spawnSync(process.execPath, [cli, ...args], {
-    cwd, encoding: "utf8", env: { ...process.env, HOME: home, USERPROFILE: home },
+    cwd, encoding: "utf8", env: { ...process.env, HOME: home, USERPROFILE: home, SKILLBREW_OFFLINE: "1" },
   });
   return { cwd, home, run };
 }
@@ -29,7 +29,7 @@ test("detect project agents, repeat safely and remove all targets", t => {
   assert.equal(run("init", "--all").status, 0);
   const log = () => readFileSync(join(cwd, ".skpm.json"), "utf8");
   const before = log();
-  assert.equal(JSON.parse(before).skills.length, 11);
+  assert.equal(JSON.parse(before).skills.length, 14); // Shared files still have one receipt per target.
   assert.equal(run("init", "--all").status, 0);
   assert.equal(log(), before);
   for (const dir of [".agents", ".claude", ".cursor", ".windsurf", ".gemini", ".github", ".opencode", ".cline", ".roo", ".kiro", ".pi"]) {
@@ -68,7 +68,7 @@ test("reject conflicting flags, edited files and symlinks", t => {
   assert.ok(!existsSync(join(home, skill)));
 });
 
-test("global init registers all 13 agents, aliases and Antigravity detection", t => {
+test("global init registers all 15 agents, aliases and Antigravity detection", t => {
   const { cwd, home, run } = setup(t);
   assert.equal(run("init", "--target", "hermes").status, 1);
   assert.equal(existsSync(join(cwd, ".hermes")), false);
@@ -107,7 +107,7 @@ test("doctor reports detected agents and detects outdated meta-skill", t => {
   const okDoc = run("doctor");
   assert.equal(okDoc.status, 0, okDoc.stderr);
   assert.match(okDoc.stdout, /antigravity/);
-  assert.match(okDoc.stdout, /✓ 최신/);
+  assert.match(okDoc.stdout, /최신/);
 
   writeFileSync(join(cwd, ".agents", skill), "outdated");
   const warnDoc = run("doctor");
