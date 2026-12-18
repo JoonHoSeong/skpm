@@ -36,11 +36,11 @@ function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],meta?:Manifes
   return [...byId.values()];
 }
 
-export default function CatalogApp({initialKind="skill"}:{initialKind?:Kind}){
+export default function CatalogApp({initialKind="skill",initialView="catalog",adminMode=false}:{initialKind?:Kind;initialView?:string;adminMode?:boolean}){
   const l=useLabel();
   const [ws,setWs]=useState<Workspace|null>(null),[legacy,setLegacy]=useState<Legacy[]>([]);
   const [meta,setMeta]=useState<Manifest>();
-  const [kind,setKind]=useState<Kind>(initialKind),[view,setView]=useState("catalog"),[page,setPage]=useState(0);
+  const [kind,setKind]=useState<Kind>(initialKind),[view,setView]=useState(initialView),[page,setPage]=useState(0);
   const [channel,setChannel]=useState<Channel>("stable"),[search,setSearch]=useState(""),[sort,setSort]=useState("source");
   const [target,setTarget]=useState<Target>("codex"),[scope,setScope]=useState<"global"|"project">("project");
   const [current,setCurrent]=useState<Result|null>(null),[checked,setChecked]=useState<string[]>([]);
@@ -146,7 +146,7 @@ export default function CatalogApp({initialKind="skill"}:{initialKind?:Kind}){
   return <div className="space-y-5 pt-7">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div><p className="mono mb-1 text-sm font-medium text-blue-600 dark:text-blue-400">Skillbrew</p>
-        <h1 className="text-3xl font-bold tracking-tight">{initialKind==="agent"?l("전문 에이전트 카탈로그","Agent catalog","エージェント一覧","智能体目录"):l("패키지 카탈로그","Package catalog","パッケージ一覧","软件包目录")}</h1>
+        <h1 className="text-3xl font-bold tracking-tight">{adminMode?l("관리자 페이지","Admin Console","管理ページ","管理后台"):initialKind==="agent"?l("전문 에이전트 카탈로그","Agent catalog","エージェント一覧","智能体目录"):l("패키지 카탈로그","Package catalog","パッケージ一覧","软件包目录")}</h1>
       </div>
       <div className="flex gap-2">
         <select aria-label="Channel" className={input} value={channel} onChange={e=>{setChannel(e.target.value as Channel);reset()}}><option>stable</option><option>beta</option></select>
@@ -166,6 +166,15 @@ export default function CatalogApp({initialKind="skill"}:{initialKind?:Kind}){
     {error&&<div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-red-700 dark:text-red-300">
       {error}<button className={button} onClick={start}>{l("다시 시도","Retry","再試行","重试")}</button>
     </div>}
+    {adminMode&&!loading&&!ws?.username&&<div className={panel+" space-y-3"}>
+      <p className="text-sm">{l("관리자 기능을 사용하려면 먼저 관리자 계정으로 로그인하세요.","Sign in with an administrator account to access the Admin Console.","管理者アカウントでログインしてください。","请使用管理员账号登录。")}</p>
+      <Link href="/settings" className={primary+" inline-block"}>{l("로그인하러 가기","Sign in","ログイン","前往登录")}</Link>
+    </div>}
+    {adminMode&&!loading&&ws?.username&&ws.role!=="admin"&&<div className={panel+" space-y-3"}>
+      <p className="text-sm text-red-700 dark:text-red-300">{l("관리자 권한이 필요합니다.","Administrator access required.","管理者権限が必要です。","需要管理员权限。")}</p>
+      <Link href="/catalog" className={button+" inline-block"}>{l("카탈로그로 돌아가기","Back to catalog","カタログへ戻る","返回目录")}</Link>
+    </div>}
+    {(!adminMode||ws?.role==="admin")&&<>
     {view==="catalog"&&<>
       <div className="flex flex-wrap gap-x-4 gap-y-2">
         {kinds.map(k=><button key={k} aria-pressed={k===kind} className={"border-b-2 py-1 text-sm font-semibold "+(kind===k?"border-blue-600 text-blue-600 dark:text-blue-400":"border-transparent text-zinc-500")}
@@ -347,5 +356,6 @@ export default function CatalogApp({initialKind="skill"}:{initialKind?:Kind}){
       {ws.events.map((e,i)=><p className={muted+" break-all py-1"} key={i}>{e.event_time} · {e.actor} · {e.action} · {e.key} · {e.reason}</p>)}
     </div>}
     {["library","teams","drafts","activity"].includes(view)&&!ws?.username&&<Link href="/settings" className="text-blue-600 underline">{l("로그인 후 이용하세요.","Sign in to continue.","ログインしてください。","请先登录。")}</Link>}
+    </>}
   </div>;
 }
