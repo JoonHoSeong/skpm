@@ -113,6 +113,8 @@ export const SkillSchema = z.object({
   contentHash: z.string().optional(),
   /** 업스트림 레포 스타 수 (참고용) */
   stars: z.number().int().optional(),
+  /** 마지막 추가/갱신 시각 (ISO 8601) */
+  updatedAt: z.string().optional(),
 });
 
 export type Skill = z.infer<typeof SkillSchema>;

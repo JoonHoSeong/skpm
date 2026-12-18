@@ -19,6 +19,8 @@ export interface SkillCard {
   author: string;
   targets: string[];
   repoUrl: string;
+  updatedAt?: string;
+  isUpdatedToday?: boolean;
 }
 
 const PAGE = 48;
@@ -244,6 +246,7 @@ function SkillDetailModal({
             <h3 className="text-base font-bold">{skill.name}</h3>
             <p className="mono mt-0.5 text-[11px] text-zinc-400 dark:text-zinc-500">
               {skill.id} · v{skill.version} · {skill.author}
+              {skill.updatedAt ? ` · ${skill.updatedAt.slice(0, 10)}` : ""}
             </p>
           </div>
           <button
@@ -604,6 +607,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
   const { t: tr, locale } = useI18n();
   const [q, setQ] = useState("");
   const [tag, setTag] = useState<string | null>(null);
+  const [onlyUpdatedToday, setOnlyUpdatedToday] = useState(false);
   const [limit, setLimit] = useState(PAGE);
   const [selected, setSelected] = useState<Map<string, SkillCard>>(new Map());
   const [showGenerator, setShowGenerator] = useState(false);
@@ -623,10 +627,16 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
       .map(([t]) => t);
   }, [skills]);
 
+  const updatedTodayCount = useMemo(
+    () => skills.filter((s) => s.isUpdatedToday).length,
+    [skills]
+  );
+
   const filtered = useMemo(() => {
     const tokens = q.trim().split(/\s+/).filter(Boolean);
     const hasQuery = tokens.length > 0 || aiKeywords.length > 0;
     return skills.filter((s) => {
+      if (onlyUpdatedToday && !s.isUpdatedToday) return false;
       if (tag && !s.tags.includes(tag)) return false;
       if (!hasQuery) return true;
       const haystack = (
@@ -648,7 +658,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
       if (aiKeywords.some((k) => matchesTerm(haystack, k))) return true;
       return false;
     });
-  }, [skills, q, tag, aiKeywords]);
+  }, [skills, q, tag, onlyUpdatedToday, aiKeywords]);
 
   const visible = filtered.slice(0, limit);
 
@@ -686,15 +696,29 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
           <button
             onClick={() => {
               setTag(null);
+              setOnlyUpdatedToday(false);
               setLimit(PAGE);
             }}
             className={`rounded-full px-2.5 py-0.5 text-xs transition ${
-              tag === null
+              tag === null && !onlyUpdatedToday
                 ? "bg-blue-600 text-white"
                 : "bg-zinc-200 text-zinc-600 hover:bg-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
             }`}
           >
             {tr("search.all")}
+          </button>
+          <button
+            onClick={() => {
+              setOnlyUpdatedToday((v) => !v);
+              setLimit(PAGE);
+            }}
+            className={`rounded-full px-2.5 py-0.5 text-xs transition ${
+              onlyUpdatedToday
+                ? "bg-emerald-600 text-white"
+                : "bg-emerald-50 text-emerald-700 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-300 dark:hover:bg-emerald-900/60"
+            }`}
+          >
+            ✨ {tr("search.updatedToday", { count: updatedTodayCount.toLocaleString(locale) })}
           </button>
           {topTags.map((t) => (
             <button
@@ -752,9 +776,16 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">
-                  <h3 className="truncate text-sm font-semibold group-hover:text-blue-600 dark:group-hover:text-blue-400">
-                    {s.name}
-                  </h3>
+                  <div className="flex items-center gap-1.5">
+                    <h3 className="truncate text-sm font-semibold group-hover:text-blue-600 dark:group-hover:text-blue-400">
+                      {s.name}
+                    </h3>
+                    {s.isUpdatedToday && (
+                      <span className="shrink-0 rounded bg-emerald-100 px-1.5 py-0.5 text-[10px] font-medium text-emerald-700 dark:bg-emerald-950 dark:text-emerald-300">
+                        {tr("badge.updatedToday")}
+                      </span>
+                    )}
+                  </div>
                   <p className="mono mt-0.5 truncate text-[11px] text-zinc-400 dark:text-zinc-500">
                     {s.id} · {s.author}
                   </p>

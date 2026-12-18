@@ -20,7 +20,12 @@ function registryRoot(): string {
   throw new Error("packages/registry 를 찾을 수 없습니다.");
 }
 
-export function getSkills(): Skill[] {
+export function getRegistry(): { skills: Skill[]; updatedAt: string } {
   void registryRoot; // 루트 탐색은 loadRegistry 내부에서 수행됨 (에러 메시지 일관성용)
-  return loadRegistry().skills;
+  const reg = loadRegistry();
+  return { skills: reg.skills, updatedAt: reg.updatedAt };
+}
+
+export function getSkills(): Skill[] {
+  return getRegistry().skills;
 }

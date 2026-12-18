@@ -413,6 +413,7 @@ async function main() {
       sourcePath: cand.path,
       sourceBranch: cand.branch,
       contentHash: hash,
+      updatedAt: new Date().toISOString(),
     };
 
     if (DRY_RUN) {

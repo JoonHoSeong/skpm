@@ -11,6 +11,8 @@ interface Stats {
   categories: number;
   sources: number;
   targets: number;
+  registryUpdatedAt: string;
+  updatedTodayCount: number;
 }
 
 export function HomeContent({
@@ -57,6 +59,12 @@ export function HomeContent({
         </p>
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
           {t("hero.subtitle", { count: stats.skillCount.toLocaleString(locale) })}
+        </p>
+        <p className="mono mt-2 inline-block rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11px] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+          {t("hero.synced", {
+            date: stats.registryUpdatedAt.slice(0, 10),
+            count: stats.updatedTodayCount.toLocaleString(locale),
+          })}
         </p>
       </section>
 

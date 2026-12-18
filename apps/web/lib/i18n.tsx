@@ -33,6 +33,9 @@ const ko: Dict = {
 
   "hero.title": "AI 에이전트 스킬 패키지 매니저",
   "hero.subtitle": "{count}개의 스킬을 검색하고, 원문을 확인하고, 한 줄로 설치하세요.",
+  "hero.synced": "최근 동기화: {date} · 금일 업데이트 {count}개",
+  "search.updatedToday": "금일 업데이트 ({count})",
+  "badge.updatedToday": "금일 업데이트",
 
   "stats.skills": "수집된 스킬",
   "stats.skills.tip": "검증된 GitHub 출처에서 자동 수집한 스킬 수입니다. awesome 큐레이션 리스트와 공식 레포를 매주 자동으로 훑어 새 스킬을 추가합니다.",
@@ -154,6 +157,9 @@ const en: Dict = {
 
   "hero.title": "AI Agent Skill Package Manager",
   "hero.subtitle": "Search {count} skills, inspect the source, and install in one line.",
+  "hero.synced": "Last sync: {date} · {count} updated today",
+  "search.updatedToday": "Updated today ({count})",
+  "badge.updatedToday": "Updated",
 
   "stats.skills": "Skills",
   "stats.skills.tip": "Skills auto-collected from verified GitHub sources. Awesome lists and official repos are scanned weekly for new skills.",
@@ -275,6 +281,9 @@ const ja: Dict = {
 
   "hero.title": "AIエージェントスキル パッケージマネージャー",
   "hero.subtitle": "{count} 個のスキルを検索し、原文を確認し、1行でインストールできます。",
+  "hero.synced": "最終同期: {date} · 本日更新 {count}件",
+  "search.updatedToday": "本日更新 ({count})",
+  "badge.updatedToday": "本日更新",
 
   "stats.skills": "収集済みスキル",
   "stats.skills.tip": "検証済みの GitHub ソースから自動収集したスキルの数です。Awesome リストと公式リポジトリを毎週スキャンします。",
@@ -396,6 +405,9 @@ const zh: Dict = {
 
   "hero.title": "AI 智能体技能包管理器",
   "hero.subtitle": "搜索 {count} 个技能，查看原文，一行命令完成安装。",
+  "hero.synced": "最近同步: {date} · 今日更新 {count}个",
+  "search.updatedToday": "今日更新 ({count})",
+  "badge.updatedToday": "今日更新",
 
   "stats.skills": "已收集技能",
   "stats.skills.tip": "从经过验证的 GitHub 来源自动收集的技能数量。每周自动扫描 awesome 列表和官方仓库。",
