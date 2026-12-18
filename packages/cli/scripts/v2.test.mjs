@@ -27,7 +27,10 @@ test("project A only, global discovery, verified plan, no fallback for unspecifi
   const args=["agent","add","review-helper","--target","codex","--project"];
   assert.equal(run(a,"agent","add","review-helper").error.code,"INPUT");
   assert.equal(run(a,"agent","add","review-helper","--global","--project").error.code,"INPUT");
-  assert.equal(run(a,"agent","search","django").result.total,3);
+  assert.ok(run(a,"agent","search","django").result.total>=3);
+  const eccOnly=run(a,"agent","search","django","--source","ecc").result;
+  assert.equal(eccOnly.total,2);
+  assert.ok(eccOnly.results.every(r=>r.source==="ecc"));
   assert.equal(run(a,"agent","info","django-reviewer").result.source,"ecc");
   const preview=run(a,...args,"--dry-run").result;
   assert.ok(preview.trust.length);

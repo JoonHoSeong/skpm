@@ -63,7 +63,7 @@ export async function mutate(action:Operation["action"],kind:Kind,ids:string[],o
   print(result,notice+lines.join("\n")+"\n"+JSON.stringify({paths:result.paths,trust:result.trust,planId:result.planId,transaction:result.transaction},null,2));
 }
 export function discovery(group:Command,kind:Kind) {
-  group.command("search <keywords...>").option("-l, --limit <n>").option("-p, --page <n>").option("-a, --all").option("--lang <locale>")
+  group.command("search <keywords...>").option("-l, --limit <n>").option("-p, --page <n>").option("-a, --all").option("--lang <locale>").option("--source <name>","Filter by source (e.g. ecc, mcp-official, voltagent-subagents)")
     .action(async(words:string[],_,c:Command)=>{
       const o=flags(c),resolver=createResolver(context(o.root),{...io(o),dryRun:true});
       const packages=(await resolver.list(Channel.parse(o.channel??"stable"))).filter(x=>x.manifest.kind===kind).map(x=>asSkill(x.manifest));

@@ -8,6 +8,7 @@ export interface SearchOptions {
   page?: string;
   all?: boolean;
   lang?: string;
+  source?: string;
 }
 
 function parsePositiveInt(raw: string | undefined, fallback: number): number | null {
@@ -51,8 +52,10 @@ export function search(keywords:string[],data:Skill[],kind:Kind,opts:SearchOptio
   const terms=keywords.map(k=>k.trim().toLowerCase()).filter(Boolean);
   if(!terms.length)fail("INPUT","Enter search terms");
   const q=terms.join(" ");
+  const sourceFilter=opts.source?.trim().toLowerCase();
   const matches=data.filter(s=>{
-    const fields=[s.id,s.name,s.description,s.descriptionKo,s.descriptionJa,s.descriptionZh,s.source,...s.tags].map(x=>x?.toLowerCase()??"");
+    if(sourceFilter&&s.source.toLowerCase()!==sourceFilter)return false;
+    const fields=[s.id,s.name,s.description,s.descriptionKo,s.descriptionJa,s.descriptionZh,s.source,s.repoUrl,...s.tags].map(x=>x?.toLowerCase()??"");
     return terms.every(t=>fields.some(f=>f.includes(t)));
   }).map(skill=>({skill,score:scoreSkill(skill,q,terms)})).sort((a,b)=>b.score-a.score||
     (b.skill.stars??0)-(a.skill.stars??0)||a.skill.id.localeCompare(b.skill.id));
@@ -66,6 +69,7 @@ export function search(keywords:string[],data:Skill[],kind:Kind,opts:SearchOptio
     lines.push((start+i+1)+". "+chalk.bold(s.id)+" "+s.version+" ["+s.source+"] "+s.targets.join(", "));
     if(loc)lines.push("  "+loc.label+" "+loc.text);
     lines.push("  EN "+s.description);
+    if(s.repoUrl&&s.repoUrl.startsWith("https://"))lines.push("  Repo "+s.repoUrl);
     if("permissions" in s&&Array.isArray(s.permissions)&&s.permissions.length)lines.push("  Access "+s.permissions.join(", "));
   }
   if(end<total)lines.push((total-end)+" more: --page "+(page+1));

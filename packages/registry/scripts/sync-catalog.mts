@@ -1,0 +1,369 @@
+import { readFileSync, writeFileSync } from "node:fs";
+import {
+  canonical,
+  Definition,
+  normalizeId,
+  parseAgent,
+  sha,
+  Trust,
+} from "../src/v2";
+
+interface CatalogSource {
+  id: string;
+  repo: string;
+  branch: string;
+  type: "ecc-repo" | "voltagent-agents" | "mcp-official";
+  license: string;
+}
+
+const sourcesPath = new URL("../catalog-sources.json", import.meta.url);
+const outPath = new URL("../src/ecc-selected.json", import.meta.url);
+
+const { sources } = JSON.parse(readFileSync(sourcesPath, "utf8")) as { sources: CatalogSource[] };
+const existing = JSON.parse(readFileSync(outPath, "utf8")) as Array<Record<string, unknown>>;
+
+const token = process.env.GITHUB_TOKEN;
+const ghHeaders: Record<string, string> = {
+  "User-Agent": "skillbrew-sync/1.0",
+  ...(token ? { Authorization: `Bearer ${token}` } : {}),
+};
+
+async function fetchText(url: string): Promise<string> {
+  const res = await fetch(url, { headers: ghHeaders });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  return res.text();
+}
+
+async function fetchJson<T>(url: string): Promise<T> {
+  const res = await fetch(url, { headers: { ...ghHeaders, Accept: "application/vnd.github+json" } });
+  if (!res.ok) throw new Error(`HTTP ${res.status} for ${url}`);
+  return (await res.json()) as T;
+}
+
+async function fetchTree(repo: string, branch: string): Promise<string[]> {
+  const data = await fetchJson<{ tree: Array<{ path: string; type: string }> }>(
+    `https://api.github.com/repos/${repo}/git/trees/${branch}?recursive=1`
+  );
+  return data.tree.filter((n) => n.type === "blob").map((n) => n.path);
+}
+
+async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
+  const out: R[] = [];
+  let idx = 0;
+  async function worker() {
+    while (idx < items.length) {
+      const i = idx++;
+      out[i] = await fn(items[i]);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return out;
+}
+
+const results = new Map<string, Definition>();
+const skipped: string[] = [];
+
+function addEntry(raw: Record<string, unknown>, label: string) {
+  try {
+    const def = Definition.parse(raw);
+    const key = `${def.source}:${def.kind}:${def.id}`;
+    if (!results.has(key)) results.set(key, def);
+  } catch (e) {
+    skipped.push(`${label}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+  }
+}
+
+// Keep curated ECC skills (e.g. django-patterns) intact
+for (const item of existing) {
+  if (item.source === "ecc" && item.kind === "skill") {
+    const def = Definition.parse({
+      ...item,
+      upstream: item.upstream ?? "https://github.com/affaan-m/ECC/tree/main/skills/django-patterns",
+    });
+    results.set(`${def.source}:${def.kind}:${def.id}`, def);
+  }
+}
+
+async function syncEcc(src: CatalogSource) {
+  const rawBase = `https://raw.githubusercontent.com/${src.repo}/${src.branch}`;
+  const blobBase = `https://github.com/${src.repo}/blob/${src.branch}`;
+  const tree = await fetchTree(src.repo, src.branch);
+  const licenseText = await fetchText(`${rawBase}/LICENSE`);
+  const author = /Copyright.*?\d{4}\s+([^\n]+)/i.exec(licenseText)?.[1]?.trim() ?? "Affaan Mustafa";
+
+  const agentFiles = tree.filter((p) => /^agents\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
+  const ruleFiles = tree.filter((p) => /^rules\/.+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
+  const cmdFiles = tree.filter((p) => /^commands\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
+
+  await mapLimit(agentFiles, 12, async (rel) => {
+    try {
+      const content = await fetchText(`${rawBase}/${rel}`);
+      const parsed = parseAgent(content);
+      const id = normalizeId(rel.slice("agents/".length));
+      if (parsed.name !== id) {
+        skipped.push(`${rel}: agent name (${parsed.name}) != id (${id})`);
+        return;
+      }
+      const portable = !parsed.restricted && !parsed.model && parsed.tools.length === 0 && parsed.extra.length === 0;
+      const files = { "AGENT.md": content, LICENSE: licenseText };
+      addEntry(
+        {
+          source: src.id,
+          kind: "agent",
+          id,
+          author,
+          description: parsed.description,
+          version: "1.0.0",
+          license: src.license,
+          upstream: `${blobBase}/${rel}`,
+          revision: sha(canonical(files)),
+          targets: portable ? ["claude", "codex", "opencode"] : ["claude"],
+          permissions: parsed.tools.map((t) => "allow:" + t),
+          files,
+          notes: `ECC / ${rel}`,
+        },
+        rel
+      );
+    } catch (e) {
+      skipped.push(`${rel}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+    }
+  });
+
+  for (const [kind, paths, fileKey] of [
+    ["rule", ruleFiles, "RULE.md"],
+    ["command", cmdFiles, "COMMAND.md"],
+  ] as const) {
+    const prefix = kind + "s/";
+    await mapLimit(paths, 12, async (rel) => {
+      try {
+        const content = await fetchText(`${rawBase}/${rel}`);
+        const id = normalizeId(rel.slice(prefix.length));
+        const heading = /^#\s+(.+)$/m.exec(content)?.[1]?.trim() ?? id;
+        const files = { [fileKey]: content, LICENSE: licenseText };
+        addEntry(
+          {
+            source: src.id,
+            kind,
+            id,
+            author,
+            description: heading.slice(0, 240),
+            version: "1.0.0",
+            license: src.license,
+            upstream: `${blobBase}/${rel}`,
+            revision: sha(canonical(files)),
+            targets: ["claude"],
+            files,
+            notes: `ECC / ${rel}`,
+          },
+          rel
+        );
+      } catch (e) {
+        skipped.push(`${rel}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+      }
+    });
+  }
+
+  if (tree.includes("hooks/hooks.json")) {
+    const hookData = JSON.parse(await fetchText(`${rawBase}/hooks/hooks.json`)) as {
+      hooks?: Record<string, Array<{ matcher?: string; hooks?: Array<{ command?: string }> }>>;
+    };
+    for (const [event, groups] of Object.entries(hookData.hooks ?? {})) {
+      if (!["PreToolUse", "PostToolUse", "SessionStart", "Stop"].includes(event) || !Array.isArray(groups)) continue;
+      for (const group of groups) {
+        for (const h of group.hooks ?? []) {
+          const m = /(scripts\/hooks\/[a-zA-Z0-9_.-]+\.js)/.exec(h.command ?? "");
+          if (!m) continue;
+          const script = m[1];
+          const rawId = `${event}-${script.split("/").pop()!.replace(/\.js$/, "")}`;
+          try {
+            const id = normalizeId(rawId);
+            const spec = Trust.parse({
+              command: "node",
+              args: [script],
+              env: [],
+              event,
+              ...(group.matcher && /^[A-Za-z|*]{1,80}$/.test(group.matcher) ? { matcher: group.matcher } : {}),
+            });
+            const files = { "hook.json": canonical(spec), LICENSE: licenseText };
+            addEntry(
+              {
+                source: src.id,
+                kind: "hook",
+                id,
+                author,
+                description: `ECC ${event} hook (${script})`,
+                version: "1.0.0",
+                license: src.license,
+                upstream: `${blobBase}/hooks/hooks.json`,
+                revision: sha(canonical(files)),
+                targets: ["claude"],
+                files,
+                notes: `ECC / hooks/hooks.json#${rawId}`,
+              },
+              `hooks/hooks.json#${rawId}`
+            );
+          } catch (e) {
+            skipped.push(`hooks/hooks.json#${rawId}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+          }
+        }
+      }
+    }
+  }
+
+  if (tree.includes("mcp-configs/mcp-servers.json")) {
+    const mcpData = JSON.parse(await fetchText(`${rawBase}/mcp-configs/mcp-servers.json`)) as {
+      mcpServers?: Record<string, { command?: string; args?: string[]; env?: Record<string, string> | string[]; description?: string }>;
+    };
+    for (const [rawId, config] of Object.entries(mcpData.mcpServers ?? {})) {
+      if (!config.command) continue;
+      try {
+        const id = normalizeId(rawId);
+        const envKeys = Array.isArray(config.env) ? config.env : Object.keys(config.env ?? {});
+        const spec = Trust.parse({ command: config.command, args: config.args ?? [], env: envKeys });
+        const files = { "mcp.json": canonical(spec), LICENSE: licenseText };
+        addEntry(
+          {
+            source: src.id,
+            kind: "mcp",
+            id,
+            author,
+            description: (config.description ?? `ECC MCP server: ${rawId}`).slice(0, 240),
+            version: "1.0.0",
+            license: src.license,
+            upstream: `${blobBase}/mcp-configs/mcp-servers.json`,
+            revision: sha(canonical(files)),
+            targets: ["claude"],
+            files,
+            notes: `ECC / mcp-configs/mcp-servers.json#${rawId}`,
+          },
+          `mcp-configs/mcp-servers.json#${rawId}`
+        );
+      } catch (e) {
+        skipped.push(`mcp-configs/mcp-servers.json#${rawId}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+      }
+    }
+  }
+}
+
+async function syncVoltAgent(src: CatalogSource) {
+  const rawBase = `https://raw.githubusercontent.com/${src.repo}/${src.branch}`;
+  const blobBase = `https://github.com/${src.repo}/blob/${src.branch}`;
+  const tree = await fetchTree(src.repo, src.branch);
+  const licenseText = await fetchText(`${rawBase}/LICENSE`);
+  const mdFiles = tree.filter((p) => /^categories\/[^/]+\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
+
+  await mapLimit(mdFiles, 12, async (rel) => {
+    try {
+      const content = await fetchText(`${rawBase}/${rel}`);
+      const parsed = parseAgent(content);
+      const id = normalizeId(rel.split("/").pop()!);
+      if (parsed.name !== id) {
+        skipped.push(`${rel}: agent name (${parsed.name}) != id (${id})`);
+        return;
+      }
+      const portable = !parsed.restricted && !parsed.model && parsed.tools.length === 0 && parsed.extra.length === 0;
+      const files = { "AGENT.md": content, LICENSE: licenseText };
+      addEntry(
+        {
+          source: src.id,
+          kind: "agent",
+          id,
+          author: "VoltAgent",
+          description: parsed.description,
+          version: "1.0.0",
+          license: src.license,
+          upstream: `${blobBase}/${rel}`,
+          revision: sha(canonical(files)),
+          targets: portable ? ["claude", "codex", "opencode"] : ["claude"],
+          permissions: parsed.tools.map((t) => "allow:" + t),
+          files,
+          notes: `VoltAgent / ${rel}`,
+        },
+        rel
+      );
+    } catch (e) {
+      skipped.push(`${rel}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+    }
+  });
+}
+
+async function syncMcpOfficial(src: CatalogSource) {
+  const rawBase = `https://raw.githubusercontent.com/${src.repo}/${src.branch}`;
+  const treeBase = `https://github.com/${src.repo}/tree/${src.branch}`;
+  const tree = await fetchTree(src.repo, src.branch);
+  const licenseText = await fetchText(`${rawBase}/LICENSE`);
+
+  const pkgPaths = tree.filter((p) => /^src\/[^/]+\/(?:package\.json|pyproject\.toml)$/.test(p));
+  await mapLimit(pkgPaths, 8, async (rel) => {
+    const dir = rel.split("/")[1];
+    try {
+      const text = await fetchText(`${rawBase}/${rel}`);
+      let command = "npx";
+      let args: string[] = [];
+      let description = `Official MCP server (${dir})`;
+      let version = "1.0.0";
+
+      if (rel.endsWith("package.json")) {
+        const pkg = JSON.parse(text) as { name?: string; description?: string; version?: string };
+        const pkgName = pkg.name ?? `@modelcontextprotocol/server-${dir}`;
+        args = ["-y", pkgName];
+        if (pkg.description) description = pkg.description.slice(0, 240);
+        if (pkg.version && /^\d+\.\d+\.\d+$/.test(pkg.version)) version = pkg.version;
+      } else {
+        const nameMatch = /^name\s*=\s*"([^"]+)"/m.exec(text);
+        const descMatch = /^description\s*=\s*"([^"]+)"/m.exec(text);
+        const verMatch = /^version\s*=\s*"(\d+\.\d+\.\d+)"/m.exec(text);
+        command = "uvx";
+        args = [nameMatch?.[1] ?? `mcp-server-${dir}`];
+        if (descMatch?.[1]) description = descMatch[1].slice(0, 240);
+        if (verMatch?.[1]) version = verMatch[1];
+      }
+
+      const id = normalizeId(dir);
+      const spec = Trust.parse({ command, args, env: [] });
+      const files = { "mcp.json": canonical(spec), LICENSE: licenseText };
+      addEntry(
+        {
+          source: src.id,
+          kind: "mcp",
+          id,
+          author: "Model Context Protocol",
+          description,
+          version,
+          license: src.license,
+          upstream: `${treeBase}/src/${dir}`,
+          revision: sha(canonical(files)),
+          targets: ["claude"],
+          files,
+          notes: `modelcontextprotocol/servers / src/${dir}`,
+        },
+        rel
+      );
+    } catch (e) {
+      skipped.push(`${rel}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+    }
+  });
+}
+
+for (const src of sources) {
+  try {
+    if (src.type === "ecc-repo") await syncEcc(src);
+    else if (src.type === "voltagent-agents") await syncVoltAgent(src);
+    else if (src.type === "mcp-official") await syncMcpOfficial(src);
+  } catch (e) {
+    console.warn(`Source ${src.id} failed, preserving existing entries:`, e);
+    for (const item of existing) {
+      if (item.source === src.id) addEntry(item, `fallback:${src.id}`);
+    }
+  }
+}
+
+const list = [...results.values()];
+writeFileSync(outPath, JSON.stringify(list, null, 2) + "\n");
+
+const bySource: Record<string, Record<string, number>> = {};
+for (const item of list) {
+  bySource[item.source] ??= {};
+  bySource[item.source][item.kind] = (bySource[item.source][item.kind] ?? 0) + 1;
+}
+console.log(JSON.stringify({ total: list.length, bySource, skippedCount: skipped.length }, null, 2));

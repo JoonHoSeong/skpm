@@ -1,0 +1,25 @@
+{
+  "sources": [
+    {
+      "id": "ecc",
+      "repo": "affaan-m/ECC",
+      "branch": "main",
+      "type": "ecc-repo",
+      "license": "MIT"
+    },
+    {
+      "id": "voltagent-subagents",
+      "repo": "VoltAgent/awesome-claude-code-subagents",
+      "branch": "main",
+      "type": "voltagent-agents",
+      "license": "MIT"
+    },
+    {
+      "id": "mcp-official",
+      "repo": "modelcontextprotocol/servers",
+      "branch": "main",
+      "type": "mcp-official",
+      "license": "MIT"
+    }
+  ]
+}

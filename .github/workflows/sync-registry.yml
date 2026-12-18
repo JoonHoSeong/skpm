@@ -29,7 +29,9 @@ jobs:
       - name: Run upstream sync
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: pnpm --filter @skillbrew/registry sync
+        run: |
+          pnpm --filter @skillbrew/registry sync
+          pnpm --filter @skillbrew/registry sync:catalog
 
       - name: Dedupe registry
         run: node packages/registry/scripts/dedupe.mjs

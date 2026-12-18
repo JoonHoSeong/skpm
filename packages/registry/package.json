@@ -17,6 +17,7 @@
   "scripts": {
     "test": "tsx src/validate.ts",
     "compare:ecc": "node --import tsx scripts/compare-ecc.mts",
+    "sync:catalog": "tsx scripts/sync-catalog.mts",
     "sync": "node scripts/sync-upstream.mjs",
     "sync:dry": "node scripts/sync-upstream.mjs --dry-run",
     "typecheck": "tsc --noEmit"
