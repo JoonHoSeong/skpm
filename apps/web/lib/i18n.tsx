@@ -41,8 +41,8 @@ const ko: Dict = {
   "badge.official": "공식",
   "badge.featured": "인기",
 
-  "stats.skills": "수집된 스킬",
-  "stats.skills.tip": "검증된 GitHub 출처에서 자동 수집한 스킬 수입니다. awesome 큐레이션 리스트와 공식 레포를 매주 자동으로 훑어 새 스킬을 추가합니다.",
+  "stats.skills": "전체 패키지",
+  "stats.skills.tip": "검증된 GitHub 출처에서 자동 수집한 스킬·에이전트·규칙·명령·Hook·MCP 전체 개수입니다.",
   "stats.korean": "한국어 요약",
   "stats.korean.tip": "카드 설명이 한국어로 번역된 스킬의 비율입니다. 수집 시점에 사전 번역되어 바로 표시됩니다.",
   "stats.categories": "카테고리",
@@ -170,8 +170,8 @@ const en: Dict = {
   "badge.official": "Official",
   "badge.featured": "Popular",
 
-  "stats.skills": "Skills",
-  "stats.skills.tip": "Skills auto-collected from verified GitHub sources. Awesome lists and official repos are scanned weekly for new skills.",
+  "stats.skills": "Total packages",
+  "stats.skills.tip": "Total skills, agents, rules, commands, hooks, and MCP servers auto-collected from verified GitHub sources.",
   "stats.korean": "Korean summaries",
   "stats.korean.tip": "Share of skills whose description is pre-translated into Korean and shown instantly.",
   "stats.categories": "Categories",
@@ -299,8 +299,8 @@ const ja: Dict = {
   "badge.official": "公式",
   "badge.featured": "人気",
 
-  "stats.skills": "収集済みスキル",
-  "stats.skills.tip": "検証済みの GitHub ソースから自動収集したスキルの数です。Awesome リストと公式リポジトリを毎週スキャンします。",
+  "stats.skills": "全パッケージ",
+  "stats.skills.tip": "検証済みの GitHub ソースから自動収集したスキル・エージェント・ルール・コマンド・Hook・MCP の合計数です。",
   "stats.korean": "韓国語サマリー",
   "stats.korean.tip": "説明が韓国語に翻訳済みで即表示されるスキルの割合です。",
   "stats.categories": "カテゴリ",
@@ -428,8 +428,8 @@ const zh: Dict = {
   "badge.official": "官方",
   "badge.featured": "热门",
 
-  "stats.skills": "已收集技能",
-  "stats.skills.tip": "从经过验证的 GitHub 来源自动收集的技能数量。每周自动扫描 awesome 列表和官方仓库。",
+  "stats.skills": "全部软件包",
+  "stats.skills.tip": "从经过验证的 GitHub 来源自动收集的技能、智能体、规则、命令、Hook 和 MCP 总数。",
   "stats.korean": "韩语摘要",
   "stats.korean.tip": "说明已预译为韩语并可立即显示的技能比例。",
   "stats.categories": "分类",

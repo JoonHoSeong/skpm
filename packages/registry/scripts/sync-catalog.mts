@@ -7,6 +7,7 @@ import {
   parseAgent,
   release,
   sha,
+  SUPPORTED_TARGETS,
   Trust,
 } from "../src/v2";
 
@@ -14,7 +15,7 @@ interface CatalogSource {
   id: string;
   repo: string;
   branch: string;
-  type: "ecc-repo" | "voltagent-agents" | "mcp-official" | "claude-plugins" | "cursorrules";
+  type: "ecc-repo" | "voltagent-agents" | "mcp-official" | "claude-plugins" | "cursorrules" | "agency-agents" | "remote-mcp-list";
   license: string;
 }
 
@@ -390,10 +391,12 @@ async function syncClaudePlugins(src: CatalogSource) {
   const rawBase = `https://raw.githubusercontent.com/${src.repo}/${src.branch}`;
   const blobBase = `https://github.com/${src.repo}/blob/${src.branch}`;
   const tree = await fetchTree(src.repo, src.branch);
-  const licenseText = "Apache-2.0 License (anthropics/claude-plugins-official)";
+  const licenseText = await fetchText(`${rawBase}/LICENSE`).catch(() => `${src.license} License (${src.repo})`);
+  const defaultAuthor = src.repo.startsWith("anthropics/") ? "Anthropic" : src.repo.split("/")[0];
 
   const agentFiles = tree.filter((p) => /\/agents\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
   const cmdFiles = tree.filter((p) => /\/commands\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
+  const skillFiles = tree.filter((p) => /\/skills\/[^/]+\/SKILL\.md$/i.test(p));
   const mcpFiles = tree.filter((p) => /\/\.mcp\.json$/i.test(p));
   const hookFiles = tree.filter((p) => /\/hooks\/hooks\.json$/i.test(p));
 
@@ -410,7 +413,7 @@ async function syncClaudePlugins(src: CatalogSource) {
           source: src.id,
           kind: "agent",
           id,
-          author: "Anthropic",
+          author: defaultAuthor,
           description: parsed.description,
           version: "1.0.0",
           license: src.license,
@@ -442,7 +445,7 @@ async function syncClaudePlugins(src: CatalogSource) {
           source: src.id,
           kind: "command",
           id,
-          author: "Anthropic",
+          author: defaultAuthor,
           description: heading.slice(0, 240),
           version: "1.0.0",
           license: src.license,
@@ -451,6 +454,38 @@ async function syncClaudePlugins(src: CatalogSource) {
           targets: ["claude"],
           files,
           notes: `claude-plugins-official / ${rel}`,
+        },
+        rel
+      );
+    } catch (e) {
+      skipped.push(`${rel}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+    }
+  });
+
+  await mapLimit(skillFiles, 12, async (rel) => {
+    try {
+      const content = await fetchText(`${rawBase}/${rel}`);
+      const parts = rel.split("/");
+      const id = normalizeId(parts[parts.length - 2] ?? "skill");
+      const desc =
+        /^description:\s*(.+)$/m.exec(content)?.[1]?.trim().replace(/^["']|["']$/g, "") ??
+        /^#\s+(.+)$/m.exec(content)?.[1]?.trim() ??
+        id;
+      const files = { "SKILL.md": content, LICENSE: licenseText };
+      addEntry(
+        {
+          source: src.id,
+          kind: "skill",
+          id,
+          author: defaultAuthor,
+          description: desc.slice(0, 240) || id,
+          version: "1.0.0",
+          license: src.license,
+          upstream: `${blobBase}/${rel}`,
+          revision: sha(canonical(files)),
+          targets: SUPPORTED_TARGETS,
+          files,
+          notes: `${src.repo} / ${rel}`,
         },
         rel
       );
@@ -587,6 +622,87 @@ async function syncCursorRules(src: CatalogSource) {
   });
 }
 
+async function syncAgencyAgents(src: CatalogSource) {
+  const rawBase = `https://raw.githubusercontent.com/${src.repo}/${src.branch}`;
+  const blobBase = `https://github.com/${src.repo}/blob/${src.branch}`;
+  const tree = await fetchTree(src.repo, src.branch);
+  const licenseText = await fetchText(`${rawBase}/LICENSE`).catch(() => `${src.license} License (${src.repo})`);
+  const mdFiles = tree.filter(
+    (p) => /^[^./][^/]*\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p) && !/^(?:docs|examples|scripts)\//i.test(p)
+  );
+
+  await mapLimit(mdFiles, 16, async (rel) => {
+    try {
+      const content = await fetchText(`${rawBase}/${rel}`);
+      if (!content.trim()) return;
+      const id = normalizeId(rel.split("/").pop()!);
+      let parsed: ReturnType<typeof parseAgent> | null = null;
+      let agentBody = content;
+      try {
+        parsed = parseAgent(content);
+      } catch {
+        const title = /^#\s+(.+)$/m.exec(content)?.[1]?.trim() ?? id;
+        const bodyLines = content.split("\n").filter((l) => l.trim() && !l.startsWith("#") && !l.startsWith("---"));
+        const desc = (bodyLines[0] ?? title).replace(/[*_`]/g, "").trim().slice(0, 240) || id;
+        agentBody = `---\nname: ${id}\ndescription: ${JSON.stringify(desc)}\n---\n\n${content}`;
+        parsed = parseAgent(agentBody);
+      }
+      if (parsed.name !== id) {
+        agentBody = agentBody.replace(/^name:\s*.+$/m, `name: ${id}`);
+        parsed = parseAgent(agentBody);
+      }
+      const portable = !parsed.restricted && !parsed.model && parsed.tools.length === 0 && parsed.extra.length === 0;
+      const files = { "AGENT.md": agentBody, LICENSE: licenseText };
+      addEntry(
+        {
+          source: src.id,
+          kind: "agent",
+          id,
+          author: "msitarzewski",
+          description: parsed.description,
+          version: "1.0.0",
+          license: src.license,
+          upstream: `${blobBase}/${rel}`,
+          revision: sha(canonical(files)),
+          targets: portable ? ["claude", "codex", "opencode"] : ["claude"],
+          permissions: parsed.tools.map((t) => "allow:" + t),
+          files,
+          notes: `agency-agents / ${rel}`,
+        },
+        rel
+      );
+    } catch (e) {
+      skipped.push(`${rel}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+    }
+  });
+}
+
+async function syncRemoteMcpList(src: CatalogSource) {
+  const rawBase = `https://raw.githubusercontent.com/${src.repo}/${src.branch}`;
+  const readme = await fetchText(`${rawBase}/README.md`);
+  const licenseText = await fetchText(`${rawBase}/LICENSE`).catch(() => `${src.license} License (${src.repo})`);
+  const lineRe = /^-\s+\[([^\]]+)\]\(([^)]+)\)\s+`(https:\/\/[^`\s]+)`(?:\s*[-–—:]\s*(.+))?$/;
+  for (const line of readme.split("\n")) {
+    const m = lineRe.exec(line.trim());
+    if (!m) continue;
+    const [, name, , url, desc] = m;
+    try {
+      addMcp(
+        src.id,
+        src.license,
+        src.repo.split("/")[0],
+        `https://github.com/${src.repo}`,
+        name,
+        { url, type: url.includes("/sse") ? "sse" : "http", description: desc ? `${name} — ${desc}` : `Remote MCP server: ${name}` },
+        licenseText,
+        `${src.repo} / ${name}`
+      );
+    } catch (e) {
+      skipped.push(`${src.repo}#${name}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+    }
+  }
+}
+
 for (const src of sources) {
   try {
     if (src.type === "ecc-repo") await syncEcc(src);
@@ -594,6 +710,8 @@ for (const src of sources) {
     else if (src.type === "mcp-official") await syncMcpOfficial(src);
     else if (src.type === "claude-plugins") await syncClaudePlugins(src);
     else if (src.type === "cursorrules") await syncCursorRules(src);
+    else if (src.type === "agency-agents") await syncAgencyAgents(src);
+    else if (src.type === "remote-mcp-list") await syncRemoteMcpList(src);
   } catch (e) {
     console.warn(`Source ${src.id} failed, preserving existing entries:`, e);
     for (const item of existingCatalog) {

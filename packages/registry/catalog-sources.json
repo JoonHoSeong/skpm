@@ -41,6 +41,27 @@
       "branch": "main",
       "type": "cursorrules",
       "license": "CC0-1.0"
+    },
+    {
+      "id": "wshobson-agents",
+      "repo": "wshobson/agents",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "MIT"
+    },
+    {
+      "id": "agency-agents",
+      "repo": "msitarzewski/agency-agents",
+      "branch": "main",
+      "type": "agency-agents",
+      "license": "MIT"
+    },
+    {
+      "id": "awesome-remote-mcp",
+      "repo": "punkpeye/awesome-remote-mcp-servers",
+      "branch": "main",
+      "type": "remote-mcp-list",
+      "license": "MIT"
     }
   ]
 }
