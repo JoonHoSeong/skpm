@@ -5,6 +5,8 @@ import { useEffect,useState } from "react";
 import { Definition, accessSummary, keyOf, mappedLegacy, withPackageId, kinds, SUPPORTED_TARGETS, type Channel,type Kind,type Manifest,type Target } from "@skillbrew/registry/contracts";
 import { compatibility } from "@skillbrew/registry/hosts";
 import { api,badge,button,code,danger,input,muted,panel,primary,request,saveFile,useLabel,type Detail,type Legacy,type Result,type Selected,type Workspace } from "./ui";
+import { StatsBar } from "@/components/StatsBar";
+import { useI18n } from "@/lib/i18n";
 import { installCli, registerMetaSkill } from "@/lib/commands";
 import type { FollowupState } from "@/lib/followup";
 import Editor,{emptyDefinition} from "./Editor";
@@ -51,6 +53,7 @@ function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],staticItems:M
 
 export default function CatalogApp({initialKind="skill",initialView="catalog",adminMode=false}:{initialKind?:Kind;initialView?:string;adminMode?:boolean}){
   const l=useLabel();
+  const {t}=useI18n();
   const [ws,setWs]=useState<Workspace|null>(null),[legacy,setLegacy]=useState<Legacy[]>([]),[staticItems,setStaticItems]=useState<Manifest[]>([]);
   const [meta,setMeta]=useState<Manifest>();
   const [initCopied,setInitCopied]=useState(false);
@@ -215,10 +218,17 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
           <Link className={button} href="/settings">{l("로그인","Sign in","ログイン","登录")}</Link>}
       </div>
     </div>
-    <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
+    {adminMode?<dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
       {kpiValues.map((v,i)=>
-        <div key={i} className={panel}><dt className={muted}>{headings[i]}</dt><dd className={(typeof v==="number"?"mono mt-1.5 text-2xl font-bold":"mt-2 text-sm font-medium")+(adminMode&&i===0&&Number(v)>0?" text-amber-600 dark:text-amber-400":"")}>{typeof v==="number"&&loading?"…":v}</dd></div>)}
-    </dl>
+        <div key={i} className={panel}><dt className={muted}>{headings[i]}</dt><dd className={(typeof v==="number"?"mono mt-1.5 text-2xl font-bold":"mt-2 text-sm font-medium")+(i===0&&Number(v)>0?" text-amber-600 dark:text-amber-400":"")}>{typeof v==="number"&&loading?"…":v}</dd></div>)}
+    </dl>:<StatsBar items={[
+      {key:"stats.skills",value:loading?"…":all.length.toLocaleString()},
+      {key:"stats.korean",value:"100%"},
+      {key:"stats.categories",value:String(kinds.length)},
+      {key:"stats.sources",value:loading?"…":String(new Set(all.map(m=>m.source)).size)},
+      {key:"stats.targets",value:String(SUPPORTED_TARGETS.filter(tgt=>tgt!=="custom").length)},
+      {key:"stats.price",value:t("stats.price.value")},
+    ]}/>}
     {!adminMode&&<section className="rounded-xl border border-blue-200 bg-blue-50/80 p-4 dark:border-blue-900 dark:bg-blue-950/40">
       <div className="flex flex-col items-start justify-between gap-3 lg:flex-row lg:items-center">
         <div>
