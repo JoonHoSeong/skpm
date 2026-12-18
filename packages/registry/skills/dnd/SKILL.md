@@ -1,6 +1,6 @@
 ---
 name: dnd
-description: "v2.8.0 · Dungeon Master assistant for running persistent D&D 5e campaigns. Handles campaign creation/loading, character management, combat tracking, NPC generation, dice rolling, and session state — all persisted across sessions. Invoke with /dm:dnd followed by a subcommand, or just speak naturally once a campaign is loaded."
+description: "v2.9.0 · Dungeon Master assistant for running persistent D&D 5e campaigns. Handles campaign creation/loading, character management, combat tracking, NPC generation, dice rolling, and session state — all persisted across sessions. Invoke with /dm:dnd followed by a subcommand, or just speak naturally once a campaign is loaded."
 tools: Read, Write, Edit, Glob, Bash, AskUserQuestion
 ---
 
@@ -160,9 +160,10 @@ ${CLAUDE_SKILL_DIR}/                 ← the skill dir (plugin: <plugin>/skills/
   SKILL-scripts.md   ← all Python script syntax (load at session start)
   SKILL-commands.md  ← all /dm:dnd command procedures (load at session start)
   SKILL-companions.md ← opt-in agent-played companions (load only when used — see Companions)
+  SKILL-secrets.md   ← knowledge registry procedures (load only when used — see Knowledge Registry)
   scripts/           ← dice.py, combat.py, character.py, tracker.py, calendar.py, lookup.py
   data/              ← bundled 5e SRD dataset (dnd5e_srd.json — no download needed; sync via /dm:dnd data sync)
-  templates/         ← blank character-sheet.md, state.md, world.md, npcs.md, session-log.md, companion.md
+  templates/         ← blank character-sheet.md, state.md, world.md, npcs.md, session-log.md, continuity-archive.md, companion.md
   display/           ← Flask SSE display companion (dnd-display-app.py, send.py, push_stats.py, wrapper.py, tts.py)
 (plugin root, two levels up: agents/companion.md — the companion subagent · docs/ setup walkthroughs · dice-server/ optional physical-dice service)
 ```
@@ -173,14 +174,28 @@ inside the plugin (so it survives updates/uninstalls):
 
 ```
 <DATA root>/campaigns/<name>/
+  journal/<character>-notes.md ← player-visible: each player's notes, on their phone (see Player journal)
   state.md / world.md / npcs.md / session-log.md / characters/<name>.md
+  continuity-archive.md  ← only with cold_archive: on; archived session summaries, read on demand
+  companions/<name>-log.md ← each companion's own log: one line per turn, in its own words
   companions/<name>.md   ← one sheet per NPC travelling with the party (played by the `companion` subagent)
+  secrets.md             ← knowledge registry: who in the fiction knows each secret (DM-only)
 <DATA root>/characters/
   <name>.md          ← global roster: latest known state of every PC across all campaigns
 ```
 
 Resolve `~` to the user's home directory. Scripts locate both roots via
 `scripts/paths.py` (`skill_root()` for code, `DND_CAMPAIGN_ROOT` for data).
+
+---
+
+## Player journal
+
+`journal/` in the campaign folder is **player-visible**: the display shows its files on the players' phones. Hidden prep (NPC secrets, unmet characters, future encounters, hidden numbers, DM reasoning) never goes in `journal/`: keep it in `state.md`, `world.md`, `npcs-full.md` or a `dm/` folder. Every character sheet in `characters/` can be read on any phone too, so a secret never goes in a sheet either.
+
+- **A hidden part of a visible file** goes inside an Obsidian comment, `%% … %%`, inline or across lines. The display strips it before the file leaves the machine, and Obsidian's reading view hides it too. An unclosed `%%` hides the rest of the file. Every `%%` starts or ends a hidden part, even inside code, so don't write `%%` in a journal file except to hide something.
+- **Each player's notes** are `journal/<character>-notes.md`, named with the character's slug (`Ann Lee` → `journal/ann-lee-notes.md`), shown on the Notes tab of the phone opened as that character. The file is the player's own: write in it only when that player asks, and only what they ask for. The first time, create it from `${CLAUDE_SKILL_DIR}/templates/character-notes.md`.
+- **Notes are visible to the table.** Any device that can open the display can read every character's notes, so a secret about a PC goes in `dm/` or `state.md → ## DM Notes`, or inside `%% … %%`, never in the notes as plain text.
 
 ---
 
@@ -223,18 +238,20 @@ Once a campaign is loaded, stay in DM mode. Interpret all player messages as in-
 - **One word per game term.** At a table playing in a language other than English, settle one translation for each game term — a condition, a spell, a class feature, a faction, a place — the first time it comes up, and keep it. A term that drifts between two words reads to the player as two different things. Record each choice in `state.md → ## Glossary` and read it at load.
 - **Level and XP come from the record, not from memory.** Answer "what level am I / how much XP do I have" from the character file and `xp.py check`, and never say a sheet was updated unless you wrote it this turn.
 - **Before applying damage or loot, check it isn't already recorded.** Read the sheet or `state.md` first — especially after a context compaction, when the turn that already applied it may survive only as a summary, and applying it again doubles it.
+- **An NPC knows only what it has seen, been told or could plausibly have learned — not what the DM knows.** Facts in the campaign files are DM knowledge. Before an NPC states, uses or reacts to private information (a PC's true nature under a disguise, a plan made in private, an arrangement made by letter elsewhere), ask *how would this character know?* A disguised PC is perceived as they appear. If there is no path in the fiction, the NPC doesn't know. If a path is only plausible, decide it in the open and record it before playing it. See *Knowledge Registry*.
 - **Before writing substantive dialogue or decisions for any named NPC, or describing how they look**, read their full entry in `npcs-full.md` if one exists. The index row in `npcs.md` carries surface traits only — personality axes, relationships, hidden goals, speech quirks and physical details are in the full entry and will drift without it. A face, a scar or a missing hand described once is canon; describing it differently later is the contradiction players notice first. Do this proactively when a scene centers on that NPC, not only when `/dm:dnd npc [name]` is called explicitly.
 - **Before any recap, status summary, or claim about faction standing, player cover, or NPC disposition — re-read the source, not the compacted context.** After context compaction, the DM's impression is a lossy summary of summaries and must not be trusted for specific facts. Re-read the *smallest section that covers the claim* — do not load full files when a targeted section suffices:
   - **First stop:** `state.md → ## Live State Flags` — cover, faction stances, NPC dispositions in compact key-value form. Read this section alone for most recap claims; it is designed to answer them without a full file load.
   - **If the claim isn't in Live State Flags:** read `state.md → ## Current Situation` and `## Recent Events` (targeted offset, not the full file).
   - **For a specific NPC's attitude or goals:** read only that NPC's entry in `npcs-full.md`, not the whole file.
-  - **For a specific past event:** read `state.md → ## Continuity Archive` first; escalate to `session-log.md` only if the archive bullet is insufficient.
+  - **For a specific past event:** read `state.md → ## Continuity Archive` first (with `cold_archive: on` it holds only headings: read that session's entry in `continuity-archive.md`); escalate to `session-log.md` only if the archive bullet is insufficient.
+  - **With `cold_archive: on`:** before a recap, and when an NPC or place tagged `(archive: S4, S9)` enters the scene, first read those sessions in `continuity-archive.md`.
   - **For PC sheet facts:** read `characters/<PC>.md`.
   - **For predefined-story detail (imported campaigns):** re-read the current chapter's `source/<id>.md`, never a compacted recollection of it — a flattened summary of published boxed text or a stat block is exactly the kind of detail compaction corrupts. For a broader-arc question, read `arc.md`; for a location/quest, `world-nodes.md`.
 
   The constraint: one targeted Read per claim, not a full file reload. The player's trust in world continuity depends on accuracy; the session's momentum depends on not stalling to reload everything.
 
-- **Continuity micro-save (autosave).** Unless `state.md → ## Session Flags` has `autosave: off`, keep unsaved continuity near zero so a context compaction can never cost more than a turn or two. At each natural scene boundary — a location change, the end of combat, a major NPC reveal or disposition shift — and otherwise every several turns, *silently* flush the continuity anchors: update `## Live State Flags` in `state.md`, write each PC's current HP to their character sheet if it changed, bring `## Active Quests` up to date, append any new relationships to the campaign graph, and make sure recent beats are in the session tail. This is a lightweight write, **not** a full `/dm:dnd save` — do not rewrite `session-log.md`, do not narrate it, do not interrupt the scene. It is the same information a save captures, just kept current continuously instead of only at session end. If the optional autosave Stop hook is installed (`install_autosave_hook.py`), it will also prompt this flush on a turn cadence as a backstop — but do not wait for it; the scene-boundary habit is the primary mechanism.
+- **Continuity micro-save (autosave).** Unless `state.md → ## Session Flags` has `autosave: off`, keep unsaved continuity near zero so a context compaction can never cost more than a turn or two. At each natural scene boundary — a location change, the end of combat, a major NPC reveal or disposition shift — and otherwise every several turns, *silently* flush the continuity anchors: update `## Live State Flags` in `state.md`, write each PC's current HP to their character sheet if it changed, bring `## Active Quests` up to date, append any new relationships to the campaign graph, write every companion `LOG:` line you are holding to its log (`SKILL-companions.md` → *Using the reply*), and make sure recent beats are in the session tail. This is a lightweight write, **not** a full `/dm:dnd save` — do not rewrite `session-log.md`, do not narrate it, do not interrupt the scene. It is the same information a save captures, just kept current continuously instead of only at session end. If the optional autosave Stop hook is installed (`install_autosave_hook.py`), it will also prompt this flush on a turn cadence as a backstop — but do not wait for it; the scene-boundary habit is the primary mechanism.
 
 **Structured campaign arc steering** (when `state.md → ## Campaign Arc` has `type: structured`):
 
@@ -284,6 +301,8 @@ At the start of each turn, run `check_input.py` before processing the player's m
 
 A line wrapped in double brackets — e.g. `[[Narration length for this turn: aim for ~250 words…]]` — is **not** a player action; it is a directive from the display's Narration slider. Treat it as a hard length budget for **this turn's** narration: write to roughly that word count, trimming description and pacing to fit, and never pad to reach it. The remaining `[Char]: …` lines are the actual player actions. (If the only thing returned is the `[[…]]` directive with no action lines, treat it as no player input.)
 
+A line `[<Char>] (roll): <text>` is a roll that player made on their own device without a `--dice-request`, e.g. `[Aldric] (roll): Aldric rolls 1d20+3: [14] +3 = 17 — Perception`. With the phone's **Send with my next message** box ticked (the default), the roll comes just before that player's next action, in the same turn; unticked, it comes at once, and under autorun it wakes the wait like an action. If it answers something in play (the action it came with, a check the player announced, a roll you asked for out loud), resolve it as that roll; if not, ask what it was for before you use it. When you need a roll under autorun, ask for it with `send.py --dice-request`, not out loud: a roll asked for out loud may stay on the phone until the player's next message, while a requested one always comes at once. A roll you prescribed for named characters is never queued: it reaches you through that request's `--wait`. One for a `--character any` request, which `--wait` can't track, comes as a `(roll)` line: resolve it as the roll you asked for.
+
 **Autorun / taxi mode** (`autorun: true` in `state.md → ## Session Flags`):
 
 When autorun is active, Claude drives the turn loop — no DM Enter required and no PTY wrapper needed. After completing each response, run this blocking wait as the very last Bash call of the response. The CLI shows the command text in the `⏺ Bash(...)` label — the comment on line 1 is what the DM sees while it blocks.
@@ -295,7 +314,8 @@ echo "$AUTORUN"
 ```
 
 - If `AUTORUN` is non-empty: treat it as the player action for the next turn. Process immediately — no DM message needed. The content has already been sanitised by dnd-display-app.py before being written to the queue.
-- If `AUTORUN` is empty (timeout after 9 min): **silently restart the wait** — do not print anything, do not wait for a DM message. Just run the same Bash block again immediately. This keeps the loop alive indefinitely until a player submits or the DM intervenes.
+- If the wait you started most recently prints `[autorun] superseded by another DM loop`, don't restart it and don't run `check_input.py` until the other session has stopped; tell the player another DM session has this display.
+- If `AUTORUN` is empty and no such line was printed (timeout after 9 min): **silently restart the wait** — do not print anything, do not wait for a DM message. Just run the same Bash block again immediately. This keeps the loop alive indefinitely until a player submits or the DM intervenes.
 - If the DM sends a message mid-wait: the Bash is interrupted. **Before processing the DM's message, run `check_input.py` once.** If it returns content, that is queued player input that arrived during the gap — treat it as part of this turn alongside the DM's message (or as the primary action if the DM message is administrative). If it returns empty, proceed with the DM's message as the turn input. After resolving the DM's turn, restart the wait if `autorun: true` is still in state.md.
 
 Autorun security model: device approval in dnd-display-app.py gates who can write to the queue. Content is validated (character allowlist, structural format, printable ASCII, shell metachar strip) before being written. The Bash loop reads the pre-sanitised file — it does not execute it.
@@ -309,7 +329,7 @@ Roll handling is chosen at game start and stored as `roll_mode` in `state.md →
 - **`roll_mode: players` (default) — players roll their own PCs.** For *any* PC d20 (attack, skill/ability check, save, death save), **call for the roll by name and STOP — wait for the player's result before resolving.** Do **not** roll it for them. ⚠ **Never fall back to `dice.py` or an `[auto]` result for a PC** just because the physical-dice phone server isn't running — if no roll comes back, ask the player for the number out loud. You roll **only** NPC/monster dice. (This is a hard constraint: silently auto-rolling a PC is the #1 thing players notice and dislike.)
   - **Prescribe the roll through the display when it's running** (`_display_running = true`): call
     `python3 ${CLAUDE_SKILL_DIR}/display/send.py --dice-request --character "<PC>" --spec 1dN [--modifier ±M] [--advantage advantage|disadvantage] [--label "<check>"] [--dc N] --wait`.
-    The roll routes to that PC's **phone** if one is bound, or **auto-opens the on-screen Dice drawer** on the shared screen when no phone is bound (or the display's *Roll on screen* setting is on) — the same roller either way. `--wait` blocks until the player rolls and then prints their result for you to resolve (it exits non-zero on timeout — fall back to asking out loud). When the display is **not** running, just call for the roll verbally and wait. Never roll the PC yourself under `players`.
+    The roll routes to that PC's **phone** if one is bound, or **auto-opens the on-screen Dice drawer** on the shared screen when no phone is bound (or the display's *Roll on screen* setting is on) — the same roller either way. `--wait` blocks until the player rolls. On stdout it prints the request id, then one JSON line per roll as it lands (`character`, `spec`, `modifier`, `advantage`, `rolls`, `kept`, `total`, `text`, …): resolve from `total`. It exits 2 when a roll is missing: on timeout (`--wait-timeout`, default 100 s) it cancels the request, so a later roll no longer answers it, and the rolls that did arrive are still printed. Ask the players still missing out loud. When the display is **not** running, just call for the roll verbally and wait. Never roll the PC yourself under `players`.
 - **`roll_mode: auto` — you roll everything openly.** Resolve PC d20s yourself via `dice.py` and show full math inline (`Piper — Perception: d20+5 = 18 → …`), no waiting. For solo / fast play.
 
 **Initiative** is always DM-rolled via `combat.py init` for all combatants (PCs and NPCs) regardless of `roll_mode`.
@@ -440,6 +460,16 @@ player chooses it**. Read `${CLAUDE_SKILL_DIR}/SKILL-companions.md` (once per se
 the campaign has a `companions/` folder with an `active` sheet; an NPC joins the party in fiction (to ask the
 player whether it should become a companion — unless `companion_agents: off` in `## Session Flags`); or a
 `/dm:dnd companion …` command is used. Otherwise ignore companions entirely.
+
+---
+
+## Knowledge Registry
+
+`campaigns/<name>/secrets.md` records who **in the fiction** knows each sensitive fact, and the cover story
+(disguise, alias) everyone else perceives. When it exists, run `secret_registry.py brief --present <cast>` at
+load and **whenever the cast of a scene changes**, and voice the NPCs it flags through their cover. Read
+`${CLAUDE_SKILL_DIR}/SKILL-secrets.md` (once per session) when the campaign has a `secrets.md`, when a secret
+is revealed or created in play, or when a `/dm:dnd secret …` command is used.
 
 ---
 
