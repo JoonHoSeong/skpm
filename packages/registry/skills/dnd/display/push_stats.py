@@ -8,6 +8,9 @@ Usage:
     # Full stats push (on campaign load — read from character sheet):
     python3 push_stats.py --json '{"players":[{"name":"Flerb","race":"Tiefling",...}]}'
 
+    # Remove one card (a companion who left, a card under a wrong name); repeatable:
+    python3 push_stats.py --remove-player "Flerb"
+
     # Quick HP update (damage / healing):
     python3 push_stats.py --player Flerb --hp 7 12         # current max
 
@@ -48,9 +51,12 @@ Usage:
     python3 push_stats.py --player Flerb --inventory-add "Iron key"
     python3 push_stats.py --player Flerb --inventory-remove "Folded paper"
 
-    # Faction standings (party-wide):
-    python3 push_stats.py --factions '[{"name":"Pale Court","standing":"Suspicious"},{"name":"Merchant Guild","standing":"Friendly"}]'
+    # Faction standings (party-wide; "note" is optional):
+    python3 push_stats.py --factions '[{"name":"Pale Court","standing":"Suspicious"},{"name":"Merchant Guild","standing":"Friendly","note":"owes the party a favour"}]'
     python3 push_stats.py --factions '[]'   # clear all
+
+    # Quests (full replace; the optional "note" is the next step):
+    python3 push_stats.py --quests '[{"name":"The Missing Shipment","status":"active","note":"Ask the harbourmaster"}]'
 
     # Combat — set full turn order:
     python3 push_stats.py --turn-order '{"order":["Goblin 1","Flerb"],"current":"Goblin 1","round":1}'
@@ -87,10 +93,10 @@ except Exception:
 _DISPLAY_DIR = os.path.dirname(os.path.abspath(__file__))
 if _DISPLAY_DIR not in sys.path:
     sys.path.insert(0, _DISPLAY_DIR)
-from runtime_paths import rt          # writable runtime dir (update-safe)
+from runtime_paths import rt, display_port   # runtime dir (update-safe); DND_DISPLAY_PORT
 _SCHEME_FILE = os.path.join(_DISPLAY_DIR, ".scheme")   # launch marker → code dir
 _SCHEME = open(_SCHEME_FILE, encoding="utf-8").read().strip() if os.path.exists(_SCHEME_FILE) else "http"
-FLASK_URL  = f"{_SCHEME}://localhost:5001/stats"
+FLASK_URL  = f"{_SCHEME}://localhost:{display_port()}/stats"
 TOKEN_FILE = rt(".token")
 TIMEOUT    = 2.0
 
@@ -160,15 +166,17 @@ def main() -> None:
     parser.add_argument("--ability-scores", metavar="JSON",
                         help='Set ability scores: {"str":18,"dex":16,...} or {"str":{"score":18,"mod":"+4"},...} (requires --player)')
     parser.add_argument("--spells", metavar="JSON",
-                        help='Set spells inside the sheet tab: {"cantrips":["Mending"],"level1":["Cure Wounds"],...} (requires --player)')
+                        help='Set spells inside the sheet tab: {"cantrips":["Mending"],"prepared":["Cure Wounds",'
+                             '{"name":"Ember Lash","level":2,"desc":"..."}]}; a spell is a name or '
+                             '{name, level, desc} (requires --player)')
     parser.add_argument("--inspiration", metavar="BOOL",
                         help="Set Inspiration: true or false (requires --player)")
     parser.add_argument("--sheet", metavar="JSON",
                         help='Full character sheet data: {"attacks":[...],"spells":{...},"features":[...],"inventory":[...]} (requires --player)')
     parser.add_argument("--factions", metavar="JSON",
-                        help='Party faction standings: [{"name":"Pale Court","standing":"Suspicious"},...]; [] clears')
+                        help='Party faction standings: [{"name":"Pale Court","standing":"Suspicious","note":"watching the docks"},...]; "note" is optional; [] clears')
     parser.add_argument("--quests", metavar="JSON",
-                        help='Quest tracker: [{"name":"The Ward-Points","status":"resolved"},{"name":"Vedra Ceth","status":"threat"},...]; [] clears. Status values: active, threat, resolved, failed')
+                        help='Quest tracker: [{"name":"The Ward-Points","status":"resolved"},{"name":"Vedra Ceth","status":"threat","note":"Find who paid his bail"},...]; [] clears. Status values: active, threat, resolved, failed; the optional "note" is the next step')
     parser.add_argument("--turn-order", metavar="JSON",
                         help='Full turn order JSON: {"order":[...],"current":"Name","round":1}')
     parser.add_argument("--turn-current", metavar="NAME",
@@ -179,6 +187,9 @@ def main() -> None:
                         help="Clear the turn order (combat ended)")
     parser.add_argument("--replace-players", action="store_true",
                         help="Replace the entire player list (use on /dnd load to clear stale characters)")
+    parser.add_argument("--remove-player", metavar="NAME", action="append",
+                        help="Remove one card by name, leaving every other card as it is. The exact "
+                             "name wins; otherwise case and stray spaces are ignored. Repeatable.")
     parser.add_argument("--clear", action="store_true",
                         help="Clear all text and stats on the display (token-aware; safe in LAN mode)")
     parser.add_argument("--world-time", metavar="JSON",
@@ -334,6 +345,10 @@ def main() -> None:
     # ── Replace-players flag ───────────────────────────────────────────────────
     if args.replace_players:
         payload["replace_players"] = True
+
+    # ── Remove named cards (every other card stays) ────────────────────────────
+    if args.remove_player:
+        payload["remove_players"] = args.remove_player
 
     # ── World time ─────────────────────────────────────────────────────────────
     if args.world_time:
