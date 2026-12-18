@@ -52,7 +52,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
   const [ws,setWs]=useState<Workspace|null>(null),[legacy,setLegacy]=useState<Legacy[]>([]);
   const [meta,setMeta]=useState<Manifest>();
   const [kind,setKind]=useState<Kind>(initialKind),[view,setView]=useState(initialView),[page,setPage]=useState(0);
-  const [channel,setChannel]=useState<Channel>("stable"),[search,setSearch]=useState(""),[sort,setSort]=useState("source"),[sourceFilter,setSourceFilter]=useState("all");
+  const [channel,setChannel]=useState<Channel>("stable"),[search,setSearch]=useState(""),[sort,setSort]=useState("source"),[repoQuery,setRepoQuery]=useState("");
   const [target,setTarget]=useState<Target>("codex"),[scope,setScope]=useState<"global"|"project">("project");
   const [current,setCurrent]=useState<Result|null>(null),[checked,setChecked]=useState<string[]>([]);
   const [selection,setSelection]=useState<Selected|null>(null);
@@ -90,17 +90,24 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
     finally{setLoading(false)}
   }
   useEffect(()=>{
-    const sp=new URLSearchParams(window.location.search).get("source");
-    if(sp)setSourceFilter(sp);
+    const qp=new URLSearchParams(window.location.search);
+    const sp=qp.get("repo")??qp.get("source");
+    if(sp)setRepoQuery(sp);
     void start();
   },[]);
   const all=results(ws,channel,legacy,meta);
   const admin=ws?.role==="admin";
   const active=all.filter(m=>m.kind===kind);
-  const sourceCounts=new Map<string,number>();
-  for(const m of active)sourceCounts.set(m.source,(sourceCounts.get(m.source)??0)+1);
+  const repoOptions=Array.from(new Set(active.flatMap(m=>[repoLabel(m.upstream),m.source]).filter(Boolean))).sort();
+  const repoTerm=repoQuery.trim().toLowerCase();
   const terms=search.trim().toLowerCase().split(/\s+/);
-  const entries=active.filter(m=>(sourceFilter==="all"||m.source===sourceFilter)&&terms.every(t=>[m.ref,m.description,m.author,m.source,m.upstream??"",...m.targets].some(s=>s.toLowerCase().includes(t))));
+  const entries=active.filter(m=>{
+    if(repoTerm){
+      const providerHay=[m.source,repoLabel(m.upstream),m.upstream??"",m.author].join(" ").toLowerCase();
+      if(!providerHay.includes(repoTerm))return false;
+    }
+    return terms.every(t=>[m.ref,m.description,m.author,m.source,m.upstream??"",...m.targets].some(s=>s.toLowerCase().includes(t)));
+  });
   if(sort==="name")entries.sort((a,b)=>a.id.localeCompare(b.id));
   else if(sort==="date")entries.sort((a,b)=>b.date.localeCompare(a.date));
   else entries.sort((a,b)=>Number(!!b.manifest)-Number(!!a.manifest));
@@ -162,6 +169,16 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
     ["tools",l("설치와 호환성","Installation","インストール","安装与兼容性")],
     ["activity",l("활동 기록","Activity","履歴","活动记录")],
   ];
+  const kindLabel=(k:Kind)=>({
+    skill:l("스킬","Skill","スキル","技能"),
+    agent:l("에이전트","Agent","エージェント","智能体"),
+    rule:l("규칙","Rule","ルール","规则"),
+    command:l("명령","Command","コマンド","命令"),
+    hook:"Hook",
+    mcp:"MCP",
+    bundle:l("번들","Bundle","バンドル","组合包"),
+    profile:l("프로필","Profile","プロファイル","配置文件"),
+  })[k];
   const drafts=ws?.drafts??[];
   const pendingDrafts=drafts.filter(d=>d.status==="submitted"||d.status==="conflict");
   const activeReleases=(ws?.feed.releases??[]).filter(r=>r.channel===channel);
@@ -216,32 +233,30 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
     {view==="catalog"&&<>
       <div className="flex flex-wrap gap-x-4 gap-y-2">
         {kinds.map(k=><button key={k} aria-pressed={k===kind} className={"border-b-2 py-1 text-sm font-semibold "+(kind===k?"border-blue-600 text-blue-600 dark:text-blue-400":"border-transparent text-zinc-500")}
-          onClick={()=>{setKind(k);setSourceFilter("all");reset();setSearch("")}}>{names[k]} <span className="mono text-xs">{all.filter(p=>p.kind===k).length}</span></button>)}
+          onClick={()=>{setKind(k);setRepoQuery("");reset();setSearch("")}}>{names[k]} <span className="mono text-xs">{all.filter(p=>p.kind===k).length}</span></button>)}
       </div>
       <div className="flex flex-wrap gap-2">
         <input type="search" aria-label="Search" className={input+" flex-1 basis-48"} value={search} onChange={e=>{setSearch(e.target.value);setPage(0)}} placeholder={l("이름, 설명, 출처, 호스트로 검색","Search packages, authors and hosts","名前やツールで検索","搜索名称、来源、工具")}/>
+        <div className="relative flex basis-56 items-center">
+          <input
+            type="text"
+            list="catalog-repo-list"
+            aria-label="Filter by repository or provider"
+            className={input+" w-full pr-7"}
+            value={repoQuery}
+            onChange={e=>{setRepoQuery(e.target.value);setPage(0)}}
+            placeholder={l("레포·공급자 필터 (예: ECC, VoltAgent)","Filter by repo/provider (e.g. ECC, VoltAgent)","リポジトリ絞り込み (ECC, VoltAgent)","按仓库/来源筛选 (如 ECC, VoltAgent)")}
+          />
+          {repoQuery&&<button type="button" aria-label="Clear repository filter" onClick={()=>{setRepoQuery("");setPage(0)}} className="absolute right-2 text-xs text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200">✕</button>}
+          <datalist id="catalog-repo-list">
+            {repoOptions.map(opt=><option key={opt} value={opt}/>)}
+          </datalist>
+        </div>
         <select className={input} aria-label="Sort" value={sort} onChange={e=>{setSort(e.target.value);setPage(0)}}>
           <option value="source">{l("등록 패키지 우선","Managed first","登録順","已注册优先")}</option>
           <option value="name">{l("이름순","Name","名前順","名称")}</option>
           <option value="date">{l("최근 변경순","Recently updated","更新順","最近更新")}</option>
         </select>
-      </div>
-      <div className="flex flex-wrap items-center gap-1.5">
-        <button aria-pressed={sourceFilter==="all"} className={sourceFilter==="all"?primary:button} onClick={()=>{setSourceFilter("all");setPage(0)}}>
-          {l("전체 출처","All sources","すべて","全部来源")} ({active.length})
-        </button>
-        {([
-          ["ecc",l("ECC만 보기 (affaan-m/ECC)","ECC only (affaan-m/ECC)","ECC のみ","仅看 ECC")],
-          ["voltagent-subagents",l("VoltAgent 에이전트","VoltAgent Subagents","VoltAgent","VoltAgent")],
-          ["mcp-official",l("MCP 공식","Official MCP","MCP 公式","MCP 官方")],
-          ["skillbrew",l("Skillbrew 공식","Skillbrew","Skillbrew","Skillbrew")],
-        ] as const).filter(([id])=>sourceCounts.has(id)).map(([id,label])=><button key={id} aria-pressed={sourceFilter===id} className={sourceFilter===id?primary:button} onClick={()=>{setSourceFilter(id);setPage(0)}}>
-          {label} ({sourceCounts.get(id)})
-        </button>)}
-        {sourceCounts.size>4&&<select aria-label="Source filter" className={input} value={sourceFilter} onChange={e=>{setSourceFilter(e.target.value);setPage(0)}}>
-          <option value="all">{l("기타 출처 선택…","More sources…","その他…","更多来源…")}</option>
-          {[...sourceCounts.entries()].sort((a,b)=>b[1]-a[1]).map(([id,cnt])=><option key={id} value={id}>{id} ({cnt})</option>)}
-        </select>}
       </div>
       {chosen.length>0&&<section className={panel+" space-y-3"}>
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -251,10 +266,10 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
         {current&&<>
           <p className="break-words text-sm leading-6">{current.description}</p>
           <p className={muted}>{current.author} · {current.source} · {current.publisher??"—"} · {channel} · v{current.version} · {current.date.slice(0,10)} · {disconnect}</p>
-          {current.upstream?.startsWith("https://")&&<div className="flex flex-wrap items-center gap-2 text-xs">
-            <span className={badge}>{repoLabel(current.upstream)||current.source}</span>
+          {current.upstream?.startsWith("https://")?<div className="flex flex-wrap items-center gap-2 text-xs">
+            <span className={badge}>{repoLabel(current.upstream)||current.source} / {kindLabel(current.kind)}</span>
             <a className="break-all text-blue-600 underline dark:text-blue-400" rel="noreferrer" target="_blank" href={current.upstream}>{current.upstream} ↗</a>
-          </div>}
+          </div>:<span className={badge}>{current.source} / {kindLabel(current.kind)}</span>}
           <p className={muted}>{current.targets.join(", ")} · {current.permissions.join(", ")||l("권한은 설치 계획에서 확인","Check permissions in preview","権限は計画で確認","预览中确认权限")}</p>
           <details><summary className="cursor-pointer text-sm">{l("파일과 버전 정보","Files and release","ファイルとバージョン","文件和版本")}</summary>
             <pre className={code}>{JSON.stringify(current.manifest??current.legacy,null,2)}</pre>
@@ -303,10 +318,9 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
           <p className="my-2.5 line-clamp-3 break-words text-sm leading-6 text-zinc-700 dark:text-zinc-300">{m.description}</p>
           {m.permissions.length>0&&<p className="mb-1.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">{m.permissions.join(", ")}</p>}
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
-            <span className={badge}>{m.source}</span>
-            {m.upstream?.startsWith("https://")&&<a href={m.upstream} target="_blank" rel="noreferrer" className="mono rounded-md border border-blue-200/80 bg-blue-50/70 px-1.5 py-0.5 text-[10px] font-medium text-blue-700 hover:underline dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300" onClick={e=>e.stopPropagation()}>
-              {repoLabel(m.upstream)||"source"} ↗
-            </a>}
+            {m.upstream?.startsWith("https://")?<a href={m.upstream} target="_blank" rel="noreferrer" className="mono rounded-md border border-blue-200/80 bg-blue-50/70 px-1.5 py-0.5 text-[10px] font-medium text-blue-700 hover:underline dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300" onClick={e=>e.stopPropagation()}>
+              {repoLabel(m.upstream)||m.source} / {kindLabel(m.kind)} ↗
+            </a>:<span className={badge}>{m.source} / {kindLabel(m.kind)}</span>}
             <span className={muted}>{m.author} · {m.targets.slice(0,4).join(", ")}{m.targets.length>4?` +${m.targets.length-4}`:""}</span>
           </div>
         </article>)}

@@ -30,6 +30,20 @@ export interface SkillCard {
 
 const PAGE = 48;
 
+function repoLabel(repoUrl?: string): string {
+  if (!repoUrl) return "";
+  try {
+    const u = new URL(repoUrl);
+    if (u.hostname === "github.com") {
+      const parts = u.pathname.split("/").filter(Boolean);
+      if (parts.length >= 2) return parts[0] + "/" + parts[1];
+    }
+    return u.hostname;
+  } catch {
+    return "";
+  }
+}
+
 /** 현재 언어의 사전 번역 설명을 고른다 — 없으면 영어 원문으로 폴백 */
 export function localizedDescription(
   s: SkillCard,
@@ -634,6 +648,7 @@ function GeneratePanel({
 export function SkillSearch({ skills }: { skills: SkillCard[] }) {
   const { t: tr, locale } = useI18n();
   const [q, setQ] = useState("");
+  const [repoQuery, setRepoQuery] = useState("");
   const [quickFilter, setQuickFilter] = useState<"all" | "updated" | "official" | "featured">("all");
   const [limit, setLimit] = useState(PAGE);
   const [selected, setSelected] = useState<Map<string, SkillCard>>(new Map());
@@ -642,6 +657,17 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
   const [aiKeywords, setAiKeywords] = useState<string[]>([]);
   // 카드 클릭 시 열리는 상세 모달
   const [detail, setDetail] = useState<SkillCard | null>(null);
+
+  useEffect(() => {
+    const qp = new URLSearchParams(window.location.search);
+    const sp = qp.get("repo") ?? qp.get("source");
+    if (sp) setRepoQuery(sp);
+  }, []);
+
+  const repoOptions = useMemo(
+    () => Array.from(new Set(skills.map((s) => repoLabel(s.repoUrl) || s.author).filter(Boolean))).sort(),
+    [skills]
+  );
 
   const updatedTodayCount = useMemo(
     () => skills.filter((s) => s.isUpdatedToday).length,
@@ -658,11 +684,16 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
 
   const filtered = useMemo(() => {
     const tokens = q.trim().split(/\s+/).filter(Boolean);
+    const repoTerm = repoQuery.trim().toLowerCase();
     const hasQuery = tokens.length > 0 || aiKeywords.length > 0;
     return skills.filter((s) => {
       if (quickFilter === "updated" && !s.isUpdatedToday) return false;
       if (quickFilter === "official" && !s.isOfficial) return false;
       if (quickFilter === "featured" && !s.isFeatured) return false;
+      if (repoTerm) {
+        const providerHay = [repoLabel(s.repoUrl), s.repoUrl, s.author, ...s.tags].join(" ").toLowerCase();
+        if (!providerHay.includes(repoTerm)) return false;
+      }
       if (!hasQuery) return true;
       const haystack = (
         s.id +
@@ -683,7 +714,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
       if (aiKeywords.some((k) => matchesTerm(haystack, k))) return true;
       return false;
     });
-  }, [skills, q, quickFilter, aiKeywords]);
+  }, [skills, q, repoQuery, quickFilter, aiKeywords]);
 
   const visible = filtered.slice(0, limit);
 
@@ -707,16 +738,55 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
       />
 
       {/* 검색창 */}
-      <div className="sticky top-0 z-10 -mx-4 border-b border-zinc-200 bg-zinc-50/95 px-4 py-3 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
-        <input
-          value={q}
-          onChange={(e) => {
-            setQ(e.target.value);
-            setLimit(PAGE);
-          }}
-          placeholder={tr("search.placeholder", { count: skills.length.toLocaleString(locale) })}
-          className="mono w-full rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm outline-none transition placeholder:text-zinc-400 focus:border-blue-500 dark:border-zinc-700 dark:bg-zinc-900 dark:placeholder:text-zinc-500 dark:focus:border-blue-500"
-        />
+      <div className="sticky top-14 z-10 -mx-4 border-b border-zinc-200 bg-zinc-50/95 px-4 py-3 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
+        <div className="flex flex-wrap gap-2">
+          <input
+            value={q}
+            onChange={(e) => {
+              setQ(e.target.value);
+              setLimit(PAGE);
+            }}
+            placeholder={tr("search.placeholder", { count: skills.length.toLocaleString(locale) })}
+            className="mono min-w-0 flex-1 basis-56 rounded-lg border border-zinc-300 bg-white px-4 py-2.5 text-sm outline-none transition placeholder:text-zinc-400 focus:border-blue-500 dark:border-zinc-700 dark:bg-zinc-900 dark:placeholder:text-zinc-500 dark:focus:border-blue-500"
+          />
+          <div className="relative flex basis-60 items-center">
+            <input
+              type="text"
+              list="skill-repo-list"
+              aria-label="Filter by repository or provider"
+              value={repoQuery}
+              onChange={(e) => {
+                setRepoQuery(e.target.value);
+                setLimit(PAGE);
+              }}
+              placeholder={{
+                ko: "레포·공급자 필터 (예: anthropics, ECC)",
+                en: "Filter by repo/provider (e.g. anthropics, ECC)",
+                ja: "リポジトリ絞り込み (anthropics, ECC)",
+                zh: "按仓库/来源筛选 (如 anthropics, ECC)",
+              }[locale]}
+              className="mono w-full rounded-lg border border-zinc-300 bg-white px-3 py-2.5 pr-7 text-xs outline-none transition placeholder:text-zinc-400 focus:border-blue-500 dark:border-zinc-700 dark:bg-zinc-900 dark:placeholder:text-zinc-500 dark:focus:border-blue-500"
+            />
+            {repoQuery && (
+              <button
+                type="button"
+                aria-label="Clear repository filter"
+                onClick={() => {
+                  setRepoQuery("");
+                  setLimit(PAGE);
+                }}
+                className="absolute right-2.5 text-xs text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+              >
+                ✕
+              </button>
+            )}
+            <datalist id="skill-repo-list">
+              {repoOptions.map((opt) => (
+                <option key={opt} value={opt} />
+              ))}
+            </datalist>
+          </div>
+        </div>
         <div className="mt-2 flex flex-wrap gap-1.5">
           <button
             onClick={() => {
@@ -857,7 +927,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
                   </span>
                 ))}
               </div>
-              <div className="mt-2.5 flex items-center justify-between gap-2">
+              <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
                 <CopyButton
                   command={`npx @skillbrew/cli add ${s.id} --target ${s.targets[0]}`}
                 />
@@ -866,9 +936,9 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={(e) => e.stopPropagation()}
-                  className="mono text-[10px] text-zinc-400 transition hover:text-blue-500"
+                  className="mono rounded border border-blue-200/80 bg-blue-50/70 px-1.5 py-0.5 text-[10px] font-medium text-blue-700 transition hover:underline dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300"
                 >
-                  {tr("search.card.github")}
+                  {repoLabel(s.repoUrl) || s.author} / {{ ko: "스킬", en: "Skill", ja: "スキル", zh: "技能" }[locale]} ↗
                 </a>
               </div>
             </div>
