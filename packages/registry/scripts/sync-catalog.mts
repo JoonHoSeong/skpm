@@ -228,9 +228,9 @@ async function syncEcc(src: CatalogSource) {
       if (!HOOK_EVENTS.has(event) || !Array.isArray(groups)) continue;
       for (const group of groups) {
         for (const h of group.hooks ?? []) {
-          const m = /(scripts\/hooks\/[a-zA-Z0-9_.-]+\.js)/.exec(h.command ?? "");
-          if (!m) continue;
-          const script = m[1];
+          const matches = [...(h.command ?? "").matchAll(/(scripts\/hooks\/[a-zA-Z0-9_.-]+\.js)/g)];
+          if (!matches.length) continue;
+          const script = matches[matches.length - 1][1];
           const rawId = `${event}-${script.split("/").pop()!.replace(/\.js$/, "")}`;
           try {
             const id = normalizeId(rawId);
@@ -395,6 +395,7 @@ async function syncClaudePlugins(src: CatalogSource) {
   const agentFiles = tree.filter((p) => /\/agents\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
   const cmdFiles = tree.filter((p) => /\/commands\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
   const mcpFiles = tree.filter((p) => /\/\.mcp\.json$/i.test(p));
+  const hookFiles = tree.filter((p) => /\/hooks\/hooks\.json$/i.test(p));
 
   await mapLimit(agentFiles, 12, async (rel) => {
     try {
@@ -477,6 +478,61 @@ async function syncClaudePlugins(src: CatalogSource) {
           licenseText,
           `claude-plugins-official / ${rel}#${rawId}`
         );
+      }
+    } catch (e) {
+      skipped.push(`${rel}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+    }
+  });
+
+  await mapLimit(hookFiles, 8, async (rel) => {
+    try {
+      const pluginName = rel.split("/")[1] ?? "plugin";
+      const raw = JSON.parse(await fetchText(`${rawBase}/${rel}`)) as {
+        hooks?: Record<string, Array<{ matcher?: string; hooks?: Array<{ command?: string }> }>>;
+      };
+      for (const [event, groups] of Object.entries(raw.hooks ?? {})) {
+        if (!HOOK_EVENTS.has(event) || !Array.isArray(groups)) continue;
+        for (const [idx, group] of groups.entries()) {
+          for (const h of group.hooks ?? []) {
+            const cmdStr = (h.command ?? "").trim();
+            if (!cmdStr) continue;
+            const tokens = cmdStr.split(/\s+/).filter(Boolean);
+            const command = tokens[0]?.replace(/^\$\{CLAUDE_PLUGIN_ROOT\}\//, "") || "node";
+            const args = tokens.slice(1).map((a) => a.replace(/^\$\{CLAUDE_PLUGIN_ROOT\}\//, "")).filter((a) => /^[a-zA-Z0-9_./:@=,+-]+$/.test(a));
+            if (!/^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$/.test(command)) continue;
+            const rawId = `${pluginName}-${event}-${idx + 1}`;
+            try {
+              const id = normalizeId(rawId);
+              const spec = Trust.parse({
+                command,
+                args: args.slice(0, 40),
+                env: [],
+                event,
+                ...(group.matcher && /^[A-Za-z|*]{1,80}$/.test(group.matcher) ? { matcher: group.matcher } : {}),
+              });
+              const files = { "hook.json": canonical(spec), LICENSE: licenseText };
+              addEntry(
+                {
+                  source: src.id,
+                  kind: "hook",
+                  id,
+                  author: "Anthropic",
+                  description: `${pluginName} ${event} hook`,
+                  version: "1.0.0",
+                  license: src.license,
+                  upstream: `${blobBase}/${rel}`,
+                  revision: sha(canonical(files)),
+                  targets: ["claude"],
+                  files,
+                  notes: `claude-plugins-official / ${rel}#${event}`,
+                },
+                `${rel}#${rawId}`
+              );
+            } catch (e) {
+              skipped.push(`${rel}#${rawId}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+            }
+          }
+        }
       }
     } catch (e) {
       skipped.push(`${rel}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);

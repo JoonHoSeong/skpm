@@ -13,7 +13,7 @@ export function SiteHeader() {
   const pathname = usePathname() || "/";
 
   const navLink = (href: string, label: string, matchPrefixes: string[] = [href]) => {
-    const active = href === "/" ? pathname === "/" : matchPrefixes.some((p) => pathname.startsWith(p));
+    const active = matchPrefixes.some((p) => (p === "/" ? pathname === "/" : pathname.startsWith(p)));
     return (
       <Link
         href={href}
@@ -40,8 +40,7 @@ export function SiteHeader() {
             <span className="text-blue-600 dark:text-blue-400">Skillbrew</span>
           </Link>
           <nav aria-label="Primary" className="flex flex-wrap items-center gap-1">
-            {navLink("/", { ko: "스킬", en: "Skills", ja: "スキル", zh: "技能" }[locale])}
-            {navLink("/catalog", { ko: "통합 카탈로그", en: "Catalog", ja: "統合カタログ", zh: "综合目录" }[locale], ["/catalog", "/agents"])}
+            {navLink("/", { ko: "카탈로그", en: "Catalog", ja: "カタログ", zh: "目录" }[locale], ["/", "/catalog", "/agents"])}
             {navLink("/guide", { ko: "가이드", en: "Guide", ja: "ガイド", zh: "指南" }[locale])}
           </nav>
         </div>
