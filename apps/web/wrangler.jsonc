@@ -18,7 +18,7 @@
     {
       "binding": "DB",
       "database_name": "skillbrew-db",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "a58614fa-ee2d-48c0-a0cd-16e5cc484d62",
       "migrations_dir": "migrations"
     }
   ]
