@@ -36,11 +36,11 @@ function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],meta?:Manifes
   return [...byId.values()];
 }
 
-export default function CatalogApp(){
+export default function CatalogApp({initialKind="skill"}:{initialKind?:Kind}){
   const l=useLabel();
   const [ws,setWs]=useState<Workspace|null>(null),[legacy,setLegacy]=useState<Legacy[]>([]);
   const [meta,setMeta]=useState<Manifest>();
-  const [kind,setKind]=useState<Kind>("skill"),[view,setView]=useState("catalog"),[page,setPage]=useState(0);
+  const [kind,setKind]=useState<Kind>(initialKind),[view,setView]=useState("catalog"),[page,setPage]=useState(0);
   const [channel,setChannel]=useState<Channel>("stable"),[search,setSearch]=useState(""),[sort,setSort]=useState("source");
   const [target,setTarget]=useState<Target>("codex"),[scope,setScope]=useState<"global"|"project">("project");
   const [current,setCurrent]=useState<Result|null>(null),[checked,setChecked]=useState<string[]>([]);
@@ -146,7 +146,7 @@ export default function CatalogApp(){
   return <div className="space-y-5 pt-7">
     <div className="flex flex-wrap items-center justify-between gap-3">
       <div><p className="mono mb-1 text-sm font-medium text-blue-600 dark:text-blue-400">Skillbrew</p>
-        <h1 className="text-3xl font-bold tracking-tight">{l("패키지 카탈로그","Package catalog","パッケージ一覧","软件包目录")}</h1>
+        <h1 className="text-3xl font-bold tracking-tight">{initialKind==="agent"?l("전문 에이전트 카탈로그","Agent catalog","エージェント一覧","智能体目录"):l("패키지 카탈로그","Package catalog","パッケージ一覧","软件包目录")}</h1>
       </div>
       <div className="flex gap-2">
         <select aria-label="Channel" className={input} value={channel} onChange={e=>{setChannel(e.target.value as Channel);reset()}}><option>stable</option><option>beta</option></select>

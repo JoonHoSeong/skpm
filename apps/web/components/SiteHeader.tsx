@@ -23,6 +23,9 @@ export function SiteHeader() {
           </span>
         </Link>
         <div className="flex flex-wrap items-center gap-2 sm:gap-3">
+          <Link href="/agents" className="text-xs font-semibold text-blue-700 hover:underline dark:text-blue-300">
+            {{ko:"에이전트",en:"Agents",ja:"エージェント",zh:"智能体"}[locale]}
+          </Link>
           <Link href="/catalog" className="text-xs font-semibold text-blue-700 hover:underline dark:text-blue-300">
             {{ko:"카탈로그",en:"Catalog",ja:"カタログ",zh:"目录"}[locale]}
           </Link>

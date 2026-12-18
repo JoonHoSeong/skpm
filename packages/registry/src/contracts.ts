@@ -4,7 +4,7 @@ export { z, TargetSchema };
 export { SUPPORTED_TARGETS, GLOBAL_TARGET_PATHS, TARGET_PATHS } from "./schema";
 export type { Target } from "./schema";
 
-export const cliVersion = "0.3.0";
+export const cliVersion = "0.3.1";
 export const adapterVersion = "1.0.0";
 export const kinds = ["skill","agent","rule","command","hook","mcp","bundle","profile"] as const;
 export const Kind = z.enum(kinds);
