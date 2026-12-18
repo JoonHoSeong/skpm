@@ -4,7 +4,7 @@ export { z, TargetSchema };
 export { SUPPORTED_TARGETS, GLOBAL_TARGET_PATHS, TARGET_PATHS } from "./schema";
 export type { Target } from "./schema";
 
-export const cliVersion = "0.3.2";
+export const cliVersion = "0.3.3";
 export const adapterVersion = "1.0.0";
 export const kinds = ["skill","agent","rule","command","hook","mcp","bundle","profile"] as const;
 export const Kind = z.enum(kinds);
@@ -148,12 +148,16 @@ export const Profile=z.object({
 }).strict();
 export type Profile=z.infer<typeof Profile>;
 export const Trust=z.object({
-  command:z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$/),
-  args:z.array(z.string().max(500).regex(/^[a-zA-Z0-9_./:@=,+-]+$/)).max(40),
+  command:z.string().regex(/^[A-Za-z0-9][A-Za-z0-9_.-]{0,100}$/).optional(),
+  args:z.array(z.string().max(500).regex(/^[a-zA-Z0-9_./:@=,+-]+$/)).max(40).default([]),
+  url:z.string().url().refine(u=>u.startsWith("https://"),"HTTPS URL required").optional(),
+  transport:z.enum(["stdio","http","sse"]).optional(),
   env:z.array(z.string().regex(/^[A-Z_][A-Z_0-9]{0,63}$/)).max(50).default([]),
-  event:z.enum(["PreToolUse","PostToolUse","SessionStart","Stop"]).optional(),
+  event:z.enum(["PreToolUse","PostToolUse","PostToolUseFailure","UserPromptSubmit","PreCompact","SessionStart","Stop","SessionEnd"]).optional(),
   matcher:z.string().regex(/^[A-Za-z|*]{1,80}$/).optional(),
-}).strict();
+}).strict().superRefine((t,c)=>{
+  if(!t.command&&!t.url)c.addIssue({code:z.ZodIssueCode.custom,message:"command or url required"});
+});
 export type Trust=z.infer<typeof Trust>;
 
 export const Feed=z.object({

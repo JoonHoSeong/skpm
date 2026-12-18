@@ -1,5 +1,5 @@
 import { build } from "esbuild";
-import { copyFileSync, mkdirSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -30,3 +30,5 @@ await build({
 copyFileSync(join(pkgRoot, "ui/index.html"), join(dist, "ui.html"));
 copyFileSync(join(pkgRoot, "../meta-skill/SKILL.md"), join(dist, "SKILL.md"));
 copyFileSync(join(pkgRoot, "../registry/registry.json"), join(dist, "registry.json"));
+const catalogSrc = join(pkgRoot, "../registry/catalog.json");
+if (existsSync(catalogSrc)) copyFileSync(catalogSrc, join(dist, "catalog.json"));

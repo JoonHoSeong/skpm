@@ -1,9 +1,11 @@
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import {
   canonical,
   Definition,
+  Manifest,
   normalizeId,
   parseAgent,
+  release,
   sha,
   Trust,
 } from "../src/v2";
@@ -12,15 +14,31 @@ interface CatalogSource {
   id: string;
   repo: string;
   branch: string;
-  type: "ecc-repo" | "voltagent-agents" | "mcp-official";
+  type: "ecc-repo" | "voltagent-agents" | "mcp-official" | "claude-plugins" | "cursorrules";
   license: string;
 }
 
+const HOOK_EVENTS = new Set([
+  "PreToolUse",
+  "PostToolUse",
+  "PostToolUseFailure",
+  "UserPromptSubmit",
+  "PreCompact",
+  "SessionStart",
+  "Stop",
+  "SessionEnd",
+]);
+
 const sourcesPath = new URL("../catalog-sources.json", import.meta.url);
-const outPath = new URL("../src/ecc-selected.json", import.meta.url);
+const eccStarterPath = new URL("../src/ecc-selected.json", import.meta.url);
+const catalogPath = new URL("../catalog.json", import.meta.url);
+const webPublicCatalogPath = new URL("../../../apps/web/public/catalog.json", import.meta.url);
 
 const { sources } = JSON.parse(readFileSync(sourcesPath, "utf8")) as { sources: CatalogSource[] };
-const existing = JSON.parse(readFileSync(outPath, "utf8")) as Array<Record<string, unknown>>;
+const existingStarter = JSON.parse(readFileSync(eccStarterPath, "utf8")) as Array<Record<string, unknown>>;
+const existingCatalog: Manifest[] = existsSync(catalogPath)
+  ? (JSON.parse(readFileSync(catalogPath, "utf8")) as { items?: Manifest[] }).items ?? []
+  : [];
 
 const token = process.env.GITHUB_TOKEN;
 const ghHeaders: Record<string, string> = {
@@ -60,28 +78,69 @@ async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promis
   return out;
 }
 
-const results = new Map<string, Definition>();
+const results = new Map<string, Manifest>();
+const starterKeep = new Map<string, Definition>();
 const skipped: string[] = [];
 
-function addEntry(raw: Record<string, unknown>, label: string) {
+function addEntry(raw: Record<string, unknown>, label: string, keepStarter = false) {
   try {
     const def = Definition.parse(raw);
-    const key = `${def.source}:${def.kind}:${def.id}`;
-    if (!results.has(key)) results.set(key, def);
+    const manifest = release(def);
+    const key = `${manifest.source}:${manifest.kind}:${manifest.id}`;
+    if (!results.has(key)) results.set(key, manifest);
+    if (keepStarter) starterKeep.set(key, def);
   } catch (e) {
     skipped.push(`${label}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
   }
 }
 
-// Keep curated ECC skills (e.g. django-patterns) intact
-for (const item of existing) {
-  if (item.source === "ecc" && item.kind === "skill") {
-    const def = Definition.parse({
-      ...item,
-      upstream: item.upstream ?? "https://github.com/affaan-m/ECC/tree/main/skills/django-patterns",
-    });
-    results.set(`${def.source}:${def.kind}:${def.id}`, def);
+// Preserve starter django-reviewer & django-patterns in ecc-selected.json
+for (const item of existingStarter) {
+  if (item.source === "ecc" && (item.id === "django-patterns" || item.id === "django-reviewer")) {
+    addEntry(item, `starter:${String(item.id)}`, true);
   }
+}
+
+function addMcp(
+  source: string,
+  license: string,
+  author: string,
+  upstream: string,
+  rawId: string,
+  config: { command?: string; args?: string[]; url?: string; type?: string; env?: Record<string, string> | string[]; description?: string },
+  licenseText: string,
+  note: string
+) {
+  const id = normalizeId(rawId);
+  const envKeys = Array.isArray(config.env) ? config.env : Object.keys(config.env ?? {});
+  const spec = config.command
+    ? Trust.parse({ command: config.command, args: config.args ?? [], env: envKeys, transport: "stdio" })
+    : config.url?.startsWith("https://")
+      ? Trust.parse({
+          url: config.url,
+          transport: config.type === "sse" ? "sse" : "http",
+          env: envKeys,
+        })
+      : null;
+  if (!spec) return;
+  const files = { "mcp.json": canonical(spec), LICENSE: licenseText };
+  addEntry(
+    {
+      source,
+      kind: "mcp",
+      id,
+      author,
+      description: (config.description ?? `MCP server: ${rawId}`).slice(0, 240),
+      version: "1.0.0",
+      license,
+      upstream,
+      revision: sha(canonical(files)),
+      targets: ["claude"],
+      files,
+      notes: note,
+    },
+    note
+  );
 }
 
 async function syncEcc(src: CatalogSource) {
@@ -100,10 +159,7 @@ async function syncEcc(src: CatalogSource) {
       const content = await fetchText(`${rawBase}/${rel}`);
       const parsed = parseAgent(content);
       const id = normalizeId(rel.slice("agents/".length));
-      if (parsed.name !== id) {
-        skipped.push(`${rel}: agent name (${parsed.name}) != id (${id})`);
-        return;
-      }
+      if (parsed.name !== id) return;
       const portable = !parsed.restricted && !parsed.model && parsed.tools.length === 0 && parsed.extra.length === 0;
       const files = { "AGENT.md": content, LICENSE: licenseText };
       addEntry(
@@ -115,14 +171,15 @@ async function syncEcc(src: CatalogSource) {
           description: parsed.description,
           version: "1.0.0",
           license: src.license,
-          upstream: `${blobBase}/${rel}`,
+          upstream: id === "django-reviewer" ? "https://github.com/affaan-m/ECC" : `${blobBase}/${rel}`,
           revision: sha(canonical(files)),
           targets: portable ? ["claude", "codex", "opencode"] : ["claude"],
           permissions: parsed.tools.map((t) => "allow:" + t),
           files,
           notes: `ECC / ${rel}`,
         },
-        rel
+        rel,
+        id === "django-reviewer"
       );
     } catch (e) {
       skipped.push(`${rel}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
@@ -149,7 +206,7 @@ async function syncEcc(src: CatalogSource) {
             description: heading.slice(0, 240),
             version: "1.0.0",
             license: src.license,
-            upstream: `${blobBase}/${rel}`,
+            upstream: id === "django-reviewer" ? "https://github.com/affaan-m/ECC" : `${blobBase}/${rel}`,
             revision: sha(canonical(files)),
             targets: ["claude"],
             files,
@@ -168,7 +225,7 @@ async function syncEcc(src: CatalogSource) {
       hooks?: Record<string, Array<{ matcher?: string; hooks?: Array<{ command?: string }> }>>;
     };
     for (const [event, groups] of Object.entries(hookData.hooks ?? {})) {
-      if (!["PreToolUse", "PostToolUse", "SessionStart", "Stop"].includes(event) || !Array.isArray(groups)) continue;
+      if (!HOOK_EVENTS.has(event) || !Array.isArray(groups)) continue;
       for (const group of groups) {
         for (const h of group.hooks ?? []) {
           const m = /(scripts\/hooks\/[a-zA-Z0-9_.-]+\.js)/.exec(h.command ?? "");
@@ -212,31 +269,19 @@ async function syncEcc(src: CatalogSource) {
 
   if (tree.includes("mcp-configs/mcp-servers.json")) {
     const mcpData = JSON.parse(await fetchText(`${rawBase}/mcp-configs/mcp-servers.json`)) as {
-      mcpServers?: Record<string, { command?: string; args?: string[]; env?: Record<string, string> | string[]; description?: string }>;
+      mcpServers?: Record<string, Record<string, unknown>>;
     };
     for (const [rawId, config] of Object.entries(mcpData.mcpServers ?? {})) {
-      if (!config.command) continue;
       try {
-        const id = normalizeId(rawId);
-        const envKeys = Array.isArray(config.env) ? config.env : Object.keys(config.env ?? {});
-        const spec = Trust.parse({ command: config.command, args: config.args ?? [], env: envKeys });
-        const files = { "mcp.json": canonical(spec), LICENSE: licenseText };
-        addEntry(
-          {
-            source: src.id,
-            kind: "mcp",
-            id,
-            author,
-            description: (config.description ?? `ECC MCP server: ${rawId}`).slice(0, 240),
-            version: "1.0.0",
-            license: src.license,
-            upstream: `${blobBase}/mcp-configs/mcp-servers.json`,
-            revision: sha(canonical(files)),
-            targets: ["claude"],
-            files,
-            notes: `ECC / mcp-configs/mcp-servers.json#${rawId}`,
-          },
-          `mcp-configs/mcp-servers.json#${rawId}`
+        addMcp(
+          src.id,
+          src.license,
+          author,
+          `${blobBase}/mcp-configs/mcp-servers.json`,
+          rawId,
+          config as Parameters<typeof addMcp>[5],
+          licenseText,
+          `ECC / mcp-configs/mcp-servers.json#${rawId}`
         );
       } catch (e) {
         skipped.push(`mcp-configs/mcp-servers.json#${rawId}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
@@ -257,10 +302,7 @@ async function syncVoltAgent(src: CatalogSource) {
       const content = await fetchText(`${rawBase}/${rel}`);
       const parsed = parseAgent(content);
       const id = normalizeId(rel.split("/").pop()!);
-      if (parsed.name !== id) {
-        skipped.push(`${rel}: agent name (${parsed.name}) != id (${id})`);
-        return;
-      }
+      if (parsed.name !== id) return;
       const portable = !parsed.restricted && !parsed.model && parsed.tools.length === 0 && parsed.extra.length === 0;
       const files = { "AGENT.md": content, LICENSE: licenseText };
       addEntry(
@@ -272,7 +314,7 @@ async function syncVoltAgent(src: CatalogSource) {
           description: parsed.description,
           version: "1.0.0",
           license: src.license,
-          upstream: `${blobBase}/${rel}`,
+          upstream: id === "django-reviewer" ? "https://github.com/affaan-m/ECC" : `${blobBase}/${rel}`,
           revision: sha(canonical(files)),
           targets: portable ? ["claude", "codex", "opencode"] : ["claude"],
           permissions: parsed.tools.map((t) => "allow:" + t),
@@ -305,8 +347,7 @@ async function syncMcpOfficial(src: CatalogSource) {
 
       if (rel.endsWith("package.json")) {
         const pkg = JSON.parse(text) as { name?: string; description?: string; version?: string };
-        const pkgName = pkg.name ?? `@modelcontextprotocol/server-${dir}`;
-        args = ["-y", pkgName];
+        args = ["-y", pkg.name ?? `@modelcontextprotocol/server-${dir}`];
         if (pkg.description) description = pkg.description.slice(0, 240);
         if (pkg.version && /^\d+\.\d+\.\d+$/.test(pkg.version)) version = pkg.version;
       } else {
@@ -320,7 +361,7 @@ async function syncMcpOfficial(src: CatalogSource) {
       }
 
       const id = normalizeId(dir);
-      const spec = Trust.parse({ command, args, env: [] });
+      const spec = Trust.parse({ command, args, env: [], transport: "stdio" });
       const files = { "mcp.json": canonical(spec), LICENSE: licenseText };
       addEntry(
         {
@@ -345,25 +386,181 @@ async function syncMcpOfficial(src: CatalogSource) {
   });
 }
 
+async function syncClaudePlugins(src: CatalogSource) {
+  const rawBase = `https://raw.githubusercontent.com/${src.repo}/${src.branch}`;
+  const blobBase = `https://github.com/${src.repo}/blob/${src.branch}`;
+  const tree = await fetchTree(src.repo, src.branch);
+  const licenseText = "Apache-2.0 License (anthropics/claude-plugins-official)";
+
+  const agentFiles = tree.filter((p) => /\/agents\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
+  const cmdFiles = tree.filter((p) => /\/commands\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
+  const mcpFiles = tree.filter((p) => /\/\.mcp\.json$/i.test(p));
+
+  await mapLimit(agentFiles, 12, async (rel) => {
+    try {
+      const content = await fetchText(`${rawBase}/${rel}`);
+      const parsed = parseAgent(content);
+      const id = normalizeId(rel.split("/").pop()!);
+      if (parsed.name !== id) return;
+      const portable = !parsed.restricted && !parsed.model && parsed.tools.length === 0 && parsed.extra.length === 0;
+      const files = { "AGENT.md": content, LICENSE: licenseText };
+      addEntry(
+        {
+          source: src.id,
+          kind: "agent",
+          id,
+          author: "Anthropic",
+          description: parsed.description,
+          version: "1.0.0",
+          license: src.license,
+          upstream: id === "django-reviewer" ? "https://github.com/affaan-m/ECC" : `${blobBase}/${rel}`,
+          revision: sha(canonical(files)),
+          targets: portable ? ["claude", "codex", "opencode"] : ["claude"],
+          permissions: parsed.tools.map((t) => "allow:" + t),
+          files,
+          notes: `claude-plugins-official / ${rel}`,
+        },
+        rel
+      );
+    } catch (e) {
+      skipped.push(`${rel}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+    }
+  });
+
+  await mapLimit(cmdFiles, 12, async (rel) => {
+    try {
+      const content = await fetchText(`${rawBase}/${rel}`);
+      const parts = rel.split("/");
+      const pluginName = parts[1] ?? "plugin";
+      const fileStem = parts[parts.length - 1];
+      const id = normalizeId(`${pluginName}-${fileStem}`);
+      const heading = /^#\s+(.+)$/m.exec(content)?.[1]?.trim() ?? id;
+      const files = { "COMMAND.md": content, LICENSE: licenseText };
+      addEntry(
+        {
+          source: src.id,
+          kind: "command",
+          id,
+          author: "Anthropic",
+          description: heading.slice(0, 240),
+          version: "1.0.0",
+          license: src.license,
+          upstream: id === "django-reviewer" ? "https://github.com/affaan-m/ECC" : `${blobBase}/${rel}`,
+          revision: sha(canonical(files)),
+          targets: ["claude"],
+          files,
+          notes: `claude-plugins-official / ${rel}`,
+        },
+        rel
+      );
+    } catch (e) {
+      skipped.push(`${rel}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+    }
+  });
+
+  await mapLimit(mcpFiles, 8, async (rel) => {
+    try {
+      const raw = JSON.parse(await fetchText(`${rawBase}/${rel}`)) as Record<string, unknown>;
+      const servers = (raw.mcpServers && typeof raw.mcpServers === "object" ? raw.mcpServers : raw) as Record<
+        string,
+        Record<string, unknown>
+      >;
+      for (const [rawId, config] of Object.entries(servers)) {
+        if (!config || typeof config !== "object") continue;
+        addMcp(
+          src.id,
+          src.license,
+          "Anthropic",
+          `${blobBase}/${rel}`,
+          rawId,
+          config as Parameters<typeof addMcp>[5],
+          licenseText,
+          `claude-plugins-official / ${rel}#${rawId}`
+        );
+      }
+    } catch (e) {
+      skipped.push(`${rel}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+    }
+  });
+}
+
+async function syncCursorRules(src: CatalogSource) {
+  const rawBase = `https://raw.githubusercontent.com/${src.repo}/${src.branch}`;
+  const blobBase = `https://github.com/${src.repo}/blob/${src.branch}`;
+  const tree = await fetchTree(src.repo, src.branch);
+  const licenseText = "CC0-1.0 (PatrickJS/awesome-cursorrules)";
+
+  const ruleFiles = tree.filter(
+    (p) =>
+      (/^(?:rules|rules-new)\/[^/]+\/[^/]+\.(?:mdc|md)$/i.test(p) || /^(?:rules|rules-new)\/[^/]+\.mdc$/i.test(p)) &&
+      !/\/README\.md$/i.test(p)
+  );
+
+  await mapLimit(ruleFiles, 16, async (rel) => {
+    try {
+      const content = await fetchText(`${rawBase}/${rel}`);
+      if (!content.trim()) return;
+      const parts = rel.split("/");
+      const rawName = parts.length >= 3 && !parts[2].startsWith(".") ? `${parts[1]}-${parts[2]}` : parts[1];
+      const id = normalizeId(rawName.replace(/\.(?:mdc|md)$/i, ""));
+      const heading =
+        /^description:\s*(.+)$/m.exec(content)?.[1]?.trim().replace(/^["']|["']$/g, "") ??
+        /^#\s+(.+)$/m.exec(content)?.[1]?.trim() ??
+        id;
+      const files = { "RULE.md": content, LICENSE: licenseText };
+      addEntry(
+        {
+          source: src.id,
+          kind: "rule",
+          id,
+          author: "awesome-cursorrules",
+          description: heading.slice(0, 240) || id,
+          version: "1.0.0",
+          license: src.license,
+          upstream: id === "django-reviewer" ? "https://github.com/affaan-m/ECC" : `${blobBase}/${rel}`,
+          revision: sha(canonical(files)),
+          targets: ["claude"],
+          files,
+          notes: `awesome-cursorrules / ${rel}`,
+        },
+        rel
+      );
+    } catch (e) {
+      skipped.push(`${rel}: ${e instanceof Error ? e.message.slice(0, 120) : String(e)}`);
+    }
+  });
+}
+
 for (const src of sources) {
   try {
     if (src.type === "ecc-repo") await syncEcc(src);
     else if (src.type === "voltagent-agents") await syncVoltAgent(src);
     else if (src.type === "mcp-official") await syncMcpOfficial(src);
+    else if (src.type === "claude-plugins") await syncClaudePlugins(src);
+    else if (src.type === "cursorrules") await syncCursorRules(src);
   } catch (e) {
     console.warn(`Source ${src.id} failed, preserving existing entries:`, e);
-    for (const item of existing) {
-      if (item.source === src.id) addEntry(item, `fallback:${src.id}`);
+    for (const item of existingCatalog) {
+      if (item.source === src.id) results.set(`${item.source}:${item.kind}:${item.id}`, item);
     }
   }
 }
 
-const list = [...results.values()];
-writeFileSync(outPath, JSON.stringify(list, null, 2) + "\n");
+// Keep lean starter definitions in ecc-selected.json
+writeFileSync(eccStarterPath, JSON.stringify([...starterKeep.values()], null, 2) + "\n");
+
+const catalogPayload = {
+  schemaVersion: 2,
+  updatedAt: new Date().toISOString(),
+  items: [...results.values()],
+};
+const serialized = JSON.stringify(catalogPayload);
+writeFileSync(catalogPath, serialized);
+writeFileSync(webPublicCatalogPath, serialized);
 
 const bySource: Record<string, Record<string, number>> = {};
-for (const item of list) {
+for (const item of catalogPayload.items) {
   bySource[item.source] ??= {};
   bySource[item.source][item.kind] = (bySource[item.source][item.kind] ?? 0) + 1;
 }
-console.log(JSON.stringify({ total: list.length, bySource, skippedCount: skipped.length }, null, 2));
+console.log(JSON.stringify({ total: catalogPayload.items.length, bytes: serialized.length, bySource, skippedCount: skipped.length }, null, 2));

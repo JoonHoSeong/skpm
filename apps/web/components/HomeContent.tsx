@@ -86,14 +86,14 @@ export function HomeContent({
             })}
           </p>
           <Link
-            href="/agents"
+            href="/catalog"
             className="mono inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-700 transition hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-900/60"
           >
             {{
-              ko: "전문 에이전트·Hook·MCP 둘러보기 →",
-              en: "Browse Agents, Hooks & MCP →",
-              ja: "エージェント・Hook・MCP を見る →",
-              zh: "浏览智能体・Hook・MCP →",
+              ko: "통합 카탈로그 · 에이전트·규칙·명령·MCP·Hook →",
+              en: "Unified Catalog · Agents, Rules, Commands, MCP & Hooks →",
+              ja: "統合カタログ · エージェント・ルール・コマンド・MCP →",
+              zh: "综合目录 · 智能体、规则、命令、MCP 与 Hook →",
             }[locale]}
           </Link>
         </div>

@@ -48,16 +48,20 @@ function configPart(def:Definition,files:Record<string,string>,out:Output) {
   const name=def.kind+".json";
   if(!files[name])fail("VERIFY","Expected "+name);
   const cmd=Trust.parse(JSON.parse(files[name]));
-  const argv=[cmd.command,...cmd.args];
+  const argv=cmd.command?[cmd.command,...cmd.args]:[];
   if(argv.some(s=>s.startsWith("/")||s.split("/").includes("..")||/^(?:[a-z]:|--(?:token|password|secret|api-key)(?:=|$))/i.test(s)))
     fail("VERIFY","Only relative, non-secret arguments are supported");
-  out.trust.push(canonical({argv,environment:cmd.env,scope:out.base,event:cmd.event,matcher:cmd.matcher}));
+  out.trust.push(canonical({...(argv.length?{argv}:{}),...(cmd.url?{url:cmd.url,transport:cmd.transport??"http"}:{}),environment:cmd.env,scope:out.base,event:cmd.event,matcher:cmd.matcher}));
   if(def.kind==="mcp"){
     if(cmd.event||cmd.matcher) fail("VERIFY","MCP does not accept hook settings");
-    const env=Object.fromEntries(cmd.env.map(key=>[key,"$"+"{"+key+"}"]));
-    out.config={group:"mcpServers",key:def.id,value:{command:cmd.command,args:cmd.args,env}};
+    if(cmd.url){
+      out.config={group:"mcpServers",key:def.id,value:{type:cmd.transport==="sse"?"sse":"http",url:cmd.url}};
+    }else{
+      const env=Object.fromEntries(cmd.env.map(key=>[key,"$"+"{"+key+"}"]));
+      out.config={group:"mcpServers",key:def.id,value:{command:cmd.command,args:cmd.args,env}};
+    }
   }else{
-    if(!cmd.event||cmd.env.length)fail("VERIFY","Hook requires an event and no inline environment");
+    if(!cmd.event||cmd.env.length||!cmd.command)fail("VERIFY","Hook requires a command, event and no inline environment");
     out.config={group:"hooks",key:cmd.event,value:{...(cmd.matcher?{matcher:cmd.matcher}:{}),
       hooks:[{type:"command",command:argv.join(" ")}]}};
   }

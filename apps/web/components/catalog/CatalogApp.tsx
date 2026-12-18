@@ -5,6 +5,7 @@ import { useEffect,useState } from "react";
 import { Definition, accessSummary, keyOf, mappedLegacy, withPackageId, kinds, SUPPORTED_TARGETS, type Channel,type Kind,type Manifest,type Target } from "@skillbrew/registry/contracts";
 import { compatibility } from "@skillbrew/registry/hosts";
 import { api,badge,button,code,danger,input,muted,panel,primary,request,saveFile,useLabel,type Detail,type Legacy,type Result,type Selected,type Workspace } from "./ui";
+import { installCli, registerMetaSkill } from "@/lib/commands";
 import type { FollowupState } from "@/lib/followup";
 import Editor,{emptyDefinition} from "./Editor";
 import Importer from "./Importer";
@@ -22,7 +23,7 @@ function repoLabel(upstream?:string){
     return u.hostname;
   }catch{return ""}
 }
-function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],meta?:Manifest) {
+function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],staticItems:Manifest[],meta?:Manifest) {
   const byId=new Map<string,Result>();
   const mapped=new Map<string,string>();
   for(const s of legacy) {
@@ -31,13 +32,14 @@ function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],meta?:Manifes
     if(v2)mapped.set(v2,ref);
     byId.set(ref,{...s,kind:"skill",source:s.source,ref,upstream:s.repoUrl,date:s.updatedAt,legacy:s,permissions:[]});
   }
-  if(!ws)return [...byId.values()];
   function add(m:Manifest,url?:string,date="",publisher?:string) {
     const ref=keyOf(m);
     const old=byId.get(mapped.get(ref)??"");
     if(m.kind==="skill"&&old&&old.upstream===m.upstream&&m.upstream)byId.delete(old.ref);
     byId.set(ref,{...m,permissions:accessSummary(m),ref,manifest:m,url,date,publisher,files:Object.keys(m.hashes)});
   }
+  for(const m of staticItems)add(m);
+  if(!ws)return [...byId.values()];
   for(const m of ws.bundled)add(m);
   if(meta)add(meta,"/api/meta");
   for(const ch of new Set(["stable",channel])){
@@ -49,8 +51,9 @@ function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],meta?:Manifes
 
 export default function CatalogApp({initialKind="skill",initialView="catalog",adminMode=false}:{initialKind?:Kind;initialView?:string;adminMode?:boolean}){
   const l=useLabel();
-  const [ws,setWs]=useState<Workspace|null>(null),[legacy,setLegacy]=useState<Legacy[]>([]);
+  const [ws,setWs]=useState<Workspace|null>(null),[legacy,setLegacy]=useState<Legacy[]>([]),[staticItems,setStaticItems]=useState<Manifest[]>([]);
   const [meta,setMeta]=useState<Manifest>();
+  const [initCopied,setInitCopied]=useState(false);
   const [kind,setKind]=useState<Kind>(initialKind),[view,setView]=useState(initialView),[page,setPage]=useState(0);
   const [channel,setChannel]=useState<Channel>("stable"),[search,setSearch]=useState(""),[sort,setSort]=useState("source"),[repoQuery,setRepoQuery]=useState("");
   const [target,setTarget]=useState<Target>("codex"),[scope,setScope]=useState<"global"|"project">("project");
@@ -85,9 +88,11 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
   async function start(){
     setLoading(true);
     await reload();
-    try{const lib=await request<{skills:Legacy[];meta:Manifest}>("/api/library");setLegacy(lib.skills);setMeta(lib.meta)}
-    catch(e){setError(String(e))}
-    finally{setLoading(false)}
+    await Promise.all([
+      request<{skills:Legacy[];meta:Manifest}>("/api/library").then(lib=>{setLegacy(lib.skills);setMeta(lib.meta)}).catch(e=>setError(String(e))),
+      request<{items?:Manifest[]}>("/catalog.json").then(c=>setStaticItems(c.items??[])).catch(()=>{}),
+    ]);
+    setLoading(false);
   }
   useEffect(()=>{
     const qp=new URLSearchParams(window.location.search);
@@ -95,7 +100,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
     if(sp)setRepoQuery(sp);
     void start();
   },[]);
-  const all=results(ws,channel,legacy,meta);
+  const all=results(ws,channel,legacy,staticItems,meta);
   const admin=ws?.role==="admin";
   const active=all.filter(m=>m.kind===kind);
   const repoOptions=Array.from(new Set(active.flatMap(m=>[repoLabel(m.upstream),m.source]).filter(Boolean))).sort();
@@ -144,7 +149,8 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
   }
   async function show(m:Result){
     setStopReason("");setAsSkill(false);setCurrent(m);setRaw(null);setCopied(false);
-    if(m.manifest)try{
+    const hasDef=Boolean(m.url)||Boolean(ws?.bundled.some(b=>keyOf(b)===m.ref));
+    if(m.manifest&&hasDef)try{
       const def=await getDefinition(m);
       setRaw(def);
     }catch(e){setError(String(e))}
@@ -213,6 +219,21 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
       {kpiValues.map((v,i)=>
         <div key={i} className={panel}><dt className={muted}>{headings[i]}</dt><dd className={(typeof v==="number"?"mono mt-1.5 text-2xl font-bold":"mt-2 text-sm font-medium")+(adminMode&&i===0&&Number(v)>0?" text-amber-600 dark:text-amber-400":"")}>{typeof v==="number"&&loading?"…":v}</dd></div>)}
     </dl>
+    {!adminMode&&<section className="rounded-xl border border-blue-200 bg-blue-50/80 p-4 dark:border-blue-900 dark:bg-blue-950/40">
+      <div className="flex flex-col items-start justify-between gap-3 lg:flex-row lg:items-center">
+        <div>
+          <h2 className="text-xs font-bold text-blue-900 dark:text-blue-200">{l("🤖 AI 에이전트에서 Skillbrew 메타 스킬 사용하기","🤖 Use the Skillbrew meta skill in your AI agent","🤖 AIエージェントでメタスキルを使う","🤖 在 AI 智能体中使用 Skillbrew 元技能")}</h2>
+          <p className="mt-1 text-xs text-blue-800 dark:text-blue-300">{l("메타 스킬을 등록하면 자연어 요청만으로 스킬·에이전트·규칙·명령·MCP를 검색하고 안전하게 설치할 수 있습니다.","Register the meta skill to search and safely install skills, agents, rules, commands, and MCPs via natural language.","メタスキルを登録すると、自然な依頼だけで検索・安全なインストールまで自動案内します。","注册元技能后，仅需自然语言即可搜索并安全安装各类包。")}</p>
+        </div>
+        <div className="flex max-w-full flex-wrap items-center gap-2 lg:shrink-0">
+          <div className="flex max-w-full flex-wrap items-center gap-2 rounded-md bg-zinc-950 px-2.5 py-1.5 dark:bg-black">
+            <code className="mono whitespace-pre-wrap break-all text-[11px] leading-5 text-emerald-400">{installCli + "\n" + registerMetaSkill}</code>
+            <button type="button" onClick={()=>{navigator.clipboard.writeText(installCli+"\n"+registerMetaSkill).then(()=>{setInitCopied(true);setTimeout(()=>setInitCopied(false),1500)}).catch(()=>{})}} className="mono rounded bg-zinc-800 px-2 py-0.5 text-[11px] font-medium text-zinc-200 hover:bg-zinc-700">{initCopied?"✓":l("복사","Copy","コピー","复制")}</button>
+          </div>
+          <Link href="/guide" className={primary}>{l("설치 가이드 →","Guide →","ガイド →","指南 →")}</Link>
+        </div>
+      </div>
+    </section>}
     <nav className="flex flex-wrap items-center gap-1.5 border-b border-zinc-200 pb-2.5 dark:border-zinc-800">
       {tabs.map(([k,name])=><button key={k} className={view===k||view==="edit"&&k==="drafts"?primary:button}
         aria-pressed={view===k} onClick={()=>navigate(k)}>{name}{k==="queue"&&pendingDrafts.length>0?` (${pendingDrafts.length})`:""}</button>)}
@@ -479,6 +500,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
         </div>}
     </div>}
     {["library","teams","drafts","activity"].includes(view)&&!ws?.username&&<Link href="/settings" className="text-blue-600 underline">{l("로그인 후 이용하세요.","Sign in to continue.","ログインしてください。","请先登录。")}</Link>}
+    {!adminMode&&<p className="mt-8 border-t border-zinc-200 pt-5 text-center text-[11px] leading-relaxed text-zinc-400 dark:border-zinc-800">{l("⚠️ 이 카탈로그의 항목은 커뮤니티 및 서드파티 작성자가 제공하며, 실행형 Hook·MCP·권한 확대 항목은 명시적 신뢰 승인(--trust) 없이는 자동 설치·실행되지 않습니다. 설치 전 원본 저장소와 권한을 확인하세요.","⚠️ Catalog entries come from community and third-party repositories. Executable Hooks, MCPs, and permission expansions are never installed or executed without explicit --trust approval. Review source repos before installing.","⚠️ コミュニティおよびサードパーティ製です。実行コードやMCPは明示的な --trust 承認なしには導入・実行されません。","⚠️ 目录内容来自社区和第三方仓库，Hook/MCP 需经 --trust 明确批准后才会安装。")}</p>}
     </>}
   </div>;
 }

@@ -12,8 +12,8 @@ export function SiteHeader() {
   const { t, locale } = useI18n();
   const pathname = usePathname() || "/";
 
-  const navLink = (href: string, label: string) => {
-    const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
+  const navLink = (href: string, label: string, matchPrefixes: string[] = [href]) => {
+    const active = href === "/" ? pathname === "/" : matchPrefixes.some((p) => pathname.startsWith(p));
     return (
       <Link
         href={href}
@@ -41,8 +41,7 @@ export function SiteHeader() {
           </Link>
           <nav aria-label="Primary" className="flex flex-wrap items-center gap-1">
             {navLink("/", { ko: "스킬", en: "Skills", ja: "スキル", zh: "技能" }[locale])}
-            {navLink("/agents", { ko: "에이전트", en: "Agents", ja: "エージェント", zh: "智能体" }[locale])}
-            {navLink("/catalog", { ko: "카탈로그", en: "Catalog", ja: "カタログ", zh: "目录" }[locale])}
+            {navLink("/catalog", { ko: "통합 카탈로그", en: "Catalog", ja: "統合カタログ", zh: "综合目录" }[locale], ["/catalog", "/agents"])}
             {navLink("/guide", { ko: "가이드", en: "Guide", ja: "ガイド", zh: "指南" }[locale])}
           </nav>
         </div>

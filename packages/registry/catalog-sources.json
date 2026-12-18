@@ -20,6 +20,20 @@
       "branch": "main",
       "type": "mcp-official",
       "license": "MIT"
+    },
+    {
+      "id": "claude-plugins-official",
+      "repo": "anthropics/claude-plugins-official",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "awesome-cursorrules",
+      "repo": "PatrickJS/awesome-cursorrules",
+      "branch": "main",
+      "type": "cursorrules",
+      "license": "CC0-1.0"
     }
   ]
 }

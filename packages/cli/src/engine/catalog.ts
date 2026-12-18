@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from "node:fs";
 import {
   type Channel, type Definition, Feed, type Manifest, type Published, keyOf, release, fail, verifyArtifact, sha, canonical,
 } from "@skillbrew/registry/v2";
@@ -27,8 +28,16 @@ export async function updateChannel(ctx:Context,save=true) {
   if(save)atomic(ctx.global,feedPath,JSON.stringify(feed));
   return feed;
 }
+function staticCatalog():Manifest[] {
+  for(const u of [new URL("./catalog.json",import.meta.url),new URL("../catalog.json",import.meta.url),new URL("../../../registry/catalog.json",import.meta.url)]){
+    if(!existsSync(u))continue;
+    try{return (JSON.parse(readFileSync(u,"utf8")) as {items?:Manifest[]}).items??[]}catch{}
+  }
+  return [];
+}
 export function catalog(ctx:Context,channel:Channel,feed=cachedFeed(ctx)) {
   const items=new Map<string,Candidate>();
+  for(const manifest of staticCatalog())items.set(keyOf(manifest),{manifest});
   for(const builtin of builtins)items.set(keyOf(builtin),{manifest:release(builtin),builtin});
   for(const source of sources(ctx))for(const local of source.entries)
     items.set(keyOf(local.manifest),{manifest:local.manifest,source,local});
