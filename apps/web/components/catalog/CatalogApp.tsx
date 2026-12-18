@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect,useState } from "react";
 import { Definition, accessSummary, keyOf, mappedLegacy, withPackageId, kinds, SUPPORTED_TARGETS, type Channel,type Kind,type Manifest,type Target } from "@skillbrew/registry/contracts";
 import { compatibility } from "@skillbrew/registry/hosts";
-import { api,button,code,input,muted,panel,primary,request,saveFile,useLabel,type Detail,type Legacy,type Result,type Selected,type Workspace } from "./ui";
+import { api,badge,button,code,danger,input,muted,panel,primary,request,saveFile,useLabel,type Detail,type Legacy,type Result,type Selected,type Workspace } from "./ui";
 import type { FollowupState } from "@/lib/followup";
 import Editor,{emptyDefinition} from "./Editor";
 import Importer from "./Importer";
@@ -132,7 +132,12 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
       reset();await reload();
     }catch(e){setError(String(e))}
   }
-  const tabs=[
+  const tabs=adminMode?[
+    ["queue",l("승인 대기함","Review Queue","審査待ち","待审批队列")],
+    ["catalog",l("공용 패키지 관리","Public Packages","公開パッケージ","公共包管理")],
+    ["drafts",l("신규 등록·초안","New & Drafts","新規・下書き","新建与草稿")],
+    ["activity",l("감사 로그","Audit Log","監査ログ","审计日志")],
+  ]:[
     ["catalog",l("패키지","Packages","パッケージ","软件包")],
     ["library",l("즐겨찾기·컬렉션","Favorites & Collections","お気に入り・コレクション","收藏与合集")],
     ["teams",l("팀 레지스트리","Team Registry","チームレジストリ","团队仓库")],
@@ -141,12 +146,28 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
     ["activity",l("활동 기록","Activity","履歴","活动记录")],
   ];
   const drafts=ws?.drafts??[];
+  const pendingDrafts=drafts.filter(d=>d.status==="submitted"||d.status==="conflict");
+  const activeReleases=(ws?.feed.releases??[]).filter(r=>r.channel===channel);
+  const stoppedReleases=(ws?.feed.withdrawn??[]).filter(w=>w.channel===channel);
   const disconnect=l("로컬 미연결","Device not connected","ローカル未接続","本地未连接");
-  const headings=[l("전체 패키지","Packages","全件","全部"),"Agents",l("승인 대기","Pending review","審査待ち","待审批"),l("설치 및 업데이트","Installs and updates","導入と更新","安装和更新")];
+  const statusBadge=(st:string)=>{
+    const cls=st==="submitted"?"border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/50 dark:text-amber-300"
+      :st==="conflict"||st==="rejected"?"border-red-300 bg-red-50 text-red-700 dark:border-red-800 dark:bg-red-950/50 dark:text-red-300"
+      :st==="published"||st==="approved"?"border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300"
+      :"border-zinc-300 bg-zinc-50 text-zinc-700 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300";
+    return <span className={`mono inline-flex items-center rounded-md border px-2 py-0.5 text-[10px] font-semibold ${cls}`}>{st}</span>;
+  };
+  const headings=adminMode
+    ?[l("승인 대기","Pending review","審査待ち","待审批"),l("작업 중인 초안","Drafts","下書き","草稿"),l(`활성 게시 (${channel})`,`Active (${channel})`,`公開中 (${channel})`,`已发布 (${channel})`),l(`중단됨 (${channel})`,`Withdrawn (${channel})`,`停止中 (${channel})`,`已停用 (${channel})`)]
+    :[l("전체 패키지","Packages","全件","全部"),"Agents",l("승인 대기","Pending review","審査待ち","待审批"),l("설치 및 업데이트","Installs and updates","導入と更新","安装和更新")];
+  const kpiValues=adminMode
+    ?[pendingDrafts.length,drafts.length,activeReleases.length,stoppedReleases.length]
+    :[all.length,all.filter(m=>m.kind==="agent").length,ws?.username?pendingDrafts.length:"—",disconnect];
   return <div className="space-y-5 pt-7">
     <div className="flex flex-wrap items-center justify-between gap-3">
-      <div><p className="mono mb-1 text-sm font-medium text-blue-600 dark:text-blue-400">Skillbrew</p>
+      <div><p className="mono mb-1 text-sm font-medium text-blue-600 dark:text-blue-400">Skillbrew{adminMode?" · Admin":""}</p>
         <h1 className="text-3xl font-bold tracking-tight">{adminMode?l("관리자 페이지","Admin Console","管理ページ","管理后台"):initialKind==="agent"?l("전문 에이전트 카탈로그","Agent catalog","エージェント一覧","智能体目录"):l("패키지 카탈로그","Package catalog","パッケージ一覧","软件包目录")}</h1>
+        {adminMode&&<p className={muted+" mt-1"}>{l("승인 대기 초안 검토, 공용 패키지 수정·게시, 배포 중단 및 감사 이력을 한곳에서 관리합니다.","Review pending submissions, edit & publish public packages, withdraw releases, and inspect audit logs.","審査待ちの確認、公開パッケージの編集・公開・停止、監査ログを一元管理します。","在此审核待审批草稿、编辑并发布公共包、停用版本以及查看审计日志。")}</p>}
       </div>
       <div className="flex gap-2">
         <select aria-label="Channel" className={input} value={channel} onChange={e=>{setChannel(e.target.value as Channel);reset()}}><option>stable</option><option>beta</option></select>
@@ -154,14 +175,14 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
           <Link className={button} href="/settings">{l("로그인","Sign in","ログイン","登录")}</Link>}
       </div>
     </div>
-    <dl className="grid grid-cols-2 gap-2 md:grid-cols-4">
-      {[all.length,all.filter(m=>m.kind==="agent").length,ws?.username?drafts.filter(d=>d.status==="submitted").length:"—",disconnect].map((v,i)=>
-        <div key={i} className={panel}><dt className={muted}>{headings[i]}</dt><dd className={typeof v==="number"?"mono mt-2 text-2xl font-bold":"mt-2 text-sm font-medium"}>{typeof v==="number"&&loading?"…":v}</dd></div>)}
+    <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      {kpiValues.map((v,i)=>
+        <div key={i} className={panel}><dt className={muted}>{headings[i]}</dt><dd className={(typeof v==="number"?"mono mt-1.5 text-2xl font-bold":"mt-2 text-sm font-medium")+(adminMode&&i===0&&Number(v)>0?" text-amber-600 dark:text-amber-400":"")}>{typeof v==="number"&&loading?"…":v}</dd></div>)}
     </dl>
-    <nav className="flex flex-wrap items-center gap-1 border-b border-zinc-200 pb-2 dark:border-zinc-800">
+    <nav className="flex flex-wrap items-center gap-1.5 border-b border-zinc-200 pb-2.5 dark:border-zinc-800">
       {tabs.map(([k,name])=><button key={k} className={view===k||view==="edit"&&k==="drafts"?primary:button}
-        aria-pressed={view===k} onClick={()=>navigate(k)}>{name}</button>)}
-      <Link href="/settings" className="ml-auto px-2 text-sm hover:underline">{ws?.role==="admin"?"Admin · ":""}{l("설정","Settings","設定","设置")}</Link>
+        aria-pressed={view===k} onClick={()=>navigate(k)}>{name}{k==="queue"&&pendingDrafts.length>0?` (${pendingDrafts.length})`:""}</button>)}
+      <Link href="/settings" className="ml-auto px-2 text-xs text-zinc-500 hover:underline dark:text-zinc-400">{ws?.role==="admin"?"Admin · ":""}{l("설정","Settings","設定","设置")}</Link>
     </nav>
     {error&&<div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-red-700 dark:text-red-300">
       {error}<button className={button} onClick={start}>{l("다시 시도","Retry","再試行","重试")}</button>
@@ -233,18 +254,21 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
       </section>}
       <p className={muted} role="status">{loading?l("불러오는 중","Loading","読み込み中","加载中"):entries.length?entries.length+" · "+(index+1)+" / "+totalPages:l("검색 결과가 없습니다.","No matches.","該当なし","没有结果")}</p>
       <div className="grid gap-3 md:grid-cols-2">
-        {entries.slice(index*pageSize,index*pageSize+pageSize).map(m=><article key={m.ref} className={panel}>
-          <div className="flex items-start gap-3">
+        {entries.slice(index*pageSize,index*pageSize+pageSize).map(m=><article key={m.ref} className={panel+" transition hover:border-blue-300 dark:hover:border-blue-800"}>
+          <div className="flex items-start gap-2.5">
             <input type="checkbox" aria-label={m.ref} className="mt-1" checked={checked.includes(m.ref)} onChange={e=>{
               setCopied(false);setChecked(e.target.checked?[...checked,m.ref]:checked.filter(k=>k!==m.ref));
             }}/>
             <button className="mono flex-1 break-all text-left text-sm font-bold text-blue-700 hover:underline dark:text-blue-300" onClick={()=>{setChecked([]);void show(m);window.scrollTo(0,180)}}>{m.id}</button>
-            {ws?.username&&<button aria-label={"Favorite "+m.ref} className="text-sm text-amber-500 hover:scale-110" onClick={()=>void postFollowup({action:"toggleFavorite",packageKey:m.ref})}>{followup?.favorites.includes(m.ref)?"★":"☆"}</button>}
-            <span className={muted}>v{m.version}</span>
+            {ws?.username&&<button aria-label={"Favorite "+m.ref} className="text-sm text-amber-500 transition hover:scale-110" onClick={()=>void postFollowup({action:"toggleFavorite",packageKey:m.ref})}>{followup?.favorites.includes(m.ref)?"★":"☆"}</button>}
+            <span className={badge}>v{m.version}</span>
           </div>
-          <p className="my-3 line-clamp-3 break-words text-sm leading-6">{m.description}</p>
-          {m.permissions.length>0&&<p className={muted+" break-words"}>{m.permissions.join(", ")}</p>}
-          <p className={muted+" break-words"}>{m.source} · {m.author} · {m.targets.slice(0,4).join(", ")} · {m.date.slice(0,10)}</p>
+          <p className="my-2.5 line-clamp-3 break-words text-sm leading-6 text-zinc-700 dark:text-zinc-300">{m.description}</p>
+          {m.permissions.length>0&&<p className="mb-1.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">{m.permissions.join(", ")}</p>}
+          <div className="flex flex-wrap items-center gap-1.5 pt-1">
+            <span className={badge}>{m.source}</span>
+            <span className={muted}>{m.author} · {m.targets.slice(0,4).join(", ")}{m.targets.length>4?` +${m.targets.length-4}`:""}</span>
+          </div>
         </article>)}
       </div>
       <div className="flex items-center justify-center gap-3">
@@ -253,15 +277,48 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
         <button className={button} disabled={index+1>=totalPages} onClick={()=>setPage(index+1)}>{l("다음","Next","次へ","下一页")}</button>
       </div>
     </>}
-    {view==="edit"&&selection&&ws&&<Editor key={keyOf(selection.def)} selection={selection} workspace={ws} exit={()=>navigate("drafts")} refresh={reload} channel={channel}/>}
-    {view==="drafts"&&ws?.username&&<>
-      <Importer admin={admin} refresh={reload} open={def=>edit(def)}/>
+    {view==="edit"&&selection&&ws&&<Editor key={keyOf(selection.def)} selection={selection} workspace={ws} exit={()=>navigate(adminMode?"queue":"drafts")} refresh={reload} channel={channel}/>}
+    {view==="queue"&&admin&&<div className="space-y-3">
+      <p className={muted}>{l("일반 사용자가 공용 등록을 요청했거나 원본 동기화 충돌이 발생한 항목입니다. 클릭해 검토·승인·반려 또는 게시할 수 있습니다.","Pending user submissions and upstream sync conflicts. Click an item to review, approve, reject, or publish.","公開申請または同期競合中の項目です。クリックして審査・公開できます。","待审批的公共包提交或同步冲突项。点击即可审核、批准、拒绝或发布。")}</p>
+      {pendingDrafts.length===0?<div className={panel+" py-8 text-center"}>
+        <p className="text-sm font-medium">{l("현재 승인 대기 중인 항목이 없습니다.","No pending items in the review queue.","承認待ちの項目はありません。","当前没有待审批项。")}</p>
+        <p className={muted+" mt-1"}>{l("신규 등록·초안 탭에서 직접 패키지를 작성하거나 공용 패키지 관리 탭에서 기존 패키지를 수정할 수 있습니다.","Create new packages in New & Drafts or edit existing releases in Public Packages.","新規・下書きタブで作成するか、公開パッケージタブで既存版を編集できます。","可在“新建与草稿”中创建，或在“公共包管理”中编辑已发布版本。")}</p>
+      </div>:pendingDrafts.map(d=><div key={d.key} className={panel+" flex flex-wrap items-center justify-between gap-3"}>
+        <div className="min-w-0 space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mono break-all text-sm font-semibold">{d.key}</span>
+            {statusBadge(d.status)}
+            <span className={badge}>r{d.rev}</span>
+          </div>
+          <p className={muted}>{d.owner} · {d.updated_at.slice(0,10)} · {d.reason}</p>
+        </div>
+        <button className={primary} onClick={()=>openDraft(d.key)}>{l("검토·편집","Review & Edit","審査・編集","审核与编辑")}</button>
+      </div>)}
+    </div>}
+    {view==="drafts"&&ws?.username&&<div className="space-y-4">
+      <div className={panel+" flex flex-wrap items-center justify-between gap-3"}>
+        <div>
+          <h2 className="text-sm font-semibold">{l("빠른 초안 작성","Quick create draft","新規下書き作成","快速新建草稿")}</h2>
+          <p className={muted}>{l("공용 카탈로그에 게시하기 전 초안을 작성하거나 파일·ZIP·GitHub에서 불러오는 작업 공간입니다.","Workspace for authoring or importing drafts before publishing to the public catalog.","公開前に下書きの作成やインポートを行う作業スペースです。","在发布到公共目录前编写或导入草稿的工作区。")}</p>
+        </div>
+        <div className="flex flex-wrap gap-1.5">
+          {(["skill","agent","rule","command","hook","mcp"] as const).map(k=><button key={k} className={button} onClick={()=>edit(emptyDefinition(ws,k))}>+ {names[k]}</button>)}
+        </div>
+      </div>
+      <Importer admin={admin} defaultOpen={adminMode} refresh={reload} open={def=>edit(def)}/>
       <p className={muted}>{l("내 초안과 검토 요청","My drafts and review requests","下書きと審査依頼","我的草稿和审查请求")} · {drafts.length}</p>
-      {drafts.map(d=><button key={d.key} className={panel+" grid w-full gap-1 text-left hover:border-blue-500"} onClick={()=>openDraft(d.key)}>
-        <span className="mono break-all text-sm font-semibold">{d.key}</span>
-        <span className={muted}>{d.owner} · {d.status} · r{d.rev} · {d.updated_at.slice(0,10)} · {d.reason}</span>
+      {drafts.map(d=><button key={d.key} className={panel+" flex w-full flex-wrap items-center justify-between gap-2 text-left transition hover:border-blue-500"} onClick={()=>openDraft(d.key)}>
+        <div className="min-w-0 space-y-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="mono break-all text-sm font-semibold">{d.key}</span>
+            {statusBadge(d.status)}
+            <span className={badge}>r{d.rev}</span>
+          </div>
+          <p className={muted}>{d.owner} · {d.updated_at.slice(0,10)} · {d.reason}</p>
+        </div>
+        <span className="text-xs font-medium text-blue-600 dark:text-blue-400">{l("열기 →","Open →","開く →","打开 →")}</span>
       </button>)}
-    </>}
+    </div>}
     {view==="tools"&&<div className={panel+" space-y-3"}>
       <h2 className="font-semibold">{disconnect}</h2>
       <p className={muted}>{l("설치 버전과 프로젝트별 상태는 로컬 UI에서 확인하세요. 공개 웹은 기기 파일에 접근하지 않습니다.","Use the local UI for installed versions and project status. This site has no local access.","導入済みの版と状態はローカル UI で確認できます。","请在本地 UI 查看已安装版本和状态。")}</p>
@@ -272,6 +329,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
       </div>)}</div>
     </div>}
     {view==="library"&&ws?.username&&<div className="space-y-4">
+      <p className={muted}>{l("자주 쓰는 패키지를 즐겨찾기(★)하거나 개인·팀 컬렉션으로 묶어 관리합니다.","Star packages (★) or organize them into private and team collections.","よく使うパッケージをお気に入り(★)やコレクションにまとめます。","收藏常用包（★）或整理到私有/团队合集中。")}</p>
       <section className={panel+" space-y-2"}>
         <h2 className="font-semibold">{l("즐겨찾기","Favorites","お気に入り","收藏")} · {followup?.favorites.length??0}</h2>
         {!followup?.favorites.length?<p className={muted}>{l("패키지 목록에서 ☆를 눌러 즐겨찾기에 추가하세요.","Click ☆ on any package to favorite it.","一覧で ☆ を押すと追加されます。","在列表中点击 ☆ 即可收藏。")}</p>:
@@ -308,6 +366,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
       </section>
     </div>}
     {view==="teams"&&ws?.username&&<div className="space-y-4">
+      <p className={muted}>{l("초대한 팀원에게만 보이는 비공개 패키지 저장소입니다. 사내·프로젝트 전용 스킬과 에이전트를 외부 공개 없이 공유하세요.","Private registry visible only to invited team members. Share internal skills and agents without publishing publicly.","招待したメンバーのみ閲覧できる非公開レジストリです。社内・プロジェクト専用のスキルを安全に共有できます。","仅对受邀团队成员可见的私有仓库，可安全共享内部技能与智能体而无需公开发布。")}</p>
       <section className={panel+" space-y-2"}>
         <h2 className="font-semibold">{l("팀 생성","Create team","チーム作成","创建团队")}</h2>
         <div className="flex flex-wrap gap-2">
@@ -351,9 +410,19 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
         </div>
       </section>}
     </div>}
-    {view==="activity"&&ws?.username&&<div className={panel}>
-      <h2 className="mb-2 font-semibold">{l("최근 활동","Recent activity","最近の操作","最近活动")} · {ws.events.length}</h2>
-      {ws.events.map((e,i)=><p className={muted+" break-all py-1"} key={i}>{e.event_time} · {e.actor} · {e.action} · {e.key} · {e.reason}</p>)}
+    {view==="activity"&&ws?.username&&<div className={panel+" space-y-2"}>
+      <h2 className="font-semibold">{adminMode?l("감사 로그","Audit Log","監査ログ","审计日志"):l("최근 활동","Recent activity","最近の操作","最近活动")} · {ws.events.length}</h2>
+      {ws.events.length===0?<p className={muted}>{l("기록된 활동이 없습니다.","No recorded activity yet.","記録された操作はありません。","暂无活动记录。")}</p>:
+        <div className="divide-y divide-zinc-200 dark:divide-zinc-800">
+          {ws.events.map((e,i)=><div className="flex flex-wrap items-center justify-between gap-2 py-2 text-xs" key={i}>
+            <div className="flex flex-wrap items-center gap-2 min-w-0">
+              {statusBadge(e.action)}
+              <span className="mono break-all font-medium">{e.key}</span>
+              <span className={muted}>{e.actor} · r{e.rev} · {e.reason}</span>
+            </div>
+            <span className="mono text-[10px] text-zinc-400">{e.event_time.slice(0,19).replace("T"," ")}</span>
+          </div>)}
+        </div>}
     </div>}
     {["library","teams","drafts","activity"].includes(view)&&!ws?.username&&<Link href="/settings" className="text-blue-600 underline">{l("로그인 후 이용하세요.","Sign in to continue.","ログインしてください。","请先登录。")}</Link>}
     </>}

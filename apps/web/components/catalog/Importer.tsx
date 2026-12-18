@@ -5,7 +5,7 @@ import { checkPaths, type Definition } from "@skillbrew/registry/contracts";
 import type { ImportItem } from "@/lib/imports";
 import { api,button,input,muted,primary,useLabel } from "./ui";
 
-export default function Importer({open,refresh,admin}:{open:(d:Definition)=>void;refresh:()=>void;admin:boolean}){
+export default function Importer({open,refresh,admin,defaultOpen=false}:{open:(d:Definition)=>void;refresh:()=>void;admin:boolean;defaultOpen?:boolean}){
   const l=useLabel(),[items,setItems]=useState<ImportItem[]>([]),[error,setError]=useState(""),[busy,setBusy]=useState(false);
   const [results,setResults]=useState<Record<number,string>>({});
   const [repo,setRepo]=useState(""),[commit,setCommit]=useState(""),[path,setPath]=useState(""),[source,setSource]=useState("community");
@@ -47,7 +47,7 @@ export default function Importer({open,refresh,admin}:{open:(d:Definition)=>void
     }
     setBusy(false);refresh();
   }
-  return <details className="my-4 rounded-lg border border-zinc-300 p-4 text-sm dark:border-zinc-700">
+  return <details open={defaultOpen} className="my-4 rounded-xl border border-zinc-200 bg-white p-4 text-sm shadow-xs dark:border-zinc-800 dark:bg-zinc-900">
     <summary className="cursor-pointer font-semibold">{l("파일·폴더·ZIP·GitHub 가져오기","Import files, folders, ZIP or GitHub","ファイル・フォルダー・ZIP・GitHub から読み込む","从文件、文件夹、ZIP 或 GitHub 导入")}</summary>
     <p className={muted+" my-3"}>{l("검토한 텍스트만 업로드하세요. 비밀값을 제거하세요. 100개, 합계 1 MiB까지 지원합니다.","Upload reviewed text only. Remove secrets. Up to 100 files and 1 MiB total.","機密情報を除いたテキストのみ。最大100件、合計1 MiB。","只上传已审阅且无密钥的文本。最多 100 个文件，共 1 MiB。")}</p>
     {admin&&<label>Source <input className={input} value={source} onChange={e=>setSource(e.target.value)}/></label>}

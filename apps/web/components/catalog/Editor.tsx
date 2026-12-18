@@ -141,8 +141,15 @@ export default function Editor({selection,workspace,refresh,exit,channel}:Props)
     <details><summary>{l("최근 게시본과 비교","Compare with last release","直近の公開版と比較","与最近版本比较")}</summary>
       <Diff before={detail?.latest??null} after={def}/>
     </details>
-    <fieldset disabled={busy} className="grid min-w-0 gap-3">
-      <label className="grid gap-1">{l("변경 사유","Reason","変更理由","变更原因")}<input className={input} value={reason} onChange={e=>setReason(e.target.value)}/></label>
+    <fieldset disabled={busy} className="grid min-w-0 gap-3 rounded-lg border border-blue-200/70 bg-blue-50/40 p-3 dark:border-blue-900/50 dark:bg-blue-950/20">
+      <div className="flex flex-wrap items-center gap-2 text-[11px] font-medium text-blue-900 dark:text-blue-200">
+        <span className="rounded bg-blue-100 px-2 py-0.5 dark:bg-blue-900/60">1. {l("사유 입력 · 초안 저장","Reason & Save draft","理由・下書き保存","原因与保存草稿")}</span>
+        <span>→</span>
+        <span className="rounded bg-blue-100 px-2 py-0.5 dark:bg-blue-900/60">2. {l("대상별 변환 검사","Validate outputs","出力を検証","验证输出")}</span>
+        <span>→</span>
+        <span className="rounded bg-blue-100 px-2 py-0.5 dark:bg-blue-900/60">3. {admin?l("채널 게시","Publish to channel","チャンネル公開","发布到频道"):l("공용 등록 요청","Submit for review","公開申請","申请发布")}</span>
+      </div>
+      <label className="grid gap-1 text-xs font-medium">{l("변경 사유","Reason","変更理由","变更原因")}<input className={input} placeholder={l("예: 신규 등록, 설명 보완, 보안 규칙 수정","e.g. Initial release, update instructions","例: 新規登録、説明更新","例：初始发布、更新说明")} value={reason} onChange={e=>setReason(e.target.value)}/></label>
       <div className="flex flex-wrap gap-2">
         <button className={button} onClick={()=>run("export")}>{l("JSON 내보내기","Export JSON","JSON 書き出し","导出 JSON")}</button>
         {editable&&status!=="conflict"&&<button className={primary} onClick={()=>run("save")}>{l("초안 저장","Save draft","下書き保存","保存草稿")}</button>}

@@ -78,12 +78,25 @@ export function HomeContent({
         <p className="mt-1 text-sm text-zinc-500 dark:text-zinc-400">
           {t("hero.subtitle", { count: stats.skillCount.toLocaleString(locale) })}
         </p>
-        <p className="mono mt-2 inline-block rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11px] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-          {t("hero.synced", {
-            date: stats.registryUpdatedAt.slice(0, 10),
-            count: stats.updatedTodayCount.toLocaleString(locale),
-          })}
-        </p>
+        <div className="mt-2 flex flex-wrap items-center justify-center gap-2">
+          <p className="mono inline-block rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11px] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+            {t("hero.synced", {
+              date: stats.registryUpdatedAt.slice(0, 10),
+              count: stats.updatedTodayCount.toLocaleString(locale),
+            })}
+          </p>
+          <Link
+            href="/agents"
+            className="mono inline-flex items-center rounded-full border border-blue-200 bg-blue-50 px-3 py-1 text-[11px] font-semibold text-blue-700 transition hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-900/60"
+          >
+            {{
+              ko: "전문 에이전트·Hook·MCP 둘러보기 →",
+              en: "Browse Agents, Hooks & MCP →",
+              ja: "エージェント・Hook・MCP を見る →",
+              zh: "浏览智能体・Hook・MCP →",
+            }[locale]}
+          </Link>
+        </div>
       </section>
 
       {/* 메타 스킬 설치 가이드 배너 */}

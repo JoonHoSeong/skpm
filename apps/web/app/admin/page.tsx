@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function AdminPage() {
-  return <CatalogApp initialView="drafts" adminMode />;
+  return <CatalogApp initialView="queue" adminMode />;
 }

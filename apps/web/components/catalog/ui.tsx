@@ -9,10 +9,12 @@ export function useLabel(){
   const {locale}=useI18n();
   return (ko:string,en:string,ja:string,zh:string)=>({ko,en,ja,zh})[locale];
 }
-export const button="rounded-md border border-zinc-300 px-3 py-2 text-sm font-medium hover:bg-zinc-100 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-700 dark:hover:bg-zinc-800";
-export const primary="rounded-md bg-blue-600 px-3 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50";
-export const input="min-w-0 rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm text-zinc-950 focus-visible:outline-blue-600 dark:border-zinc-700 dark:bg-zinc-900 dark:text-white";
-export const panel="min-w-0 rounded-xl border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900";
+export const button="rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-50 focus-visible:outline-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800";
+export const primary="rounded-lg bg-blue-600 px-3 py-1.5 text-xs font-semibold text-white shadow-xs transition hover:bg-blue-700 focus-visible:outline-2 focus-visible:outline-blue-600 disabled:cursor-not-allowed disabled:opacity-50";
+export const danger="rounded-lg border border-red-300 bg-red-50 px-3 py-1.5 text-xs font-semibold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-red-900 dark:bg-red-950/40 dark:text-red-300 dark:hover:bg-red-900/40";
+export const badge="mono inline-flex items-center rounded-md border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-300";
+export const input="min-w-0 rounded-lg border border-zinc-300 bg-white px-3 py-1.5 text-xs text-zinc-950 transition focus-visible:border-blue-500 focus-visible:outline-none dark:border-zinc-700 dark:bg-zinc-900 dark:text-white";
+export const panel="min-w-0 rounded-xl border border-zinc-200/90 bg-white p-4 shadow-xs dark:border-zinc-800 dark:bg-zinc-900";
 export const muted="text-xs leading-5 text-zinc-600 dark:text-zinc-400";
 export const code="mono max-h-96 overflow-auto whitespace-pre-wrap break-words rounded-lg bg-zinc-950 p-3 text-xs leading-5 text-zinc-100";
 export type Workspace=Awaited<ReturnType<Catalog["workspace"]>>&{feed:Feed;bundled:Manifest[]};
