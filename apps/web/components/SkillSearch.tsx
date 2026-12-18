@@ -626,7 +626,6 @@ function GeneratePanel({
 export function SkillSearch({ skills }: { skills: SkillCard[] }) {
   const { t: tr, locale } = useI18n();
   const [q, setQ] = useState("");
-  const [tag, setTag] = useState<string | null>(null);
   const [quickFilter, setQuickFilter] = useState<"all" | "updated" | "official" | "featured">("all");
   const [limit, setLimit] = useState(PAGE);
   const [selected, setSelected] = useState<Map<string, SkillCard>>(new Map());
@@ -635,17 +634,6 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
   const [aiKeywords, setAiKeywords] = useState<string[]>([]);
   // 카드 클릭 시 열리는 상세 모달
   const [detail, setDetail] = useState<SkillCard | null>(null);
-
-  const topTags = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const s of skills) {
-      for (const t of s.tags) counts.set(t, (counts.get(t) ?? 0) + 1);
-    }
-    return [...counts.entries()]
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 20)
-      .map(([t]) => t);
-  }, [skills]);
 
   const updatedTodayCount = useMemo(
     () => skills.filter((s) => s.isUpdatedToday).length,
@@ -667,7 +655,6 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
       if (quickFilter === "updated" && !s.isUpdatedToday) return false;
       if (quickFilter === "official" && !s.isOfficial) return false;
       if (quickFilter === "featured" && !s.isFeatured) return false;
-      if (tag && !s.tags.includes(tag)) return false;
       if (!hasQuery) return true;
       const haystack = (
         s.id +
@@ -688,7 +675,7 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
       if (aiKeywords.some((k) => matchesTerm(haystack, k))) return true;
       return false;
     });
-  }, [skills, q, tag, quickFilter, aiKeywords]);
+  }, [skills, q, quickFilter, aiKeywords]);
 
   const visible = filtered.slice(0, limit);
 
@@ -725,12 +712,11 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
         <div className="mt-2 flex flex-wrap gap-1.5">
           <button
             onClick={() => {
-              setTag(null);
               setQuickFilter("all");
               setLimit(PAGE);
             }}
             className={`rounded-full px-2.5 py-0.5 text-xs transition ${
-              tag === null && quickFilter === "all"
+              quickFilter === "all"
                 ? "bg-blue-600 text-white"
                 : "bg-zinc-200 text-zinc-600 hover:bg-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
             }`}
@@ -776,22 +762,6 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
           >
             ⭐ {tr("search.featured", { count: featuredCount.toLocaleString(locale) })}
           </button>
-          {topTags.map((t) => (
-            <button
-              key={t}
-              onClick={() => {
-                setTag(tag === t ? null : t);
-                setLimit(PAGE);
-              }}
-              className={`mono rounded-full px-2.5 py-0.5 text-xs transition ${
-                tag === t
-                  ? "bg-blue-600 text-white"
-                  : "bg-zinc-200 text-zinc-600 hover:bg-zinc-300 dark:bg-zinc-800 dark:text-zinc-300 dark:hover:bg-zinc-700"
-              }`}
-            >
-              {t}
-            </button>
-          ))}
         </div>
         <p className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
           {tr("search.results", { count: filtered.length.toLocaleString(locale) })}
