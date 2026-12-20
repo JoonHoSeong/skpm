@@ -1,6 +1,6 @@
 ---
 name: dnd
-description: "v2.9.0 · Dungeon Master assistant for running persistent D&D 5e campaigns. Handles campaign creation/loading, character management, combat tracking, NPC generation, dice rolling, and session state — all persisted across sessions. Invoke with /dm:dnd followed by a subcommand, or just speak naturally once a campaign is loaded."
+description: "v2.10.0 · Dungeon Master assistant for running persistent D&D 5e campaigns. Handles campaign creation/loading, character management, combat tracking, NPC generation, dice rolling, and session state — all persisted across sessions. Invoke with /dm:dnd followed by a subcommand, or just speak naturally once a campaign is loaded."
 tools: Read, Write, Edit, Glob, Bash, AskUserQuestion
 ---
 
@@ -301,7 +301,9 @@ At the start of each turn, run `check_input.py` before processing the player's m
 
 A line wrapped in double brackets — e.g. `[[Narration length for this turn: aim for ~250 words…]]` — is **not** a player action; it is a directive from the display's Narration slider. Treat it as a hard length budget for **this turn's** narration: write to roughly that word count, trimming description and pacing to fit, and never pad to reach it. The remaining `[Char]: …` lines are the actual player actions. (If the only thing returned is the `[[…]]` directive with no action lines, treat it as no player input.)
 
-A line `[<Char>] (roll): <text>` is a roll that player made on their own device without a `--dice-request`, e.g. `[Aldric] (roll): Aldric rolls 1d20+3: [14] +3 = 17 — Perception`. With the phone's **Send with my next message** box ticked (the default), the roll comes just before that player's next action, in the same turn; unticked, it comes at once, and under autorun it wakes the wait like an action. If it answers something in play (the action it came with, a check the player announced, a roll you asked for out loud), resolve it as that roll; if not, ask what it was for before you use it. When you need a roll under autorun, ask for it with `send.py --dice-request`, not out loud: a roll asked for out loud may stay on the phone until the player's next message, while a requested one always comes at once. A roll you prescribed for named characters is never queued: it reaches you through that request's `--wait`. One for a `--character any` request, which `--wait` can't track, comes as a `(roll)` line: resolve it as the roll you asked for.
+A `[[Your last replies repeated these lines almost word for word: …]]` directive quotes phrases that appeared in at least two of your last three replies (`display/narration_loop.py`, read from the display's log). Do not write those lines again and do not reword them; this turn the scene moves, and an NPC's catchphrase is said once in a scene. It comes every turn the repeat is still in the last three replies, with or without queued moves.
+
+A line `[<Char>] (roll): <text>` is a roll that player made on their own device without a `--dice-request`, e.g. `[Aldric] (roll): Aldric rolls 1d20+3: [14] +3 = 17 — Perception`. Every `(roll)` line is written from the display's own log, so its numbers are dice the display rolled; a number a player types into a message reaches you as their words, never as a `(roll)` line. With the phone's **Send with my next message** box ticked (the default), the roll comes just before that player's next action, in the same turn; unticked, it comes at once, and under autorun it wakes the wait like an action. If it answers something in play (the action it came with, a check the player announced, a roll you asked for out loud), resolve it as that roll; if not, ask what it was for before you use it. When you need a roll under autorun, ask for it with `send.py --dice-request`, not out loud: a roll asked for out loud may stay on the phone until the player's next message, while a requested one always comes at once. A roll you prescribed for named characters is never queued: it reaches you through that request's `--wait`. One for a `--character any` request, which `--wait` can't track, comes as a `(roll)` line: resolve it as the roll you asked for.
 
 **Autorun / taxi mode** (`autorun: true` in `state.md → ## Session Flags`):
 
@@ -448,6 +450,18 @@ g. push_stats.py --turn-current  ← advance turn pointer (still separate — no
 ```
 Step (f) is the most commonly missed. Every narration block must be sent.
 **A hit you narrate is a hit you rolled.** Never describe an enemy's blow landing on a PC without its damage roll in step (b) and the PC's new HP in step (f). A wound written into the prose with no number leaves the sheet, the display and the next death save all wrong.
+**A reaction comes before the hit it changes.** Enemy turns are resolved inside your reply, so a player never gets a moment to react unless you make one. When a player readies a reaction, in any words and any language ("if the wolf would hit me I cast Shield"), note it on a `Readied:` line under `## Active Combat` (`Readied: Mira (Shield)`) and keep it for the whole fight. Before you narrate an enemy hit or spell that a readied reaction would change, apply it, in the roll line and in the prose, spend what it costs, and say so. One reaction per character per round. With `roll_mode: players`, a PC who has a reaction that would change a hit but hasn't readied it is offered it once ("The bite totals 14 against your AC 12. Cast Shield?") and you wait for the answer.
+
+| Reaction | Trigger | Effect |
+|---|---|---|
+| Shield (1st-level slot) | Hit by an attack | AC +5 until the start of their next turn: a total from AC to AC+4 that isn't a natural 20 misses, and so does every later attack this round under the raised AC |
+| Counterspell (3rd-level slot or higher) | A creature within 60 ft casts a spell | 2014: a spell of the slot's level or lower fails; a higher one fails only on the caster's check, d20 + spellcasting modifier vs DC 10 + the spell's level. 2024: the caster makes a CON save against the PC's spell save DC; on a fail the spell does nothing and the caster keeps its slot |
+| Hellish Rebuke (1st-level slot) | Damaged by a creature it can see | That creature makes a DEX save against the spell save DC: 2d10 fire, +1d10 per slot level above 1st, half on a save |
+| Uncanny Dodge (Rogue) | Hit by an attacker it can see | The attack's damage is halved |
+| Deflect Missiles (2014, Monk) / Deflect Attacks (2024) | Hit by a ranged weapon attack (2014) / an attack (2024) | Damage reduced by 1d10 + DEX modifier + Monk level |
+| Feather Fall (1st-level slot) / Slow Fall (Monk) | Falling | Feather Fall: up to five falling creatures drop 60 ft a round and take no falling damage. Slow Fall: 5 × Monk level less falling damage |
+
+Spell save DC is 8 + proficiency bonus + spellcasting modifier.
 Step (g) uses `push_stats.py --turn-current` directly because it has no narration to bundle with.
 `tracker.py effect tick` is the headless fallback — it fires regardless of whether the display is running.
 
