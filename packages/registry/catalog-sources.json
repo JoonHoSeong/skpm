@@ -62,6 +62,97 @@
       "branch": "main",
       "type": "remote-mcp-list",
       "license": "MIT"
+    },
+    {
+      "id": "nvidia-skills",
+      "repo": "NVIDIA/skills",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "google-skills",
+      "repo": "google/skills",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "google-gemini-skills",
+      "repo": "google-gemini/gemini-skills",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "google-stitch-skills",
+      "repo": "google-labs-code/stitch-skills",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "microsoft-skills",
+      "repo": "microsoft/skills",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "MIT"
+    },
+    {
+      "id": "aws-agent-toolkit",
+      "repo": "aws/agent-toolkit-for-aws",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "cloudflare-skills",
+      "repo": "cloudflare/skills",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "docker-skills",
+      "repo": "docker/skills",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "Apache-2.0"
+    },
+    {
+      "id": "stripe-ai",
+      "repo": "stripe/ai",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "MIT"
+    },
+    {
+      "id": "hashicorp-agent-skills",
+      "repo": "hashicorp/agent-skills",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "MPL-2.0"
+    },
+    {
+      "id": "github-awesome-copilot",
+      "repo": "github/awesome-copilot",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "MIT"
+    },
+    {
+      "id": "supabase-agent-skills",
+      "repo": "supabase/agent-skills",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "MIT"
+    },
+    {
+      "id": "expo-skills",
+      "repo": "expo/skills",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "MIT"
     }
   ]
 }

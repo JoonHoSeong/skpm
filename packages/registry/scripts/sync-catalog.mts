@@ -394,11 +394,11 @@ async function syncClaudePlugins(src: CatalogSource) {
   const licenseText = await fetchText(`${rawBase}/LICENSE`).catch(() => `${src.license} License (${src.repo})`);
   const defaultAuthor = src.repo.startsWith("anthropics/") ? "Anthropic" : src.repo.split("/")[0];
 
-  const agentFiles = tree.filter((p) => /\/agents\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
-  const cmdFiles = tree.filter((p) => /\/commands\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
-  const skillFiles = tree.filter((p) => /\/skills\/[^/]+\/SKILL\.md$/i.test(p));
-  const mcpFiles = tree.filter((p) => /\/\.mcp\.json$/i.test(p));
-  const hookFiles = tree.filter((p) => /\/hooks\/hooks\.json$/i.test(p));
+  const agentFiles = tree.filter((p) => /(?:^|\/)agents\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
+  const cmdFiles = tree.filter((p) => /(?:^|\/)commands\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
+  const skillFiles = tree.filter((p) => /\/SKILL\.md$/i.test(p));
+  const mcpFiles = tree.filter((p) => /(?:^|\/)\.mcp\.json$/i.test(p));
+  const hookFiles = tree.filter((p) => /(?:^|\/)hooks\/hooks\.json$/i.test(p));
 
   await mapLimit(agentFiles, 12, async (rel) => {
     try {
@@ -422,7 +422,7 @@ async function syncClaudePlugins(src: CatalogSource) {
           targets: portable ? ["claude", "codex", "opencode"] : ["claude"],
           permissions: parsed.tools.map((t) => "allow:" + t),
           files,
-          notes: `claude-plugins-official / ${rel}`,
+          notes: `${src.repo} / ${rel}`,
         },
         rel
       );
@@ -506,12 +506,12 @@ async function syncClaudePlugins(src: CatalogSource) {
         addMcp(
           src.id,
           src.license,
-          "Anthropic",
+          defaultAuthor,
           `${blobBase}/${rel}`,
           rawId,
           config as Parameters<typeof addMcp>[5],
           licenseText,
-          `claude-plugins-official / ${rel}#${rawId}`
+          `${src.repo} / ${rel}#${rawId}`
         );
       }
     } catch (e) {
