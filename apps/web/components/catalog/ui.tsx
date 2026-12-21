@@ -22,11 +22,13 @@ export type Detail=Awaited<ReturnType<Catalog["draft"]>>;
 export type PreviewData={manifest:Manifest;outputs:Preview[]};
 export type Selected={def:Definition;detail?:Detail};
 export type Legacy={
-  id:string;name:string;description:string;author:string;targets:Target[];version:string;files:string[];
+  id:string;name:string;description:string;descriptionKo?:string;descriptionJa?:string;descriptionZh?:string;
+  author:string;targets:Target[];version:string;files:string[];
   repoUrl:string;source:string;sourcePath?:string;contentHash?:string;updatedAt:string;
 };
 export type Result={
-  kind:Definition["kind"];id:string;ref:string;description:string;author:string;targets:Target[];version:string;
+  kind:Definition["kind"];id:string;ref:string;description:string;descriptionKo?:string;descriptionJa?:string;descriptionZh?:string;
+  author:string;targets:Target[];version:string;
   source:string;date:string;upstream?:string;files:string[];manifest?:Manifest;url?:string;publisher?:string;
   permissions:string[];legacy?:Legacy;
 };

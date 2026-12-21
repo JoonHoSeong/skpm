@@ -6,7 +6,7 @@ import { Definition, accessSummary, keyOf, mappedLegacy, withPackageId, kinds, S
 import { compatibility } from "@skillbrew/registry/hosts";
 import { api,badge,button,code,danger,input,muted,panel,primary,request,saveFile,useLabel,type Detail,type Legacy,type Result,type Selected,type Workspace } from "./ui";
 import { StatsBar } from "@/components/StatsBar";
-import { useI18n } from "@/lib/i18n";
+import { useI18n, type Locale } from "@/lib/i18n";
 import { installCli, registerMetaSkill } from "@/lib/commands";
 import type { FollowupState } from "@/lib/followup";
 import Editor,{emptyDefinition} from "./Editor";
@@ -24,6 +24,18 @@ function repoLabel(upstream?:string){
     }
     return u.hostname;
   }catch{return ""}
+}
+function localizedDescription(m:Result,locale:Locale){
+  if(locale==="ko")return m.descriptionKo||m.description;
+  if(locale==="ja")return m.descriptionJa||m.description;
+  if(locale==="zh")return m.descriptionZh||m.description;
+  return m.description;
+}
+function hasLocalizedDescription(m:Result,locale:Locale){
+  if(locale==="ko")return Boolean(m.descriptionKo||/[가-힣]/.test(m.description));
+  if(locale==="ja")return Boolean(m.descriptionJa||/[\u3040-\u30ff]/.test(m.description));
+  if(locale==="zh")return Boolean(m.descriptionZh||/[\u4e00-\u9fff]/.test(m.description));
+  return Boolean(m.description.trim());
 }
 function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],staticItems:Manifest[],meta?:Manifest) {
   const byId=new Map<string,Result>();
@@ -54,8 +66,11 @@ function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],staticItems:M
     }
     const description=old&&/[가-힣]/.test(old.description)&&!/[가-힣]/.test(m.description)?old.description:m.description;
     const mergedDate=date||old?.date||"";
+    const descriptionKo=old?.descriptionKo;
+    const descriptionJa=old?.descriptionJa;
+    const descriptionZh=old?.descriptionZh;
     if(m.kind==="skill"&&old)byId.delete(old.ref);
-    byId.set(ref,{...m,description,permissions:accessSummary(m),ref,manifest:m,url,date:mergedDate,publisher,files:Object.keys(m.hashes)});
+    byId.set(ref,{...m,description,descriptionKo,descriptionJa,descriptionZh,permissions:accessSummary(m),ref,manifest:m,url,date:mergedDate,publisher,files:Object.keys(m.hashes)});
   }
   for(const m of staticItems)add(m);
   if(!ws)return [...byId.values()];
@@ -70,7 +85,7 @@ function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],staticItems:M
 
 export default function CatalogApp({initialKind="skill",initialView="catalog",adminMode=false}:{initialKind?:Kind;initialView?:string;adminMode?:boolean}){
   const l=useLabel();
-  const {t}=useI18n();
+  const {t,locale}=useI18n();
   const [ws,setWs]=useState<Workspace|null>(null),[legacy,setLegacy]=useState<Legacy[]>([]),[staticItems,setStaticItems]=useState<Manifest[]>([]);
   const [meta,setMeta]=useState<Manifest>();
   const [initCopied,setInitCopied]=useState(false);
@@ -131,8 +146,9 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
       const providerHay=[m.source,repoLabel(m.upstream),m.upstream??"",m.author].join(" ").toLowerCase();
       if(!providerHay.includes(repoTerm))return false;
     }
-    return terms.every(t=>[m.ref,m.description,m.author,m.source,m.upstream??"",...m.targets].some(s=>s.toLowerCase().includes(t)));
+    return terms.every(t=>[m.ref,m.description,m.descriptionKo??"",m.descriptionJa??"",m.descriptionZh??"",m.author,m.source,m.upstream??"",...m.targets].some(s=>s.toLowerCase().includes(t)));
   });
+  const translatedCount=all.filter(m=>hasLocalizedDescription(m,locale)).length;
   if(sort==="name")entries.sort((a,b)=>a.id.localeCompare(b.id));
   else if(sort==="date")entries.sort((a,b)=>b.date.localeCompare(a.date));
   else entries.sort((a,b)=>Number(!!b.manifest)-Number(!!a.manifest));
@@ -240,7 +256,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
         <div key={i} className={panel}><dt className={muted}>{headings[i]}</dt><dd className={(typeof v==="number"?"mono mt-1.5 text-2xl font-bold":"mt-2 text-sm font-medium")+(i===0&&Number(v)>0?" text-amber-600 dark:text-amber-400":"")}>{typeof v==="number"&&loading?"…":v}</dd></div>)}
     </dl>:<StatsBar items={[
       {key:"stats.skills",value:loading?"…":all.length.toLocaleString()},
-      {key:"stats.korean",value:"100%"},
+      {key:"stats.korean",value:loading?"…":translatedCount.toLocaleString()},
       {key:"stats.categories",value:String(kinds.length)},
       {key:"stats.sources",value:loading?"…":String(new Set(all.map(m=>m.source)).size)},
       {key:"stats.targets",value:String(SUPPORTED_TARGETS.filter(tgt=>tgt!=="custom").length)},
@@ -312,7 +328,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
           <button className={button} onClick={reset}>{l("선택 해제","Clear","解除","清除")}</button>
         </div>
         {current&&<>
-          <p className="break-words text-sm leading-6">{current.description}</p>
+          <p className="break-words text-sm leading-6">{localizedDescription(current,locale)}</p>
           <p className={muted}>{current.author} · {current.source} · {current.publisher??"—"} · {channel} · v{current.version} · {current.date.slice(0,10)} · {disconnect}</p>
           {current.upstream?.startsWith("https://")?<div className="flex flex-wrap items-center gap-2 text-xs">
             <span className={badge}>{repoLabel(current.upstream)||current.source} / {kindLabel(current.kind)}</span>
@@ -363,7 +379,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
             {ws?.username&&<button aria-label={"Favorite "+m.ref} className="text-sm text-amber-500 transition hover:scale-110" onClick={()=>void postFollowup({action:"toggleFavorite",packageKey:m.ref})}>{followup?.favorites.includes(m.ref)?"★":"☆"}</button>}
             <span className={badge}>v{m.version}</span>
           </div>
-          <p className="my-2.5 line-clamp-3 break-words text-sm leading-6 text-zinc-700 dark:text-zinc-300">{m.description}</p>
+          <p className="my-2.5 line-clamp-3 break-words text-sm leading-6 text-zinc-700 dark:text-zinc-300">{localizedDescription(m,locale)}</p>
           {m.permissions.length>0&&<p className="mb-1.5 text-[11px] font-medium text-amber-700 dark:text-amber-300">{m.permissions.join(", ")}</p>}
           <div className="flex flex-wrap items-center gap-1.5 pt-1">
             {m.upstream?.startsWith("https://")?<a href={m.upstream} target="_blank" rel="noreferrer" className="mono rounded-md border border-blue-200/80 bg-blue-50/70 px-1.5 py-0.5 text-[10px] font-medium text-blue-700 hover:underline dark:border-blue-900 dark:bg-blue-950/50 dark:text-blue-300" onClick={e=>e.stopPropagation()}>
