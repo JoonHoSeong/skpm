@@ -7,7 +7,13 @@ on:
   push:
     branches: [main]
   pull_request:
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      diff_base:
+        description: "Git ref to diff catalog against (default HEAD~1)"
+        required: false
+        default: "HEAD~1"
+        type: string
 
 jobs:
   deploy:
@@ -15,7 +21,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 2
+          fetch-depth: 10
 
       - uses: pnpm/action-setup@v4
         with:
@@ -65,11 +71,13 @@ jobs:
           else
             DEPLOY_STATUS="failed"
           fi
-          node scripts/catalog-diff.mjs --base HEAD~1 --out /tmp/catalog-diff.txt
+          DIFF_BASE="${{ inputs.diff_base || 'HEAD~1' }}"
+          node scripts/catalog-diff.mjs --base "$DIFF_BASE" --out /tmp/catalog-diff.txt --json-out /tmp/catalog-diff.json
           node scripts/notify-slack.mjs \
             --title "Skillbrew 웹 배포 (Cloudflare Workers)" \
             --status "${{ job.status }}" \
             --deploy-status "$DEPLOY_STATUS" \
+            --diff-json /tmp/catalog-diff.json \
             --summary-file /tmp/catalog-diff.txt \
             --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
             --site-url "https://skillbrew.slothprogrammer.cloud"

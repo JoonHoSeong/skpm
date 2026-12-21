@@ -6,6 +6,12 @@ function readArg(flag, fallback = "") {
   return idx !== -1 && process.argv[idx + 1] ? process.argv[idx + 1] : fallback;
 }
 
+function cleanText(text, maxLen = 160) {
+  if (!text) return "";
+  const cleaned = String(text).replace(/\s+/g, " ").trim();
+  return cleaned.length > maxLen ? cleaned.slice(0, maxLen - 1) + "…" : cleaned;
+}
+
 function cleanCell(text, maxLen = 80) {
   if (!text) return "";
   const cleaned = String(text).replace(/\|/g, "/").replace(/\s+/g, " ").trim();
@@ -43,7 +49,7 @@ function catalogItems(data) {
     id: String(x.id ?? ""),
     version: String(x.version ?? ""),
     revision: String(x.revision ?? ""),
-    description: cleanCell(x.description, 80),
+    description: cleanText(x.description, 160),
   }));
 }
 
@@ -55,7 +61,7 @@ function legacySkills(data) {
       source: String(x.source ?? ""),
       version: String(x.version ?? ""),
       contentHash: String(x.contentHash ?? ""),
-      description: cleanCell(x.descriptionKo || x.description, 80),
+      description: cleanText(x.descriptionKo || x.description, 160),
     }))
     .filter((x) => x.id);
 }
@@ -110,6 +116,7 @@ function formatTable(rows, columns) {
 
 const baseRef = readArg("--base", "HEAD");
 const outPath = readArg("--out", "");
+const jsonOutPath = readArg("--json-out", "");
 
 const prevCatalog = catalogItems(readJsonAtRef(baseRef, "packages/registry/catalog.json"));
 const nextCatalog = catalogItems(readJsonWorking("packages/registry/catalog.json"));
@@ -140,7 +147,7 @@ const kindSummary = [...kindDelta.entries()]
   .map(([kind, d]) => `${kind} +${d.add}/~${d.upd}/-${d.rem}`)
   .join(", ");
 
-const lines = [
+const summaryLines = [
   `• *통합 카탈로그 (` + "`catalog.json`" + `)*: ${nextCatalog.length.toLocaleString()}개 (+${catDiff.added.length} / ~${catDiff.updated.length} / -${catDiff.removed.length})${kindSummary ? ` — ${kindSummary}` : ""}`,
   `• *레거시 스킬 (` + "`registry.json`" + `)*: ${nextLegacy.length.toLocaleString()}개 (+${legDiff.added.length} / ~${legDiff.updated.length} / -${legDiff.removed.length})`,
 ];
@@ -149,19 +156,29 @@ const hasCatChanges = catDiff.added.length + catDiff.updated.length + catDiff.re
 const hasLegChanges = legDiff.added.length + legDiff.updated.length + legDiff.removed.length > 0;
 
 if (!hasCatChanges && !hasLegChanges) {
-  lines.push("• 변경된 패키지 없음");
+  summaryLines.push("• 변경된 패키지 없음");
 }
 
+const tables = [];
+const lines = [...summaryLines];
+
 if (hasCatChanges) {
-  const rows = [
-    ...catDiff.added.map((x) => ["추가", `${x.source}/${x.kind}`, x.id, x.description]),
-    ...catDiff.updated.map((x) => ["수정", `${x.source}/${x.kind}`, x.id, `${x.changeTag}${x.description}`]),
-    ...catDiff.removed.map((x) => ["삭제", `${x.source}/${x.kind}`, x.id, x.description]),
+  const rawRows = [
+    ...catDiff.added.map((x) => ["➕ 추가", `${x.source}/${x.kind}`, x.id, x.description]),
+    ...catDiff.updated.map((x) => ["🔄 수정", `${x.source}/${x.kind}`, x.id, `${x.changeTag}${x.description}`]),
+    ...catDiff.removed.map((x) => ["➖ 삭제", `${x.source}/${x.kind}`, x.id, x.description]),
   ];
+  const title = `📦 통합 카탈로그 변경 내역 (${rawRows.length.toLocaleString()}건)`;
+  tables.push({
+    title,
+    headers: ["구분", "출처/유형", "이름", "설명"],
+    rows: rawRows,
+  });
+  const textRows = rawRows.map((r) => [r[0].replace(/^[^\s]+\s+/, ""), r[1], r[2], r[3]]);
   lines.push("");
-  lines.push(`*📦 통합 카탈로그 변경 내역 (${rows.length.toLocaleString()}건):*`);
+  lines.push(`*${title}:*`);
   lines.push(
-    formatTable(rows, [
+    formatTable(textRows, [
       { label: "구분", max: 4 },
       { label: "출처/유형", max: 28 },
       { label: "이름", max: 26 },
@@ -171,21 +188,32 @@ if (hasCatChanges) {
 }
 
 if (hasLegChanges) {
-  const rows = [
-    ...legDiff.added.map((x) => ["추가", x.source, x.id, x.description]),
-    ...legDiff.updated.map((x) => ["수정", x.source, x.id, `${x.changeTag}${x.description}`]),
-    ...legDiff.removed.map((x) => ["삭제", x.source, x.id, x.description]),
+  const rawRows = [
+    ...legDiff.added.map((x) => ["➕ 추가", x.source, x.id, x.description]),
+    ...legDiff.updated.map((x) => ["🔄 수정", x.source, x.id, `${x.changeTag}${x.description}`]),
+    ...legDiff.removed.map((x) => ["➖ 삭제", x.source, x.id, x.description]),
   ];
+  const title = `📚 레거시 스킬 변경 내역 (${rawRows.length.toLocaleString()}건)`;
+  tables.push({
+    title,
+    headers: ["구분", "출처", "이름", "설명"],
+    rows: rawRows,
+  });
+  const textRows = rawRows.map((r) => [r[0].replace(/^[^\s]+\s+/, ""), r[1], r[2], r[3]]);
   lines.push("");
-  lines.push(`*📚 레거시 스킬 변경 내역 (${rows.length.toLocaleString()}건):*`);
+  lines.push(`*${title}:*`);
   lines.push(
-    formatTable(rows, [
+    formatTable(textRows, [
       { label: "구분", max: 4 },
       { label: "출처", max: 24 },
       { label: "이름", max: 26 },
       { label: "설명", max: 80 },
     ])
   );
+}
+
+if (jsonOutPath) {
+  writeFileSync(jsonOutPath, JSON.stringify({ summaryLines, tables }, null, 2) + "\n", "utf8");
 }
 
 const outText = lines.join("\n") + "\n";

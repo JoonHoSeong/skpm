@@ -51,7 +51,7 @@ jobs:
 
       - name: Summarize catalog changes
         id: diff
-        run: node scripts/catalog-diff.mjs --out /tmp/catalog-diff.txt
+        run: node scripts/catalog-diff.mjs --out /tmp/catalog-diff.txt --json-out /tmp/catalog-diff.json
 
       - name: Commit changes
         id: commit
@@ -100,6 +100,7 @@ jobs:
             --title "Skillbrew 카탈로그 자동 동기화" \
             --status "${{ job.status }}" \
             --deploy-status "$DEPLOY_STATUS" \
+            --diff-json /tmp/catalog-diff.json \
             --summary-file /tmp/catalog-diff.txt \
             --pr-url "${{ steps.pr.outputs.pull-request-url }}" \
             --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
