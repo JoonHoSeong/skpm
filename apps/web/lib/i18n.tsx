@@ -88,6 +88,9 @@ const ko: Dict = {
   "assist.thinking": "생각 중…",
   "assist.applied": "추천 키워드를 검색에 적용했어요.",
   "assist.restart": "대화 다시 시작",
+  "assist.picks": "추천 스킬",
+  "assist.showPicks": "추천 {n}개만 보기",
+  "assist.showKeywords": "키워드로 전체 보기",
 
   "modal.close": "닫기",
   "modal.translated": "🇰🇷 레지스트리에 사전 번역된 요약입니다. 영어 원문은 GitHub에서 확인할 수 있습니다.",
@@ -229,6 +232,9 @@ const en: Dict = {
   "assist.thinking": "Thinking…",
   "assist.applied": "Recommended keywords applied to the search.",
   "assist.restart": "Restart chat",
+  "assist.picks": "Recommended skills",
+  "assist.showPicks": "Show {n} picks only",
+  "assist.showKeywords": "Show all by keywords",
 
   "modal.close": "Close",
   "modal.translated": "🇰🇷 Pre-translated summary from the registry. See GitHub for the English original.",
@@ -370,6 +376,9 @@ const ja: Dict = {
   "assist.thinking": "考えています…",
   "assist.applied": "推奨キーワードを検索に適用しました。",
   "assist.restart": "会話をやり直す",
+  "assist.picks": "推奨スキル",
+  "assist.showPicks": "推奨 {n}件のみ表示",
+  "assist.showKeywords": "キーワードで全件表示",
 
   "modal.close": "閉じる",
   "modal.translated": "🇰🇷 レジストリにあらかじめ翻訳された要約です。英語の原文は GitHub で確認できます。",
@@ -510,6 +519,9 @@ const zh: Dict = {
   "assist.thinking": "思考中…",
   "assist.applied": "推荐关键词已应用到搜索。",
   "assist.restart": "重新开始对话",
+  "assist.picks": "推荐技能",
+  "assist.showPicks": "只看推荐 {n} 个",
+  "assist.showKeywords": "按关键词显示全部",
 
   "modal.close": "关闭",
   "modal.translated": "🇰🇷 注册表中预先翻译的摘要。英文原文请在 GitHub 查看。",

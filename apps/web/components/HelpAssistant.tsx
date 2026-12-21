@@ -14,14 +14,19 @@ interface Msg {
  * 우하단 런처 버튼으로 열고 닫는다. 대화로 조건을 좁히고,
  * 어시스턴트가 추천을 확정하면 적용/무시를 사용자가 결정한다.
  */
-export function HelpAssistant({ onKeywords }: { onKeywords: (keywords: string[]) => void }) {
+export function HelpAssistant({ onKeywords, onPick, getCandidates }: {
+  onKeywords: (keywords: string[]) => void;
+  onPick?: (ids: string[]) => void;
+  getCandidates?: () => { id: string; description: string }[];
+}) {
   const { t: tr, locale } = useI18n();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [rec, setRec] = useState<string[] | null>(null); // 적용 대기 중인 추천
+  const [rec, setRec] = useState<{ keywords: string[]; picks: string[] } | null>(null); // 적용 대기 중인 추천
+  const [pickSel, setPickSel] = useState<string[]>([]); // 추천 스킬 체크 상태
   const [applied, setApplied] = useState<string[] | null>(null); // 적용 완료한 추천
   const [llmReady, setLlmReady] = useState<boolean | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
@@ -54,7 +59,7 @@ export function HelpAssistant({ onKeywords }: { onKeywords: (keywords: string[])
       const res = await fetch("/api/ai/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history, lang: locale }),
+        body: JSON.stringify({ messages: history, lang: locale, candidates: getCandidates?.() ?? [] }),
       });
 
       if (!res.ok || !res.body) {
@@ -84,7 +89,7 @@ export function HelpAssistant({ onKeywords }: { onKeywords: (keywords: string[])
           if (!t.startsWith("data:")) continue;
           try {
             const ev = JSON.parse(t.slice(5).trim()) as {
-              type: string; text?: string; keywords?: string[]; message?: string;
+              type: string; text?: string; keywords?: string[]; picks?: string[]; message?: string;
             };
             if (ev.type === "delta" && ev.text) {
               acc += ev.text;
@@ -95,12 +100,15 @@ export function HelpAssistant({ onKeywords }: { onKeywords: (keywords: string[])
               setMessages([...history, { role: "assistant", content: acc, reasoning: thought }]);
               scrollToBottom();
             } else if (ev.type === "done") {
-              // KEYWORDS 라인은 본문에서 제거하고, 적용 여부는 사용자에게 물린다
-              let clean = acc.replace(/^KEYWORDS:.*$/im, "").trim();
+              // KEYWORDS/PICKS 라인은 본문에서 제거하고, 적용 여부는 사용자에게 물린다
+              let clean = acc.replace(/^(KEYWORDS|PICKS):.*$/gim, "").trim();
               // 본문 없이 추론만 흘렀다면 추론을 답변으로 승격 (빈 말풍선 방지)
               if (!clean && thought.trim()) clean = thought.trim();
               setMessages([...history, { role: "assistant", content: clean }]);
-              if (ev.keywords?.length) setRec(ev.keywords);
+              if (ev.keywords?.length || ev.picks?.length) {
+                setRec({ keywords: ev.keywords ?? [], picks: ev.picks ?? [] });
+                setPickSel(ev.picks ?? []);
+              }
               done = true;
             } else if (ev.type === "error") {
               setError(ev.message ?? tr("ai.errorParse"));
@@ -121,16 +129,24 @@ export function HelpAssistant({ onKeywords }: { onKeywords: (keywords: string[])
     }
   }
 
-  function applyRecommendation() {
+  function applyPicks() {
+    if (!rec || !onPick) return;
+    onPick(pickSel);
+    setApplied(pickSel);
+    setRec(null);
+  }
+
+  function applyKeywords() {
     if (!rec) return;
-    onKeywords(rec);
-    setApplied(rec);
+    onKeywords(rec.keywords);
+    setApplied(rec.keywords);
     setRec(null);
   }
 
   function restart() {
     setMessages([]);
     setRec(null);
+    setPickSel([]);
     setApplied(null);
     setError(null);
   }
@@ -205,18 +221,52 @@ export function HelpAssistant({ onKeywords }: { onKeywords: (keywords: string[])
           {rec && (
             <div className="border-t border-emerald-200 bg-emerald-50 p-3 dark:border-emerald-900 dark:bg-emerald-950/40">
               <p className="text-[10px] font-medium text-emerald-700 dark:text-emerald-400">{tr("assist.recommend")}</p>
-              <div className="mt-1 flex flex-wrap gap-1">
-                {rec.map(k => (
-                  <span key={k} className="mono rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] text-white">{k}</span>
-                ))}
-              </div>
+              {rec.picks.length > 0 ? (
+                <div className="mt-1 space-y-1">
+                  {rec.picks.map(id => (
+                    <label key={id} className="flex cursor-pointer items-center gap-2 rounded-md border border-emerald-200 bg-white px-2 py-1.5 dark:border-emerald-900 dark:bg-zinc-900">
+                      <input
+                        type="checkbox"
+                        checked={pickSel.includes(id)}
+                        onChange={() => setPickSel(sel => sel.includes(id) ? sel.filter(x => x !== id) : [...sel, id])}
+                        className="accent-emerald-600"
+                      />
+                      <span className="mono truncate text-[11px] text-zinc-800 dark:text-zinc-200">{id}</span>
+                    </label>
+                  ))}
+                </div>
+              ) : (
+                <div className="mt-1 flex flex-wrap gap-1">
+                  {rec.keywords.map(k => (
+                    <span key={k} className="mono rounded-full bg-emerald-600 px-2 py-0.5 text-[10px] text-white">{k}</span>
+                  ))}
+                </div>
+              )}
               <div className="mt-2 flex gap-2">
-                <button
-                  onClick={applyRecommendation}
-                  className="flex-1 rounded-md bg-emerald-600 py-1.5 text-[11px] font-medium text-white transition hover:bg-emerald-700"
-                >
-                  {tr("assist.apply")}
-                </button>
+                {rec.picks.length > 0 ? (
+                  <button
+                    onClick={applyPicks}
+                    disabled={pickSel.length === 0 || !onPick}
+                    className="flex-1 rounded-md bg-emerald-600 py-1.5 text-[11px] font-medium text-white transition hover:bg-emerald-700 disabled:opacity-50"
+                  >
+                    {tr("assist.showPicks", { n: pickSel.length })}
+                  </button>
+                ) : (
+                  <button
+                    onClick={applyKeywords}
+                    className="flex-1 rounded-md bg-emerald-600 py-1.5 text-[11px] font-medium text-white transition hover:bg-emerald-700"
+                  >
+                    {tr("assist.apply")}
+                  </button>
+                )}
+                {rec.picks.length > 0 && rec.keywords.length > 0 && (
+                  <button
+                    onClick={applyKeywords}
+                    className="rounded-md border border-emerald-400 px-3 py-1.5 text-[11px] text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950"
+                  >
+                    {tr("assist.showKeywords")}
+                  </button>
+                )}
                 <button
                   onClick={() => setRec(null)}
                   className="rounded-md border border-zinc-300 bg-white px-3 py-1.5 text-[11px] text-zinc-600 transition hover:bg-zinc-100 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:bg-zinc-800"

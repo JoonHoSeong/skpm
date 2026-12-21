@@ -22,10 +22,30 @@ const SYSTEM_PROMPT =
   "constraints), then narrow down. Explain your reasoning as you go — why you rule options in or out. " +
   "Keep each reply under 120 words. When you are confident, give a final recommendation: " +
   "summarize why the chosen skills fit, then end with a last line exactly " +
-  '"KEYWORDS: kw1, kw2, kw3" (2-5 short lowercase English keywords) that the client will use to filter the registry.';
+  '"KEYWORDS: kw1, kw2, kw3" (2-5 short lowercase English keywords) that the client will use to filter the registry. ' +
+  "If a CANDIDATES list is provided, after the KEYWORDS line also output a final line exactly " +
+  '"PICKS: id1, id2, id3" — the 2-5 best-matching candidate IDs for the user\'s need, chosen only from the CANDIDATES list.';
 
 const MAX_MESSAGES = 24;
 const MAX_CONTENT = 4000;
+const MAX_CANDIDATES = 40;
+const MAX_DESC = 200;
+
+type Candidate = { id: string; description: string };
+
+function parseCandidates(raw: unknown): Candidate[] {
+  if (!Array.isArray(raw)) return [];
+  const out: Candidate[] = [];
+  for (const c of raw) {
+    if (!c || typeof c !== "object") continue;
+    const id = String((c as Record<string, unknown>).id ?? "").trim().slice(0, 200);
+    if (!id) continue;
+    const description = String((c as Record<string, unknown>).description ?? "").trim().slice(0, MAX_DESC);
+    if (!out.some(x => x.id === id)) out.push({ id, description });
+    if (out.length >= MAX_CANDIDATES) break;
+  }
+  return out;
+}
 
 export async function POST(req: Request) {
   const username = await currentUsername();
@@ -42,7 +62,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "잘못된 요청입니다." }, { status: 403 });
   }
 
-  const body = await req.json().catch(() => null) as { messages?: unknown; lang?: string } | null;
+  const body = await req.json().catch(() => null) as { messages?: unknown; lang?: string; candidates?: unknown } | null;
   const raw = body?.messages;
   if (!Array.isArray(raw) || raw.length === 0 || raw.length > MAX_MESSAGES ||
       raw.some(m => !m || typeof m !== "object" ||
@@ -57,10 +77,14 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "마지막 메시지는 사용자여야 합니다." }, { status: 400 });
   }
 
+  const candidates = parseCandidates(body?.candidates);
   let upstream: Response;
   try {
     const langName = promptLang(body?.lang);
-    upstream = await requestChat(cfg, SYSTEM_PROMPT + (langName ? ` Always reply in ${langName}.` : ""), turns, AbortSignal.timeout(90_000));
+    const sys = SYSTEM_PROMPT + (langName ? ` Always reply in ${langName}.` : "") +
+      (candidates.length ? "\n\nCANDIDATES (skills currently matching the user's search):\n" +
+        candidates.map(c => `- ${c.id}${c.description ? ": " + c.description : ""}`).join("\n") : "");
+    upstream = await requestChat(cfg, sys, turns, AbortSignal.timeout(90_000));
   } catch {
     return NextResponse.json({ error: "LLM 엔드포인트 연결 실패" }, { status: 502 });
   }
@@ -127,9 +151,22 @@ export async function POST(req: Request) {
               .filter(Boolean)
               .slice(0, 5)
           : [];
+        // PICKS는 후보 목록에 실제로 존재하는 ID만 남긴다 (환각 방지)
+        const pickLine = [...content.split("\n")]
+          .reverse()
+          .map(l => l.trim())
+          .find(l => /^PICKS:/i.test(l));
+        const validIds = new Set(candidates.map(c => c.id));
+        const picks = pickLine && candidates.length
+          ? pickLine.slice(6)
+              .split(/[,,]/)
+              .map(k => k.trim())
+              .filter(k => validIds.has(k))
+              .slice(0, 6)
+          : [];
         // 본문 없이 추론만 흘렀다면 추론 내용을 답변으로 승격 (빈 말풍선 방지)
         if (!content.trim() && reasoning.trim()) content = reasoning.trim();
-        if (keywords.length > 0) send({ type: "done", keywords });
+        if (keywords.length > 0 || picks.length > 0) send({ type: "done", keywords, picks });
         else send({ type: "done" });
       } catch (e) {
         send({ type: "error", message: `스트리밍 오류: ${(e as Error).message}` });

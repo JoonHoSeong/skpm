@@ -81,7 +81,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
   const [meta,setMeta]=useState<Manifest>();
   const [initCopied,setInitCopied]=useState(false);
   const [kind,setKind]=useState<Kind>(initialKind),[view,setView]=useState(initialView),[page,setPage]=useState(0);
-  const [channel,setChannel]=useState<Channel>("stable"),[search,setSearch]=useState(""),[sort,setSort]=useState("source"),[repoQuery,setRepoQuery]=useState(""),[aiKeywords,setAiKeywords]=useState<string[]>([]);
+  const [channel,setChannel]=useState<Channel>("stable"),[search,setSearch]=useState(""),[sort,setSort]=useState("source"),[repoQuery,setRepoQuery]=useState(""),[aiKeywords,setAiKeywords]=useState<string[]>([]),[picks,setPicks]=useState<string[]>([]);
   const [target,setTarget]=useState<Target>("codex"),[scope,setScope]=useState<"global"|"project">("project");
   const [current,setCurrent]=useState<Result|null>(null),[checked,setChecked]=useState<string[]>([]);
   const [selection,setSelection]=useState<Selected|null>(null);
@@ -139,6 +139,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
   const repoTerm=repoQuery.trim().toLowerCase();
   const terms=search.trim().toLowerCase().split(/\s+/);
   const entries=active.filter(m=>{
+    if(picks.length>0)return picks.includes(m.id);
     if(repoTerm){
       const providerHay=[m.source,repoLabel(m.upstream),m.upstream??"",m.author].join(" ").toLowerCase();
       if(!providerHay.includes(repoTerm))return false;
@@ -297,9 +298,17 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
     {view==="catalog"&&<>
       <div className="flex flex-wrap gap-x-4 gap-y-2">
         {kinds.map(k=><button key={k} aria-pressed={k===kind} className={"border-b-2 py-1 text-sm font-semibold "+(kind===k?"border-blue-600 text-blue-600 dark:text-blue-400":"border-transparent text-zinc-500")}
-          onClick={()=>{setKind(k);setRepoQuery("");reset();setSearch("")}}>{names[k]} <span className="mono text-xs">{all.filter(p=>p.kind===k).length}</span></button>)}
+          onClick={()=>{setKind(k);setRepoQuery("");reset();setSearch("");setPicks([])}}>{names[k]} <span className="mono text-xs">{all.filter(p=>p.kind===k).length}</span></button>)}
       </div>
-      {!adminMode&&<HelpAssistant onKeywords={kws=>{setAiKeywords(kws);setPage(0)}}/>}
+      {!adminMode&&<HelpAssistant
+        onKeywords={kws=>{setAiKeywords(kws);setPicks([]);setPage(0)}}
+        onPick={ids=>{setPicks(ids);setPage(0)}}
+        getCandidates={()=>aiKeywords.length?entries.slice(0,30).map(m=>({id:m.id,description:localizedDescription(m,locale).slice(0,140)})):[]}
+      />}
+      {picks.length>0&&<div className="flex flex-wrap items-center gap-2 rounded-md border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs dark:border-emerald-900 dark:bg-emerald-950/40">
+        <span className="text-emerald-800 dark:text-emerald-300">🤝 {l("도우미 추천","Assistant picks","アシスタントの推奨","助手推荐")} <b className="mono">{picks.length}</b>{l("개만 표시 중"," shown","件のみ表示"," 个")}</span>
+        <button type="button" onClick={()=>{setPicks([]);setPage(0)}} className="rounded border border-emerald-400 px-2 py-0.5 text-[11px] text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950">{l("전체 결과 보기","Show all results","すべて表示","显示全部")}</button>
+      </div>}
       <div className="flex flex-wrap gap-2">
         <input type="search" aria-label="Search" className={input+" flex-1 basis-48"} value={search} onChange={e=>{setSearch(e.target.value);setPage(0)}} placeholder={l("이름, 설명, 출처, 호스트로 검색","Search packages, authors and hosts","名前やツールで検索","搜索名称、来源、工具")}/>
         <div className="relative flex basis-56 items-center">
