@@ -210,6 +210,12 @@ export async function getLlmConfig(
   }
 }
 
+export async function deleteLlmConfig(username: string): Promise<void> {
+  await ensureSchema();
+  const db = await getDb();
+  await db.prepare("DELETE FROM llm_configs WHERE username = ?").bind(username).run();
+}
+
 /** 마스킹된 표시용 (마지막 4자리만) */
 export function maskKey(apiKey: string): string {
   return apiKey.length <= 8 ? "****" : "****" + apiKey.slice(-4);

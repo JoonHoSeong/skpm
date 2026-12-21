@@ -146,6 +146,8 @@ const ko: Dict = {
   "settings.llmKey": "API 키 (sk-...)",
   "settings.llmKeyExisting": "API 키 ({masked} — 변경 시에만 입력)",
   "settings.saveLlm": "LLM 설정 저장",
+  "settings.deleteLlm": "등록된 LLM 삭제",
+  "settings.deletedLlm": "✓ 등록된 LLM 설정을 삭제했습니다.",
   "settings.saved": "✓ 저장 완료 — AI 검색이 등록한 LLM을 사용합니다.",
   "settings.note": "참고: 등록한 키가 없으면 AI 검색은 Chrome 내장 AI(로컬 처리)로 동작합니다. 일반 검색(한글 동의어 포함)은 로그인과 무관하게 항상 사용 가능합니다.",
 
@@ -275,6 +277,8 @@ const en: Dict = {
   "settings.llmKey": "API key (sk-...)",
   "settings.llmKeyExisting": "API key ({masked} — fill in only to change)",
   "settings.saveLlm": "Save LLM settings",
+  "settings.deleteLlm": "Delete saved LLM",
+  "settings.deletedLlm": "✓ Deleted your saved LLM configuration.",
   "settings.saved": "✓ Saved — AI search now uses your LLM.",
   "settings.note": "Note: without a registered key, AI search falls back to Chrome built-in AI (local). Regular search (including Korean synonyms) always works without signing in.",
 
@@ -404,6 +408,8 @@ const ja: Dict = {
   "settings.llmKey": "API キー (sk-...)",
   "settings.llmKeyExisting": "API キー（{masked} — 変更時のみ入力）",
   "settings.saveLlm": "LLM 設定を保存",
+  "settings.deleteLlm": "登録済み LLM を削除",
+  "settings.deletedLlm": "✓ 登録済み LLM 設定を削除しました。",
   "settings.saved": "✓ 保存しました — AI 検索が登録した LLMを使用します。",
   "settings.note": "注: キーがない場合、AI 検索は Chrome 内蔵 AI（ローカル処理）で動作します。通常検索（韓国語同義語を含む）はログインなしでも常に使えます。",
 
@@ -533,6 +539,8 @@ const zh: Dict = {
   "settings.llmKey": "API 密钥 (sk-...)",
   "settings.llmKeyExisting": "API 密钥（{masked} — 仅修改时填写）",
   "settings.saveLlm": "保存 LLM 设置",
+  "settings.deleteLlm": "删除已注册 LLM",
+  "settings.deletedLlm": "✓ 已删除保存的 LLM 配置。",
   "settings.saved": "✓ 已保存 — AI 搜索将使用你注册的 LLM。",
   "settings.note": "注意：没有注册密钥时，AI 搜索回退到 Chrome 内置 AI（本地处理）。普通搜索（含韩语同义词）无需登录即可使用。",
 

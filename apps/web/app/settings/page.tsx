@@ -128,6 +128,29 @@ export default function SettingsPage() {
       if (res.ok) setApiKey("");
       const meRes = await fetch("/api/auth/me");
       setMe(await meRes.json());
+      window.dispatchEvent(new Event("skillbrew:session"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  async function deleteLlm() {
+    setBusy(true);
+    setLlmMsg(null);
+    try {
+      const res = await fetch("/api/ai/config", { method: "DELETE" });
+      if (!res.ok) {
+        const data = await res.json().catch(() => ({}));
+        setLlmMsg(data.error ?? "삭제에 실패했습니다.");
+        return;
+      }
+      setUrl("https://api.openai.com/v1");
+      setModel("gpt-4o-mini");
+      setApiKey("");
+      setLlmMsg(tr("settings.deletedLlm"));
+      const meRes = await fetch("/api/auth/me");
+      setMe(await meRes.json());
+      window.dispatchEvent(new Event("skillbrew:session"));
     } finally {
       setBusy(false);
     }
@@ -241,12 +264,24 @@ export default function SettingsPage() {
             className="mono mt-2 w-full rounded-md border border-violet-300 bg-white px-3 py-2 text-xs outline-none focus:border-violet-500 dark:border-violet-800 dark:bg-zinc-900"
           />
           {llmMsg && <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-300">{llmMsg}</p>}
-          <button
-            disabled={busy}
-            className="mt-3 w-full rounded-md bg-violet-600 py-2 text-sm font-medium text-white transition hover:bg-violet-700 disabled:opacity-50"
-          >
-            {tr("settings.saveLlm")}
-          </button>
+          <div className="mt-3 flex gap-2">
+            <button
+              disabled={busy}
+              className="flex-1 rounded-md bg-violet-600 py-2 text-sm font-medium text-white transition hover:bg-violet-700 disabled:opacity-50"
+            >
+              {tr("settings.saveLlm")}
+            </button>
+            {me.llm && (
+              <button
+                type="button"
+                disabled={busy}
+                onClick={deleteLlm}
+                className="rounded-md border border-red-300 bg-white px-4 py-2 text-sm font-medium text-red-600 transition hover:bg-red-50 disabled:opacity-50 dark:border-red-900 dark:bg-zinc-900 dark:text-red-400 dark:hover:bg-red-950/40"
+              >
+                {tr("settings.deleteLlm")}
+              </button>
+            )}
+          </div>
         </form>
       )}
 

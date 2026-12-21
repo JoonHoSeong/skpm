@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { currentUsername, getLlmSummary, setLlmConfig } from "@/lib/auth";
+import { currentUsername, deleteLlmConfig, getLlmSummary, setLlmConfig } from "@/lib/auth";
 
 /** 현재 LLM 설정 조회 (키 마스킹) */
 export async function GET() {
@@ -24,4 +24,12 @@ export async function POST(req: Request) {
   const result = await setLlmConfig(username, { url, model, apiKey });
   if (!result.ok) return NextResponse.json({ error: result.error }, { status: 400 });
   return NextResponse.json({ ok: true, llm: await getLlmSummary(username) });
+}
+
+/** 등록된 LLM 설정 삭제 */
+export async function DELETE() {
+  const username = await currentUsername();
+  if (!username) return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
+  await deleteLlmConfig(username);
+  return NextResponse.json({ ok: true, llm: null });
 }

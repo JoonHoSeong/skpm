@@ -97,14 +97,22 @@ export function AISearch({ onKeywords }: { onKeywords: (keywords: string[]) => v
         return;
       }
 
-      if (server.status === 401 || server.status === 502) {
+      let serverError: string | null = null;
+      if (server.status === 401) {
+        serverError = tr("ai.needLogin");
+        setError(serverError);
+      } else if (server.status === 502) {
         const data = (await server.json().catch(() => ({}))) as { error?: string };
-        setError(tr("ai.needLogin"));
+        serverError = data.error ?? "등록한 LLM 엔드포인트에 연결하지 못했습니다.";
+        setError(serverError);
       }
 
       // ---- 2순위: Chrome 내장 AI (로컬) ----
       const session = await getAISession();
-      if (!session) throw new Error("no session");
+      if (!session) {
+        if (serverError) return;
+        throw new Error("no session");
+      }
       const res = await session.prompt(nl.trim());
       const json = res.slice(res.indexOf("{"), res.lastIndexOf("}") + 1);
       const parsed = JSON.parse(json) as { keywords?: string[] };
