@@ -738,14 +738,6 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
         }}
       />
 
-      {/* 대화형 검색 도우미 */}
-      <HelpAssistant
-        onKeywords={(kws) => {
-          setAiKeywords(kws);
-          setLimit(PAGE);
-        }}
-      />
-
       {/* 검색창 */}
       <div className="sticky top-14 z-10 -mx-4 border-b border-zinc-200 bg-zinc-50/95 px-4 py-3 backdrop-blur dark:border-zinc-800 dark:bg-zinc-950/95">
         <div className="flex flex-wrap gap-2">
@@ -1004,6 +996,13 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
 
       {/* 카드 상세 모달 */}
       {detail && <SkillDetailModal skill={detail} onClose={() => setDetail(null)} />}
+      {/* 대화형 검색 도우미 (플로팅 챗 창) */}
+      <HelpAssistant
+        onKeywords={(kws) => {
+          setAiKeywords(kws);
+          setLimit(PAGE);
+        }}
+      />
     </section>
   );
 }
