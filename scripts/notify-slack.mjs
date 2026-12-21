@@ -5,6 +5,29 @@ function readArg(flag, fallback = "") {
   return idx !== -1 && process.argv[idx + 1] !== undefined ? process.argv[idx + 1] : fallback;
 }
 
+function chunkLinesToBlocks(text, maxChars = 2800) {
+  const blocks = [];
+  let current = "";
+  for (const rawLine of text.split("\n")) {
+    const line = rawLine.length > maxChars ? rawLine.slice(0, maxChars - 1) + "…" : rawLine;
+    const candidate = current ? `${current}\n${line}` : line;
+    if (candidate.length > maxChars && current) {
+      blocks.push({ type: "section", text: { type: "mrkdwn", text: current } });
+      current = line;
+    } else {
+      current = candidate;
+    }
+  }
+  if (current) {
+    blocks.push({ type: "section", text: { type: "mrkdwn", text: current } });
+  }
+  return blocks;
+}
+
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
 const webhookUrl = (process.env.SLACK_WEBHOOK_URL ?? "").trim();
 if (!webhookUrl) {
   console.log("SLACK_WEBHOOK_URL not set; skipping Slack notification.");
@@ -31,7 +54,7 @@ const deployLabels = {
 };
 const deployText = deployLabels[deployStatus] ?? (deployStatus || "—");
 
-const blocks = [
+const headerBlocks = [
   {
     type: "header",
     text: {
@@ -49,43 +72,62 @@ const blocks = [
   },
 ];
 
-if (summaryFile && existsSync(summaryFile)) {
-  const summary = readFileSync(summaryFile, "utf8").trim();
-  if (summary) {
-    blocks.push({
-      type: "section",
-      text: {
-        type: "mrkdwn",
-        text: summary.slice(0, 2900),
-      },
-    });
-  }
-}
-
 const links = [];
 if (runUrl) links.push(`<${runUrl}|Actions 로그>`);
 if (prUrl) links.push(`<${prUrl}|생성된 PR>`);
 if (siteUrl) links.push(`<${siteUrl}|라이브 사이트>`);
 if (links.length > 0) {
-  blocks.push({
+  headerBlocks.push({
     type: "context",
     elements: [{ type: "mrkdwn", text: links.join("  ·  ") }],
   });
 }
 
-const res = await fetch(webhookUrl, {
-  method: "POST",
-  headers: { "Content-Type": "application/json" },
-  body: JSON.stringify({
-    text: `${statusEmoji} ${title} — ${status} / ${deployText}`,
-    blocks,
-  }),
-});
-
-if (!res.ok) {
-  const body = await res.text().catch(() => "");
-  console.error(`Slack notification failed: HTTP ${res.status} ${body}`);
-  process.exit(1);
+let summaryBlocks = [];
+if (summaryFile && existsSync(summaryFile)) {
+  const summary = readFileSync(summaryFile, "utf8").trim();
+  if (summary) {
+    summaryBlocks = chunkLinesToBlocks(summary, 2800);
+  }
 }
 
-console.log("Slack notification sent.");
+const MAX_BLOCKS = 40;
+const firstCapacity = Math.max(1, MAX_BLOCKS - headerBlocks.length);
+const payloads = [];
+payloads.push({
+  text: `${statusEmoji} ${title} — ${status} / ${deployText}`,
+  blocks: [...headerBlocks, ...summaryBlocks.slice(0, firstCapacity)],
+});
+
+const remaining = summaryBlocks.slice(firstCapacity);
+const followChunkSize = MAX_BLOCKS - 1;
+const totalMessages = 1 + Math.ceil(remaining.length / followChunkSize);
+for (let i = 0; i < remaining.length; i += followChunkSize) {
+  const part = 2 + Math.floor(i / followChunkSize);
+  payloads.push({
+    text: `${title} (계속 ${part}/${totalMessages})`,
+    blocks: [
+      {
+        type: "context",
+        elements: [{ type: "mrkdwn", text: `*(계속 ${part}/${totalMessages})*` }],
+      },
+      ...remaining.slice(i, i + followChunkSize),
+    ],
+  });
+}
+
+for (let i = 0; i < payloads.length; i++) {
+  if (i > 0) await sleep(350);
+  const res = await fetch(webhookUrl, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(payloads[i]),
+  });
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    console.error(`Slack notification failed on part ${i + 1}/${payloads.length}: HTTP ${res.status} ${body}`);
+    process.exit(1);
+  }
+}
+
+console.log(`Slack notification sent (${payloads.length} message${payloads.length === 1 ? "" : "s"}).`);
