@@ -1,12 +1,13 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import {providers, providerIds, providerFor, liteBase, type Provider} from "@/lib/llm-providers";
 import { useI18n } from "@/lib/i18n";
 
 interface Me {
   loggedIn: boolean;
   username?: string;
-  llm?: { url: string; model: string; apiKeyMasked: string } | null;
+  llm?: { provider?: Provider; url: string; model: string; apiKeyMasked: string } | null;
 }
 
 interface TelemetryState {
@@ -25,6 +26,7 @@ export default function SettingsPage() {
   const [busy, setBusy] = useState(false);
 
   // LLM 설정 폼
+  const [provider,setProvider]=useState<Provider>("openai");
   const [url, setUrl] = useState("https://api.openai.com/v1");
   const [model, setModel] = useState("gpt-4o-mini");
   const [apiKey, setApiKey] = useState("");
@@ -48,6 +50,7 @@ export default function SettingsPage() {
       .then((data: Me) => {
         setMe(data);
         if (data.llm) {
+          setProvider((data.llm.provider??providerFor(data.llm.url)));
           setUrl(data.llm.url);
           setModel(data.llm.model);
         }
@@ -73,6 +76,7 @@ export default function SettingsPage() {
       const meRes = await fetch("/api/auth/me");
       const nextMe: Me = await meRes.json();
       setMe(nextMe);
+      setProvider(nextMe.llm ? (nextMe.llm.provider??providerFor(nextMe.llm.url)) : "openai");
       setUrl(nextMe.llm?.url ?? "https://api.openai.com/v1");
       setModel(nextMe.llm?.model ?? "gpt-4o-mini");
       setApiKey("");
@@ -119,6 +123,15 @@ export default function SettingsPage() {
     }
   }
 
+  function selectProvider(id: Provider) {
+    const stored = me?.llm && (me.llm.provider??providerFor(me.llm.url))===id ? me.llm : null;
+    setProvider(id);
+    setUrl(stored?.url ?? (id==="litellm" ? process.env.NEXT_PUBLIC_LITELLM_URL??"" : providers[id].url));
+    setModel(stored?.model ?? providers[id].models[0] ?? "");
+    setApiKey("");
+    setLlmMsg(null);
+  }
+
   async function verifyLlm(testOnly: boolean) {
     setBusy(true);
     setLlmMsg(tr("check.checking"));
@@ -126,7 +139,7 @@ export default function SettingsPage() {
       const res = await fetch("/api/ai/config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, model, apiKey, testOnly }),
+        body: JSON.stringify({ provider, url, model, apiKey, testOnly }),
       });
       const data = await res.json();
       setLlmMsg(tr("check." + (data.code ?? "network")));
@@ -153,6 +166,7 @@ export default function SettingsPage() {
         setLlmMsg(data.error ?? "삭제에 실패했습니다.");
         return;
       }
+      setProvider("openai");
       setUrl("https://api.openai.com/v1");
       setModel("gpt-4o-mini");
       setApiKey("");
@@ -252,17 +266,34 @@ export default function SettingsPage() {
           {me.llm && (
             <p className="mt-2 rounded bg-violet-100 px-2 py-1 text-[11px] text-violet-800 dark:bg-violet-900 dark:text-violet-300">
               {tr("settings.llmSaved")} <span className="mono">{me.llm.url}</span> ·{" "}
-              <span className="mono">{me.llm.model}</span> · 키 {me.llm.apiKeyMasked}
+              <span className="mono">{me.llm.model}</span> · {me.llm.apiKeyMasked}
             </p>
           )}
-          <input
+          <label htmlFor="llm-provider" className="mt-3 block text-xs font-medium">{tr("llm.provider")}</label>
+          <select id="llm-provider" disabled={busy} value={provider}
+            onChange={e=>selectProvider(e.target.value as Provider)}
+            className="mt-1 w-full rounded-md border border-violet-300 bg-white px-3 py-2 text-sm dark:border-violet-800 dark:bg-zinc-900">
+            {providerIds.map(id=><option key={id} value={id}>{id==="custom"?tr("llm.custom"):providers[id].name}</option>)}
+          </select>
+          {provider==="codex" && <p className="mt-2 text-xs">{tr("llm.codex")}</p>}
+          {provider==="litellm" && <p className="mt-2 text-xs">{tr("llm.proxy")}</p>}
+          {provider==="custom" || provider==="litellm" ? <input
+            onBlur={()=>{if(provider==="litellm")setUrl(liteBase(url))}}
+            aria-label={tr("settings.llmUrl")}
             disabled={busy}
             value={url}
-            onChange={(e) => setUrl(e.target.value)}
-            placeholder={tr("settings.llmUrl")}
+            onChange={(e) => {setUrl(e.target.value);setApiKey("")}}
+            placeholder={provider==="litellm"?"https://litellm.example.com/v1":tr("settings.llmUrl")}
             className="mono mt-3 w-full rounded-md border border-violet-300 bg-white px-3 py-2 text-xs outline-none focus:border-violet-500 dark:border-violet-800 dark:bg-zinc-900"
-          />
+          /> : <p className="mono mt-1 break-all text-[11px] text-zinc-600 dark:text-zinc-400">{url}</p>}
+          <label htmlFor="llm-model" className="mt-3 block text-xs font-medium">{tr("llm.model")}</label>
+          <div className="mt-1 flex flex-wrap gap-1">
+            {providers[provider].models.map(id=><button type="button" key={id} disabled={busy}
+              onClick={()=>{setModel(id);setLlmMsg(null)}} aria-pressed={model===id}
+              className="break-all rounded border border-violet-300 px-2 py-1 text-xs aria-pressed:bg-violet-700 aria-pressed:text-white">{id}</button>)}
+          </div>
           <input
+            id="llm-model"
             disabled={busy}
             value={model}
             onChange={(e) => setModel(e.target.value)}
@@ -272,9 +303,11 @@ export default function SettingsPage() {
           <input
             type="password"
             disabled={busy}
+            aria-label={tr("settings.llmKey")}
+            autoComplete="off"
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}
-            placeholder={me.llm ? tr("settings.llmKeyExisting", { masked: me.llm.apiKeyMasked }) : tr("settings.llmKey")}
+            placeholder={me.llm && url===me.llm.url ? tr("settings.llmKeyExisting", { masked: me.llm.apiKeyMasked }) : tr("settings.llmKey")}
             className="mono mt-2 w-full rounded-md border border-violet-300 bg-white px-3 py-2 text-xs outline-none focus:border-violet-500 dark:border-violet-800 dark:bg-zinc-900"
           />
           {llmMsg && <p role="status" className="mt-2 text-xs text-zinc-600 dark:text-zinc-300">{llmMsg}</p>}

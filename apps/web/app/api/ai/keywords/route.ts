@@ -1,3 +1,5 @@
+import { providerFor } from "@/lib/llm-providers";
+import { readDelta, requestModel } from "@/lib/llm-stream";
 import { NextResponse } from "next/server";
 import { currentUsername, getLlmConfig } from "@/lib/auth";
 
@@ -29,34 +31,11 @@ export async function POST(req: Request) {
 
   let upstream: Response;
   try {
-    upstream = await fetch(`${cfg.url}/chat/completions`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${cfg.apiKey}`,
-      },
-      body: JSON.stringify({
-        model: cfg.model,
-        temperature: 0,
-        stream: true,
-        messages: [
-          {
-            role: "system",
-            content:
-              "You convert user queries into 2-5 SHORT English search keywords (1-2 words each, lowercase) " +
-              "for an AI agent skill registry. Broad terms first. " +
-              'Reply ONLY with JSON: {"keywords": ["kw1", "kw2", ...]}',
-          },
-          { role: "user", content: query.trim() },
-        ],
-      }),
-      signal: AbortSignal.timeout(60_000),
-    });
-  } catch (e) {
-    return NextResponse.json(
-      { error: `LLM 엔드포인트 연결 실패: ${(e as Error).message}` },
-      { status: 502 }
-    );
+    upstream = await requestModel(cfg,
+      'Convert the query into 2-5 short lowercase English keywords for an AI agent skill registry. Broad terms first. Return only JSON {"keywords":["kw1","kw2"]}.',
+      query.trim(), AbortSignal.timeout(60_000));
+  } catch {
+    return NextResponse.json({error:"LLM 엔드포인트 연결 실패"},{status:502});
   }
 
   if (!upstream.ok || !upstream.body) {
@@ -94,16 +73,13 @@ export async function POST(req: Request) {
             const payload = t.slice(5).trim();
             if (payload === "[DONE]") continue;
             try {
-              const j = JSON.parse(payload) as {
-                choices?: { delta?: { content?: string } }[];
-              };
-              const delta = j.choices?.[0]?.delta?.content;
+              const delta = readDelta(providerFor(cfg.url),payload);
               if (delta) {
                 content += delta;
                 send({ type: "delta", text: delta });
               }
-            } catch {
-              // SSE 청크 파싱 실패 무시
+            } catch (error) {
+              if (!(error instanceof SyntaxError)) throw error;
             }
           }
         }

@@ -1,3 +1,5 @@
+import { providerFor, providers, liteBase } from "./llm-providers";
+import { readDelta, requestModel } from "./llm-stream";
 import type { LlmConfig } from "./auth";
 
 export function endpoint(raw: string) {
@@ -16,14 +18,7 @@ export async function checkLlm(cfg: LlmConfig, request = fetch) {
   if (!base) return "url";
   const signal = AbortSignal.timeout(20000);
   try {
-    const res = await request(base + "/chat/completions", {
-      method: "POST", redirect: "error", signal, cache: "no-store",
-      headers: { "Content-Type": "application/json", Authorization: "Bearer " + cfg.apiKey },
-      body: JSON.stringify({
-        model: cfg.model, temperature: 0, stream: true,
-        messages: [{role:"system",content:"Reply with only OK."},{role:"user",content:"Connection test"}]
-      })
-    });
+    const res = await requestModel({...cfg,url:base},"Reply with only OK.","Connection test",signal,request);
     if (!res.ok) {
       await res.body?.cancel();
       if ([401,403].includes(res.status)) return "auth";
@@ -47,7 +42,7 @@ export async function checkLlm(cfg: LlmConfig, request = fetch) {
           if (!line.startsWith("data:")) continue;
           const payload = line.slice(5).trim();
           if (payload === "[DONE]") return "format";
-          const delta = JSON.parse(payload).choices?.[0]?.delta?.content;
+          const delta = readDelta(providerFor(base),payload);
           if (typeof delta === "string" && delta.trim()) return "ok";
         }
       }
@@ -62,11 +57,16 @@ export async function checkLlm(cfg: LlmConfig, request = fetch) {
 
 export async function verifyConfig(input: unknown, load:()=>Promise<LlmConfig|null>, save:(cfg:LlmConfig)=>Promise<{ok:boolean}>, request=fetch) {
   if (!input || typeof input !== "object") return "input";
-  const {url,model,apiKey,testOnly=false} = input as Record<string,unknown>;
+  const {provider,url,model,apiKey,testOnly=false} = input as Record<string,unknown>;
   if(typeof url!=="string"||url.length>2048||typeof model!=="string"||!model.trim()||model.length>250||
     typeof apiKey!=="string"||apiKey.length>8192||typeof testOnly!=="boolean")return "input";
-  const base = endpoint(url);
+  const base = endpoint(provider==="litellm"?liteBase(url):url);
   if(!base)return "url";
+  const inferred=providerFor(base);
+  const selected=provider==="litellm"||provider==="custom"?provider:inferred;
+  if(provider!==undefined && provider!==selected)return "url";
+  if(selected!==inferred && !((selected==="litellm"||selected==="custom")&&(inferred==="litellm"||inferred==="custom")))return "url";
+  if(base===providers.gemini.url && !/^[a-zA-Z0-9][a-zA-Z0-9._-]*$/.test(model.trim()))return "model";
   let key=apiKey.trim();
   if(!key){
     const stored=await load();
@@ -74,7 +74,7 @@ export async function verifyConfig(input: unknown, load:()=>Promise<LlmConfig|nu
     if(!stored || endpoint(stored.url)!==base)return "key";
     key=stored.apiKey;
   }
-  const cfg={url:base,model:model.trim(),apiKey:key};
+  const cfg={provider:selected,url:base,model:model.trim(),apiKey:key};
   const result=await checkLlm(cfg,request);
   if(result!=="ok"||testOnly)return result;
   return (await save(cfg)).ok?"saved":"storage";

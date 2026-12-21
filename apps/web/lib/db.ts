@@ -48,6 +48,10 @@ export async function ensureSchema(): Promise<void> {
       api_key_enc TEXT NOT NULL,
       updated_at TEXT NOT NULL
     )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS llm_providers (
+      username TEXT PRIMARY KEY REFERENCES llm_configs(username) ON DELETE CASCADE,
+      provider TEXT NOT NULL
+    )`),
   ]);
   schemaReady = true;
 }

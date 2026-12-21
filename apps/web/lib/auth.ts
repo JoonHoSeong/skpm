@@ -1,3 +1,4 @@
+import {providerFor, type Provider} from "./llm-providers";
 /**
  * 인증 — Cloudflare D1 사용자 저장 + HMAC 서명 세션 쿠키
  *
@@ -16,6 +17,7 @@ const SESSION_DAYS = 7;
 const PBKDF2_ITERATIONS = 100_000;
 
 export interface LlmConfig {
+  provider?: Provider;
   url: string; // OpenAI 호환 베이스 URL (예: https://api.openai.com/v1)
   model: string;
   apiKey: string; // 복호화된 원본 (서버 내부 전용)
@@ -149,7 +151,7 @@ export const SESSION_MAX_AGE = SESSION_DAYS * 86400;
 // ---------------------------------------------------------------
 export async function setLlmConfig(
   username: string,
-  cfg: { url: string; model: string; apiKey: string }
+  cfg: LlmConfig
 ): Promise<{ ok: boolean; error?: string }> {
   if (!/^https?:\/\/.+/.test(cfg.url)) {
     return { ok: false, error: "URL 형식이 올바르지 않습니다." };
@@ -168,7 +170,7 @@ export async function setLlmConfig(
     return { ok: false, error: "사용자를 찾을 수 없습니다." };
   }
 
-  await db
+  await db.batch([db
     .prepare(
       `INSERT INTO llm_configs (username, url, model, api_key_enc, updated_at)
        VALUES (?, ?, ?, ?, ?)
@@ -184,8 +186,10 @@ export async function setLlmConfig(
       cfg.model.trim(),
       encrypt(cfg.apiKey.trim()),
       new Date().toISOString()
-    )
-    .run();
+    ),
+    db.prepare("INSERT OR REPLACE INTO llm_providers (username,provider) VALUES (?,?)")
+      .bind(username,cfg.provider??providerFor(cfg.url))
+  ]);
   return { ok: true };
 }
 
@@ -195,12 +199,13 @@ export async function getLlmConfig(
   await ensureSchema();
   const db = await getDb();
   const row = await db
-    .prepare("SELECT url, model, api_key_enc FROM llm_configs WHERE username = ?")
+    .prepare("SELECT url, model, api_key_enc, provider FROM llm_configs LEFT JOIN llm_providers USING(username) WHERE username = ?")
     .bind(username)
-    .first<{ url: string; model: string; api_key_enc: string }>();
+    .first<{ url: string; model: string; api_key_enc: string; provider: Provider|null }>();
   if (!row) return null;
   try {
     return {
+      provider: row.provider??providerFor(row.url),
       url: String(row.url),
       model: String(row.model),
       apiKey: decrypt(String(row.api_key_enc)),
@@ -224,8 +229,8 @@ export function maskKey(apiKey: string): string {
 /** 로그인한 사용자의 LLM 설정 요약 (키는 마스킹, 원문 노출 없음) */
 export async function getLlmSummary(
   username: string
-): Promise<{ url: string; model: string; apiKeyMasked: string } | null> {
+): Promise<{ provider: Provider; url: string; model: string; apiKeyMasked: string } | null> {
   const cfg = await getLlmConfig(username);
   if (!cfg) return null;
-  return { url: cfg.url, model: cfg.model, apiKeyMasked: maskKey(cfg.apiKey) };
+  return { provider: cfg.provider??providerFor(cfg.url), url: cfg.url, model: cfg.model, apiKeyMasked: maskKey(cfg.apiKey) };
 }
