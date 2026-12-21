@@ -10,12 +10,14 @@
     "./v2": "./src/v2.ts",
     "./hosts": "./src/hosts.ts",
     "./starter": "./src/starter.ts",
+    "./descriptions": "./src/descriptions.ts",
+    "./description-cache.json": "./description-cache.json",
     "./contracts": "./src/contracts.ts",
     "./registry.json": "./registry.json",
     "./skills/*": "./skills/*"
   },
   "scripts": {
-    "test": "tsx src/validate.ts",
+    "test": "tsx src/validate.ts && node --import tsx --test scripts/descriptions.test.mts",
     "compare:ecc": "node --import tsx scripts/compare-ecc.mts",
     "sync:catalog": "tsx scripts/sync-catalog.mts",
     "sync": "node scripts/sync-upstream.mjs",

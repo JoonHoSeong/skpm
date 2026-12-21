@@ -43,8 +43,8 @@ const ko: Dict = {
 
   "stats.skills": "전체 패키지",
   "stats.skills.tip": "검증된 GitHub 출처에서 자동 수집한 스킬·에이전트·규칙·명령·Hook·MCP 전체 개수입니다.",
-  "stats.korean": "한국어 요약",
-  "stats.korean.tip": "현재 선택한 언어(한국어)로 설명이 제공되는 패키지 수입니다.",
+  "stats.korean": "한국어 번역률",
+  "stats.korean.tip": "전체 패키지 중 한국어 설명이 있는 비율입니다.",
   "stats.categories": "카테고리",
   "stats.categories.tip": "스킬이 태그로 분류된 주제의 수입니다. 보안, 테스트, 디자인, 데이터, 과학 등의 카테고리가 있으며 검색창 아래 칩으로 필터링할 수 있습니다.",
   "stats.sources": "검증된 출처",
@@ -174,8 +174,8 @@ const en: Dict = {
 
   "stats.skills": "Total packages",
   "stats.skills.tip": "Total skills, agents, rules, commands, hooks, and MCP servers auto-collected from verified GitHub sources.",
-  "stats.korean": "English summaries",
-  "stats.korean.tip": "Number of packages with descriptions available in your selected language (English).",
+  "stats.korean": "English coverage",
+  "stats.korean.tip": "Percentage of all packages with English descriptions.",
   "stats.categories": "Categories",
   "stats.categories.tip": "Number of topics skills are tagged with — security, testing, design, data, science, and more. Filter via the chips under the search box.",
   "stats.sources": "Verified sources",
@@ -305,8 +305,8 @@ const ja: Dict = {
 
   "stats.skills": "全パッケージ",
   "stats.skills.tip": "検証済みの GitHub ソースから自動収集したスキル・エージェント・ルール・コマンド・Hook・MCP の合計数です。",
-  "stats.korean": "日本語サマリー",
-  "stats.korean.tip": "現在選択中の言語（日本語）で説明が表示されるパッケージ数です。",
+  "stats.korean": "日本語翻訳率",
+  "stats.korean.tip": "全パッケージのうち日本語の説明がある割合です。",
   "stats.categories": "カテゴリ",
   "stats.categories.tip": "スキルに付けられたタグの主題数です。セキュリティ、テスト、デザイン、データ、科学など。",
   "stats.sources": "検証済みソース",
@@ -436,8 +436,8 @@ const zh: Dict = {
 
   "stats.skills": "全部软件包",
   "stats.skills.tip": "从经过验证的 GitHub 来源自动收集的技能、智能体、规则、命令、Hook 和 MCP 总数。",
-  "stats.korean": "中文摘要",
-  "stats.korean.tip": "当前所选语言（中文）下已提供说明的软件包数量。",
+  "stats.korean": "中文翻译率",
+  "stats.korean.tip": "全部软件包中提供中文说明的比例。",
   "stats.categories": "分类",
   "stats.categories.tip": "技能标签所涵盖的主题数量：安全、测试、设计、数据、科学等。可在搜索框下方的芯片中筛选。",
   "stats.sources": "已验证来源",

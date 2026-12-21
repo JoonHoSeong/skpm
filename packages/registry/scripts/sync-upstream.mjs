@@ -400,6 +400,9 @@ async function main() {
       description:
         (existing?.description || cand.description || fm.description || extractDescription(files[0].content)).trim() ||
         extractDescription(files[0].content),
+      descriptionKo: existing?.descriptionKo,
+      descriptionJa: existing?.descriptionJa,
+      descriptionZh: existing?.descriptionZh,
       longDescription: existing?.longDescription,
       tags: existing?.tags ?? [...new Set([...(cand.tags ?? []), "community"])],
       author: cand.repo.split("/")[0],

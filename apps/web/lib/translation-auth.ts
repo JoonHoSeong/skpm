@@ -1,0 +1,38 @@
+import {createPublicKey,verify,type JsonWebKey} from "node:crypto";
+
+const issuer="https://token.actions.githubusercontent.com";
+const repository="JoonHoSeong/skpm";
+const ref="refs/heads/main";
+const workflow=repository+"/.github/workflows/sync-registry.yml@"+ref;
+export const audience="https://skillbrew.slothprogrammer.cloud/api/ai/translate";
+type SigningKey=JsonWebKey & {kid:string};
+let cached:{until:number;keys:SigningKey[]}|undefined;
+
+async function githubKeys(){
+  if(cached && cached.until>Date.now())return cached.keys;
+  const response=await fetch(issuer+"/.well-known/jwks",{redirect:"error",signal:AbortSignal.timeout(8000)});
+  if(!response.ok)throw Error("Signing keys unavailable");
+  const {keys}=await response.json() as {keys:SigningKey[]};
+  cached={until:Date.now()+300000,keys};
+  return keys;
+}
+
+export async function authorizedSync(header:string|null,loadKeys=githubKeys){
+  if(!header?.startsWith("Bearer ")||header.length>16384)return false;
+  const parts=header.slice(7).split(".");
+  if(parts.length!==3)return false;
+  const [head,body,sig]=parts;
+  let h,p;
+  try{
+    h=JSON.parse(Buffer.from(head,"base64url").toString());
+    p=JSON.parse(Buffer.from(body,"base64url").toString());
+  }catch{return false;}
+  const now=Date.now()/1000;
+  if(h?.alg!=="RS256"||typeof h.kid!=="string"||p?.iss!==issuer||p.aud!==audience||
+    p.repository!==repository||p.ref!==ref||p.workflow_ref!==workflow||
+    !["schedule","workflow_dispatch"].includes(p.event_name)||
+    !Number.isFinite(p.exp)||p.exp<=now||!Number.isFinite(p.nbf)||p.nbf>now+30)return false;
+  const key=(await loadKeys()).find(k=>k.kid===h.kid&&k.kty==="RSA");
+  if(!key)return false;
+  return verify("RSA-SHA256",Buffer.from(head+"."+body),createPublicKey({key,format:"jwk"}),Buffer.from(sig,"base64url"));
+}

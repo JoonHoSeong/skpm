@@ -1,3 +1,4 @@
+import { readDescription } from "./frontmatter.mts";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import {
   canonical,
@@ -462,7 +463,7 @@ async function syncClaudePlugins(src: CatalogSource) {
         parsed = null;
       }
       if (!parsed || parsed.name !== id) {
-        const descMatch = /^description:\s*(.+)$/m.exec(content)?.[1]?.trim().replace(/^["']|["']$/g, "");
+        const descMatch = readDescription(content);
         const heading = /^#\s+(.+)$/m.exec(content)?.[1]?.trim();
         const body = content.replace(/^---\s*\n[\s\S]*?\n---\s*\n?/, "");
         const bodyLine = body.split("\n").find((l) => l.trim() && !l.startsWith("#") && !l.startsWith("---"));
@@ -536,7 +537,7 @@ async function syncClaudePlugins(src: CatalogSource) {
       const parts = rel.split("/");
       const id = normalizeId(parts[parts.length - 2] ?? "skill");
       const desc =
-        /^description:\s*(.+)$/m.exec(content)?.[1]?.trim().replace(/^["']|["']$/g, "") ??
+        readDescription(content) ??
         /^#\s+(.+)$/m.exec(content)?.[1]?.trim() ??
         id;
       const files = { "SKILL.md": content, LICENSE: lic.text };
@@ -663,7 +664,7 @@ async function syncCursorRules(src: CatalogSource) {
       const rawName = parts.length >= 3 && !parts[2].startsWith(".") ? `${parts[1]}-${parts[2]}` : parts[1];
       const id = normalizeId(rawName.replace(/\.(?:mdc|md)$/i, ""));
       const heading =
-        /^description:\s*(.+)$/m.exec(content)?.[1]?.trim().replace(/^["']|["']$/g, "") ??
+        readDescription(content) ??
         /^#\s+(.+)$/m.exec(content)?.[1]?.trim() ??
         id;
       const files = { "RULE.md": content, LICENSE: licenseText };
@@ -710,8 +711,8 @@ async function syncAgencyAgents(src: CatalogSource) {
         parsed = parseAgent(content);
       } catch {
         const title = /^#\s+(.+)$/m.exec(content)?.[1]?.trim() ?? id;
-        const bodyLines = content.split("\n").filter((l) => l.trim() && !l.startsWith("#") && !l.startsWith("---"));
-        const desc = (bodyLines[0] ?? title).replace(/[*_`]/g, "").trim().slice(0, 240) || id;
+        const bodyLines = content.replace(/^---\s*\n[\s\S]*?\n---\s*\n?/, "").split("\n").filter((l) => l.trim() && !l.startsWith("#") && !l.startsWith("---"));
+        const desc = (readDescription(content) ?? bodyLines[0] ?? title).replace(/[*_`]/g, "").trim().slice(0, 240) || id;
         agentBody = `---\nname: ${id}\ndescription: ${JSON.stringify(desc)}\n---\n\n${content}`;
         parsed = parseAgent(agentBody);
       }

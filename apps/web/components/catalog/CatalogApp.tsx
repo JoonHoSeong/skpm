@@ -1,7 +1,8 @@
 "use client";
 
+import {coverage,descriptions,seed,usable,type Dictionary} from "@skillbrew/registry/descriptions";
 import Link from "next/link";
-import { useEffect,useState } from "react";
+import { useEffect,useState,useMemo } from "react";
 import { Definition, accessSummary, keyOf, mappedLegacy, withPackageId, kinds, SUPPORTED_TARGETS, type Channel,type Kind,type Manifest,type Target } from "@skillbrew/registry/contracts";
 import { compatibility } from "@skillbrew/registry/hosts";
 import { api,badge,button,code,danger,input,muted,panel,primary,request,saveFile,useLabel,type Detail,type Legacy,type Result,type Selected,type Workspace } from "./ui";
@@ -25,18 +26,6 @@ function repoLabel(upstream?:string){
     }
     return u.hostname;
   }catch{return ""}
-}
-function localizedDescription(m:Result,locale:Locale){
-  if(locale==="ko")return m.descriptionKo||m.description;
-  if(locale==="ja")return m.descriptionJa||m.description;
-  if(locale==="zh")return m.descriptionZh||m.description;
-  return m.description;
-}
-function hasLocalizedDescription(m:Result,locale:Locale){
-  if(locale==="ko")return Boolean(m.descriptionKo||/[가-힣]/.test(m.description));
-  if(locale==="ja")return Boolean(m.descriptionJa||/[\u3040-\u30ff]/.test(m.description));
-  if(locale==="zh")return Boolean(m.descriptionZh||/[\u4e00-\u9fff]/.test(m.description));
-  return Boolean(m.description.trim());
 }
 function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],staticItems:Manifest[],meta?:Manifest) {
   const byId=new Map<string,Result>();
@@ -65,7 +54,7 @@ function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],staticItems:M
         if(!repo||!candRepo||candRepo===repo)old=candidate;
       }
     }
-    const description=old&&/[가-힣]/.test(old.description)&&!/[가-힣]/.test(m.description)?old.description:m.description;
+    const description=usable(m.description)?m.description:old?.description??m.description;
     const mergedDate=date||old?.date||"";
     const descriptionKo=old?.descriptionKo;
     const descriptionJa=old?.descriptionJa;
@@ -88,6 +77,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
   const l=useLabel();
   const {t,locale}=useI18n();
   const [ws,setWs]=useState<Workspace|null>(null),[legacy,setLegacy]=useState<Legacy[]>([]),[staticItems,setStaticItems]=useState<Manifest[]>([]);
+  const [translations,setTranslations]=useState<Dictionary>({});
   const [meta,setMeta]=useState<Manifest>();
   const [initCopied,setInitCopied]=useState(false);
   const [kind,setKind]=useState<Kind>(initialKind),[view,setView]=useState(initialView),[page,setPage]=useState(0);
@@ -125,7 +115,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
     setLoading(true);
     await reload();
     await Promise.all([
-      request<{skills:Legacy[];meta:Manifest}>("/api/library").then(lib=>{setLegacy(lib.skills);setMeta(lib.meta)}).catch(e=>setError(String(e))),
+      request<{translations:Dictionary;skills:Legacy[];meta:Manifest}>("/api/library").then(lib=>{setTranslations(lib.translations??{});setLegacy(lib.skills);setMeta(lib.meta)}).catch(e=>setError(String(e))),
       request<{items?:Manifest[]}>("/catalog.json").then(c=>setStaticItems(c.items??[])).catch(()=>{}),
     ]);
     setLoading(false);
@@ -136,7 +126,13 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
     if(sp)setRepoQuery(sp);
     void start();
   },[]);
-  const all=results(ws,channel,legacy,staticItems,meta);
+  const all=useMemo(()=>results(ws,channel,legacy,staticItems,meta),[ws,channel,legacy,staticItems,meta]);
+  const cache=useMemo(()=>seed(Object.assign(Object.create(null),structuredClone(translations)),legacy),[translations,legacy]);
+  const localized=useMemo(()=>new Map(all.map(m=>[m.description,descriptions(m.description,cache)])),[all,cache]);
+  function localizedDescription(m:Result,language:Locale){
+    const row=localized.get(m.description);
+    return row?.[language]||row?.en||(usable(m.description)?m.description:m.id);
+  }
   const admin=ws?.role==="admin";
   const active=all.filter(m=>m.kind===kind);
   const repoOptions=Array.from(new Set(active.flatMap(m=>[repoLabel(m.upstream),m.source]).filter(Boolean))).sort();
@@ -147,12 +143,12 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
       const providerHay=[m.source,repoLabel(m.upstream),m.upstream??"",m.author].join(" ").toLowerCase();
       if(!providerHay.includes(repoTerm))return false;
     }
-    const hayParts=[m.ref,m.description,m.descriptionKo??"",m.descriptionJa??"",m.descriptionZh??"",m.author,m.source,m.upstream??"",...m.targets];
+    const hayParts=[localizedDescription(m,locale),m.ref,m.description,m.descriptionKo??"",m.descriptionJa??"",m.descriptionZh??"",m.author,m.source,m.upstream??"",...m.targets];
     const hay=hayParts.join(" ").toLowerCase();
     if(aiKeywords.length>0&&!aiKeywords.some(kw=>hay.includes(kw.toLowerCase())))return false;
     return terms.every(t=>hay.includes(t));
   });
-  const translatedCount=all.filter(m=>hasLocalizedDescription(m,locale)).length;
+  const translatedCount=useMemo(()=>all.filter(m=>localized.get(m.description)?.[locale]).length,[all,localized,locale]);
   if(sort==="name")entries.sort((a,b)=>a.id.localeCompare(b.id));
   else if(sort==="date")entries.sort((a,b)=>b.date.localeCompare(a.date));
   else entries.sort((a,b)=>Number(!!b.manifest)-Number(!!a.manifest));
@@ -260,7 +256,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
         <div key={i} className={panel}><dt className={muted}>{headings[i]}</dt><dd className={(typeof v==="number"?"mono mt-1.5 text-2xl font-bold":"mt-2 text-sm font-medium")+(i===0&&Number(v)>0?" text-amber-600 dark:text-amber-400":"")}>{typeof v==="number"&&loading?"…":v}</dd></div>)}
     </dl>:<StatsBar items={[
       {key:"stats.skills",value:loading?"…":all.length.toLocaleString()},
-      {key:"stats.korean",value:loading?"…":translatedCount.toLocaleString()},
+      {key:"stats.korean",value:loading?"…":coverage(translatedCount,all.length)},
       {key:"stats.categories",value:String(kinds.length)},
       {key:"stats.sources",value:loading?"…":String(new Set(all.map(m=>m.source)).size)},
       {key:"stats.targets",value:String(SUPPORTED_TARGETS.filter(tgt=>tgt!=="custom").length)},

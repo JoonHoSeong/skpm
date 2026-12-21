@@ -3,14 +3,48 @@ name: Sync Upstream Skills
 on:
   schedule:
     - cron: "0 4 * * *" # 매일 04:00 UTC (한국시간 13:00)
-  workflow_dispatch: {} # 수동 실행 지원
+  workflow_dispatch:
+    inputs:
+      translate_only:
+        description: Translate the current catalog and export the cache for review
+        type: boolean
+        default: false
 
 permissions:
+  id-token: write
   contents: write
   pull-requests: write
 
 jobs:
+  translate:
+    if: inputs.translate_only && github.ref == 'refs/heads/main'
+    permissions:
+      contents: read
+      id-token: write
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Check production LLM and translate
+        working-directory: packages/registry
+        run: node --import tsx scripts/translate-catalog.mts --verify
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: translations
+          path: packages/registry/description-cache.json
+          retention-days: 3
   sync:
+    if: ${{ !inputs.translate_only }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -39,12 +73,9 @@ jobs:
       - name: Fix collection skill names
         run: node packages/registry/scripts/fix-collection-names.mjs
 
-      - name: Translate descriptions (ko/ja/zh)
-        continue-on-error: true
-        run: |
-          node packages/registry/scripts/translate.mjs --target ko --backend google --limit 300 || true
-          node packages/registry/scripts/translate.mjs --target ja --backend google --limit 300 || true
-          node packages/registry/scripts/translate.mjs --target zh --backend google --limit 300 || true
+      - name: Translate catalog descriptions (en/ko/ja/zh)
+        working-directory: packages/registry
+        run: node --import tsx scripts/translate-catalog.mts
 
       - name: Validate registry
         run: pnpm --filter @skillbrew/registry test

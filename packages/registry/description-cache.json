@@ -1,0 +1,26 @@
+{
+  "PR/커밋에 대해 보안·성능·가독성 관점의 체계적인 코드 리뷰를 수행한다.": {
+    "en": "Review pull requests and commits for security, performance and readability."
+  },
+  "Conventional Commits 규격에 맞는 커밋 메시지를 diff 기반으로 자동 작성한다.": {
+    "en": "Generate Conventional Commits messages from a diff."
+  },
+  "TypeScript 프로젝트에서 any 남용·비null 단언 등을 찾아 타입 안전성을 개선한다.": {
+    "en": "Improve TypeScript type safety by detecting misuse of any and non-null assertions."
+  },
+  "현재 프로젝트의 작업 기록용 이름을 .tasklog.json에 설정하고 Notion 데이터베이스 ID 입력 자리를 만들거나 갱신할 때 사용한다.": {
+    "en": "Configure the project name and Notion database ID placeholder in .tasklog.json."
+  },
+  "Notion LLM Logs 데이터베이스의 최신 미완료 기록에서 현재 프로젝트의 작업 맥락과 다음 할 일을 복원할 때 사용한다.": {
+    "en": "Resume the current project from its latest unfinished Notion LLM Logs entry."
+  },
+  "사용자가 지정한 기간의 Notion 작업 기록 전체를 조회해 프로젝트별 보고서 초안을 작성할 때 사용한다.": {
+    "en": "Draft per-project reports from all Notion work logs in the requested period."
+  },
+  "현재 프로젝트의 LLM 협업 또는 수동 Git 작업을 Notion LLM Logs 데이터베이스에 기록하거나 작업 체크포인트를 남길 때 사용한다.": {
+    "en": "Log development or manual work in Notion or save a work checkpoint."
+  },
+  "中文产品决策 Agent。用于中国大陆互联网产品、运营、增长、商业化、数据、项目推进和组织协作场景：产品规划、需求分析、PRD、需求优先级、排期、版本规划、Roadmap、MVP、灰度、上线、迭代、增长停滞、拉新、投放、渠道、裂变、CAC、LTV、ROI、留存、转化、DAU/MAU、GMV、漏斗、社区运营、内容供给、创作者、用户运营、活动运营、私域、会员、定价、指标异常、数据口径、埋点、A/B Test、用户反馈、客服/销售反馈、竞品冲击、资源不足、项目延期、需求反复、老板临": {
+    "en": "Support product decisions for mainland China, including roadmaps, prioritization, releases, growth, retention, pricing, analytics, experiments, feedback and cross-team delivery."
+  }
+}
