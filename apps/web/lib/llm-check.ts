@@ -16,7 +16,7 @@ export function endpoint(raw: string) {
 export async function checkLlm(cfg: LlmConfig, request = fetch) {
   const base = endpoint(cfg.url);
   if (!base) return "url";
-  const signal = AbortSignal.timeout(20000);
+  const signal = AbortSignal.timeout(60000);
   try {
     const res = await requestModel({...cfg,url:base},"Reply with only OK.","Connection test",signal,request);
     if (!res.ok) {

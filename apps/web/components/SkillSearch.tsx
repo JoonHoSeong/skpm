@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { AISearch } from "@/components/AISearch";
+import { HelpAssistant } from "@/components/HelpAssistant";
 import { useI18n, type Locale } from "@/lib/i18n";
 import { customCommandDirectory } from "@/lib/skill-view";
 
@@ -731,6 +732,14 @@ export function SkillSearch({ skills }: { skills: SkillCard[] }) {
     <section id="skills">
       {/* AI 검색 (Chrome 내장 AI) */}
       <AISearch
+        onKeywords={(kws) => {
+          setAiKeywords(kws);
+          setLimit(PAGE);
+        }}
+      />
+
+      {/* 대화형 검색 도우미 */}
+      <HelpAssistant
         onKeywords={(kws) => {
           setAiKeywords(kws);
           setLimit(PAGE);

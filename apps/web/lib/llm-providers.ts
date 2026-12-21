@@ -3,7 +3,7 @@
 // 사용자가 모델명을 직접 입력한다.
 export const providers = {
   openai: { name: "OpenAI", url: "https://api.openai.com/v1", models: [] as string[] },
-  nvidia: { name: "NVIDIA NIM", url: "https://integrate.api.nvidia.com/v1", models: ["z-ai/glm-5.3-flash", "qwen/qwen4-35b-a3b", "nvidia/nemotron-3.5-lightning-30b-a3b"] },
+  nvidia: { name: "NVIDIA NIM", url: "https://integrate.api.nvidia.com/v1", models: ["z-ai/glm-5.3-flash", "qwen/qwen4-35b-a3b", "google/gemma-3-12b-it", "moonshotai/kimi-k3.1-pro", "minimaxai/minimax-m3.1-flash", "stepfun-ai/step-5-preview", "thinkingmachines/inkling-2-mini", "nvidia/nemotron-3.5-bolt-e4b", "nvidia/nemotron-3.5-lightning-30b-a3b", "nvidia/nemotron-3-ultra-550b-a55b", "bigcode/starcoder2-15b", "poolside/laguna-xs-2.1"] },
   codex: { name: "Codex · OpenAI Responses API", url: "https://api.openai.com/v1/responses", models: [] as string[] },
   anthropic: { name: "Anthropic Claude", url: "https://api.anthropic.com/v1/messages", models: [] as string[] },
   gemini: { name: "Google Gemini", url: "https://generativelanguage.googleapis.com/v1beta", models: [] as string[] },

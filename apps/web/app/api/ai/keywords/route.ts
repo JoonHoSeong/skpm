@@ -32,7 +32,7 @@ export async function POST(req: Request) {
   let upstream: Response;
   try {
     upstream = await requestModel(cfg,
-      'Convert the query into 2-5 short lowercase English keywords for an AI agent skill registry. Broad terms first. Return only JSON {"keywords":["kw1","kw2"]}.',
+      'Convert the query into 2-5 short lowercase English keywords for an AI agent skill registry. Broad terms first. Reply in the user\'s language with exactly two parts: a short line starting "REASON:" explaining why these keywords fit (1-2 sentences), then a line starting "KEYWORDS:" with the comma-separated keywords.',
       query.trim(), AbortSignal.timeout(60_000));
   } catch {
     return NextResponse.json({error:"LLM 엔드포인트 연결 실패"},{status:502});
@@ -84,21 +84,35 @@ export async function POST(req: Request) {
           }
         }
 
-        // 스트림 종료 → 키워드 파싱
+        // 스트림 종료 → REASON/KEYWORDS 라인 파싱 (구버전 JSON 형식도 호환)
         let keywords: string[] = [];
+        let reason = "";
         try {
-          const json = content.slice(content.indexOf("{"), content.lastIndexOf("}") + 1);
-          const parsed = JSON.parse(json) as { keywords?: string[] };
-          keywords = (parsed.keywords ?? [])
-            .map((k) => String(k).toLowerCase().trim())
-            .filter(Boolean)
-            .slice(0, 5);
+          const kwLine = [...content.split("\n")] 
+            .reverse()
+            .map(l => l.trim())
+            .find(l => /^KEYWORDS:/i.test(l));
+          if (kwLine) {
+            keywords = kwLine.slice(9)
+              .split(/[,,]/)
+              .map((k) => String(k).toLowerCase().trim())
+              .filter(Boolean)
+              .slice(0, 5);
+            reason = content.slice(0, content.toLowerCase().indexOf("keywords:")).trim();
+          } else {
+            const json = content.slice(content.indexOf("{"), content.lastIndexOf("}") + 1);
+            const parsed = JSON.parse(json) as { keywords?: string[] };
+            keywords = (parsed.keywords ?? [])
+              .map((k) => String(k).toLowerCase().trim())
+              .filter(Boolean)
+              .slice(0, 5);
+          }
         } catch {
-          // JSON 아니면 무시
+          // 파싱 실패 무시
         }
 
         if (keywords.length > 0) {
-          send({ type: "done", keywords });
+          send({ type: "done", keywords, reason });
         } else {
           send({ type: "error", message: "AI 응답에서 키워드를 추출하지 못했습니다." });
         }

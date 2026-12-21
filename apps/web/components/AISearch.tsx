@@ -20,6 +20,7 @@ export function AISearch({ onKeywords }: { onKeywords: (keywords: string[]) => v
   const [error, setError] = useState<string | null>(null);
   const [streamText, setStreamText] = useState<string | null>(null); // 스트리밍 중 원문
   const [keywords, setKeywords] = useState<string[]>([]); // 적용 중인 AI 키워드
+  const [reason, setReason] = useState<string | null>(null); // AI 선택 이유
   const [serverLlm, setServerLlm] = useState<{ model: string; url: string } | null>(null);
 
   useEffect(() => {
@@ -74,6 +75,7 @@ export function AISearch({ onKeywords }: { onKeywords: (keywords: string[]) => v
                 type: string;
                 text?: string;
                 keywords?: string[];
+                reason?: string;
                 message?: string;
               };
               if (ev.type === "delta" && ev.text) {
@@ -81,6 +83,7 @@ export function AISearch({ onKeywords }: { onKeywords: (keywords: string[]) => v
                 setStreamText(acc);
               } else if (ev.type === "done" && ev.keywords) {
                 setKeywords(ev.keywords);
+                setReason(ev.reason ?? null);
                 onKeywords(ev.keywords);
                 setStreamText(null);
                 done = true;
@@ -131,6 +134,7 @@ export function AISearch({ onKeywords }: { onKeywords: (keywords: string[]) => v
 
   function clearKeywords() {
     setKeywords([]);
+    setReason(null);
     onKeywords([]);
   }
 
@@ -287,6 +291,11 @@ export function AISearch({ onKeywords }: { onKeywords: (keywords: string[]) => v
       {/* 적용된 AI 키워드 칩 */}
       {keywords.length > 0 && (
         <div className="mt-2 rounded-md bg-white p-2 dark:bg-zinc-900">
+          {reason && (
+            <p className="mb-1 border-l-2 border-violet-400 pl-2 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-300">
+              <span className="font-medium text-violet-700 dark:text-violet-300">{tr("ai.reason")}</span> {reason}
+            </p>
+          )}
           <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
             {tr("ai.keywords")}
           </p>
