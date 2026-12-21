@@ -15,7 +15,8 @@ const queues=languages.map(lang=>({lang,texts:texts.filter(t=>needs(t,lang))}));
 console.log("Unique descriptions pending",Object.fromEntries(queues.map(q=>[q.lang,q.texts.length])));
 if(process.argv.includes("--dry-run")) process.exit(0);
 
-const relay="https://skillbrew.slothprogrammer.cloud/api/ai/translate";
+const audience="https://skillbrew.slothprogrammer.cloud/api/ai/translate";
+const relay="https://skillbrew-catalog-translation.rag-web.workers.dev/api/ai/translate";
 const useRelay=process.env.GITHUB_ACTIONS==="true";
 const {TRANSLATION_URL:url,TRANSLATION_MODEL:model,TRANSLATION_API_KEY:key}=process.env;
 if(!useRelay && (!url||!model||!key))throw Error("Local translation LLM not configured. Use --dry-run for counts.");
@@ -28,7 +29,7 @@ async function credential(){
   if(!useRelay)return key!;
   if(token && Date.now()<refreshAt)return token;
   const target=new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL!);
-  target.searchParams.set("audience",relay);
+  target.searchParams.set("audience",audience);
   const res=await fetch(target,{headers:{Authorization:"Bearer "+process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN},
     redirect:"error",signal:AbortSignal.timeout(10000)});
   if(!res.ok)throw Error("OIDC request failed: "+res.status);
