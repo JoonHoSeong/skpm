@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { currentUsername, deleteLlmConfig, getLlmSummary, setLlmConfig } from "@/lib/auth";
+import { verifyConfig } from "@/lib/llm-check";
+import { getLlmConfig, currentUsername, deleteLlmConfig, getLlmSummary, setLlmConfig } from "@/lib/auth";
 
 /** 현재 LLM 설정 조회 (키 마스킹) */
 export async function GET() {
@@ -13,17 +14,15 @@ export async function POST(req: Request) {
   const username = await currentUsername();
   if (!username) return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
 
-  const { url, model, apiKey } = (await req.json()) as {
-    url?: string;
-    model?: string;
-    apiKey?: string;
-  };
-  if (!url || !model || !apiKey) {
-    return NextResponse.json({ error: "URL, 모델, API 키를 모두 입력하세요." }, { status: 400 });
+  if(req.headers.get("origin")!==new URL(req.url).origin ||
+     req.headers.get("content-type")?.split(";")[0]!=="application/json"){
+    return NextResponse.json({code:"input"},{status:403});
   }
-  const result = await setLlmConfig(username, { url, model, apiKey });
-  if (!result.ok) return NextResponse.json({ error: result.error }, { status: 400 });
-  return NextResponse.json({ ok: true, llm: await getLlmSummary(username) });
+  const input=await req.json().catch(()=>null);
+  const code=await verifyConfig(input,()=>getLlmConfig(username),cfg=>setLlmConfig(username,cfg));
+  if(code==="ok")return NextResponse.json({ok:true,code});
+  if(code==="saved")return NextResponse.json({ok:true,code,llm:await getLlmSummary(username)});
+  return NextResponse.json({ok:false,code},{status:code==="storage"?500:400});
 }
 
 /** 등록된 LLM 설정 삭제 */

@@ -73,6 +73,10 @@ export default function SettingsPage() {
       const meRes = await fetch("/api/auth/me");
       const nextMe: Me = await meRes.json();
       setMe(nextMe);
+      setUrl(nextMe.llm?.url ?? "https://api.openai.com/v1");
+      setModel(nextMe.llm?.model ?? "gpt-4o-mini");
+      setApiKey("");
+      setLlmMsg(null);
       if (nextMe.loggedIn) void refreshTelemetry();
       window.dispatchEvent(new Event("skillbrew:session"));
       setUsername("");
@@ -84,6 +88,8 @@ export default function SettingsPage() {
 
   async function logout() {
     await fetch("/api/auth/logout", { method: "POST" });
+    setApiKey("");
+    setLlmMsg(null);
     setMe({ loggedIn: false });
     setTelemetry(null);
     window.dispatchEvent(new Event("skillbrew:session"));
@@ -113,22 +119,25 @@ export default function SettingsPage() {
     }
   }
 
-  async function saveLlm(e: React.FormEvent) {
-    e.preventDefault();
+  async function verifyLlm(testOnly: boolean) {
     setBusy(true);
-    setLlmMsg(null);
+    setLlmMsg(tr("check.checking"));
     try {
       const res = await fetch("/api/ai/config", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url, model, apiKey }),
+        body: JSON.stringify({ url, model, apiKey, testOnly }),
       });
       const data = await res.json();
-      setLlmMsg(res.ok ? tr("settings.saved") : (data.error ?? ""));
-      if (res.ok) setApiKey("");
-      const meRes = await fetch("/api/auth/me");
-      setMe(await meRes.json());
+      setLlmMsg(tr("check." + (data.code ?? "network")));
+      if (!res.ok || testOnly) return;
+      setMe(prev => prev && {...prev,llm:data.llm});
+      setUrl(data.llm.url);
+      setModel(data.llm.model);
+      setApiKey("");
       window.dispatchEvent(new Event("skillbrew:session"));
+    } catch {
+      setLlmMsg(tr("check.network"));
     } finally {
       setBusy(false);
     }
@@ -171,6 +180,7 @@ export default function SettingsPage() {
           <p className="text-sm">
             {tr("settings.loggedIn", { name: me.username ?? "" })}
             <button
+              disabled={busy}
               onClick={logout}
               className="ml-3 rounded border border-zinc-300 px-2 py-0.5 text-xs transition hover:bg-zinc-100 dark:border-zinc-600 dark:hover:bg-zinc-800"
             >
@@ -229,14 +239,15 @@ export default function SettingsPage() {
       {/* LLM 설정 (로그인 시에만) */}
       {me?.loggedIn && (
         <form
-          onSubmit={saveLlm}
+          onSubmit={e=>{e.preventDefault();void verifyLlm(false)}}
+          onChange={()=>setLlmMsg(null)}
           className="mt-4 rounded-lg border border-violet-300 bg-violet-50 p-4 dark:border-violet-900 dark:bg-violet-950/40"
         >
           <h2 className="text-sm font-bold text-violet-900 dark:text-violet-200">
             {tr("settings.llmTitle")}
           </h2>
           <p className="mt-1 text-[11px] text-violet-700 dark:text-violet-400">
-            {tr("settings.llmDesc")}
+            {tr("check.hint")}
           </p>
           {me.llm && (
             <p className="mt-2 rounded bg-violet-100 px-2 py-1 text-[11px] text-violet-800 dark:bg-violet-900 dark:text-violet-300">
@@ -245,12 +256,14 @@ export default function SettingsPage() {
             </p>
           )}
           <input
+            disabled={busy}
             value={url}
             onChange={(e) => setUrl(e.target.value)}
             placeholder={tr("settings.llmUrl")}
             className="mono mt-3 w-full rounded-md border border-violet-300 bg-white px-3 py-2 text-xs outline-none focus:border-violet-500 dark:border-violet-800 dark:bg-zinc-900"
           />
           <input
+            disabled={busy}
             value={model}
             onChange={(e) => setModel(e.target.value)}
             placeholder={tr("settings.llmModel")}
@@ -258,18 +271,23 @@ export default function SettingsPage() {
           />
           <input
             type="password"
+            disabled={busy}
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}
             placeholder={me.llm ? tr("settings.llmKeyExisting", { masked: me.llm.apiKeyMasked }) : tr("settings.llmKey")}
             className="mono mt-2 w-full rounded-md border border-violet-300 bg-white px-3 py-2 text-xs outline-none focus:border-violet-500 dark:border-violet-800 dark:bg-zinc-900"
           />
-          {llmMsg && <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-300">{llmMsg}</p>}
-          <div className="mt-3 flex gap-2">
+          {llmMsg && <p role="status" className="mt-2 text-xs text-zinc-600 dark:text-zinc-300">{llmMsg}</p>}
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button type="button" disabled={busy} onClick={()=>void verifyLlm(true)}
+              className="rounded-md border border-violet-400 px-3 py-2 text-sm font-medium text-violet-800 disabled:opacity-50 dark:text-violet-200">
+              {tr("check.test")}
+            </button>
             <button
               disabled={busy}
               className="flex-1 rounded-md bg-violet-600 py-2 text-sm font-medium text-white transition hover:bg-violet-700 disabled:opacity-50"
             >
-              {tr("settings.saveLlm")}
+              {tr("check.save")}
             </button>
             {me.llm && (
               <button
