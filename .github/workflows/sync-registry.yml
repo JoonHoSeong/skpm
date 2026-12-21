@@ -34,9 +34,12 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - name: Check production LLM and translate
+      - name: Check production LLM
         working-directory: packages/registry
         run: node --import tsx scripts/translate-catalog.mts --verify
+      - name: Translate missing descriptions
+        working-directory: packages/registry
+        run: node --import tsx scripts/translate-catalog.mts
       - uses: actions/upload-artifact@v4
         if: always()
         with:
