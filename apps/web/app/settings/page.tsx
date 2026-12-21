@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import {providers, providerIds, providerFor, liteBase, type Provider} from "@/lib/llm-providers";
+import { useEffect, useMemo, useState } from "react";
+import {providers, providerIds, providerFor, modelLabel, liteBase, type Provider} from "@/lib/llm-providers";
 import { useI18n } from "@/lib/i18n";
 
 interface Me {
@@ -33,6 +33,14 @@ export default function SettingsPage() {
   const [llmMsg, setLlmMsg] = useState<string | null>(null);
   const [telemetry, setTelemetry] = useState<TelemetryState | null>(null);
   const [telemetryMsg, setTelemetryMsg] = useState<string | null>(null);
+
+  // 프로바이더 모델 목록 + 등록된 모델이 목록에 없으면(목록 갱신 등) 맨 앞에 추가
+  const modelOptions = useMemo(() => {
+    const list: string[] = [...providers[provider].models];
+    const saved = me?.llm && (me.llm.provider ?? providerFor(me.llm.url)) === provider ? me.llm.model : null;
+    if (saved && !list.includes(saved)) list.unshift(saved);
+    return list;
+  }, [provider, me]);
 
   async function refreshTelemetry() {
     const r = await fetch("/api/followup");
@@ -287,11 +295,20 @@ export default function SettingsPage() {
             className="mono mt-3 w-full rounded-md border border-violet-300 bg-white px-3 py-2 text-xs outline-none focus:border-violet-500 dark:border-violet-800 dark:bg-zinc-900"
           /> : <p className="mono mt-1 break-all text-[11px] text-zinc-600 dark:text-zinc-400">{url}</p>}
           <label htmlFor="llm-model" className="mt-3 block text-xs font-medium">{tr("llm.model")}</label>
-          <div className="mt-1 flex flex-wrap gap-1">
-            {providers[provider].models.map(id=><button type="button" key={id} disabled={busy}
-              onClick={()=>{setModel(id);setLlmMsg(null)}} aria-pressed={model===id}
-              className="break-all rounded border border-violet-300 px-2 py-1 text-xs aria-pressed:bg-violet-700 aria-pressed:text-white">{id}</button>)}
-          </div>
+          {modelOptions.length > 0 && (
+            <div className="mt-1 grid gap-1.5 sm:grid-cols-2">
+              {modelOptions.map(id => (
+                <button type="button" key={id} disabled={busy}
+                  onClick={()=>{setModel(id);setLlmMsg(null)}} aria-pressed={model===id}
+                  className={`rounded-md border px-2.5 py-2 text-left transition ${model===id
+                    ? "border-violet-600 bg-violet-700 text-white"
+                    : "border-violet-300 hover:border-violet-500 dark:border-violet-800"}`}>
+                  <span className="block truncate text-xs font-medium">{modelLabel(id)}</span>
+                  <span className={`mono block truncate text-[10px] ${model===id ? "text-violet-100" : "text-zinc-500 dark:text-zinc-400"}`}>{id}</span>
+                </button>
+              ))}
+            </div>
+          )}
           <input
             id="llm-model"
             disabled={busy}
