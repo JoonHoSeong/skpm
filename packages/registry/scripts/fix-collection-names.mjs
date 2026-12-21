@@ -90,6 +90,11 @@ for (const s of registry.skills) {
   if (newName !== s.name || newDesc !== s.description) {
     if (!fm.name) noFm++;
     s.name = newName;
+    if (newDesc !== s.description) {
+      delete s.descriptionKo;
+      delete s.descriptionJa;
+      delete s.descriptionZh;
+    }
     s.description = newDesc;
     fixed++;
   }

@@ -91,3 +91,14 @@ Measured locally via `node --experimental-strip-types scripts/benchmark.mts` ove
 - **Context footprint**:
   - `packages/meta-skill/SKILL.md`: `3,122 chars` (~781 tokens)
   - `packages/registry/src/starter.ts`: `1,900 chars` (~475 tokens)
+
+## 로컬 카탈로그 동기화
+
+Mac에서 매일 13시에 `scripts/local-catalog-sync.sh`를 cron으로 실행한다. Mac이 켜져 있고 GitHub 및 번역 서버에 연결되어 있어야 한다. Tailscale 내부 주소는 Mac에서 해당 네트워크에 먼저 연결한다. macOS가 Desktop 접근을 차단하면 cron 로그에 권한 오류가 남는다.
+
+- Node.js 22.12 이상과 설치된 워크스페이스 의존성, 인증된 Git 원격 저장소가 필요하다.
+- Git에서 제외된 루트 `.env`에 `GITHUB_TOKEN`, `TRANSLATION_URL`, `TRANSLATION_MODEL`을 설정한다. `TRANSLATION_API_KEY` 또는 `TRANSLATION_ENV_FILE`을 사용한다. 외부 파일은 `OPENAI_BASE_URL`이 번역 주소와 일치할 때만 `OPENAI_API_KEY`를 읽는다.
+- `bash scripts/local-catalog-sync.sh --check`로 LLM 응답과 원격 기준점, 임시 작업 폴더, 레지스트리를 확인한다. 테스트는 번역 요청 한 건을 사용한다.
+- 실제 실행은 원격 main과 일치하는 로컬 main에서 별도 작업 폴더로 원문 수집, 중복 정리, 검증, 번역을 진행한다. 영어와 한국어를 우선하고 일본어와 중국어도 처리한다. 결과만 커밋해 main에 푸시한다. 일부 미번역은 다음 실행에서 재시도한다.
+- 로그는 `~/Library/Logs/skillbrew-sync.log`에 기록한다. 중단된 작업은 `git worktree list`에서 확인한다. 네트워크 실패나 충돌 시 미반영 변경을 검토한다.
+- GitHub Actions는 main 푸시 시 빌드 검증과 웹 배포를 진행한다. CLI 배포는 `cli-v*` 태그 푸시로 실행한다.

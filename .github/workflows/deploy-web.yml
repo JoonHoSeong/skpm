@@ -6,14 +6,6 @@ name: Deploy Web Registry
 on:
   push:
     branches: [main]
-  pull_request:
-  workflow_dispatch:
-    inputs:
-      diff_base:
-        description: "Git ref to diff catalog against (default HEAD~1)"
-        required: false
-        default: "HEAD~1"
-        type: string
 
 jobs:
   deploy:
@@ -71,7 +63,7 @@ jobs:
           else
             DEPLOY_STATUS="failed"
           fi
-          DIFF_BASE="${{ inputs.diff_base || 'HEAD~1' }}"
+          DIFF_BASE="HEAD~1"
           node scripts/catalog-diff.mjs --base "$DIFF_BASE" --out /tmp/catalog-diff.txt --json-out /tmp/catalog-diff.json
           node scripts/notify-slack.mjs \
             --title "Skillbrew 웹 배포 (Cloudflare Workers)" \

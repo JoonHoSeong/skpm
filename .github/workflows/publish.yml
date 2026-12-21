@@ -1,11 +1,10 @@
 name: Publish CLI to npm
 
 on:
-  # cli-v0.2.1 형태의 태그를 push 하거나 수동 실행(workflow_dispatch)으로 npm 배포
+  # cli-v0.2.1 형태의 태그를 push 하면 npm 배포
   push:
     tags:
       - "cli-v*"
-  workflow_dispatch: {}
 
 jobs:
   publish:

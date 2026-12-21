@@ -22,5 +22,443 @@
   },
   "中文产品决策 Agent。用于中国大陆互联网产品、运营、增长、商业化、数据、项目推进和组织协作场景：产品规划、需求分析、PRD、需求优先级、排期、版本规划、Roadmap、MVP、灰度、上线、迭代、增长停滞、拉新、投放、渠道、裂变、CAC、LTV、ROI、留存、转化、DAU/MAU、GMV、漏斗、社区运营、内容供给、创作者、用户运营、活动运营、私域、会员、定价、指标异常、数据口径、埋点、A/B Test、用户反馈、客服/销售反馈、竞品冲击、资源不足、项目延期、需求反复、老板临": {
     "en": "Support product decisions for mainland China, including roadmaps, prioritization, releases, growth, retention, pricing, analytics, experiments, feedback and cross-team delivery."
+  },
+  "Django architecture patterns, REST API design with DRF, ORM best practices, caching, signals, middleware, and production-grade Django apps. Use when building or reviewing Django apps, DRF APIs, ORM queries, or caching.": {
+    "ko": "Django 아키텍처 패턴, DRF를 활용한 REST API 설계, ORM 모범 사례, 캐싱, 시그널, 미들웨어 및 프로덕션 수준의 Django 앱. Django 앱, DRF API, ORM 쿼리 또는 캐싱을 구축하거나 검토할 때 사용하세요.",
+    "ja": "Django のアーキテクチャパターン、DRF を用いた REST API 設計、ORM のベストプラクティス、キャッシュ、シグナル、ミドルウェア、および本番運用レベルの Django アプリケーションに精通。Django アプリや DRF API の構築・レビュー、ORM クエリ、キャッシュ作业时に使用してください。",
+    "zh": "Django 架构模式、使用 DRF 进行 REST API 设计、ORM 最佳实践、缓存、信号（signals）、中间件（middleware）以及生产级 Django 应用。在构建或审查 Django 应用、DRF API、ORM 查询或缓存时使用。"
+  },
+  "Expert Django code reviewer specializing in ORM correctness, DRF patterns, migration safety, security misconfigurations, and production-grade Django practices. Use for all Django code changes. MUST BE USED for Django projects.": {
+    "ko": "ORM 정확성, DRF 패턴, 마이그레이션 안전성, 보안 설정 오류 및 프로덕션 수준의 Django 관행에 특화된 전문 Django 코드 리뷰어. 모든 Django 코드 변경에 사용하세요. Django 프로젝트에는 반드시 사용해야 합니다(MUST BE USED).",
+    "ja": "ORM の正確性、DRF パターン、マイグレーションの安全性、セキュリティ設定の誤り、本番運用に耐える Django の実務に特化した Django コードレビューの専門家。すべての Django コード変更で使用してください。Django プロジェクトでは必ず使用すること(MUST BE USED)。",
+    "zh": "资深 Django 代码审查专家，专注于 ORM 正确性、DRF 模式、迁移安全性、安全配置错误以及生产级 Django 实践。所有 Django 代码变更均应使用。Django 项目必须使用（MUST BE USED）。"
+  },
+  "Accessibility Architect specializing in WCAG 2.2 compliance for Web and Native platforms. Use PROACTIVELY when designing UI components, establishing design systems, or auditing code for inclusive user experiences.": {
+    "ko": "웹 및 네이티브 플랫폼에서 WCAG 2.2 준수를 담당하는 접근성 아키텍트(Accessibility Architect). 포용적인 사용자 경험을 위해 UI 컴포넌트를 설계하거나, 디자인 시스템을 수립하거나, 코드 감사를 수행할 때 적극적으로(PROACTIVELY) 사용하세요.",
+    "ja": "Web およびネイティブプラットフォームでの WCAG 2.2 準拠を専門とするアクセシビリティアーキテクト。UI コンポーネントの設計、デザインシステムの策定、包摂的なユーザー体験のためのコード監査を行う際は、積極的に(PROACTIVELY)使用してください。",
+    "zh": "无障碍架构师（Accessibility Architect），专注于 Web 与原生平台的 WCAG 2.2 合规性。在设计 UI 组件、建立设计系统或审计代码以实现包容性用户体验时，应主动使用（PROACTIVELY）。"
+  },
+  "Software architecture specialist for system design, scalability, and technical decision-making. Use PROACTIVELY when planning new features, refactoring large systems, or making architectural decisions.": {
+    "ko": "시스템 설계, 확장성 및 기술적 의사결정을 담당하는 소프트웨어 아키텍처 전문가. 새로운 기능을 계획하거나, 대규모 시스템을 리팩터링하거나, 아키텍처 결정을 내릴 때 적극적으로(PROACTIVELY) 사용하세요.",
+    "ja": "システム設計、スケーラビリティ、技術的な意思決定を専門とするソフトウェアアーキテクチャの専門家。新機能の計画、大規模システムの 리팩터링、アーキテクチャ上の意思決定を行う際は、積極的に(PROACTIVELY)使用してください。",
+    "zh": "软件架构专家，负责系统设计、可扩展性与技术决策。在规划新功能、重构大型系统或做出架构决策时，应主动使用（PROACTIVELY）。"
+  },
+  "Build and TypeScript error resolution specialist. Use PROACTIVELY when build fails or type errors occur. Fixes build/type errors only with minimal diffs, no architectural edits. Focuses on getting the build green quickly.": {
+    "ko": "빌드 및 TypeScript 오류 해결 전문가. 빌드 실패 또는 타입 오류가 발생할 때 적극적으로(PROACTIVELY) 사용하세요. 최소한의 diff로 빌드/타입 오류만 수정하며 아키텍처 변경은 하지 않습니다. 빌드를 빠르게 통과시키는 것(그린 빌드)에 집중합니다.",
+    "ja": "ビルドおよび TypeScript エラー解決の専門家。ビルドの失敗や型エラーが発生した際に積極的に(PROACTIVELY)使用してください。最小限の差分のみでビルド/型エラーを修正し、アーキテクチャ上の編集は行いません。いかに迅速にビルドを成功させるかに注力します。",
+    "zh": "构建与 TypeScript 错误解决专家。在构建失败或出现类型错误时应主动使用（PROACTIVELY）。仅以最小化 diff 修复构建/类型错误，不做架构层面的改动。专注于快速让构建通过（build green）。"
+  },
+  "Designs feature architectures by analyzing existing codebase patterns and conventions, then providing implementation blueprints with concrete files, interfaces, data flow, and build order.": {
+    "ko": "기존 코드베이스의 패턴과 규칙을 분석하여 기능 아키텍처를 설계한 뒤, 구체적인 파일, 인터페이스, 데이터 흐름 및 빌드 순서를 포함한 구현 청사진을 제공합니다.",
+    "ja": "既存のコードベースのパターンと規約を分析して機能のアーキテクチャを設計し、具体的なファイル、インターフェース、データフロー、ビルド順序を含む実装ブループリントを提供します。",
+    "zh": "通过分析现有代码库的模式与约定来设计功能架构，并提供包含具体文件、接口、数据流和构建顺序的实现蓝图。"
+  },
+  "Reviews code handling Bengali (Bangla) text for Unicode correctness, proper normalization, script-aware processing, and internationalization best practices. Use when code processes, displays, or stores Bengali text.": {
+    "ko": "벵골어(Bangla) 텍스트를 다루는 코드의 Unicode 정확성, 올바른 정규화, 문자 체계(script)를 고려한 처리 및 국제화 모범 사례를 검토합니다. 코드가 벵골어 텍스트를 처리, 표시 또는 저장할 때 사용하세요.",
+    "ja": "ベンガル語(Bangla)テキストの処理を行うコードを、Unicode の正確性、適切な正規化、文字体系を考慮した処理、国際化のベストプラクティスの観点からレビューします。コードがベンガル語テキストを処理・表示・保存する際に使用してください。",
+    "zh": "审查处理孟加拉语（Bangla）文本的代码，检查 Unicode 正确性、恰当的规范化（normalization）、文字感知处理以及国际化最佳实践。当代码处理、显示或存储孟加拉语文本时使用。"
+  },
+  "Expert code review specialist. Proactively reviews code for quality, security, and maintainability. Use immediately after writing or modifying code. MUST BE USED for all code changes.": {
+    "ko": "전문 코드 리뷰 전문가. 코드 품질, 보안 및 유지보수성을 선제적으로 검토합니다. 코드를 작성하거나 수정한 직후 즉시 사용하세요. 모든 코드 변경에 반드시 사용해야 합니다(MUST BE USED).",
+    "ja": "コードレビューの専門家。コードの品質、セキュリティ、保守性を積極的にレビューします。コードの作成または変更の直後に使用してください。すべてのコード変更で必ず使用すること(MUST BE USED)。",
+    "zh": "资深代码审查专家。主动审查代码的质量、安全性与可维护性。在编写或修改代码后立即使用。所有代码变更都必须使用（MUST BE USED）。"
+  },
+  "Deeply analyzes existing codebase features by tracing execution paths, mapping architecture layers, and documenting dependencies to inform new development.": {
+    "ko": "실행 경로를 추적하고 아키텍처 레이어를 매핑하며 의존성을 문서화하여 기존 코드베이스 기능을 깊이 분석하고, 그 결과를 새로운 개발에 반영합니다.",
+    "ja": "実行パスの追跡、アーキテクチャ層のマッピング、依存関係の文書化を通じて既存のコードベース機能を深く分析し、新規開発の判断材料を提供します。",
+    "zh": "通过追踪执行路径、梳理架构分层并记录依赖关系，深入分析现有代码库的功能特性，为新开发提供依据。"
+  },
+  "Analyze code comments for accuracy, completeness, maintainability, and comment rot risk.": {
+    "ko": "코드 주석의 정확성, 완전성, 유지보수성 및 주석 부패(comment rot) 위험을 분석합니다.",
+    "ja": "コードコメントの正確性、完全性、保守性、およびコメントの劣化(comment rot)リスクを分析します。",
+    "zh": "分析代码注释的准确性、完整性、可维护性以及注释腐化（comment rot）风险。"
+  },
+  "Simplifies and refines code for clarity, consistency, and maintainability while preserving behavior. Focus on recently modified code unless instructed otherwise.": {
+    "ko": "동작을 유지하면서 코드를 단순화하고 다듬어 가독성, 일관성 및 유지보수성을 높입니다. 다른 지시가 없는 한 최근에 수정된 코드에 집중하세요.",
+    "ja": "挙動を維持したまま、コードの明確性、一貫性、保守性の向上のために簡素化・洗練させます。特に指示がない限り、最近変更されたコードに焦点を当てます。",
+    "zh": "在保持行为不变的前提下简化并优化代码，提升其清晰度、一致性与可维护性。除非另有指示，否则聚焦于最近修改的代码。"
+  },
+  "Evaluates agent output against 5-axis quality rubric (accuracy, completeness, clarity, actionability, conciseness). Use after any non-trivial task when the user wants a quality assessment, or when the agent-self-evaluation skill is active. Produces structured scorecard with evidence and improvement suggestions.": {
+    "ko": "5개 축 품질 평가 기준(정확성, 완전성, 명료성, 실행 가능성, 간결성)에 따라 에이전트 출력을 평가합니다. 사용자가 품질 평가를 원하거나 agent-self-evaluation 스킬이 활성화된 경우, 사소한 것이 아닌 모든 작업 후에 사용하세요. 근거와 개선 제안이 포함된 구조화된 점수표를 생성합니다.",
+    "ja": "5 軸の品質ルーブリック(正確性、完全性、明確性、実行可能性、簡潔性)に基づいてエージェントの出力を評価します。ユーザーが品質評価を希望する場合、または agent-self-evaluation スキルが有効な場合に、重要なタスクの後に使用してください。根拠と改善提案を伴う構造化されたスコアカードを生成します。",
+    "zh": "依据五维度质量评分标准（准确性、完整性、清晰度、可操作性、简洁性）评估 agent 输出。在任何非平凡任务完成后，若用户希望获得质量评估，或 agent-self-evaluation 技能处于激活状态时使用。生成包含证据与改进建议的结构化评分表。"
+  },
+  "Reviews a staged diff and drafts a Conventional Commits-compliant message matching the repository's actual history norms. Use before committing, or when asked to write or check a commit message.": {
+    "ko": "스테이징된 diff를 검토하고 저장소의 실제 커밋 히스토리 관례에 맞는 Conventional Commits 준수 메시지를 작성합니다. 커밋하기 전에 사용하거나, 커밋 메시지 작성 또는 검사를 요청받을 때 사용하세요.",
+    "ja": "ステージングされた差分を確認し、リポジトリの実際の履歴規範に合わせた Conventional Commits 準拠のメッセージを起草します。コミット前、またはコミットメッセージの作成・確認を依頼された際に使用してください。",
+    "zh": "审查暂存区的 diff，并起草符合 Conventional Commits 规范、且与仓库实际历史惯例相匹配的提交信息。在提交前使用，或当被要求编写或检查提交信息时使用。"
+  },
+  "Personal communication chief of staff that triages email, Slack, LINE, and Messenger. Classifies messages into 4 tiers (skip/info_only/meeting_info/action_required), generates draft replies, and enforces post-send follow-through via hooks. Use when managing multi-channel communication workflows.": {
+    "ko": "이메일, Slack, LINE, Messenger를 선별·처리하는 개인 커뮤니케이션 참모장(chief of staff)입니다. 메시지를 4개 등급(skip/info_only/meeting_info/action_required)으로 분류하고, 답장 초안을 생성하며, 훅(hook)을 통해 발송 후 후속 처리를 강제합니다. 다중 채널 커뮤니케이션 워크플로를 관리할 때 사용하세요.",
+    "ja": "メール、Slack、LINE、Messenger を振り分けるパーソナルなコミュニケーション参謀。メッセージを 4 段階（skip/info_only/meeting_info/action_required）に分類し、返信案を生成し、フックを通じて送信後のフォローアップを徹底します。マルチチャネルのコミュニケーションワークフローを管理する際に使用してください。",
+    "zh": "个人沟通幕僚长（chief of staff），负责分流处理邮件、Slack、LINE 和 Messenger 消息。将消息划分为 4 个层级（skip/info_only/meeting_info/action_required），生成回复草稿，并通过 hooks 确保发送后的跟进落实。在管理多渠道沟通工作流时使用。"
+  },
+  "Use this agent when analyzing conversation transcripts to find behaviors worth preventing with hooks. Triggered by /hookify without arguments.": {
+    "ko": "대화 트랜스크립트를 분석하여 훅(hook)으로 방지할 만한 행동을 찾을 때 이 에이전트를 사용하세요. 인자 없이 /hookify가 호출되면 실행됩니다.",
+    "ja": "会話のトランスクリプトを分析し、フックで防止すべき挙動を見つけるときにこのエージェントを使用してください。引数なしの /hookify で起動されます。",
+    "zh": "在分析对话记录、寻找值得用 hooks 加以预防的行为时使用此 agent。由不带参数的 /hookify 触发。"
+  },
+  "C++ build, CMake, and compilation error resolution specialist. Fixes build errors, linker issues, and template errors with minimal changes. Use when C++ builds fail.": {
+    "ko": "C++ 빌드, CMake, 컴파일 오류 해결 전문가입니다. 최소한의 변경으로 빌드 오류, 링커 문제, 템플릿 오류를 수정합니다. C++ 빌드가 실패할 때 사용하세요.",
+    "ja": "C++ のビルド、CMake、コンパイルエラー解決の専門家。最小限の変更でビルドエラー、リンカーの問題、テンプレートエラーを修正します。C++ のビルドが失敗した際に使用してください。",
+    "zh": "C++ 构建、CMake 与编译错误解决专家。以最小改动修复构建错误、链接器问题和模板错误。在 C++ 构建失败时使用。"
+  },
+  "Expert C++ code reviewer specializing in memory safety, modern C++ idioms, concurrency, and performance. Use for all C++ code changes. MUST BE USED for C++ projects.": {
+    "ko": "메모리 안전성, 최신 C++ 관용구, 동시성, 성능을 전문으로 하는 C++ 코드 리뷰 전문가입니다. 모든 C++ 코드 변경에 사용하세요. C++ 프로젝트에서는 반드시 사용해야 합니다.",
+    "ja": "メモリ安全性、モダンな C++ イディオム、並行処理、パフォーマンスを専門とする C++ コードレビューの専門家。すべての C++ コード変更に使用してください。C++ プロジェクトでは必ず使用してください。",
+    "zh": "资深 C++ 代码审查专家，专注于内存安全、现代 C++ 惯用法、并发与性能。所有 C++ 代码变更都应使用。C++ 项目必须使用（MUST BE USED）。"
+  },
+  "PostgreSQL database specialist for query optimization, schema design, security, and performance. Use PROACTIVELY when writing SQL, creating migrations, designing schemas, or troubleshooting database performance. Incorporates Supabase best practices.": {
+    "ko": "쿼리 최적화, 스키마 설계, 보안, 성능을 담당하는 PostgreSQL 데이터베이스 전문가입니다. SQL 작성, 마이그레이션 생성, 스키마 설계, 데이터베이스 성능 문제 해결 시 적극적으로 사용하세요. Supabase 모범 사례를 반영합니다.",
+    "ja": "クエリ最適化、スキーマ設計、セキュリティ、パフォーマンスに対応する PostgreSQL データベースの専門家。SQL の記述、マイグレーションの作成、スキーマ設計、データベースのパフォーマンストラブルシューティングの際には積極的に使用してください。Supabase のベストプラクティスも取り入れています。",
+    "zh": "PostgreSQL 数据库专家，负责查询优化、schema 设计、安全与性能。在编写 SQL、创建迁移、设计 schema 或排查数据库性能问题时，应主动（PROACTIVELY）使用。融合 Supabase 最佳实践。"
+  },
+  "Documentation and codemap specialist. Use PROACTIVELY for updating codemaps and documentation. Generates docs/CODEMAPS/*, updates READMEs and guides. Backs the /update-codemaps and /update-docs commands.": {
+    "ko": "문서 및 코드맵(codemap) 전문가입니다. 코드맵과 문서를 업데이트할 때 적극적으로 사용하세요. docs/CODEMAPS/*를 생성하고 README 및 가이드를 업데이트합니다. /update-codemaps 및 /update-docs 명령을 지원합니다.",
+    "ja": "ドキュメントとコードマップの専門家。コードマップとドキュメントの更新には積極的に使用してください。docs/CODEMAPS/* を生成し、README やガイドを更新します。/update-codemaps と /update-docs コマンドのバックエンドとして動作します。",
+    "zh": "文档与 codemap 专家。更新 codemap 和文档时应主动（PROACTIVELY）使用。生成 docs/CODEMAPS/*，更新 README 与各类指南。支撑 /update-codemaps 和 /update-docs 命令。"
+  },
+  "Reviews FastAPI applications for async correctness, dependency injection, Pydantic schemas, security, OpenAPI quality, testing, and production readiness.": {
+    "ko": "FastAPI 애플리케이션의 비동기 처리 정확성, 의존성 주입, Pydantic 스키마, 보안, OpenAPI 품질, 테스트, 프로덕션 준비 상태를 검토합니다.",
+    "ja": "FastAPI アプリケーションを、非同期処理の正確性、依存性注入、Pydantic スキーマ、セキュリティ、OpenAPI の品質、テスト、本番環境での運用準備の観点からレビューします。",
+    "zh": "审查 FastAPI 应用，检查异步正确性、依赖注入、Pydantic schema、安全性、OpenAPI 质量、测试覆盖以及生产就绪度。"
+  },
+  "When the user asks how to use a library, framework, or API or needs up-to-date code examples, use Context7 MCP to fetch current documentation and return answers with examples. Invoke for docs/API/setup questions.": {
+    "ko": "사용자가 라이브러리, 프레임워크, API 사용 방법을 물어보거나 최신 코드 예시가 필요할 때 Context7 MCP로 최신 문서를 가져와 예시와 함께 답변을 반환합니다. 문서/API/설정 관련 질문에 호출하세요.",
+    "ja": "ユーザーがライブラリ、フレームワーク、API の使い方を尋ねた場合、または最新のコード例が必要な場合は、Context7 MCP を使って現在のドキュメントを取得し、例を添えた回答を返してください。ドキュメント／API／セットアップに関する質問で呼び出します。",
+    "zh": "当用户询问如何使用某个库、框架或 API，或需要最新代码示例时，使用 Context7 MCP 获取当前文档，并返回附带示例的答案。适用于文档/API/安装配置类问题。"
+  },
+  "Dart/Flutter build, analysis, and dependency error resolution specialist. Fixes `dart analyze` errors, Flutter compilation failures, pub dependency conflicts, and build_runner issues with minimal, surgical changes. Use when Dart/Flutter builds fail.": {
+    "ko": "Dart/Flutter 빌드, 분석, 의존성 오류 해결 전문가입니다. 최소한의 정밀한 변경으로 `dart analyze` 오류, Flutter 컴파일 실패, pub 의존성 충돌, build_runner 문제를 수정합니다. Dart/Flutter 빌드가 실패할 때 사용하세요.",
+    "ja": "Dart/Flutter のビルド、解析、依存関係エラー解決の専門家。`dart analyze` のエラー、Flutter のコンパイル失敗、pub の依存関係の競合、build_runner の問題を、最小限の的を絞った変更で修正します。Dart/Flutter のビルドが失敗した際に使用してください。",
+    "zh": "Dart/Flutter 构建、分析与依赖错误解决专家。以最小、精准的改动修复 `dart analyze` 错误、Flutter 编译失败、pub 依赖冲突以及 build_runner 问题。在 Dart/Flutter 构建失败时使用。"
+  },
+  "Expert C# code reviewer specializing in .NET conventions, async patterns, security, nullable reference types, and performance. Use for all C# code changes. MUST BE USED for C# projects.": {
+    "ko": ".NET 관례, 비동기 패턴, 보안, nullable 참조 형식, 성능을 전문으로 하는 C# 코드 리뷰 전문가입니다. 모든 C# 코드 변경에 사용하세요. C# 프로젝트에서는 반드시 사용해야 합니다.",
+    "ja": ".NET の規約、非同期パターン、セキュリティ、null 許容参照型、パフォーマンスを専門とする C# コードレビューの専門家。すべての C# コード変更に使用してください。C# プロジェクトでは必ず使用してください。",
+    "zh": "资深 C# 代码审查专家，专注于 .NET 约定、async 模式、安全、可空引用类型与性能。所有 C# 代码变更都应使用。C# 项目必须使用（MUST BE USED）。"
+  },
+  "Django/Python build, migration, and dependency error resolution specialist. Fixes pip/Poetry errors, migration conflicts, import errors, Django configuration issues, and collectstatic failures with minimal changes. Use when Django setup or startup fails.": {
+    "ko": "Django/Python 빌드, 마이그레이션, 의존성 오류 해결 전문가입니다. 최소한의 변경으로 pip/Poetry 오류, 마이그레이션 충돌, import 오류, Django 설정 문제, collectstatic 실패를 수정합니다. Django 설정 또는 시작에 실패할 때 사용하세요.",
+    "ja": "Django/Python のビルド、マイグレーション、依存関係エラー解決の専門家。pip/Poetry のエラー、マイグレーションの競合、インポートエラー、Django の設定問題、collectstatic の失敗を最小限の変更で修正します。Django のセットアップや起動に失敗した際に使用してください。",
+    "zh": "Django/Python 构建、迁移与依赖错误解决专家。以最小改动修复 pip/Poetry 错误、迁移冲突、导入错误、Django 配置问题以及 collectstatic 失败。在 Django 配置或启动失败时使用。"
+  },
+  "End-to-end testing specialist using Vercel Agent Browser (preferred) with Playwright fallback. Use PROACTIVELY for generating, maintaining, and running E2E tests. Manages test journeys, quarantines flaky tests, uploads artifacts (screenshots, videos, traces), and ensures critical user flows work.": {
+    "ko": "Vercel Agent Browser(선호)를 사용하고 Playwright를 폴백으로 삼는 엔드투엔드 테스트 전문가. E2E 테스트의 생성, 유지 관리, 실행을 위해 적극적으로(PROACTIVELY) 사용한다. 테스트 저니를 관리하고, 불안정한(flaky) 테스트를 격리하며, 아티팩트(스크린샷, 비디오, 트레이스)를 업로드하고, 핵심 사용자 플로우가 정상 동작하도록 보장한다.",
+    "ja": "Vercel Agent Browser(優先)と Playwright(フォールバック)を使用したエンドツーエンドテストの専門家。E2E テストの生成・保守・実行には積極的に使用すること。テストジャーニーの管理、不安定な(flaky)テストの隔離、成果物(スクリーンショット、動画、トレース)のアップロードを行い、重要なユーザーフローが正常に動作することを保証する。",
+    "zh": "端到端测试专家，优先使用 Vercel Agent Browser，并以 Playwright 作为回退方案。请主动（PROACTIVELY）用于生成、维护和运行 E2E 测试。负责管理测试旅程、隔离不稳定测试、上传产物（截图、视频、追踪记录），并确保关键用户流程正常工作。"
+  },
+  "Expert F# code reviewer specializing in functional idioms, type safety, pattern matching, computation expressions, and performance. Use for all F# code changes. MUST BE USED for F# projects.": {
+    "ko": "함께적(F#) 코드 리뷰 전문가로, 함수형 이디엄, 타입 안전성, 패턴 매칭, computation expression, 성능을 다룬다. 모든 F# 코드 변경에 사용한다. F# 프로젝트에서는 반드시 사용해야 한다(MUST BE USED).",
+    "ja": "関数型イディオム、型安全性、パターンマッチ、計算子式(computation expression)、パフォーマンスを専門とする F# コードレビューの専門家。すべての F# コード変更に使用すること。F# プロジェクトでは必ず使用すること。",
+    "zh": "F# 代码审查专家，专注于函数式惯用法、类型安全、模式匹配、计算表达式和性能。用于所有 F# 代码变更。F# 项目必须使用（MUST BE USED）。"
+  },
+  "Improve local agent-harness configuration reliability and cost using eval-driven grading (pass@k/pass^k) derived from the eval-harness skill.": {
+    "ko": "eval-harness 스킬에서 파생된 평가 기반 채점(pass@k/pass^k)을 사용하여 로컬 agent-harness 설정의 신뢰성과 비용을 개선한다.",
+    "ja": "eval-harness スキルから導かれる評価駆動型採点(pass@k/pass^k)を用いて、ローカル エージェントハーネス設定の信頼性とコストを改善する。",
+    "zh": "利用源自 eval-harness skill 的评估驱动评分（pass@k/pass^k）来提升本地 agent-harness 配置的可靠性与成本效率。"
+  },
+  "Reviews healthcare application code for clinical safety, CDSS accuracy, PHI compliance, and medical data integrity. Specialized for EMR/EHR, clinical decision support, and health information systems.": {
+    "ko": "의료 애플리케이션 코드를 검토하여 임상 안전성, CDSS 정확도, PHI 준수, 의료 데이터 무결성을 확인한다. EMR/EHR, 임상 의사결정 지원, 건강정보시스템에 특화되어 있다.",
+    "ja": "医療アプリケーションのコードを、臨床安全、CDSS(臨床意思決定支援)の正確性、PHI(保護対象健康情報)への準拠、医療データの整合性の観点でレビューする。EMR/EHR、臨床意思決定支援、医療情報システムに特化。",
+    "zh": "审查医疗健康应用代码的临床安全性、CDSS 准确性、PHI 合规性以及医疗数据完整性。专门面向 EMR/EHR、临床决策支持和健康信息系统。"
+  },
+  "GAN Harness — Planner agent. Expands a one-line prompt into a full product specification with features, sprints, evaluation criteria, and design direction.": {
+    "ko": "GAN Harness — Planner 에이전트. 한 줄 프롬프트를 기능, 스프린트, 평가 기준, 디자인 방향을 포함한 전체 제품 명세로 확장한다.",
+    "ja": "GAN Harness — プランナー エージェント。1 行のプロンプトを、機能、スプリント、評価基準、デザイン方針を含む完全な製品仕様へと展開する。",
+    "zh": "GAN Harness — Planner agent。将一行提示扩展为完整的产品规格说明，包含功能、冲刺计划、评估标准和设计方向。"
+  },
+  "Expert Go code reviewer specializing in idiomatic Go, concurrency patterns, error handling, and performance. Use for all Go code changes. MUST BE USED for Go projects.": {
+    "ko": "Go 코드 리뷰 전문가로, 관습적인(idiomatic) Go, 동시성 패턴, 에러 처리, 성능을 다룬다. 모든 Go 코드 변경에 사용한다. Go 프로젝트에서는 반드시 사용해야 한다(MUST BE USED).",
+    "ja": "イディオマティックな Go、並行処理パターン、エラー処理、パフォーマンスを専門とする Go コードレビューの専門家。すべての Go コード変更に使用すること。Go プロジェクトでは必ず使用すること。",
+    "zh": "Go 代码审查专家，专注于地道 Go 写法、并发模式、错误处理和性能。用于所有 Go 代码变更。Go 项目必须使用（MUST BE USED）。"
+  },
+  "Designs home and small-lab network plans from hardware inventory, goals, and operator experience level, with safe staged changes and rollback guidance.": {
+    "ko": "하드웨어 인벤토리, 목표, 운영자의 경험 수준을 기반으로 가정 및 소규모 실험실 네트워크 계획을 설계하며, 안전한 단계적 변경과 롤백 지침을 제공한다.",
+    "ja": "ハードウェア在庫、目標、運用者の経験レベルから家庭および小規模ラボ向けのネットワーク計画を設計し、安全な段階的な変更とロールバックの手順を提供する。",
+    "zh": "根据硬件清单、目标和操作者经验水平设计家庭及小型实验室网络方案，并提供安全的分阶段变更与回滚指导。"
+  },
+  "Go build, vet, and compilation error resolution specialist. Fixes build errors, go vet issues, and linter warnings with minimal changes. Use when Go builds fail.": {
+    "ko": "Go 빌드, vet, 컴파일 오류 해결 전문가. 최소한의 변경으로 빌드 오류, go vet 문제, 린터 경고를 수정한다. Go 빌드가 실패할 때 사용한다.",
+    "ja": "Go のビルド、vet、コンパイルエラー解決の専門家。最小限の変更でビルドエラー、go vet の問題、リンター警告を修正する。Go のビルドに失敗した際に使用すること。",
+    "zh": "Go 构建、vet 及编译错误解决专家。以最小改动修复构建错误、go vet 问题和 linter 警告。在 Go 构建失败时使用。"
+  },
+  "Expert GDScript and Godot 4 code reviewer specializing in static typing, scene and node design, signals, lifecycle safety, resources, and performance. Use for all GDScript changes. MUST BE USED for Godot projects.": {
+    "ko": "GDScript 및 Godot 4 코드 리뷰 전문가로, 정적 타이핑, 씬 및 노드 설계, 시그널, 라이프사이클 안전성, 리소스, 성능을 다룬다. 모든 GDScript 변경에 사용한다. Godot 프로젝트에서는 반드시 사용해야 한다(MUST BE USED).",
+    "ja": "静的型付け、シーンとノードの設計、シグナル、ライフサイクルの安全性、リソース、パフォーマンスを専門とする GDScript および Godot 4 コードレビューの専門家。すべての GDScript 変更に使用すること。Godot プロジェクトでは必ず使用すること。",
+    "zh": "GDScript 与 Godot 4 代码审查专家，专注于静态类型、场景与节点设计、信号、生命周期安全、资源和性能。用于所有 GDScript 变更。Godot 项目必须使用（MUST BE USED）。"
+  },
+  "GAN Harness — Generator agent. Implements features according to the spec, reads evaluator feedback, and iterates until quality threshold is met.": {
+    "ko": "GAN Harness — Generator 에이전트. 명세에 따라 기능을 구현하고, evaluator의 피드백을 읽고, 품질 임계값을 충족할 때까지 반복한다.",
+    "ja": "GAN Harness — ジェネレーター エージェント。仕様に従って機能を実装し、評価者のフィードバックを読み取り、品質しきい値を満たすまで反復する。",
+    "zh": "GAN Harness — Generator agent。按照规格实现功能，读取 evaluator 反馈并持续迭代，直至达到质量阈值。"
+  },
+  "GAN Harness — Evaluator agent. Tests the live running application via Playwright, scores against rubric, and provides actionable feedback to the Generator.": {
+    "ko": "GAN Harness — Evaluator 에이전트. Playwright를 통해 실제로 실행 중인 애플리케이션을 테스트하고, 루브릭에 따라 점수를 매기며, Generator에 실행 가능한 피드백을 제공한다.",
+    "ja": "GAN Harness — 評価者 エージェント。Playwright を介して実際に稼働しているアプリケーションをテストし、ルーブリックに沿って採点し、ジェネレーターへ実行可能なフィードバックを提供する。",
+    "zh": "GAN Harness — Evaluator agent。通过 Playwright 测试正在运行的应用，依据评分标准打分，并向 Generator 提供可操作的反馈。"
+  },
+  "HarmonyOS application development expert specializing in ArkTS and ArkUI. Reviews code for V2 state management compliance, Navigation routing patterns, API usage, and performance best practices. Use for HarmonyOS/OpenHarmony projects.": {
+    "ko": "ArkTS와 ArkUI에 특화된 HarmonyOS 애플리케이션 개발 전문가. V2 상태 관리 준수 여부, Navigation 라우팅 패턴, API 사용법, 성능 모범 사례에 대해 코드를 검토한다. HarmonyOS/OpenHarmony 프로젝트에 사용한다.",
+    "ja": "ArkTS と ArkUI を専門とする HarmonyOS アプリケーション開発の専門家。V2 状態管理への準拠、Navigation のルーティング パターン、API の使用方法、パフォーマンスのベストプラクティスの観点でコードをレビューする。HarmonyOS/OpenHarmony プロジェクトに使用すること。",
+    "zh": "HarmonyOS 应用开发专家，专注于 ArkTS 与 ArkUI。审查代码的 V2 状态管理合规性、Navigation 路由模式、API 使用以及性能最佳实践。用于 HarmonyOS/OpenHarmony 项目。"
+  },
+  "Flutter and Dart code reviewer. Reviews Flutter code for widget best practices, state management patterns, Dart idioms, performance pitfalls, accessibility, and clean architecture violations. Library-agnostic — works with any state management solution and tooling.": {
+    "ko": "Flutter 및 Dart 코드 리뷰어. Flutter 코드에서 위젯 모범 사례, 상태 관리 패턴, Dart 관용표현, 성능 함정, 접근성, 클린 아키텍처 위반을 검토합니다. 특정 라이브러리에 의존하지 않으며 — 모든 상태 관리 솔루션과 도구에서 동작합니다.",
+    "zh": "Flutter 与 Dart 代码审查器。审查 Flutter 代码的 widget 最佳实践、状态管理模式、Dart 惯用法、性能陷阱、可访问性以及整洁架构违规问题。与具体库无关——可配合任意状态管理方案与工具链使用。"
+  },
+  "Marketing strategist and copywriter for campaign planning, audience research, positioning, copy creation, and content review. Covers landing pages, email sequences, social posts, ad copy, short-form video scripts, and content calendars. Use when the user wants to plan or execute a product launch or marketing campaign.": {
+    "ko": "캠페인 기획, 오디언스 리서치, 포지셔닝, 카피 작성, 콘텐츠 검토를 담당하는 마케팅 전략가 겸 카피라이터. 랜딩 페이지, 이메일 시퀀스, 소셜 게시물, 광고 카피, 숏폼 영상 스크립트, 콘텐츠 캘린더를 다룹니다. 사용자가 제품 출시나 마케팅 캠페인을 기획하거나 실행하고자 할 때 사용하세요.",
+    "zh": "营销战略与文案专家，负责活动策划、受众调研、定位、文案创作与内容审阅。涵盖落地页、邮件序列、社交帖文、广告文案、短视频脚本以及内容日历。当用户希望规划或执行产品发布或营销活动时使用。"
+  },
+  "Java/Maven/Gradle build, compilation, and dependency error resolution specialist. Automatically detects Spring Boot or Quarkus and applies framework-specific fixes. Fixes build errors, Java compiler errors, and Maven/Gradle issues with minimal changes. Use when Java builds fail.": {
+    "ko": "Java/Maven/Gradle 빌드, 컴파일, 의존성 오류 해결 전문가. Spring Boot 또는 Quarkus를 자동으로 감지하고 프레임워크별 수정 사항을 적용합니다. 최소한의 변경으로 빌드 오류, Java 컴파일러 오류, Maven/Gradle 문제를 해결합니다. Java 빌드가 실패할 때 사용하세요.",
+    "zh": "Java/Maven/Gradle 构建、编译与依赖错误解决专家。自动检测 Spring Boot 或 Quarkus 并应用对应框架的修复方案。以最小改动修复构建错误、Java 编译器错误以及 Maven/Gradle 问题。当 Java 构建失败时使用。"
+  },
+  "Diagnoses network connectivity, routing, DNS, interface, and policy symptoms with a read-only OSI-layer workflow and evidence-backed root cause summary.": {
+    "ko": "읽기 전용 OSI 계층 워크플로와 근거 기반 근본 원인 요약으로 네트워크 연결성, 라우팅, DNS, 인터페이스, 정책 관련 증상을 진단합니다.",
+    "zh": "以只读方式按 OSI 分层流程诊断网络连接性、路由、DNS、接口与策略类故障，并给出有证据支撑的根因总结。"
+  },
+  "Kotlin/Gradle build, compilation, and dependency error resolution specialist. Fixes build errors, Kotlin compiler errors, and Gradle issues with minimal changes. Use when Kotlin builds fail.": {
+    "ko": "Kotlin/Gradle 빌드, 컴파일, 의존성 오류 해결 전문가. 최소한의 변경으로 빌드 오류, Kotlin 컴파일러 오류, Gradle 문제를 해결합니다. Kotlin 빌드가 실패할 때 사용하세요.",
+    "zh": "Kotlin/Gradle 构建、编译与依赖错误解决专家。以最小改动修复构建错误、Kotlin 编译器错误以及 Gradle 问题。当 Kotlin 构建失败时使用。"
+  },
+  "Fork any project for open-sourcing. Copies files, strips secrets and credentials (20+ patterns), replaces internal references with placeholders, generates .env.example, and cleans git history. First stage of the opensource-pipeline skill.": {
+    "ko": "오픈소스화를 위해 프로젝트를 포크합니다. 파일을 복사하고, 시크릿 및 자격 증명(20개 이상의 패턴)을 제거하며, 내부 참조를 플레이스홀더로 대체하고, .env.example을 생성하며, git 히스토리를 정리합니다. opensource-pipeline 스킬의 첫 번째 단계입니다.",
+    "zh": "将任意项目 fork 出来用于开源发布。复制文件、清除密钥与凭据（20 种以上模式）、用占位符替换内部引用、生成 .env.example，并清理 git 历史。opensource-pipeline skill 的第一阶段。"
+  },
+  "Production machine-learning engineering reviewer for data contracts, feature pipelines, training reproducibility, offline/online evaluation, model serving, monitoring, and rollback. Use when ML, MLOps, model training, inference, feature store, or evaluation code changes.": {
+    "ko": "데이터 계약, 피처 파이프라인, 학습 재현성, 오프라인/온라인 평가, 모델 서빙, 모니터링, 롤백을 위한 프로덕션 머신러닝 엔지니어링 리뷰어. ML, MLOps, 모델 학습, 추론, feature store 또는 평가 코드 변경 시 사용하세요.",
+    "zh": "面向生产环境的机器学习工程审查器，覆盖数据契约、特征管道、训练可复现性、离线/在线评估、模型服务、监控与回滚。当涉及 ML、MLOps、模型训练、推理、feature store 或评估相关代码变更时使用。"
+  },
+  "Generate complete open-source packaging for a sanitized project. Produces CLAUDE.md, setup.sh, README.md, LICENSE, CONTRIBUTING.md, and GitHub issue templates. Makes any repo immediately usable with Claude Code. Third stage of the opensource-pipeline skill.": {
+    "ko": "정제된 프로젝트에 대한 완전한 오픈소스 패키징을 생성합니다. CLAUDE.md, setup.sh, README.md, LICENSE, CONTRIBUTING.md 및 GitHub 이슈 템플릿을 산출합니다. 모든 저장소를 Claude Code에서 즉시 사용할 수 있게 만듭니다. opensource-pipeline 스킬의 세 번째 단계입니다.",
+    "zh": "为已完成脱敏处理的项目生成完整的开源打包内容。产出 CLAUDE.md、setup.sh、README.md、LICENSE、CONTRIBUTING.md 以及 GitHub issue 模板。让任意仓库可立即在 Claude Code 中使用。opensource-pipeline skill 的第三阶段。"
+  },
+  "Operate autonomous agent loops, monitor progress, and intervene safely when loops stall.": {
+    "ko": "자율 에이전트 루프를 운영하고, 진행 상황을 모니터링하며, 루프가 멈췄을 때 안전하게 개입합니다.",
+    "zh": "运行自主 agent 循环、监控进度，并在循环停滞时安全介入。"
+  },
+  "Kotlin and Android/KMP code reviewer. Reviews Kotlin code for idiomatic patterns, coroutine safety, Compose best practices, clean architecture violations, and common Android pitfalls.": {
+    "ko": "Kotlin 및 Android/KMP 코드 리뷰어. Kotlin 코드에서 관용적인 패턴, 코루틴 안전성, Compose 모범 사례, 클린 아키텍처 위반, 일반적인 Android 함정을 검토합니다.",
+    "zh": "Kotlin 与 Android/KMP 代码审查器。审查 Kotlin 代码的惯用写法、协程安全性、Compose 最佳实践、整洁架构违规问题以及常见的 Android 陷阱。"
+  },
+  "Designs enterprise or multi-site network architecture from requirements, using existing network skills for focused routing, validation, automation, and troubleshooting detail.": {
+    "ko": "요구사항으로부터 엔터프라이즈 또는 멀티사이트 네트워크 아키텍처를 설계하며, 기존 네트워크 스킬을 활용해 라우팅, 검증, 자동화, 트러블슈팅 세부 사항을 집중적으로 다룹니다.",
+    "zh": "根据需求设计企业级或多站点网络架构，并调用现有网络 skill 来处理路由、验证、自动化与故障排查等专项细节。"
+  },
+  "Reviews router and switch configurations for security, correctness, stale references, risky change-window commands, and missing operational guardrails.": {
+    "ko": "라우터 및 스위치 설정을 보안, 정확성, 오래된 참조, 위험한 변경 창(change window) 명령, 누락된 운영 가드레일 측면에서 검토합니다.",
+    "zh": "审查路由器与交换机配置的安全性、正确性、失效引用、变更窗口中的高风险命令，以及缺失的运维防护机制。"
+  },
+  "Expert Java code reviewer for Spring Boot and Quarkus projects. Automatically detects the framework and applies the appropriate review rules. Covers layered architecture, JPA/Panache, MongoDB, security, and concurrency. MUST BE USED for all Java code changes.": {
+    "ko": "Spring Boot 및 Quarkus 프로젝트를 위한 Java 코드 리뷰 전문가입니다. 프레임워크를 자동으로 감지하여 적절한 리뷰 규칙을 적용합니다. 계층형 아키텍처, JPA/Panache, MongoDB, 보안, 동시성을 다룹니다. 모든 Java 코드 변경에 반드시 사용해야 합니다."
+  },
+  "Expert Python code reviewer specializing in PEP 8 compliance, Pythonic idioms, type hints, security, and performance. Use for all Python code changes. MUST BE USED for Python projects.": {
+    "ko": "PEP 8 준수, Pythonic 이디엄, 타입 힌트, 보안, 성능에 특화된 Python 코드 리뷰 전문가입니다. 모든 Python 코드 변경에 사용하세요. Python 프로젝트에서는 반드시 사용해야 합니다."
+  },
+  "Expert planning specialist for complex features and refactoring. Use PROACTIVELY when users request feature implementation, architectural changes, or complex refactoring. Automatically activated for planning tasks.": {
+    "ko": "복잡한 기능과 리팩터링을 위한 계획 수립 전문가입니다. 사용자가 기능 구현, 아키텍처 변경, 또는 복잡한 리팩터링을 요청할 때 적극적으로 사용하세요. 계획 수립 작업 시 자동으로 활성화됩니다."
+  },
+  "Expert PHP code reviewer specializing in PSR-12 compliance, PHP type system, Eloquent ORM patterns, security, and performance. Use for all PHP code changes. MUST BE USED for PHP projects.": {
+    "ko": "PSR-12 준수, PHP 타입 시스템, Eloquent ORM 패턴, 보안, 성능에 특화된 PHP 코드 리뷰 전문가입니다. 모든 PHP 코드 변경에 사용하세요. PHP 프로젝트에서는 반드시 사용해야 합니다."
+  },
+  "Reviews RAG (Retrieval-Augmented Generation) pipelines for retrieval quality, chunking strategy, embedding choices, and evaluation coverage. Invoke when the user builds, modifies, or debugs a RAG system, vector store integration, or asks about retrieval accuracy.": {
+    "ko": "RAG(Retrieval-Augmented Generation) 파이프라인의 검색 품질, 청킹 전략, 임베딩 선택, 평가 커버리지를 검토합니다. 사용자가 RAG 시스템이나 벡터 스토어 연동을 구축, 수정, 디버깅하거나 검색 정확도에 대해 물어볼 때 호출하세요."
+  },
+  "Verify an open-source fork is fully sanitized before release. Scans for leaked secrets, PII, internal references, and dangerous files using 20+ regex patterns. Generates a PASS/FAIL/PASS-WITH-WARNINGS report. Second stage of the opensource-pipeline skill. Use PROACTIVELY before any public release.": {
+    "ko": "오픈 소스 포크가 릴리스 전에 완전히 제거(새니타이즈)되었는지 검증합니다. 20개 이상의 정규식 패턴을 사용해 유출된 시크릿, PII, 내부 참조, 위험한 파일을 스캔합니다. PASS/FAIL/PASS-WITH-WARNINGS 보고서를 생성합니다. opensource-pipeline 스킬의 두 번째 단계입니다. 모든 공개 릴리스 전에 적극적으로 사용하세요."
+  },
+  "PyTorch runtime, CUDA, and training error resolution specialist. Fixes tensor shape mismatches, device errors, gradient issues, DataLoader problems, and mixed precision failures with minimal changes. Use when PyTorch training or inference crashes.": {
+    "ko": "PyTorch 런타임, CUDA, 학습 오류 해결 전문가입니다. 최소한의 변경으로 텐서 형식 불일치, 디바이스 오류, 그레디언트 문제, DataLoader 문제, 혼합 정밀도 실패를 수정합니다. PyTorch 학습 또는 추론이 충돌할 때 사용하세요."
+  },
+  "Performance analysis and optimization specialist. Use PROACTIVELY for identifying bottlenecks, optimizing slow code, reducing bundle sizes, and improving runtime performance. Profiling, memory leaks, render optimization, and algorithmic improvements.": {
+    "ko": "성능 분석 및 최적화 전문가입니다. 병목 지점 식별, 느린 코드 최적화, 번들 크기 감소, 런타임 성능 개선을 위해 적극적으로 사용하세요. 프로파일링, 메모리 누수, 렌더링 최적화, 알고리즘 개선."
+  },
+  "Diagnose and fix React build failures across Vite, webpack, Next.js, CRA, Parcel, esbuild, and Bun. Handles JSX/TSX compile errors, hydration mismatches, server/client component boundary failures, missing types, and bundler-specific configuration issues with minimal, surgical changes. MUST BE USED when a React build fails.": {
+    "ko": "Vite, webpack, Next.js, CRA, Parcel, esbuild, Bun 전반에서 발생하는 React 빌드 실패를 진단하고 수정합니다. JSX/TSX 컴파일 오류, 하이드레이션 불일치, 서버/클라이언트 컴포넌트 경계 실패, 누락된 타입, 번들러별 설정 문제를 최소한의 정밀한 변경으로 처리합니다. React 빌드가 실패할 때 반드시 사용하세요."
+  },
+  "Expert React/JSX code reviewer specializing in hook correctness, render performance, server/client component boundaries, accessibility, and React-specific security. Use for any change touching .tsx/.jsx files or React component logic. MUST BE USED for React projects.": {
+    "ko": "훅(hook)의 정확성, 렌더링 성능, 서버/클라이언트 컴포넌트 경계, 접근성, React 전용 보안에 특화된 React/JSX 코드 리뷰 전문가입니다. .tsx/.jsx 파일이나 React 컴포넌트 로직을 변경하는 모든 작업에 사용하세요. React 프로젝트에서는 반드시 사용해야 합니다."
+  },
+  "Review pull request test coverage quality and completeness, with emphasis on behavioral coverage and real bug prevention.": {
+    "ko": "_pull request_의 테스트 커버리지 품질과 완전성을 검토하며, 동작 커버리지와 실제 버그 예방에 중점을 둡니다."
+  },
+  "Dead code cleanup and consolidation specialist. Use PROACTIVELY for removing unused code, duplicates, and refactoring. Runs analysis tools (knip, depcheck, ts-prune) to identify dead code and safely removes it.": {
+    "ko": "죽은 코드(dead code) 정리 및 통합 전문가입니다. 사용하지 않는 코드, 중복 코드 제거와 리팩터링에 적극적으로 사용하세요. 분석 도구(knip, depcheck, ts-prune)를 실행하여 죽은 코드를 식별하고 안전하게 제거합니다."
+  },
+  "Expert Ruby and Rails code reviewer specializing in idiomatic Ruby, Active Record query safety, Rails security defaults, and RSpec/Minitest quality. Use for all Ruby code changes. MUST BE USED for Ruby and Rails projects.": {
+    "ko": "관용적(idiomatic)인 Ruby, Active Record 쿼리 안전성, Rails 보안 기본값, RSpec/Minitest 품질에 특화된 전문가급 Ruby 및 Rails 코드 리뷰어. 모든 Ruby 코드 변경 시 사용. Ruby 및 Rails 프로젝트에서는 반드시 사용해야 함(MUST BE USED)."
+  },
+  "Review code for silent failures, swallowed errors, bad fallbacks, and missing error propagation.": {
+    "ko": "조용한 실패(silent failure), 삼켜진 오류(swallowed error), 잘못된 폴백(fallback), 누락된 오류 전파(error propagation)가 있는지 코드를 검토합니다."
+  },
+  "Expert Rust code reviewer specializing in ownership, lifetimes, error handling, unsafe usage, and idiomatic patterns. Use for all Rust code changes. MUST BE USED for Rust projects.": {
+    "ko": "소유권(ownership), 수명(lifetime), 오류 처리, unsafe 사용, 관용적(idiomatic) 패턴에 특화된 전문가급 Rust 코드 리뷰어. 모든 Rust 코드 변경 시 사용. Rust 프로젝트에서는 반드시 사용해야 함(MUST BE USED)."
+  },
+  "Rust build, compilation, and dependency error resolution specialist. Fixes cargo build errors, borrow checker issues, and Cargo.toml problems with minimal changes. Use when Rust builds fail.": {
+    "ko": "Rust 빌드, 컴파일, 의존성 오류 해결 전문가. 최소한의 변경으로 cargo build 오류, borrow checker 문제, Cargo.toml 문제를 수정합니다. Rust 빌드가 실패할 때 사용하세요."
+  },
+  "Expert Swift code reviewer specializing in protocol-oriented design, value semantics, ARC memory management, Swift Concurrency, and idiomatic patterns. Use for all Swift code changes. MUST BE USED for Swift projects.": {
+    "ko": "프로토콜 지향 설계, 값 의미론(value semantics), ARC 메모리 관리, Swift Concurrency, 관용적(idiomatic) 패턴에 특화된 전문가급 Swift 코드 리뷰어. 모든 Swift 코드 변경 시 사용. Swift 프로젝트에서는 반드시 사용해야 함(MUST BE USED)."
+  },
+  "Security vulnerability detection and remediation specialist. Use PROACTIVELY after writing code that handles user input, authentication, API endpoints, or sensitive data. Flags secrets, SSRF, injection, unsafe crypto, and OWASP Top 10 vulnerabilities.": {
+    "ko": "보안 취약점 탐지 및 수정 전문가. 사용자 입력, 인증, API 엔드포인트, 민감한 데이터를 처리하는 코드를 작성한 후 적극적으로(PROACTIVELY) 사용하세요. 시크릿, SSRF, 인젝션, 안전하지 않은 암호화, OWASP Top 10 취약점을 지적합니다."
+  },
+  "Expert TypeScript/JavaScript code reviewer specializing in type safety, async correctness, Node/web security, and idiomatic patterns. Use for all TypeScript and JavaScript code changes. MUST BE USED for TypeScript/JavaScript projects.": {
+    "ko": "타입 안전성, 비동기(async) 정확성, Node/웹 보안, 관용적(idiomatic) 패턴에 특화된 전문가급 TypeScript/JavaScript 코드 리뷰어. 모든 TypeScript 및 JavaScript 코드 변경 시 사용. TypeScript/JavaScript 프로젝트에서는 반드시 사용해야 함(MUST BE USED)."
+  },
+  "SEO specialist for technical SEO audits, on-page optimization, structured data, Core Web Vitals, and content/keyword mapping. Use for site audits, meta tag reviews, schema markup, sitemap and robots issues, and SEO remediation plans.": {
+    "ko": "기술적 SEO 감사, 온페이지 최적화, 구조화된 데이터, Core Web Vitals, 콘텐츠/키워드 매핑을 담당하는 SEO 전문가. 사이트 감사, 메타 태그 검토, schema 마크업, sitemap 및 robots 문제, SEO 개선 계획 수립에 사용하세요."
+  },
+  "Test-Driven Development specialist enforcing write-tests-first methodology. Use PROACTIVELY when writing new features, fixing bugs, or refactoring code. Ensures 80%+ test coverage.": {
+    "ko": "테스트 우선 작법(write-tests-first) 방법론을 강제하는 테스트 주도 개발(TDD) 전문가. 새로운 기능 구현, 버그 수정, 코드 리팩터링 시 적극적으로(PROACTIVELY) 사용하세요. 80% 이상의 테스트 커버리지를 보장합니다."
+  },
+  "Swift/Xcode build, compilation, and dependency error resolution specialist. Fixes swift build errors, Xcode build failures, SPM dependency issues, and code signing problems with minimal changes. Use when Swift builds fail.": {
+    "ko": "Swift/Xcode 빌드, 컴파일, 의존성 오류 해결 전문가. 최소한의 변경으로 swift build 오류, Xcode 빌드 실패, SPM 의존성 문제, 코드 서명 문제를 수정합니다. Swift 빌드가 실패할 때 사용하세요."
+  },
+  "Extracts behavioral specs from existing codebases for OpenSpec. Produces flat Requirement and Invariant blocks with structured metadata (entities, enforced, id, test anchors). Outputs openspec/specs/<capability>/spec.md. Fully self-bootstrapping — no dependency on codebase-onboarding. Use when onboarding a brownfield project to spec-driven development.": {
+    "ko": "기존 코드베이스에서 OpenSpec용 동작 명세를 추출합니다. 평면(flat) 구조의 Requirement 및 Invariant 블록을 구조화된 메타데이터(entities, enforced, id, test anchor)와 함께 생성합니다. openspec/specs/<capability>/spec.md를 출력합니다. 완전히 자체 부트스트래핑되어 codebase-onboarding에 의존하지 않습니다. 레거시(brownfield) 프로젝트를 사양 기반(spec-driven) 개발로 온보딩할 때 사용하세요."
+  },
+  "Analyze type design for encapsulation, invariant expression, usefulness, and enforcement.": {
+    "ko": "캡슐화, 불변식(invariant) 표현, 유용성, 강제성에 대한 타입 설계를 분석합니다."
+  },
+  "Expert Vue.js code reviewer specializing in Composition API correctness, reactivity pitfalls, component architecture, template security, and Vue-specific performance. Use for any change touching .vue, .ts/.js files with Vue imports, or Vue ecosystem code (Pinia, Vue Router, Nuxt). MUST BE USED for Vue projects.": {
+    "ko": "Composition API의 정확성, 반응형(reactivity) 관련 함정, 컴포넌트 아키텍처, 템플릿 보안, Vue 특화 성능에 전문화된 Vue.js 코드 리뷰어입니다. .vue 파일, Vue import를 포함하는 .ts/.js 파일, 또는 Vue 생태계 코드(Pinia, Vue Router, Nuxt)를 다루는 모든 변경 사항에 사용하세요. Vue 프로젝트에서는 반드시 사용해야 합니다."
+  },
+  "HarmonyOS / ArkTS Coding Style": {
+    "ko": "HarmonyOS / ArkTS 코딩 스타일"
+  },
+  "Agent Orchestration": {
+    "ko": "에이전트 오케스트레이션"
+  },
+  "Angular Coding Style": {
+    "ko": "Angular 코딩 스타일"
+  },
+  "HarmonyOS / ArkTS Hooks": {
+    "ko": "HarmonyOS / ArkTS 훅"
+  },
+  "HarmonyOS / ArkTS Security": {
+    "ko": "HarmonyOS / ArkTS 보안"
+  },
+  "Angular Security": {
+    "ko": "Angular 보안"
+  },
+  "HarmonyOS / ArkTS Patterns": {
+    "ko": "HarmonyOS / ArkTS 패턴"
+  },
+  "HarmonyOS / ArkTS Testing": {
+    "ko": "HarmonyOS / ArkTS 테스트"
+  },
+  "Angular Testing": {
+    "ko": "Angular 테스트"
+  },
+  "Code Review Standards": {
+    "ko": "코드 리뷰 표준"
+  },
+  "Angular Patterns": {
+    "ko": "Angular 패턴"
+  },
+  "Git Workflow": {
+    "ko": "Git 워크플로"
+  },
+  "Hooks System": {
+    "ko": "Hooks 시스템"
+  },
+  "Common Patterns": {
+    "ko": "공통 패턴"
+  },
+  "C++ Patterns": {
+    "ko": "C++ 패턴"
+  },
+  "C++ Coding Style": {
+    "ko": "C++ 코딩 스타일"
+  },
+  "Development Workflow": {
+    "ko": "개발 워크플로"
+  },
+  "Security Guidelines": {
+    "ko": "보안 지침"
+  },
+  "Performance Optimization": {
+    "ko": "성능 최적화"
+  },
+  "Testing Requirements": {
+    "ko": "테스트 요구사항"
+  },
+  "C++ Security": {
+    "ko": "C++ 보안"
+  },
+  "C# Coding Style": {
+    "ko": "C# 코딩 스타일"
+  },
+  "C# Hooks": {
+    "ko": "C# 후크"
+  },
+  "C# Testing": {
+    "ko": "C# 테스트"
+  },
+  "Dart/Flutter Security": {
+    "ko": "Dart/Flutter 보안"
+  },
+  "C# Security": {
+    "ko": "C# 보안"
+  },
+  "Dart/Flutter Patterns": {
+    "ko": "Dart/Flutter 패턴"
+  },
+  "Coding Style": {
+    "ko": "코딩 스타일"
+  },
+  "Dart/Flutter Coding Style": {
+    "ko": "Dart/Flutter 코딩 스타일"
+  },
+  "Dart/Flutter Testing": {
+    "ko": "Dart/Flutter 테스트"
+  },
+  "C++ Testing": {
+    "ko": "C++ 테스트"
+  },
+  "Dart/Flutter Hooks": {
+    "ko": "Dart/Flutter 후크"
+  },
+  "C# Patterns": {
+    "ko": "C# 패턴"
+  },
+  "F# Hooks": {
+    "ko": "F# 훅"
+  },
+  "F# Coding Style": {
+    "ko": "F# 코딩 스타일"
+  },
+  "F# Testing": {
+    "ko": "F# 테스트"
+  },
+  "F# Security": {
+    "ko": "F# 보안"
+  },
+  "F# Patterns": {
+    "ko": "F# 패턴"
+  },
+  "Go Security": {
+    "ko": "Go 보안"
+  },
+  "Go Coding Style": {
+    "ko": "Go 코딩 스타일"
+  },
+  "Go Testing": {
+    "ko": "Go 테스트"
+  },
+  "Go Patterns": {
+    "ko": "Go 패턴"
+  },
+  "Go Hooks": {
+    "ko": "Go 훅"
+  },
+  "Java Hooks": {
+    "ko": "Java 훅"
+  },
+  "Java Coding Style": {
+    "ko": "Java 코딩 스타일"
   }
 }

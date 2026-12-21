@@ -1,8 +1,0 @@
-{
-  "name": "skillbrew-catalog-translation",
-  "main": "index.js",
-  "compatibility_date": "2025-12-01",
-  "workers_dev": true,
-  "preview_urls": false,
-  "services": [{ "binding": "WEB", "service": "skillbrew-web" }]
-}
