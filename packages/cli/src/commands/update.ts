@@ -4,14 +4,14 @@ import { updateChannel, updateStaticCatalog } from "../engine/catalog.js";
 import type { Context } from "../engine/transaction.js";
 
 const KIND_LABELS: Record<string, string> = {
-  skill: "스킬",
-  agent: "에이전트",
-  rule: "규칙",
-  command: "명령",
-  hook: "훅",
+  skill: "skills",
+  agent: "agents",
+  rule: "rules",
+  command: "commands",
+  hook: "hooks",
   mcp: "MCP",
-  bundle: "번들",
-  profile: "프로필",
+  bundle: "bundles",
+  profile: "profiles",
 };
 
 export async function update(ctx: Context, opts: ReadOptions & { url?: string; hostedOnly?: boolean; legacyOnly?: boolean }) {
@@ -42,23 +42,23 @@ export async function update(ctx: Context, opts: ReadOptions & { url?: string; h
 }
 
 export function formatUpdate(res: Awaited<ReturnType<typeof update>>, dryRun = false): string {
-  const lines = [dryRun ? "✓ 카탈로그 업데이트 미리보기 (--dry-run)" : "✓ 카탈로그 인덱스 업데이트 완료"];
+  const lines = [dryRun ? "✓ Catalog update preview (--dry-run)" : "✓ Catalog index updated"];
   if (res.catalog !== undefined) {
     const order = ["skill", "agent", "rule", "command", "hook", "mcp", "bundle", "profile"];
     const breakdown = res.byKind
       ? order
           .filter((k) => (res.byKind?.[k] ?? 0) > 0)
-          .map((k) => `${KIND_LABELS[k] ?? k} ${res.byKind![k].toLocaleString()}`)
+          .map((k) => `${res.byKind![k].toLocaleString()} ${KIND_LABELS[k] ?? k}`)
           .join(" · ")
       : "";
-    lines.push(`- 통합 카탈로그: ${res.catalog.toLocaleString()}개${breakdown ? ` (${breakdown})` : ""}`);
+    lines.push(`- Unified catalog: ${res.catalog.toLocaleString()}${breakdown ? ` (${breakdown})` : ""}`);
   }
   if (res.skills !== undefined) {
-    lines.push(`- 레거시 스킬: ${res.skills.toLocaleString()}개`);
+    lines.push(`- Legacy skills: ${res.skills.toLocaleString()}`);
   }
   if (res.releases !== undefined) {
-    lines.push(`- 호스팅 릴리스: ${res.releases.toLocaleString()}개 (중단 ${(res.withdrawn ?? 0).toLocaleString()}개)`);
+    lines.push(`- Hosted releases: ${res.releases.toLocaleString()} (withdrawn ${(res.withdrawn ?? 0).toLocaleString()})`);
   }
-  lines.push("- 설치된 패키지: 변경 없음 (설치본 업그레이드는 `skillbrew upgrade` 사용)");
+  lines.push("- Installed packages: unchanged (run `skillbrew upgrade` to upgrade installed items)");
   return lines.join("\n");
 }
