@@ -14,7 +14,7 @@ interface Msg {
  * 어시스턴트가 추천을 확정하면 적용/무시를 사용자가 결정한다.
  */
 export function HelpAssistant({ onKeywords }: { onKeywords: (keywords: string[]) => void }) {
-  const { t: tr } = useI18n();
+  const { t: tr, locale } = useI18n();
   const [open, setOpen] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([]);
   const [input, setInput] = useState("");
@@ -53,7 +53,7 @@ export function HelpAssistant({ onKeywords }: { onKeywords: (keywords: string[])
       const res = await fetch("/api/ai/assistant", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ messages: history }),
+        body: JSON.stringify({ messages: history, lang: locale }),
       });
 
       if (!res.ok || !res.body) {

@@ -1,5 +1,6 @@
 import { providerFor } from "@/lib/llm-providers";
 import { readDelta, requestChat, type ChatTurn } from "@/lib/llm-stream";
+import { promptLang } from "@/lib/llm-lang";
 import { NextResponse } from "next/server";
 import { currentUsername, getLlmConfig } from "@/lib/auth";
 
@@ -41,7 +42,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "잘못된 요청입니다." }, { status: 403 });
   }
 
-  const body = await req.json().catch(() => null) as { messages?: unknown } | null;
+  const body = await req.json().catch(() => null) as { messages?: unknown; lang?: string } | null;
   const raw = body?.messages;
   if (!Array.isArray(raw) || raw.length === 0 || raw.length > MAX_MESSAGES ||
       raw.some(m => !m || typeof m !== "object" ||
@@ -58,7 +59,8 @@ export async function POST(req: Request) {
 
   let upstream: Response;
   try {
-    upstream = await requestChat(cfg, SYSTEM_PROMPT, turns, AbortSignal.timeout(90_000));
+    const langName = promptLang(body?.lang);
+    upstream = await requestChat(cfg, SYSTEM_PROMPT + (langName ? ` Always reply in ${langName}.` : ""), turns, AbortSignal.timeout(90_000));
   } catch {
     return NextResponse.json({ error: "LLM 엔드포인트 연결 실패" }, { status: 502 });
   }

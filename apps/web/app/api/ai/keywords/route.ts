@@ -1,4 +1,5 @@
 import { providerFor } from "@/lib/llm-providers";
+import { promptLang } from "@/lib/llm-lang";
 import { readDelta, requestModel } from "@/lib/llm-stream";
 import { NextResponse } from "next/server";
 import { currentUsername, getLlmConfig } from "@/lib/auth";
@@ -24,7 +25,7 @@ export async function POST(req: Request) {
     return NextResponse.json({ error: "LLM 미설정", fallback: "chrome" }, { status: 501 });
   }
 
-  const { query } = (await req.json()) as { query?: string };
+  const { query, lang } = (await req.json()) as { query?: string; lang?: string };
   if (!query?.trim()) {
     return NextResponse.json({ error: "질의를 입력하세요." }, { status: 400 });
   }
@@ -32,7 +33,7 @@ export async function POST(req: Request) {
   let upstream: Response;
   try {
     upstream = await requestModel(cfg,
-      'Convert the query into 2-5 short lowercase English keywords for an AI agent skill registry. Broad terms first. Reply in the user\'s language with exactly two parts: a short line starting "REASON:" explaining why these keywords fit (1-2 sentences), then a line starting "KEYWORDS:" with the comma-separated keywords.',
+      `Convert the query into 2-5 short lowercase English keywords for an AI agent skill registry. Broad terms first. Reply in ${promptLang(lang) || "the user's language"} with exactly two parts: a short line starting "REASON:" explaining why these keywords fit (1-2 sentences), then a line starting "KEYWORDS:" with the comma-separated keywords.`,
       query.trim(), AbortSignal.timeout(60_000));
   } catch {
     return NextResponse.json({error:"LLM 엔드포인트 연결 실패"},{status:502});

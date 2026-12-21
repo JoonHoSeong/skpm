@@ -13,7 +13,7 @@ import { useI18n } from "@/lib/i18n";
  * 둘 다 없으면 상태별 진단 가이드 표시.
  */
 export function AISearch({ onKeywords }: { onKeywords: (keywords: string[]) => void }) {
-  const { t: tr } = useI18n();
+  const { t: tr, locale } = useI18n();
   const [status, setStatus] = useState<AIStatus>("checking");
   const [nl, setNl] = useState("");
   const [busy, setBusy] = useState(false);
@@ -50,7 +50,7 @@ export function AISearch({ onKeywords }: { onKeywords: (keywords: string[]) => v
       const server = await fetch("/api/ai/keywords", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ query: nl.trim() }),
+        body: JSON.stringify({ query: nl.trim(), lang: locale }),
       });
 
       const contentType = server.headers.get("content-type") ?? "";
