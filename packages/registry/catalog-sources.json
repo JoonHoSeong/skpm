@@ -183,6 +183,41 @@
       "branch": "main",
       "type": "claude-plugins",
       "license": "MIT"
+    },
+    {
+      "id": "ui-ux-pro-max-skill",
+      "repo": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "MIT"
+    },
+    {
+      "id": "taste-skill",
+      "repo": "Leonxlnx/taste-skill",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "MIT"
+    },
+    {
+      "id": "addyosmani-agent-skills",
+      "repo": "addyosmani/agent-skills",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "MIT"
+    },
+    {
+      "id": "last30days-skill",
+      "repo": "mvanhorn/last30days-skill",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "MIT"
+    },
+    {
+      "id": "claude-code-best-practice",
+      "repo": "shanraisshan/claude-code-best-practice",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "MIT"
     }
   ]
 }
