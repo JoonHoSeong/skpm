@@ -19,6 +19,7 @@ export async function POST(req:Request){
     stage="config";
     return await translateBatch(JSON.parse(data.toString("utf8")),()=>getLlmConfig(owner));
   }catch(e){
+    if(stage==="oidc"&&e instanceof Error)stage=/^jwks-(fetch|json|import|[0-9]{3})$/.test(e.message)?e.message:"oidc-"+e.name;
     return new Response(null,{status:e instanceof SyntaxError?400:503,headers:{"X-Sync-Stage":stage}});
   }
 }
