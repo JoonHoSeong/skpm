@@ -11,6 +11,7 @@ export { syncSource, detach } from "./sources.js";
 
 export type Candidate={manifest:Manifest; published?:Published; builtin?:Definition; local?:SourceEntry;source?:Source};
 const feedPath=".skpm/cache/releases.json";
+const catalogCachePath=".skpm/cache/catalog.json";
 const maxIndex=16*1024*1024;
 export function cachedFeed(ctx:Context):Feed {
   const data=read(ctx.global,feedPath,maxIndex);
@@ -28,7 +29,23 @@ export async function updateChannel(ctx:Context,save=true) {
   if(save)atomic(ctx.global,feedPath,JSON.stringify(feed));
   return feed;
 }
-function staticCatalog():Manifest[] {
+export async function updateStaticCatalog(ctx:Context,save=true):Promise<Manifest[]> {
+  const data=await requestBytes(registryOrigin+"/catalog.json",maxIndex);
+  const parsed=JSON.parse(data.toString()) as {items?:Manifest[]};
+  if(!Array.isArray(parsed.items))fail("VERIFY","Invalid catalog.json response");
+  if(save)atomic(ctx.global,catalogCachePath,data.toString());
+  return parsed.items;
+}
+function staticCatalog(ctx?:Context):Manifest[] {
+  if(ctx){
+    const cached=read(ctx.global,catalogCachePath,maxIndex);
+    if(cached){
+      try{
+        const parsed=JSON.parse(cached.toString()) as {items?:Manifest[]};
+        if(Array.isArray(parsed.items))return parsed.items;
+      }catch{}
+    }
+  }
   for(const u of [new URL("./catalog.json",import.meta.url),new URL("../catalog.json",import.meta.url),new URL("../../../registry/catalog.json",import.meta.url)]){
     if(!existsSync(u))continue;
     try{return (JSON.parse(readFileSync(u,"utf8")) as {items?:Manifest[]}).items??[]}catch{}
@@ -37,7 +54,7 @@ function staticCatalog():Manifest[] {
 }
 export function catalog(ctx:Context,channel:Channel,feed=cachedFeed(ctx)) {
   const items=new Map<string,Candidate>();
-  for(const manifest of staticCatalog())items.set(keyOf(manifest),{manifest});
+  for(const manifest of staticCatalog(ctx))items.set(keyOf(manifest),{manifest});
   for(const builtin of builtins)items.set(keyOf(builtin),{manifest:release(builtin),builtin});
   for(const source of sources(ctx))for(const local of source.entries)
     items.set(keyOf(local.manifest),{manifest:local.manifest,source,local});

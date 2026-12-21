@@ -9,7 +9,7 @@ import { context, apply, rollback, rollbackPlan, history } from "./engine/transa
 import { sources, syncSource, detach } from "./engine/catalog.js";
 import { migration } from "./lib/install-log.js";
 import { detect, doctor, matrix } from "./commands/doctor.js";
-import { update } from "./commands/update.js";
+import { update, formatUpdate } from "./commands/update.js";
 import { registerKind, print, flags, isJson, mutate, scoped, writeFlags, scopeOf, targetsOf, io } from "./interface.js";
 
 const program=new Command().name("skillbrew").description("AI Agent Skill Package Manager").version(cliVersion)
@@ -24,7 +24,11 @@ writeFlags(scoped(program.command("init")))
   .addOption(new Option("--all","Register all supported hosts").conflicts("target"))
   .action(async(_,c)=>mutate("init","skill",["skillbrew:skill:skillbrew"],flags(c)));
 program.command("update").option("--url <url>").option("--hosted-only").option("--legacy-only")
-  .action(async(opts,c)=>print(await update(context(flags(c).root),{...io(flags(c)),...opts})));
+  .action(async(opts,c)=>{
+    const o=io(flags(c));
+    const res=await update(context(flags(c).root),{...o,...opts});
+    print(res,formatUpdate(res,o.dryRun));
+  });
 scoped(program.command("verify <ref>")).option("--observed <outcome>").option("--host-version <version>")
   .action((ref,{observed,hostVersion},c)=>{
     const o=flags(c),ctx=context(o.root),scope=scopeOf(o),targets=targetsOf(o);
