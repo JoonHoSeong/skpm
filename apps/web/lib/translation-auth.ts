@@ -1,5 +1,3 @@
-import {createPublicKey,verify,type JsonWebKey} from "node:crypto";
-
 const issuer="https://token.actions.githubusercontent.com";
 const repository="JoonHoSeong/skpm";
 const ref="refs/heads/main";
@@ -34,5 +32,7 @@ export async function authorizedSync(header:string|null,loadKeys=githubKeys){
     !Number.isFinite(p.exp)||p.exp<=now||!Number.isFinite(p.nbf)||p.nbf>now+30)return false;
   const key=(await loadKeys()).find(k=>k.kid===h.kid&&k.kty==="RSA");
   if(!key)return false;
-  return verify("RSA-SHA256",Buffer.from(head+"."+body),createPublicKey({key,format:"jwk"}),Buffer.from(sig,"base64url"));
+  const algorithm={name:"RSASSA-PKCS1-v1_5",hash:"SHA-256"};
+  const publicKey=await crypto.subtle.importKey("jwk",key,algorithm,false,["verify"]);
+  return crypto.subtle.verify(algorithm,publicKey,new Uint8Array(Buffer.from(sig,"base64url")),new TextEncoder().encode(head+"."+body));
 }

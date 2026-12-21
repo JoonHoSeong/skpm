@@ -51,7 +51,7 @@ async function translate(batch:string[],lang:Language){
   });
   if(!response.ok){
     if(useRelay)console.warn("Relay HTTP status",response.status,{
-      ray:response.headers.get("cf-ray"),type:response.headers.get("content-type"),
+      stage:response.headers.get("X-Sync-Stage"),ray:response.headers.get("cf-ray"),type:response.headers.get("content-type"),
       challenge:response.headers.get("cf-mitigated")
     });
     throw Error(String(response.status));
