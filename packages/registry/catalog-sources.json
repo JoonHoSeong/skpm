@@ -218,6 +218,13 @@
       "branch": "main",
       "type": "claude-plugins",
       "license": "MIT"
+    },
+    {
+      "id": "tasklog-skills",
+      "repo": "JoonHoSeong/tasklog-skills",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "MIT"
     }
   ]
 }
