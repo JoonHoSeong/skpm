@@ -49,6 +49,10 @@ jobs:
       - name: Validate registry
         run: pnpm --filter @skillbrew/registry test
 
+      - name: Summarize catalog changes
+        id: diff
+        run: node scripts/catalog-diff.mjs --out /tmp/catalog-diff.txt
+
       - name: Commit changes
         id: commit
         run: |
@@ -63,6 +67,7 @@ jobs:
           fi
 
       - name: Create Pull Request
+        id: pr
         if: steps.commit.outputs.changed == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
@@ -78,3 +83,24 @@ jobs:
 
             변경된 스킬의 SKILL.md 원문을 확인한 후 머지해 주세요.
           delete-branch: true
+
+      - name: Notify Slack
+        if: always()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          if [ "${{ job.status }}" != "success" ]; then
+            DEPLOY_STATUS="failed"
+          elif [ "${{ steps.commit.outputs.changed }}" = "true" ]; then
+            DEPLOY_STATUS="pr-created"
+          else
+            DEPLOY_STATUS="no-changes"
+          fi
+          node scripts/notify-slack.mjs \
+            --title "Skillbrew 카탈로그 자동 동기화" \
+            --status "${{ job.status }}" \
+            --deploy-status "$DEPLOY_STATUS" \
+            --summary-file /tmp/catalog-diff.txt \
+            --pr-url "${{ steps.pr.outputs.pull-request-url }}" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --site-url "https://skillbrew.slothprogrammer.cloud"

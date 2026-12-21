@@ -7,6 +7,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch: {}
 
 jobs:
   deploy:
@@ -43,8 +44,28 @@ jobs:
           fi
 
       - name: Deploy to Cloudflare Workers
+        id: cf_deploy
         if: github.ref == 'refs/heads/main' && steps.cf.outputs.has_token == 'true'
         run: pnpm --filter @skillbrew/web deploy:cf
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+
+      - name: Notify Slack
+        if: always() && github.ref == 'refs/heads/main'
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          if [ "${{ steps.cf_deploy.outcome }}" = "success" ]; then
+            DEPLOY_STATUS="deployed"
+          elif [ "${{ steps.cf.outputs.has_token }}" != "true" ]; then
+            DEPLOY_STATUS="skipped-no-secret"
+          else
+            DEPLOY_STATUS="failed"
+          fi
+          node scripts/notify-slack.mjs \
+            --title "Skillbrew 웹 배포 (Cloudflare Workers)" \
+            --status "${{ job.status }}" \
+            --deploy-status "$DEPLOY_STATUS" \
+            --run-url "${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
+            --site-url "https://skillbrew.slothprogrammer.cloud"
