@@ -17,6 +17,17 @@ interface CatalogSource {
   branch: string;
   type: "ecc-repo" | "voltagent-agents" | "mcp-official" | "claude-plugins" | "cursorrules" | "agency-agents" | "remote-mcp-list";
   license: string;
+  perItemLicense?: boolean;
+}
+
+function detectPermissiveLicense(text: string): string | null {
+  if (/Apache License[\s\S]{0,80}Version 2\.0/i.test(text)) return "Apache-2.0";
+  if (/MIT License|Permission is hereby granted, free of charge/i.test(text)) return "MIT";
+  if (/BSD 3-Clause|BSD-3-Clause/i.test(text)) return "BSD-3-Clause";
+  if (/BSD 2-Clause|BSD-2-Clause/i.test(text)) return "BSD-2-Clause";
+  if (/ISC License/i.test(text)) return "ISC";
+  if (/CC0 1\.0|Creative Commons Zero/i.test(text)) return "CC0-1.0";
+  return null;
 }
 
 const HOOK_EVENTS = new Set([
@@ -394,6 +405,41 @@ async function syncClaudePlugins(src: CatalogSource) {
   const licenseText = await fetchText(`${rawBase}/LICENSE`).catch(() => `${src.license} License (${src.repo})`);
   const defaultAuthor = src.repo.startsWith("anthropics/") ? "Anthropic" : src.repo.split("/")[0];
 
+  const licenseByDir = new Map<string, string>();
+  if (src.perItemLicense) {
+    for (const p of tree) {
+      if (/(?:^|\/)LICENSE(?:\.txt|\.md)?$/i.test(p)) {
+        const slash = p.lastIndexOf("/");
+        const dir = slash === -1 ? "" : p.slice(0, slash);
+        if (!licenseByDir.has(dir)) licenseByDir.set(dir, p);
+      }
+    }
+  }
+  const licenseCache = new Map<string, { spdx: string; text: string } | null>();
+  async function resolveItemLicense(rel: string): Promise<{ spdx: string; text: string } | null> {
+    if (!src.perItemLicense) return { spdx: src.license, text: licenseText };
+    const slash = rel.lastIndexOf("/");
+    const dir = slash === -1 ? "" : rel.slice(0, slash);
+    const licPath = licenseByDir.get(dir);
+    if (!licPath) {
+      skipped.push(`${rel}: no per-item license file`);
+      return null;
+    }
+    if (licenseCache.has(licPath)) return licenseCache.get(licPath)!;
+    try {
+      const text = await fetchText(`${rawBase}/${licPath}`);
+      const spdx = detectPermissiveLicense(text);
+      const val = spdx ? { spdx, text } : null;
+      licenseCache.set(licPath, val);
+      if (!val) skipped.push(`${rel}: non-permissive or unrecognized license (${licPath})`);
+      return val;
+    } catch {
+      licenseCache.set(licPath, null);
+      skipped.push(`${rel}: failed to fetch license (${licPath})`);
+      return null;
+    }
+  }
+
   const agentFiles = tree.filter((p) => /(?:^|\/)agents\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
   const cmdFiles = tree.filter((p) => /(?:^|\/)commands\/[^/]+\.md$/i.test(p) && !/\/README\.md$/i.test(p));
   const skillFiles = tree.filter((p) => /\/SKILL\.md$/i.test(p));
@@ -402,12 +448,30 @@ async function syncClaudePlugins(src: CatalogSource) {
 
   await mapLimit(agentFiles, 12, async (rel) => {
     try {
+      const lic = await resolveItemLicense(rel);
+      if (!lic) return;
       const content = await fetchText(`${rawBase}/${rel}`);
-      const parsed = parseAgent(content);
-      const id = normalizeId(rel.split("/").pop()!);
-      if (parsed.name !== id) return;
+      if (!content.trim()) return;
+      const fileStem = rel.split("/").pop()!.replace(/(?:\.agent)?\.md$/i, "");
+      const id = normalizeId(fileStem);
+      let agentBody = content;
+      let parsed: ReturnType<typeof parseAgent> | null = null;
+      try {
+        parsed = parseAgent(content);
+      } catch {
+        parsed = null;
+      }
+      if (!parsed || parsed.name !== id) {
+        const descMatch = /^description:\s*(.+)$/m.exec(content)?.[1]?.trim().replace(/^["']|["']$/g, "");
+        const heading = /^#\s+(.+)$/m.exec(content)?.[1]?.trim();
+        const body = content.replace(/^---\s*\n[\s\S]*?\n---\s*\n?/, "");
+        const bodyLine = body.split("\n").find((l) => l.trim() && !l.startsWith("#") && !l.startsWith("---"));
+        const desc = ((descMatch || heading || bodyLine?.replace(/[*_`]/g, "").trim() || id).slice(0, 240)) || id;
+        agentBody = `---\nname: ${id}\ndescription: ${JSON.stringify(desc)}\n---\n\n${body}`;
+        parsed = parseAgent(agentBody);
+      }
       const portable = !parsed.restricted && !parsed.model && parsed.tools.length === 0 && parsed.extra.length === 0;
-      const files = { "AGENT.md": content, LICENSE: licenseText };
+      const files = { "AGENT.md": agentBody, LICENSE: lic.text };
       addEntry(
         {
           source: src.id,
@@ -416,7 +480,7 @@ async function syncClaudePlugins(src: CatalogSource) {
           author: defaultAuthor,
           description: parsed.description,
           version: "1.0.0",
-          license: src.license,
+          license: lic.spdx,
           upstream: id === "django-reviewer" ? "https://github.com/affaan-m/ECC" : `${blobBase}/${rel}`,
           revision: sha(canonical(files)),
           targets: portable ? ["claude", "codex", "opencode"] : ["claude"],
@@ -433,13 +497,15 @@ async function syncClaudePlugins(src: CatalogSource) {
 
   await mapLimit(cmdFiles, 12, async (rel) => {
     try {
+      const lic = await resolveItemLicense(rel);
+      if (!lic) return;
       const content = await fetchText(`${rawBase}/${rel}`);
       const parts = rel.split("/");
       const pluginName = parts[1] ?? "plugin";
       const fileStem = parts[parts.length - 1];
       const id = normalizeId(`${pluginName}-${fileStem}`);
       const heading = /^#\s+(.+)$/m.exec(content)?.[1]?.trim() ?? id;
-      const files = { "COMMAND.md": content, LICENSE: licenseText };
+      const files = { "COMMAND.md": content, LICENSE: lic.text };
       addEntry(
         {
           source: src.id,
@@ -448,7 +514,7 @@ async function syncClaudePlugins(src: CatalogSource) {
           author: defaultAuthor,
           description: heading.slice(0, 240),
           version: "1.0.0",
-          license: src.license,
+          license: lic.spdx,
           upstream: id === "django-reviewer" ? "https://github.com/affaan-m/ECC" : `${blobBase}/${rel}`,
           revision: sha(canonical(files)),
           targets: ["claude"],
@@ -464,6 +530,8 @@ async function syncClaudePlugins(src: CatalogSource) {
 
   await mapLimit(skillFiles, 12, async (rel) => {
     try {
+      const lic = await resolveItemLicense(rel);
+      if (!lic) return;
       const content = await fetchText(`${rawBase}/${rel}`);
       const parts = rel.split("/");
       const id = normalizeId(parts[parts.length - 2] ?? "skill");
@@ -471,7 +539,7 @@ async function syncClaudePlugins(src: CatalogSource) {
         /^description:\s*(.+)$/m.exec(content)?.[1]?.trim().replace(/^["']|["']$/g, "") ??
         /^#\s+(.+)$/m.exec(content)?.[1]?.trim() ??
         id;
-      const files = { "SKILL.md": content, LICENSE: licenseText };
+      const files = { "SKILL.md": content, LICENSE: lic.text };
       addEntry(
         {
           source: src.id,
@@ -480,7 +548,7 @@ async function syncClaudePlugins(src: CatalogSource) {
           author: defaultAuthor,
           description: desc.slice(0, 240) || id,
           version: "1.0.0",
-          license: src.license,
+          license: lic.spdx,
           upstream: `${blobBase}/${rel}`,
           revision: sha(canonical(files)),
           targets: SUPPORTED_TARGETS,

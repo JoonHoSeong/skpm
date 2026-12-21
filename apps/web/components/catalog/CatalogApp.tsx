@@ -28,17 +28,34 @@ function repoLabel(upstream?:string){
 function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],staticItems:Manifest[],meta?:Manifest) {
   const byId=new Map<string,Result>();
   const mapped=new Map<string,string>();
+  const legacyBySkillKey=new Map<string,string>();
   for(const s of legacy) {
     const ref="legacy:skill:"+s.id;
     const v2=mappedLegacy(s);
     if(v2)mapped.set(v2,ref);
+    const repo=repoLabel(s.repoUrl).toLowerCase();
+    const idKey=s.id.toLowerCase();
+    if(repo&&!legacyBySkillKey.has(`${repo}:${idKey}`))legacyBySkillKey.set(`${repo}:${idKey}`,ref);
+    if(!legacyBySkillKey.has(idKey))legacyBySkillKey.set(idKey,ref);
     byId.set(ref,{...s,kind:"skill",source:s.source,ref,upstream:s.repoUrl,date:s.updatedAt,legacy:s,permissions:[]});
   }
   function add(m:Manifest,url?:string,date="",publisher?:string) {
     const ref=keyOf(m);
-    const old=byId.get(mapped.get(ref)??"");
-    if(m.kind==="skill"&&old&&old.upstream===m.upstream&&m.upstream)byId.delete(old.ref);
-    byId.set(ref,{...m,permissions:accessSummary(m),ref,manifest:m,url,date,publisher,files:Object.keys(m.hashes)});
+    let old=byId.get(mapped.get(ref)??"");
+    if(!old&&m.kind==="skill"){
+      const repo=repoLabel(m.upstream).toLowerCase();
+      const idKey=m.id.toLowerCase();
+      const candRef=(repo?legacyBySkillKey.get(`${repo}:${idKey}`):undefined)??legacyBySkillKey.get(idKey);
+      const candidate=candRef?byId.get(candRef):undefined;
+      if(candidate){
+        const candRepo=repoLabel(candidate.upstream).toLowerCase();
+        if(!repo||!candRepo||candRepo===repo)old=candidate;
+      }
+    }
+    const description=old&&/[가-힣]/.test(old.description)&&!/[가-힣]/.test(m.description)?old.description:m.description;
+    const mergedDate=date||old?.date||"";
+    if(m.kind==="skill"&&old)byId.delete(old.ref);
+    byId.set(ref,{...m,description,permissions:accessSummary(m),ref,manifest:m,url,date:mergedDate,publisher,files:Object.keys(m.hashes)});
   }
   for(const m of staticItems)add(m);
   if(!ws)return [...byId.values()];

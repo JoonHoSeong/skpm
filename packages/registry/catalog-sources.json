@@ -153,6 +153,22 @@
       "branch": "main",
       "type": "claude-plugins",
       "license": "MIT"
+    },
+    {
+      "id": "openai-skills",
+      "repo": "openai/skills",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "Apache-2.0",
+      "perItemLicense": true
+    },
+    {
+      "id": "anthropics-skills",
+      "repo": "anthropics/skills",
+      "branch": "main",
+      "type": "claude-plugins",
+      "license": "Apache-2.0",
+      "perItemLicense": true
     }
   ]
 }
