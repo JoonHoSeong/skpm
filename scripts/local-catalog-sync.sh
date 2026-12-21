@@ -63,6 +63,10 @@ for (const [file,field] of [["catalog.json","items"],["registry.json","skills"]]
 JS
 status=0
 SKILLBREW_LOCAL_ENV="$root/.env" node --import tsx scripts/translate-catalog.mts || status=$?
+if [[ $status == 2 ]]; then
+  status=0
+  SKILLBREW_LOCAL_ENV="$root/.env" node --import tsx scripts/translate-catalog.mts --retry || status=$?
+fi
 if [[ $status != 0 && $status != 2 ]]; then
   echo "LLM unavailable. Preserved worktree at $work"
   exit "$status"
