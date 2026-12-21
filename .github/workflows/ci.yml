@@ -36,4 +36,4 @@ jobs:
           node --test packages/cli/scripts/*.test.mjs
           node packages/cli/dist/index.js --version
           node packages/cli/dist/index.js search pdf
-          node packages/cli/dist/index.js info pdf
+          node packages/cli/dist/index.js info ecc:skill:django-patterns
