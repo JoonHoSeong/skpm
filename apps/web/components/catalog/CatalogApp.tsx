@@ -5,6 +5,7 @@ import { useEffect,useState } from "react";
 import { Definition, accessSummary, keyOf, mappedLegacy, withPackageId, kinds, SUPPORTED_TARGETS, type Channel,type Kind,type Manifest,type Target } from "@skillbrew/registry/contracts";
 import { compatibility } from "@skillbrew/registry/hosts";
 import { api,badge,button,code,danger,input,muted,panel,primary,request,saveFile,useLabel,type Detail,type Legacy,type Result,type Selected,type Workspace } from "./ui";
+import { AISearch } from "@/components/AISearch";
 import { StatsBar } from "@/components/StatsBar";
 import { useI18n, type Locale } from "@/lib/i18n";
 import { installCli, registerMetaSkill } from "@/lib/commands";
@@ -90,7 +91,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
   const [meta,setMeta]=useState<Manifest>();
   const [initCopied,setInitCopied]=useState(false);
   const [kind,setKind]=useState<Kind>(initialKind),[view,setView]=useState(initialView),[page,setPage]=useState(0);
-  const [channel,setChannel]=useState<Channel>("stable"),[search,setSearch]=useState(""),[sort,setSort]=useState("source"),[repoQuery,setRepoQuery]=useState("");
+  const [channel,setChannel]=useState<Channel>("stable"),[search,setSearch]=useState(""),[sort,setSort]=useState("source"),[repoQuery,setRepoQuery]=useState(""),[aiKeywords,setAiKeywords]=useState<string[]>([]);
   const [target,setTarget]=useState<Target>("codex"),[scope,setScope]=useState<"global"|"project">("project");
   const [current,setCurrent]=useState<Result|null>(null),[checked,setChecked]=useState<string[]>([]);
   const [selection,setSelection]=useState<Selected|null>(null);
@@ -146,7 +147,10 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
       const providerHay=[m.source,repoLabel(m.upstream),m.upstream??"",m.author].join(" ").toLowerCase();
       if(!providerHay.includes(repoTerm))return false;
     }
-    return terms.every(t=>[m.ref,m.description,m.descriptionKo??"",m.descriptionJa??"",m.descriptionZh??"",m.author,m.source,m.upstream??"",...m.targets].some(s=>s.toLowerCase().includes(t)));
+    const hayParts=[m.ref,m.description,m.descriptionKo??"",m.descriptionJa??"",m.descriptionZh??"",m.author,m.source,m.upstream??"",...m.targets];
+    const hay=hayParts.join(" ").toLowerCase();
+    if(aiKeywords.length>0&&!aiKeywords.some(kw=>hay.includes(kw.toLowerCase())))return false;
+    return terms.every(t=>hay.includes(t));
   });
   const translatedCount=all.filter(m=>hasLocalizedDescription(m,locale)).length;
   if(sort==="name")entries.sort((a,b)=>a.id.localeCompare(b.id));
@@ -299,6 +303,7 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
         {kinds.map(k=><button key={k} aria-pressed={k===kind} className={"border-b-2 py-1 text-sm font-semibold "+(kind===k?"border-blue-600 text-blue-600 dark:text-blue-400":"border-transparent text-zinc-500")}
           onClick={()=>{setKind(k);setRepoQuery("");reset();setSearch("")}}>{names[k]} <span className="mono text-xs">{all.filter(p=>p.kind===k).length}</span></button>)}
       </div>
+      {!adminMode&&<AISearch onKeywords={kws=>{setAiKeywords(kws);setPage(0)}}/>}
       <div className="flex flex-wrap gap-2">
         <input type="search" aria-label="Search" className={input+" flex-1 basis-48"} value={search} onChange={e=>{setSearch(e.target.value);setPage(0)}} placeholder={l("이름, 설명, 출처, 호스트로 검색","Search packages, authors and hosts","名前やツールで検索","搜索名称、来源、工具")}/>
         <div className="relative flex basis-56 items-center">
