@@ -1,9 +1,12 @@
+// models: 키 없이 공개 조회가 가능한 프로바이더(NVIDIA)만 선별 목록을 유지하고,
+// 나머지는 목록이 낡을 수 있으므로 자동 검증(CI models-check) 대상에서 제외하기 위해 비워둔다.
+// 사용자가 모델명을 직접 입력한다.
 export const providers = {
-  openai: { name: "OpenAI", url: "https://api.openai.com/v1", models: ["gpt-4o-mini", "gpt-4.1-mini"] },
+  openai: { name: "OpenAI", url: "https://api.openai.com/v1", models: [] as string[] },
   nvidia: { name: "NVIDIA NIM", url: "https://integrate.api.nvidia.com/v1", models: ["z-ai/glm-5.3-flash", "qwen/qwen4-35b-a3b", "nvidia/nemotron-3.5-lightning-30b-a3b"] },
-  codex: { name: "Codex · OpenAI Responses API", url: "https://api.openai.com/v1/responses", models: ["gpt-6.2-sol", "gpt-6.3-astra"] },
-  anthropic: { name: "Anthropic Claude", url: "https://api.anthropic.com/v1/messages", models: ["claude-haiku-4-5", "claude-sonnet-4-6"] },
-  gemini: { name: "Google Gemini", url: "https://generativelanguage.googleapis.com/v1beta", models: ["gemini-3.1-flash-lite", "gemini-2.5-flash"] },
+  codex: { name: "Codex · OpenAI Responses API", url: "https://api.openai.com/v1/responses", models: [] as string[] },
+  anthropic: { name: "Anthropic Claude", url: "https://api.anthropic.com/v1/messages", models: [] as string[] },
+  gemini: { name: "Google Gemini", url: "https://generativelanguage.googleapis.com/v1beta", models: [] as string[] },
   litellm: { name: "LiteLLM", url: "", models: ["auto", "local/default"] },
   custom: { name: "OpenAI-compatible", url: "", models: [] }
 } as const;

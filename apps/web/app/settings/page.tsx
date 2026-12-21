@@ -28,7 +28,7 @@ export default function SettingsPage() {
   // LLM 설정 폼
   const [provider,setProvider]=useState<Provider>("openai");
   const [url, setUrl] = useState("https://api.openai.com/v1");
-  const [model, setModel] = useState("gpt-4o-mini");
+  const [model, setModel] = useState("");
   const [apiKey, setApiKey] = useState("");
   const [llmMsg, setLlmMsg] = useState<string | null>(null);
   const [telemetry, setTelemetry] = useState<TelemetryState | null>(null);
@@ -86,7 +86,7 @@ export default function SettingsPage() {
       setMe(nextMe);
       setProvider(nextMe.llm ? (nextMe.llm.provider??providerFor(nextMe.llm.url)) : "openai");
       setUrl(nextMe.llm?.url ?? "https://api.openai.com/v1");
-      setModel(nextMe.llm?.model ?? "gpt-4o-mini");
+      setModel(nextMe.llm?.model ?? "");
       setApiKey("");
       setLlmMsg(null);
       if (nextMe.loggedIn) void refreshTelemetry();
@@ -176,7 +176,7 @@ export default function SettingsPage() {
       }
       setProvider("openai");
       setUrl("https://api.openai.com/v1");
-      setModel("gpt-4o-mini");
+      setModel("");
       setApiKey("");
       setLlmMsg(tr("settings.deletedLlm"));
       const meRes = await fetch("/api/auth/me");

@@ -107,6 +107,13 @@ for (const m of blocks) {
   const live = await fetchLiveModels(key, url, process.env);
   const entry = { provider: key, name, curatedCount: curated.length };
 
+  // 선별 목록이 없으면(사용자 직접 입력 프로바이더) 검증할 것이 없다
+  if (curated.length === 0) {
+    entry.status = "no-curated-list";
+    report.push(entry);
+    continue;
+  }
+
   if (live === null) {
     entry.status = "skipped"; // 키 미설정 또는 자동 검증 불가
   } else if (live.error) {
@@ -145,8 +152,8 @@ const removedAny = report.some(r => r.removed?.length > 0);
 for (const r of report) {
   if (r.status === "verified") {
     console.log(`✅ ${r.provider}: ${r.keptCount}/${r.curatedCount} verified${r.removed.length ? `, removed: ${r.removed.join(", ")}` : ""}${r.candidates.length ? `, candidates: ${r.candidates.length}` : ""}`);
-  } else if (r.status === "skipped") {
-    console.log(`⏭️  ${r.provider}: skipped (no key / not checkable)`);
+  } else if (r.status === "skipped" || r.status === "no-curated-list") {
+    console.log(`⏭️  ${r.provider}: skipped (${r.status === "skipped" ? "no key / not checkable" : "user-entered model, no curated list"})`);
   } else {
     console.log(`⚠️  ${r.provider}: ${r.status}${r.error ? ` (${r.error})` : ""} — list unchanged`);
   }
