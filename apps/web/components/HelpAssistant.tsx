@@ -6,6 +6,7 @@ import { useI18n } from "@/lib/i18n";
 interface Msg {
   role: "user" | "assistant";
   content: string;
+  reasoning?: string; // 모델 추론 토큰 (회색 미리보기)
 }
 
 /**
@@ -43,7 +44,7 @@ export function HelpAssistant({ onKeywords }: { onKeywords: (keywords: string[])
     const text = input.trim();
     if (!text || busy) return;
     const history: Msg[] = [...messages, { role: "user", content: text }];
-    setMessages([...history, { role: "assistant", content: "" }]);
+    setMessages([...history, { role: "assistant", content: "", reasoning: "" }]);
     setInput("");
     setBusy(true);
     setError(null);
@@ -69,6 +70,7 @@ export function HelpAssistant({ onKeywords }: { onKeywords: (keywords: string[])
       const decoder = new TextDecoder();
       let buf = "";
       let acc = "";
+      let thought = "";
       let done = false;
 
       while (!done) {
@@ -86,11 +88,17 @@ export function HelpAssistant({ onKeywords }: { onKeywords: (keywords: string[])
             };
             if (ev.type === "delta" && ev.text) {
               acc += ev.text;
-              setMessages([...history, { role: "assistant", content: acc }]);
+              setMessages([...history, { role: "assistant", content: acc, reasoning: thought }]);
+              scrollToBottom();
+            } else if (ev.type === "thinking" && ev.text) {
+              thought += ev.text;
+              setMessages([...history, { role: "assistant", content: acc, reasoning: thought }]);
               scrollToBottom();
             } else if (ev.type === "done") {
               // KEYWORDS 라인은 본문에서 제거하고, 적용 여부는 사용자에게 물린다
-              const clean = acc.replace(/^KEYWORDS:.*$/im, "").trim();
+              let clean = acc.replace(/^KEYWORDS:.*$/im, "").trim();
+              // 본문 없이 추론만 흘렀다면 추론을 답변으로 승격 (빈 말풍선 방지)
+              if (!clean && thought.trim()) clean = thought.trim();
               setMessages([...history, { role: "assistant", content: clean }]);
               if (ev.keywords?.length) setRec(ev.keywords);
               done = true;
@@ -181,6 +189,11 @@ export function HelpAssistant({ onKeywords }: { onKeywords: (keywords: string[])
                     ? "bg-sky-600 text-white"
                     : "border border-zinc-200 bg-white text-zinc-800 dark:border-zinc-700 dark:bg-zinc-800 dark:text-zinc-200"
                 }`}>
+                  {m.role === "assistant" && m.reasoning && (
+                    <div className="mb-1 max-h-24 overflow-y-auto border-l-2 border-zinc-300 pl-2 text-[10px] italic leading-relaxed text-zinc-500 dark:border-zinc-600 dark:text-zinc-400">
+                      {m.reasoning}
+                    </div>
+                  )}
                   {m.content || (busy && i === messages.length - 1 ? tr("assist.thinking") : "")}
                   {busy && i === messages.length - 1 && m.content && <span className="animate-pulse">▌</span>}
                 </div>

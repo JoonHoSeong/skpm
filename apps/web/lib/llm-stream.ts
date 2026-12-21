@@ -38,22 +38,30 @@ export function requestModel(cfg:LlmConfig, system:string, prompt:string, signal
   return requestChat(cfg, system, [{role:"user", content:prompt}], signal, request);
 }
 
-export function readDelta(provider:Provider, payload:string):string {
+/** 스트림 청크 하나에서 본문/추론 텍스트를 추출 */
+export function readDelta(provider:Provider, payload:string):{ text:string; reasoning:string } {
   const data = JSON.parse(payload);
   if(data.error || data.type==="response.failed") throw Error("Model stream failed");
   let text:unknown;
+  let reasoning:unknown = "";
   switch(provider) {
     case "codex":
       text = data.type==="response.output_text.delta" ? data.delta : "";
       break;
     case "anthropic":
+      if(data.type==="content_block_delta" && data.delta?.type==="thinking_delta") reasoning = data.delta.thinking ?? "";
       text = data.type==="content_block_delta" && data.delta?.type==="text_delta" ? data.delta.text : "";
       break;
     case "gemini":
       text = data.candidates?.[0]?.content?.parts?.map((p:{thought?:boolean;text?:string})=>p.thought?"":p.text??"").join("");
+      reasoning = data.candidates?.[0]?.content?.parts?.map((p:{thought?:boolean;text?:string})=>p.thought?(p.text??""):"").join("");
       break;
-    default:
+    default: // OpenAI 호환 (NVIDIA 등 — 추론 모델은 delta.reasoning_content 사용)
       text = data.choices?.[0]?.delta?.content;
+      reasoning = data.choices?.[0]?.delta?.reasoning_content;
   }
-  return typeof text==="string" ? text : "";
+  return {
+    text: typeof text==="string" ? text : "",
+    reasoning: typeof reasoning==="string" ? reasoning : "",
+  };
 }

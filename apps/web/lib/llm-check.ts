@@ -43,7 +43,7 @@ export async function checkLlm(cfg: LlmConfig, request = fetch) {
           const payload = line.slice(5).trim();
           if (payload === "[DONE]") return "format";
           const delta = readDelta(providerFor(base),payload);
-          if (typeof delta === "string" && delta.trim()) return "ok";
+          if (delta.text.trim() || delta.reasoning.trim()) return "ok";
         }
       }
       return "format";

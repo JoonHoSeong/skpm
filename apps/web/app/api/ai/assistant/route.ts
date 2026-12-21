@@ -82,6 +82,7 @@ export async function POST(req: Request) {
         controller.enqueue(encoder.encode(`data: ${JSON.stringify(obj)}\n\n`));
 
       let content = "";
+      let reasoning = "";
       let buf = "";
       const reader = upstreamBody.getReader();
 
@@ -100,9 +101,13 @@ export async function POST(req: Request) {
             if (payload === "[DONE]") continue;
             try {
               const delta = readDelta(provider, payload);
-              if (delta) {
-                content += delta;
-                send({ type: "delta", text: delta });
+              if (delta.text) {
+                content += delta.text;
+                send({ type: "delta", text: delta.text });
+              }
+              if (delta.reasoning) {
+                reasoning += delta.reasoning;
+                send({ type: "thinking", text: delta.reasoning });
               }
             } catch (error) {
               if (!(error instanceof SyntaxError)) throw error;
@@ -122,6 +127,8 @@ export async function POST(req: Request) {
               .filter(Boolean)
               .slice(0, 5)
           : [];
+        // 본문 없이 추론만 흘렀다면 추론 내용을 답변으로 승격 (빈 말풍선 방지)
+        if (!content.trim() && reasoning.trim()) content = reasoning.trim();
         if (keywords.length > 0) send({ type: "done", keywords });
         else send({ type: "done" });
       } catch (e) {

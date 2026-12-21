@@ -44,7 +44,7 @@ for(const id of providerIds){
           delta={choices:[{delta:{content:"OK"}}]};
         }
       }
-      assert.equal(readDelta(id,JSON.stringify(delta)),"OK");
+      assert.equal(readDelta(id,JSON.stringify(delta)).text,"OK");
       return new Response("data: "+JSON.stringify(delta)+"\n\n");
     });
     assert.ok(called);
