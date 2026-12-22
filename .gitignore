@@ -19,3 +19,6 @@ node_modules/
 # 로컬 작업 기록 설정 (Notion 데이터베이스 ID 등 개인 설정)
 .tasklog.json
 apps/web/data/
+
+# 로컬 전용 문서 (커밋 금지)
+LOCAL-*.md
