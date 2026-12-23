@@ -256,3 +256,22 @@ skillbrew upgrade
 `skillbrew update --url <URL>`로 신뢰하는 HTTPS 레지스트리를 지정할 수 있습니다. 목록과 같은 디렉터리에 `skills/<id>/<파일 경로>`가 있어야 하며 각 스킬에는 `contentHash`가 필요합니다. 캐시는 `~/.skpm/cache/v2/`에, 설치 기록은 프로젝트의 `.skpm.json`과 사용자 홈의 `~/.skpm/installed.json`에 저장됩니다.
 
 [소스 코드](https://github.com/JoonHoSeong/skpm/tree/main/packages/cli) · [문제 신고](https://github.com/JoonHoSeong/skpm/issues)
+
+### 0.3.7 로컬 에이전트와 MCP 설치
+
+MIT 라이선스가 있는 로컬 저장소의 `agents/*.md`와 `mcp-configs/mcp-servers.json`을 읽습니다. 등록된 소스는 `skillbrew source sync <name>`으로 새 대상 목록을 반영합니다. 개별 패키지가 허용하는 대상과 호스트 지원 범위가 모두 일치해야 합니다.
+
+| 유형 | 프로젝트와 전역 | 프로젝트 전용 | 전역 전용 |
+|---|---|---|---|
+| 제약 없는 에이전트 | Claude, Codex, Cursor, Gemini, Kiro, OpenCode, Qwen, Copilot | | |
+| MCP | Codex, Cursor, Gemini, Kiro, OpenCode, Pi, Qwen | Claude | Antigravity, Cline CLI, Copilot CLI |
+
+```sh
+skillbrew --offline source add team --path ./team
+skillbrew --offline --dry-run agent add team:agent:helper -t codex,gemini --project
+skillbrew --offline --dry-run mcp add team:mcp:docs -t codex,pi --global
+```
+
+각 계획의 경로, 실행 명령, 환경변수 이름과 권한을 확인한 뒤 해당 명령에서 `--dry-run`을 빼고 `--expected <planId> --trust <planId>`를 추가합니다. 여러 대상을 함께 지정하면 하나라도 호환되지 않을 때 전체 설치를 중단합니다. 호스트가 모델이나 도구 제한을 유지할 수 없으면 변환하지 않습니다.
+
+MCP 입력은 `{"mcpServers":{"docs":{"url":"https://example.org/mcp"}}}` 형식입니다. stdio 환경변수는 `"env":["API_KEY"]` 또는 `"env":{"API_KEY":"${API_KEY}"}`로 지정합니다. 비밀값을 직접 넣지 마세요. Codex와 Pi에는 stdio 또는 Streamable HTTP를 사용하세요. JSON 설정은 주석 없는 JSON이어야 하며 Codex는 기존 TOML을 보존하기 위해 모호한 구문에서 병합을 중단합니다. 설치 후 호스트를 다시 열고 프로젝트 신뢰 상태와 도구 목록을 확인하세요.

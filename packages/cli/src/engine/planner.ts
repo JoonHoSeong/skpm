@@ -90,7 +90,7 @@ function managedPart(e:Entry,file:string) {
   const part=e.managedKeys[file];
   if(!part)return;
   const [group,key,digest]=part.split(":");
-  if(!key||!digest||(group!=="hooks"&&group!=="mcpServers"))fail("VERIFY","Invalid managed key");
+  if(!key||!digest||!["hooks","mcpServers","mcp","mcp_servers"].includes(group))fail("VERIFY","Invalid managed key");
   return {part:{key,group,value:null} as ConfigPart,digest};
 }
 

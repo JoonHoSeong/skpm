@@ -75,3 +75,46 @@ test("network rejects untrusted and oversized responses before caching",async t=
   globalThis.fetch=async ()=>new Response("bad",{status:302});
   await assert.rejects(requestBytes(registryOrigin+"/api/registry",5),/302/);
 });
+
+test("flat skill repositories ignore Python caches and unrelated directories",async t=>{
+  const {ctx,root}=setup(t);
+  const flat=join(root,"flat");
+  fs.mkdirSync(join(flat,"docs"),{recursive:true});
+  fs.copyFileSync(join(root,"LICENSE"),join(flat,"LICENSE"));
+  fs.renameSync(join(root,"skills/demo"),join(flat,"demo"));
+  fs.mkdirSync(join(flat,"demo/__pycache__"));
+  fs.writeFileSync(join(flat,"demo/__pycache__/demo.pyc"),Buffer.from([255]));
+  const result=await syncSource(ctx,"flat",{path:flat});
+  assert.deepEqual(result.added,["flat:skill:demo"]);
+  assert.deepEqual(result.skipped,[]);
+});
+
+test("local sources reject literal credentials and inconsistent transports and preserve agent restrictions",async t=>{
+  const {ctx,root}=setup(t);
+  fs.mkdirSync(join(root,"mcp-configs"));
+  fs.writeFileSync(join(root,"mcp-configs/mcp-servers.json"),JSON.stringify({mcpServers:{
+    secret:{command:"node",env:{API_KEY:"private-value"}},
+    mixed:{command:"node",url:"https://example.org"},
+    wrong:{type:"sse",command:"node"}
+  }}));
+  const result=await syncSource(ctx,"external",{path:root});
+  assert.equal(result.skipped.length,3);
+  assert.doesNotMatch(JSON.stringify(sources(ctx)),/private-value/);
+  assert.deepEqual(sources(ctx)[0].entries.find(e=>e.manifest.kind==="agent")?.manifest.targets,["claude"]);
+});
+
+test("a hosted release cannot replace a registered source or block unrelated packages",async t=>{
+  const {ctx,root}=setup(t);
+  await syncSource(ctx,"external",{path:root});
+  const local=sources(ctx)[0].entries.find(e=>e.manifest.id==="demo")!.manifest;
+  const publish=m=>({...m,channel:"stable",url:"/api/registry/"+m.digest,
+    publishedAt:new Date().toISOString(),publisher:"admin",previous:null});
+  const hosted=release({...builtins[0],id:"demo",kind:"skill",source:"external",
+    files:{"SKILL.md":"---\nname: demo\ndescription: Demo\n---\nHosted"}});
+  const other=release({...builtins[0],source:"another"});
+  const list=catalog(ctx,"stable",{schemaVersion:2,releases:[publish(hosted),publish(other)],withdrawn:[]});
+  const chosen=list.find(c=>keyOf(c.manifest)===keyOf(local))!;
+  assert.equal(chosen.manifest.digest,local.digest);
+  assert.match((await materialize(ctx,chosen)).files["SKILL.md"],/Guide/);
+  assert.ok(list.some(c=>c.published?.digest===other.digest));
+});

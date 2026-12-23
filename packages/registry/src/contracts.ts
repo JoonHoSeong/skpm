@@ -4,7 +4,7 @@ export { z, TargetSchema };
 export { SUPPORTED_TARGETS, GLOBAL_TARGET_PATHS, TARGET_PATHS } from "./schema";
 export type { Target } from "./schema";
 
-export const cliVersion = "0.3.6";
+export const cliVersion = "0.3.7";
 export const adapterVersion = "1.0.0";
 export const kinds = ["skill","agent","rule","command","hook","mcp","bundle","profile"] as const;
 export const Kind = z.enum(kinds);
@@ -107,7 +107,8 @@ export const Metadata = z.object({
   upstream:z.string().max(1024).url().refine(s=>{const url=new URL(s);return url.protocol==="https:"&&!url.username&&!url.password&&!url.search&&!url.hash}).optional(),
   targets:z.array(TargetSchema).min(1).max(30).refine(xs=>new Set(xs).size===xs.length),
   dependencies:z.array(Dependency).max(64).default([]),
-  minCli:Version.default(cliVersion), notes:z.string().max(4000).default(""),
+  // Keep the digest of pre-0.3.7 definitions that omitted minCli stable.
+  minCli:Version.default("0.3.6"), notes:z.string().max(4000).default(""),
   permissions:z.array(z.string().min(1).max(160)).max(64).default([]),
   requires:z.array(Id).max(40).default([]),
 }).strict();

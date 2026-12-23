@@ -1,8 +1,9 @@
+import { mergeCodex } from "./codex-config";
 import { canonical, Definition, fail, checkPath, parseAgent, sha, Trust, z, type Scope, type Target, frontMatter } from "./artifact";
 import { parseDocument } from "yaml";
 import { compatibility, type Level } from "./hosts";
 
-export type ConfigPart={group:"mcpServers"|"hooks";key:string;value:unknown};
+export type ConfigPart={group:"mcpServers"|"hooks"|"mcp"|"mcp_servers";key:string;value:unknown};
 type Output={
   base:string;files:Record<string,string>;level:Exclude<Level,"unsupported">;warnings:string[];trust:string[];permissions:string[];
   config?:ConfigPart; next:string;
@@ -10,6 +11,7 @@ type Output={
 type Options={dir?:string;asSkill?:boolean;base?:string};
 const record=z.record(z.unknown());
 export function mergeConfig(text:string,part:ConfigPart,previous?:string,remove=false) {
+  if(part.group==="mcp_servers")return mergeCodex(text,part.key,part.value,previous,remove);
   const original=JSON.parse(text||"{}",(key,value)=>{
     if(["__proto__","constructor","prototype"].includes(key))fail("VERIFY","Unsafe configuration key");
     return value;
@@ -44,7 +46,7 @@ export function mergeConfig(text:string,part:ConfigPart,previous?:string,remove=
   return {text:!remove&&previous===valueHash?text:JSON.stringify(data,null,2)+"\n",hash:valueHash};
 }
 
-function configPart(def:Definition,files:Record<string,string>,out:Output) {
+function configPart(def:Definition,files:Record<string,string>,out:Output,target:Target) {
   const name=def.kind+".json";
   if(!files[name])fail("VERIFY","Expected "+name);
   const cmd=Trust.parse(JSON.parse(files[name]));
@@ -54,11 +56,33 @@ function configPart(def:Definition,files:Record<string,string>,out:Output) {
   out.trust.push(canonical({...(argv.length?{argv}:{}),...(cmd.url?{url:cmd.url,transport:cmd.transport??"http"}:{}),environment:cmd.env,scope:out.base,event:cmd.event,matcher:cmd.matcher}));
   if(def.kind==="mcp"){
     if(cmd.event||cmd.matcher) fail("VERIFY","MCP does not accept hook settings");
-    if(cmd.url){
-      out.config={group:"mcpServers",key:def.id,value:{type:cmd.transport==="sse"?"sse":"http",url:cmd.url}};
+    if(cmd.url ? cmd.command||cmd.args.length||cmd.env.length||cmd.transport==="stdio"
+               : cmd.transport&&cmd.transport!=="stdio")fail("VERIFY","Incompatible MCP transport settings");
+    const key=def.id;
+    const sse=cmd.transport==="sse";
+    const env=Object.fromEntries(cmd.env.map(k=>[k,target==="cursor"?"${env:"+k+"}":target==="opencode"?"{env:"+k+"}":"${"+k+"}"]));
+    if(target==="codex"){
+      if(sse)fail("UNSUPPORTED","Codex requires Streamable HTTP or stdio");
+      const fields=cmd.url?{url:cmd.url}:{command:cmd.command,args:cmd.args,env_vars:cmd.env};
+      const value=Object.entries(fields).map(([k,v])=>k+" = "+JSON.stringify(v).replace(/\x7f/g,"\\u007f")+"\n").join("");
+      out.config={group:"mcp_servers",key,value};
+    }else if(target==="opencode"){
+      out.config={group:"mcp",key,value:cmd.url?{type:"remote",url:cmd.url}:{type:"local",command:argv,environment:env}};
     }else{
-      const env=Object.fromEntries(cmd.env.map(key=>[key,"$"+"{"+key+"}"]));
-      out.config={group:"mcpServers",key:def.id,value:{command:cmd.command,args:cmd.args,env}};
+      let value:Record<string,unknown>={command:cmd.command,args:cmd.args,env};
+      if(cmd.url){
+        if(target==="gemini"||target==="qwen")value=sse?{url:cmd.url}:{httpUrl:cmd.url};
+        else if(target==="antigravity"){
+          if(sse)fail("UNSUPPORTED","Use Streamable HTTP for Antigravity");
+          value={serverUrl:cmd.url};
+        }else if(target==="pi"){
+          if(sse)fail("UNSUPPORTED","Pi requires Streamable HTTP or stdio");
+          value={url:cmd.url};
+        }else if(target==="kiro"||target==="cursor")value={url:cmd.url};
+        else value={type:sse?"sse":"http",url:cmd.url};
+      }
+      if(target==="copilot")value={type:cmd.url?(sse?"sse":"http"):"local",...value,tools:["*"]};
+      out.config={group:"mcpServers",key,value};
     }
   }else{
     if(!cmd.event||cmd.env.length||!cmd.command)fail("VERIFY","Hook requires a command, event and no inline environment");
@@ -96,7 +120,7 @@ export function render(input:Definition,target:Target,scope:Scope,opts:Options={
   };
   if(kind==="bundle"||kind==="profile")fail("INPUT","Expand the selection before rendering");
   if(kind==="hook"||kind==="mcp"){
-    configPart(def,files,out);
+    configPart(def,files,out,target);
     return out;
   }
   if(kind==="skill"||opts.asSkill){
@@ -137,6 +161,9 @@ export function render(input:Definition,target:Target,scope:Scope,opts:Options={
           "developer_instructions = "+quote(a.instructions)].join("\n")+"\n");
       } else if(target==="opencode"){
         add(base+"/"+id+".md","---\ndescription: "+quote(a.description)+"\nmode: subagent\n---\n"+a.instructions);
+      } else if(target==="cursor"||target==="gemini"||target==="kiro"||target==="qwen"||target==="copilot"){
+        const kindLine=target==="gemini"?"kind: local\n":"";
+        add(base+"/"+id+(target==="copilot"?".agent.md":".md"),"---\nname: "+id+"\ndescription: "+quote(a.description)+"\n"+kindLine+"---\n"+a.instructions);
       }else fail("UNSUPPORTED","Unsupported host");
     }
     out.permissions.push(...(a.tools.length?a.tools.map(t=>"allow:"+t):["inherit"]),...a.deny.map(t=>"deny:"+t));

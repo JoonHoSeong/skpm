@@ -1,8 +1,8 @@
 import { lstatSync, readdirSync, realpathSync } from "node:fs";
 import { basename, join, resolve } from "node:path";
 import {
-  canonical, checkPath, Definition, fail, frontMatter, Hash, Id, keyOf, Kind, Manifest, maxFile, maxFiles,
-  normalizeId, parseAgent, release, sha, SUPPORTED_TARGETS, Trust, Version, z,
+  canonical, checkPath, cliVersion, Definition, fail, frontMatter, Hash, Id, keyOf, Kind, Manifest, maxFile, maxFiles,
+  mcpTargets, normalizeId, parseAgent, portableAgents, release, sha, SUPPORTED_TARGETS, Trust, Version, z,
 } from "@skillbrew/registry/v2";
 import { atomic, checked, read, type Context } from "./transaction.js";
 import { github, requestBytes } from "./network.js";
@@ -44,6 +44,7 @@ function names(root:string,dir:string,recursive=false):string[] {
     if(entry.name.startsWith("."))return [];
     const p=dir+"/"+entry.name;
     if(entry.isSymbolicLink())fail("VERIFY","Symbolic source path "+p);
+    if(recursive&&(entry.isDirectory()?entry.name==="__pycache__":/\.py[co]$/.test(entry.name)))return [];
     return recursive&&entry.isDirectory()?names(root,p,true):[p];
   });
 }
@@ -57,6 +58,26 @@ function getNotice(root:string) {
   if(!/MIT License/i.test(text)||!text.includes("Permission is hereby granted"))fail("TRUST","Expected MIT LICENSE or explicit package definitions");
   return {text,author:/Copyright.*?\d{4}\s+([^\n]+)/i.exec(text)?.[1]?.trim()??"See LICENSE"};
 }
+function configSpec(kind:Kind,input:unknown) {
+  if(kind!=="mcp")return Trust.parse(input);
+  const data=z.record(z.unknown()).parse(input);
+  if(data.type!==undefined){
+    if(data.transport!==undefined&&data.type!==data.transport)fail("VERIFY","Conflicting MCP transport");
+    data.transport=data.type;
+    delete data.type;
+  }
+  if(data.env!==undefined&&!Array.isArray(data.env)){
+    const env=z.record(z.string()).parse(data.env);
+    if(Object.entries(env).some(([key,value])=>value!=="${"+key+"}"))
+      fail("TRUST","Only matching environment placeholders are supported");
+    data.env=Object.keys(env);
+  }
+  const spec=Trust.parse(data);
+  if(spec.url ? spec.command||spec.args.length||spec.env.length||spec.transport==="stdio"
+              : spec.transport&&spec.transport!=="stdio")
+    fail("VERIFY","Incompatible MCP transport settings");
+  return spec;
+}
 function scan(root:string,source:string,previous:Source|undefined) {
   const skipped:string[]=[],entries:SourceEntry[]=[];
   const defs=names(root,"packages").filter(f=>f.endsWith(".json"));
@@ -66,12 +87,20 @@ function scan(root:string,source:string,previous:Source|undefined) {
     entries.push({manifest:release(def),pointer});
   }
   const dirs=["agents","skills","rules","commands","hooks","mcp-configs"];
-  if(!dirs.some(dir=>lstatSync(join(root,dir),{throwIfNoEntry:false}))) {
+  const structured=dirs.some(dir=>lstatSync(join(root,dir),{throwIfNoEntry:false}));
+  let skillDirs=names(root,"skills");
+  if(!structured&&!entries.length){
+    const children=readdirSync(root,{withFileTypes:true});
+    if(children.length>5000)fail("VERIFY","Too many source files");
+    skillDirs=children.filter(d=>d.isDirectory()&&!d.name.startsWith(".")&&
+      lstatSync(join(root,d.name,"SKILL.md"),{throwIfNoEntry:false})?.isFile()).map(d=>d.name);
+  }
+  if(!skillDirs.length&&!structured) {
     if(!entries.length)fail("INPUT","No package roots");
     return {entries,skipped};
   }
   const {text,author}=getNotice(root);
-  function add(kind:Kind,id:string,paths:Record<string,string>,description:string,permissions:string[]=[],generated?:Record<string,string>,pointer?:string){
+  function add(kind:Kind,id:string,paths:Record<string,string>,description:string,permissions:string[]=[],generated?:Record<string,string>,pointer?:string,portableAgent=false){
     const files:Record<string,string>={...generated};
     for(const [k,v] of Object.entries(paths))files[k]=body(root,v);
     if(files.LICENSE&&files.LICENSE!==text)fail("TRUST","Review package license");
@@ -79,16 +108,18 @@ function scan(root:string,source:string,previous:Source|undefined) {
     const revision=sha(canonical(files));
     const old=previous?.entries.find(e=>e.manifest.kind===kind&&e.manifest.id===id)?.manifest;
     const [a,b,c]=(old?.version??"1.0.0").split(".");
-    const version=old&&revision!==old.revision?Version.parse([a,b,Number(c)+1].join(".")):old?.version??"1.0.0";
+    const targets=kind==="skill"?SUPPORTED_TARGETS:portableAgent?portableAgents:kind==="mcp"?mcpTargets:["claude"];
+    const changed=old&&(revision!==old.revision||canonical(old.targets)!==canonical(targets));
+    const version=changed?Version.parse([a,b,Number(c)+1].join(".")):old?.version??"1.0.0";
     const def=Definition.parse({kind,source,id,version,description,author,license:"MIT",permissions,
       upstream:/Affaan Mustafa/i.test(text)?"https://github.com/affaan-m/ECC":undefined,
-      targets:kind==="skill"?SUPPORTED_TARGETS:["claude"],files,revision});
+      targets,files,revision,minCli:old&&!changed?old.minCli:cliVersion});
     entries.push({manifest:release(def),paths:{...paths,LICENSE:"LICENSE"},pointer});
   }
   const attempt=(name:string,fn:()=>void)=>{
     try{fn()}catch(e){skipped.push(name+" "+(e instanceof z.ZodError?"invalid metadata":String(e).slice(0,140)))}
   };
-  for(const dir of names(root,"skills")){
+  for(const dir of skillDirs){
     if(!lstatSync(join(root,dir))?.isDirectory())continue;
     attempt(dir,()=>{
       const id=normalizeId(basename(dir));
@@ -105,7 +136,8 @@ function scan(root:string,source:string,previous:Source|undefined) {
       const content=body(root,f), id=normalizeId(f.slice(dir.length+1));
       const a=kind==="agent"?parseAgent(content):undefined;
       if(a&&a.name!==id)fail("VERIFY","Agent identity mismatch");
-      add(kind,id,{[kind.toUpperCase()+".md"]:f},a?.description??content.match(/^# (.+)$/m)?.[1]??id,a?.tools.map(x=>"allow:"+x));
+      add(kind,id,{[kind.toUpperCase()+".md"]:f},a?.description??content.match(/^# (.+)$/m)?.[1]??id,a?.tools.map(x=>"allow:"+x),
+        undefined,undefined,!!a&&!a.restricted&&!a.skills.length&&!a.extra.length&&(!a.model||a.model==="inherit"));
     });
   }
   for(const [kind,path] of [["hook","hooks/hooks.json"],["mcp","mcp-configs/mcp-servers.json"]] as const) {
@@ -113,7 +145,7 @@ function scan(root:string,source:string,previous:Source|undefined) {
     const data=JSON.parse(body(root,path));
     for(const [id,config] of Object.entries(kind==="mcp"?data.mcpServers:data.hooks)) {
       attempt(path+"#"+id,()=>{
-        const spec=Trust.parse(config);
+        const spec=configSpec(kind,config);
         add(kind,normalizeId(id),{},id,[],{[kind+".json"]:canonical(spec)},path+"#"+id);
       });
     }
@@ -126,7 +158,7 @@ export function localDefinition(root:string,e:SourceEntry) {
   if(e.pointer){
     const [path,id]=e.pointer.split("#");
     const json=JSON.parse(body(root,path));
-    files[e.manifest.kind+".json"]=canonical(Trust.parse((json.mcpServers??json.hooks)[id]));
+    files[e.manifest.kind+".json"]=canonical(configSpec(e.manifest.kind,(e.manifest.kind==="mcp"?json.mcpServers:json.hooks)[id]));
   }
   const {hashes,variants,schemaVersion,adapter,digest,agent,...meta}=e.manifest;
   return Definition.parse({...meta,files});

@@ -62,7 +62,8 @@ export function catalog(ctx:Context,channel:Channel,feed=cachedFeed(ctx)) {
     for(const b of feed.withdrawn.filter(b=>b.channel===ch))items.delete(b.key);
     for(const published of feed.releases.filter(r=>r.channel===ch)){
       const k=keyOf(published);
-      if(items.get(k)?.source)fail("CONFLICT","Registered source collides with hosted source: "+k);
+      // A newly published release must not replace a user-registered source.
+      if(items.get(k)?.source)continue;
       items.set(k,{manifest:published,published});
     }
   }

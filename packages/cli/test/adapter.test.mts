@@ -25,7 +25,7 @@ test("skill bases, global-only and unavailable features",()=>{
   assert.equal(compatibility("skill","openclaw","global").base,".openclaw/skills");
   assert.equal(compatibility("skill","qwen","project").base,".qwen/skills");
   assert.equal(compatibility("skill","hermes","project").level,"unsupported");
-  assert.equal(compatibility("agent","kiro","project").level,"unsupported");
+  assert.equal(compatibility("agent","kiro","project").level,"converted");
   assert.equal(compatibility("mcp","claude","global").level,"unsupported");
   assert.throws(()=>render(make({kind:"skill",targets:["custom"],files:{"SKILL.md":agent()}}),"custom","project",{dir:"../bad"}));
 });
@@ -61,4 +61,30 @@ test("manifest describes rendered agent and runtime access without exposing secr
   assert.throws(()=>render(make({kind:"skill",files:{"SKILL.md":agent(),"references/.env":"SECRET=data"}}),"claude","project"));
   assert.throws(()=>render(make({kind:"skill",files:{"SKILL.md":agent()+" [escape](../../outside.md)"}}),"claude","project"));
   assert.throws(()=>render(make({kind:"skill",files:{"SKILL.md":agent()+" [missing](references/missing.md)"}}),"claude","project"));
+});
+
+test("Codex MCP settings keep adjacent tables and reject edited or conflicting servers",()=>{
+  const def=make({kind:"mcp",files:{"mcp.json":JSON.stringify({command:"node",args:["test.js"],env:["TOKEN"]})}});
+  const part=render(def,"codex","global").config!;
+  const base='# user\nmodel = "demo"\n[mcp_servers.other]\ncommand = "keep"\n';
+  const add=mergeConfig(base,part);
+  assert.equal(mergeConfig(add.text,part,add.hash).text,add.text);
+  const tail='[projects."/tmp"]\ntrust_level = "trusted"\n';
+  assert.equal(mergeConfig(add.text+tail,part,add.hash,true).text,base+tail);
+  assert.throws(()=>mergeConfig(add.text.replace("test.js","custom.js"),part,add.hash,true),/modified/);
+  assert.throws(()=>mergeConfig(add.text+"enabled = false\n",part,add.hash,true),/Extra/);
+  assert.throws(()=>mergeConfig('[mcp_servers."review"]\ncommand="custom"\n',part),/existing/);
+  assert.throws(()=>mergeConfig('notes = """\ncontent\n"""\n',part),/multiline/);
+});
+
+test("remote MCP uses each host's HTTP configuration and refuses incompatible transports",()=>{
+  const url="https://example.org/mcp";
+  const config=(target,transport="http")=>render(make({kind:"mcp",targets:[target],
+    files:{"mcp.json":JSON.stringify({url,transport})}}),target,"global").config!.value;
+  assert.deepEqual(config("gemini"),{httpUrl:url});
+  assert.deepEqual(config("qwen","sse"),{url});
+  assert.deepEqual(config("opencode"),{type:"remote",url});
+  assert.deepEqual(config("pi"),{url});
+  assert.throws(()=>config("codex","sse"),/Streamable/);
+  assert.throws(()=>config("pi","sse"),/Streamable/);
 });
