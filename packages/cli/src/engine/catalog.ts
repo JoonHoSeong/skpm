@@ -76,6 +76,9 @@ export async function materialize(ctx:Context,candidate:Candidate,opts:{offline?
   const cached=read(ctx.global,cache);
   if(cached)return verifyArtifact(m,JSON.parse(cached.toString()));
   if(opts.offline)fail("OFFLINE","Uncached artifact: "+keyOf(m),"Allow network to verify the pinned artifact");
+  if(!published&&!source)fail("CONFLICT","Not published: "+keyOf(m),
+    "The hosted catalog has no release for this item yet. Publish it from the web admin (import → publish), "+
+    "or add its repository as a local source: skillbrew source add <name> --path <dir>");
   const url=published?registryOrigin+published.url:new URL(m.digest+".json",source!.url).href;
   const data=await requestBytes(url,2*1024*1024);
   const def=verifyArtifact(m,JSON.parse(data.toString()));
