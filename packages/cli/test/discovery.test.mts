@@ -96,3 +96,14 @@ test("non-compact text output includes installRef, route tag, and distinguishes 
   assert.match(zeroStarsOut.text,/\[published\]/);
   assert.match(zeroStarsOut.text,/0 stars/);
 });
+
+test("recommend discovers installable skills dynamically for dependencies outside static rules",t=>{
+  const {cwd,run}=fixture(t);
+  writeFileSync(join(cwd,"package.json"),JSON.stringify({
+    dependencies:{stripe:"^17.0.0",tailwindcss:"^4.0.0"},
+  }));
+  const items=run("recommend");
+  assert.ok(items.some((i:any)=>i.reasons.some((r:string)=>r.startsWith("Dynamic: "))),
+    "expected at least one dynamic stack recommendation");
+  assert.ok(items.every((i:any)=>i.installRoute && i.installRoute!=="catalog"));
+});

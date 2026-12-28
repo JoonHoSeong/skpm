@@ -33,6 +33,47 @@ export async function requestBytes(url:string,limit:number) {
   return Buffer.concat(chunks,size);
 }
 
+export async function requestBytesConditional(
+  url: string,
+  limit: number,
+  etag?: string,
+): Promise<{ notModified: true; etag?: string } | { notModified: false; data: Buffer; etag?: string }> {
+  const parsed = new URL(url);
+  if (![registryOrigin, github].includes(parsed.origin) || parsed.username || parsed.password || parsed.search || parsed.hash)
+    fail("TRUST", "Unapproved HTTPS source");
+  const headers: Record<string, string> = {};
+  if (etag) headers["If-None-Match"] = etag;
+  let response: Response;
+  try {
+    response = await fetch(parsed, { headers, redirect: "error", signal: AbortSignal.timeout(20000) });
+  } catch {
+    fail("OFFLINE", "Registry unavailable", "Check connectivity or use --offline");
+  }
+  const responseEtag = response.headers.get("etag") ?? etag;
+  if (response.status === 304) {
+    return { notModified: true, etag: responseEtag };
+  }
+  if (!response.ok || !response.body) fail("OFFLINE", "HTTP " + response.status);
+  if (Number(response.headers.get("content-length")) > limit) fail("VERIFY", "Download limit exceeded");
+  const reader = response.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      if ((size += value.byteLength) > limit) {
+        await reader.cancel();
+        fail("VERIFY", "Download limit exceeded");
+      }
+      chunks.push(value);
+    }
+  } finally {
+    reader.releaseLock();
+  }
+  return { notModified: false, data: Buffer.concat(chunks, size), etag: responseEtag };
+}
+
 export async function requestV3Page<T>(endpoint:string,params:Record<string,string>,limit:number):Promise<{items:T[];nextCursor:string|null;snapshotId:string}> {
   const url=new URL(registryV3Origin+endpoint);
   Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));

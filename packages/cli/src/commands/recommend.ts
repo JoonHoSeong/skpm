@@ -4,6 +4,8 @@ import { read, type Context } from "../engine/transaction.js";
 import { installRoute } from "../engine/catalog.js";
 import { createResolver } from "../engine/resolver.js";
 import { list } from "./list.js";
+import { ranker } from "./ranking.js";
+import { asSkill } from "./search.js";
 
 export interface RecommendOptions {
   project?: boolean;
@@ -20,6 +22,77 @@ export interface Recommendation {
   reasons: string[];
   installed: boolean;
   installedVersion?: string;
+}
+
+const IGNORE_DEP_TOKENS = new Set([
+  "types", "eslint", "prettier", "babel", "rollup", "webpack", "esbuild", "tsup",
+  "core", "utils", "common", "shared", "client", "server", "cli", "sdk", "api",
+  "lib", "plugin", "config", "preset", "loader", "adapter", "runtime", "node",
+  "dom", "web", "app", "test", "testing", "dev", "build", "lint", "format",
+]);
+
+function normalizeStackToken(raw: string): string | undefined {
+  let token = raw.trim().toLowerCase();
+  if (!token) return undefined;
+  if (token.startsWith("@")) {
+    const [scope, name] = token.slice(1).split("/");
+    token = name && !IGNORE_DEP_TOKENS.has(name) && name.length >= 3 ? name : scope ?? "";
+  }
+  token = token.replace(/-(js|ts|sdk|core|client|server|cli|orm|api|react|node|plugin)$/i, "");
+  if (token.length < 3 || token.length > 24) return undefined;
+  if (!/^[a-z][a-z0-9-]*$/.test(token)) return undefined;
+  if (IGNORE_DEP_TOKENS.has(token)) return undefined;
+  if (token === "tailwindcss") return "tailwind";
+  if (token === "ioredis") return "redis";
+  if (token === "mongoose") return "mongodb";
+  if (token === "anthropic-ai") return "anthropic";
+  return token;
+}
+
+function extractDynamicStackTokens(scanDir: string, files: string[]): Map<string, string> {
+  const tokens = new Map<string, string>();
+  const add = (raw: string, source: string) => {
+    const tok = normalizeStackToken(raw);
+    if (tok && !tokens.has(tok)) tokens.set(tok, `${tok} (${source})`);
+  };
+
+  if (files.includes("package.json")) {
+    const pkgText = read(scanDir, "package.json", 512 * 1024)?.toString() ?? "";
+    try {
+      const pkg = JSON.parse(pkgText);
+      for (const section of ["dependencies", "devDependencies", "peerDependencies"]) {
+        const values = pkg?.[section];
+        if (!values || typeof values !== "object") continue;
+        for (const key of Object.keys(values)) add(key, "package.json");
+      }
+    } catch {
+      // Ignore malformed package.json here; filesystem signals still work.
+    }
+  }
+
+  for (const name of ["requirements.txt", "pyproject.toml"]) {
+    if (!files.includes(name)) continue;
+    const text = read(scanDir, name, 512 * 1024)?.toString() ?? "";
+    for (const m of text.matchAll(/^[ \t]*["']?([a-zA-Z0-9][a-zA-Z0-9_-]{2,24})["']?[ \t]*(?:[=<>!~\[]|$)/gm)) {
+      add(m[1], name);
+    }
+  }
+
+  if (files.includes("go.mod")) {
+    const text = read(scanDir, "go.mod", 512 * 1024)?.toString() ?? "";
+    for (const m of text.matchAll(/github\.com\/[a-zA-Z0-9_-]+\/([a-zA-Z0-9_-]+)/g)) {
+      add(m[1], "go.mod");
+    }
+  }
+
+  if (files.includes("Cargo.toml")) {
+    const text = read(scanDir, "Cargo.toml", 512 * 1024)?.toString() ?? "";
+    for (const m of text.matchAll(/^([a-zA-Z][a-zA-Z0-9_-]{2,24})\s*=/gm)) {
+      add(m[1], "Cargo.toml");
+    }
+  }
+
+  return tokens;
 }
 
 export async function recommend(ctx:Context, opts:RecommendOptions={}) {
@@ -150,7 +223,8 @@ export async function recommend(ctx:Context, opts:RecommendOptions={}) {
   if(dirs.includes(".gemini"))signal("Gemini (.gemini/)","gemini-helper");
   if(dirs.includes(".github"))signal("GitHub (.github/)","github-helper");
 
-  if(!reasons.size)return [];
+  const dynamicTokens=extractDynamicStackTokens(scanDir,files);
+  if(!reasons.size && !dynamicTokens.size)return [];
   const scope=opts.global?"global":"project";
   const installedMap=new Map<string,string>();
   try {
@@ -164,22 +238,60 @@ export async function recommend(ctx:Context, opts:RecommendOptions={}) {
   const current=(await resolver.list()).filter(x=>["skill","agent","mcp"].includes(x.manifest.kind));
   const legacy=await resolver.visibleLegacy("stable");
   const result:Recommendation[]=[];
+  const seenRefs=new Set<string>();
   for(const [id,signals] of reasons){
     const choices=current.filter(x=>x.manifest.id===id && installRoute(x)!=="catalog");
     for(const choice of choices){
       const m=choice.manifest;
       const ref=keyOf(m);
+      if(seenRefs.has(ref))continue;
+      seenRefs.add(ref);
       const installedVersion=installedMap.get(ref);
       result.push({kind:m.kind,ref,installRef:ref,installRoute:installRoute(choice),version:m.version,targets:m.targets,reasons:[...signals],installed:installedVersion!==undefined,installedVersion});
     }
     const v1=legacy.find(s=>s.id===id);
     if(v1&&!choices.some(({manifest:m})=>m.kind==="skill"&&m.upstream?.startsWith(v1.repoUrl))){
       const ref="legacy:skill:"+id;
+      if(seenRefs.has(ref))continue;
+      seenRefs.add(ref);
       const installedVersion=installedMap.get(ref);
       result.push({kind:"skill",ref,installRef:ref,installRoute:"legacy",version:v1.version,targets:v1.targets,reasons:[...signals],installed:installedVersion!==undefined,installedVersion});
     }
   }
+
+  // Dynamic dependency matching: surface installable packages for stacks not in static rules.
+  if(dynamicTokens.size>0){
+    const routable=current.filter(x=>installRoute(x)!=="catalog").map(choice=>({choice,skill:asSkill(choice)}));
+    const routableLegacy=legacy;
+    for(const [token,reason] of dynamicTokens){
+      const {score}=ranker([token]);
+      const hits:Array<{score:number;rec:Recommendation}>=[];
+      for(const {choice,skill} of routable){
+        const ref=keyOf(choice.manifest);
+        if(seenRefs.has(ref))continue;
+        const pts=score(skill);
+        if(pts<150)continue;
+        const m=choice.manifest;
+        const installedVersion=installedMap.get(ref);
+        hits.push({score:pts,rec:{kind:m.kind,ref,installRef:ref,installRoute:installRoute(choice),version:m.version,targets:m.targets,reasons:[`Dynamic: ${reason}`],installed:installedVersion!==undefined,installedVersion}});
+      }
+      for(const v1 of routableLegacy){
+        const ref="legacy:skill:"+v1.id;
+        if(seenRefs.has(ref))continue;
+        const pts=score(v1);
+        if(pts<150)continue;
+        const installedVersion=installedMap.get(ref);
+        hits.push({score:pts,rec:{kind:"skill",ref,installRef:ref,installRoute:"legacy",version:v1.version,targets:v1.targets,reasons:[`Dynamic: ${reason}`],installed:installedVersion!==undefined,installedVersion}});
+      }
+      hits.sort((a,b)=>b.score-a.score||a.rec.ref.localeCompare(b.rec.ref));
+      for(const hit of hits.slice(0,2)){
+        seenRefs.add(hit.rec.ref);
+        result.push(hit.rec);
+      }
+    }
+  }
+
   const weight=(item:{reasons:string[]})=>item.reasons.reduce((sum,reason)=>
-    sum+(/^(Node.js|Python |Tests |Documentation |GitHub )/.test(reason)?1:3),0);
+    sum+(/^(Dynamic: |Node.js|Python |Tests |Documentation |GitHub )/.test(reason)?1:3),0);
   return result.sort((a,b)=>weight(b)-weight(a)||a.ref.localeCompare(b.ref));
 }

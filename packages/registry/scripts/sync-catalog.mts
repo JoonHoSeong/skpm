@@ -950,7 +950,18 @@ async function syncRemoteMcpList(src: CatalogSource) {
   }
 }
 
+const sourcesArgIdx = process.argv.indexOf("--sources");
+const selectedSources = sourcesArgIdx >= 0 && process.argv[sourcesArgIdx + 1]
+  ? new Set(process.argv[sourcesArgIdx + 1].split(",").map((s) => s.trim()).filter(Boolean))
+  : null;
+
 for (const src of sources) {
+  if (selectedSources && !selectedSources.has(src.id)) {
+    for (const item of existingCatalog) {
+      if (item.source === src.id) results.set(`${item.source}:${item.kind}:${item.id}`, item);
+    }
+    continue;
+  }
   try {
     console.log(`Syncing ${src.id} (${src.repo}) at ${src.branch}...`);
     if (src.type === "ecc-repo") await syncEcc(src);

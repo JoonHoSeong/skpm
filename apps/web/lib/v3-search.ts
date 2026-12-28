@@ -1,0 +1,176 @@
+import { z } from "@skillbrew/registry/v2";
+import bundledCatalog from "@skillbrew/registry/catalog.json";
+
+export const SearchQuery = z.object({
+  q: z.string().min(1).max(200),
+  kind: z.enum(["skill", "agent", "rule", "command", "hook", "mcp", "bundle", "profile"]).optional(),
+  source: z.string().optional(),
+  channel: z.enum(["stable", "beta"]).default("stable"),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+  offset: z.coerce.number().int().min(0).default(0),
+  lang: z.enum(["ko", "en", "ja", "zh"]).optional(),
+});
+
+export interface CatalogItemLike {
+  source: string;
+  kind: string;
+  id: string;
+  version: string;
+  description: string;
+  descriptionKo?: string;
+  descriptionJa?: string;
+  descriptionZh?: string;
+  author?: string;
+  license?: string;
+  upstream?: string;
+  targets?: string[];
+  digest?: string;
+  channel?: string;
+  updatedAt?: string;
+  stars?: number;
+  installs?: number;
+}
+
+export interface SearchResult {
+  id: string;
+  ref: string;
+  kind: string;
+  version: string;
+  description: string;
+  descriptionLocalized?: string;
+  author: string;
+  license: string;
+  source: string;
+  upstream?: string;
+  targets: string[];
+  quality: {
+    canDistribute: boolean;
+    channel: string;
+    signed: boolean;
+    installCount: number;
+    sourceReputation: "official" | "community" | "personal";
+    githubStars?: number;
+    lastUpdated?: string;
+  };
+  score: number;
+}
+
+const OFFICIAL_SOURCES = new Set([
+  "ecc",
+  "mcp-official",
+  "claude-plugins-official",
+  "hashicorp-agent-skills",
+  "cloudflare-skills",
+  "docker-skills",
+  "supabase-agent-skills",
+  "stripe-ai",
+  "expo-skills",
+  "openai-skills",
+  "anthropics-skills",
+  "aws-agent-toolkit",
+  "microsoft-skills",
+  "google-skills",
+]);
+
+let cachedBaseItems: CatalogItemLike[] | null = null;
+function getBaseItems(): CatalogItemLike[] {
+  if (cachedBaseItems) return cachedBaseItems;
+  const raw = (bundledCatalog as { items?: CatalogItemLike[] })?.items;
+  cachedBaseItems = Array.isArray(raw) ? raw : [];
+  return cachedBaseItems;
+}
+
+export async function searchCatalogItems(
+  params: Record<string, string>,
+  publishedItems: CatalogItemLike[] = [],
+) {
+  const query = SearchQuery.parse(params);
+  const terms = query.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const phrase = terms.join("-");
+
+  const merged = new Map<string, CatalogItemLike>();
+  for (const item of getBaseItems()) {
+    merged.set(`${item.source}:${item.kind}:${item.id}`, item);
+  }
+  for (const pub of publishedItems) {
+    merged.set(`${pub.source}:${pub.kind}:${pub.id}`, pub);
+  }
+
+  const now = Date.now();
+  const scored: SearchResult[] = [];
+  for (const row of merged.values()) {
+    if (query.kind && row.kind !== query.kind) continue;
+    if (query.source && row.source.toLowerCase() !== query.source.toLowerCase()) continue;
+    if (query.channel === "beta" && row.channel && row.channel !== "beta") continue;
+
+    const idLower = row.id.toLowerCase();
+    const descLower = (row.description ?? "").toLowerCase();
+    const authorLower = (row.author ?? "").toLowerCase();
+    const sourceLower = row.source.toLowerCase();
+    const haystack = `${idLower} ${descLower} ${authorLower} ${sourceLower} ${(row.descriptionKo ?? "").toLowerCase()}`;
+
+    if (!terms.every(t => haystack.includes(t))) continue;
+
+    let score = 0;
+    if (idLower === phrase || idLower === query.q.toLowerCase()) score += 1000;
+    for (const t of terms) {
+      if (idLower.split(/[-_./]/).includes(t)) score += 150;
+      else if (idLower.includes(t)) score += 90;
+      else if (descLower.includes(t)) score += 30;
+      else score += 10;
+    }
+
+    const installs = typeof row.installs === "number" ? row.installs : 0;
+    score += Math.log10(installs + 1) * 30;
+    if (row.updatedAt) {
+      const days = Math.floor((now - new Date(row.updatedAt).getTime()) / (24 * 60 * 60 * 1000));
+      if (days < 30) score += 25;
+      else if (days < 90) score += 10;
+    }
+    const isOfficial = OFFICIAL_SOURCES.has(row.source);
+    if (isOfficial) score += 20;
+
+    const localized =
+      query.lang === "ko" ? row.descriptionKo
+      : query.lang === "ja" ? row.descriptionJa
+      : query.lang === "zh" ? row.descriptionZh
+      : undefined;
+
+    scored.push({
+      id: row.id,
+      ref: `${row.source}:${row.kind}:${row.id}`,
+      kind: row.kind,
+      version: row.version,
+      description: row.description ?? "",
+      descriptionLocalized: localized,
+      author: row.author ?? row.source,
+      license: row.license ?? "unknown",
+      source: row.source,
+      upstream: row.upstream,
+      targets: Array.isArray(row.targets) ? row.targets : [],
+      quality: {
+        canDistribute: true,
+        channel: row.channel ?? "stable",
+        signed: Boolean(row.digest),
+        installCount: installs,
+        sourceReputation: isOfficial ? "official" : "community",
+        githubStars: typeof row.stars === "number" ? row.stars : undefined,
+        lastUpdated: row.updatedAt,
+      },
+      score,
+    });
+  }
+
+  scored.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
+  const slice = scored.slice(query.offset, query.offset + query.limit);
+
+  return {
+    schemaVersion: 2,
+    ok: true,
+    query: query.q,
+    total: scored.length,
+    limit: query.limit,
+    offset: query.offset,
+    results: slice,
+  };
+}

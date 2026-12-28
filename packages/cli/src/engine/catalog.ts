@@ -7,7 +7,7 @@ import { isPinnedRevision } from "@skillbrew/registry";
 import { builtins } from "@skillbrew/registry/starter";
 import { atomic, read, type Context } from "./transaction.js";
 import { sources, type Source, type SourceEntry, localDefinition } from "./sources.js";
-import { github, registryOrigin, requestBytes, registryV3Origin, fetchAllV3Pages } from "./network.js";
+import { github, registryOrigin, requestBytes, requestBytesConditional, registryV3Origin, fetchAllV3Pages } from "./network.js";
 export { builtins, registryOrigin, sources, registryV3Origin };
 export { syncSource, detach } from "./sources.js";
 
@@ -52,22 +52,42 @@ type V3Release = {
 }
 
 const feedPath=".skpm/cache/releases.json";
+const feedMetaPath=".skpm/cache/releases.meta.json";
 const catalogCachePath=".skpm/cache/catalog.json";
 const maxIndex=16*1024*1024;
+export interface FeedCacheMeta { etag?: string; fetchedAt: number }
+export function cachedFeedMeta(ctx:Context):FeedCacheMeta|undefined {
+  const data=read(ctx.global,feedMetaPath,4096);
+  if(!data)return undefined;
+  try{
+    const parsed=JSON.parse(data.toString()) as FeedCacheMeta;
+    return typeof parsed?.fetchedAt==="number"?parsed:undefined;
+  }catch{return undefined}
+}
 export function cachedFeed(ctx:Context):Feed {
   const data=read(ctx.global,feedPath,maxIndex);
   return data?Feed.parse(JSON.parse(data.toString())):{schemaVersion:2,releases:[],withdrawn:[]};
 }
 export async function updateChannel(ctx:Context,save=true) {
-  const data=await requestBytes(registryOrigin+"/api/registry",maxIndex);
-  const feed=Feed.parse(JSON.parse(data.toString()));
+  const hasCached=Boolean(read(ctx.global,feedPath,maxIndex));
+  const priorMeta=hasCached?cachedFeedMeta(ctx):undefined;
+  const res=await requestBytesConditional(registryOrigin+"/api/registry",maxIndex,priorMeta?.etag);
+  if(res.notModified && hasCached){
+    if(save)atomic(ctx.global,feedMetaPath,JSON.stringify({etag:res.etag,fetchedAt:Date.now()}));
+    return cachedFeed(ctx);
+  }
+  if(res.notModified)fail("OFFLINE","Unexpected 304 without cached feed");
+  const feed=Feed.parse(JSON.parse(res.data.toString()));
   const old=cachedFeed(ctx);
   const known=new Map([...old.releases,...old.history??[]].map(r=>[keyOf(r)+"@"+r.version,r.digest]));
   for(const item of [...feed.releases,...feed.history??[]]) {
     const prior=known.get(keyOf(item)+"@"+item.version);
     if(prior&&prior!==item.digest)fail("VERIFY","Mutable release: "+keyOf(item));
   }
-  if(save)atomic(ctx.global,feedPath,JSON.stringify(feed));
+  if(save){
+    atomic(ctx.global,feedPath,JSON.stringify(feed));
+    atomic(ctx.global,feedMetaPath,JSON.stringify({etag:res.etag,fetchedAt:Date.now()}));
+  }
   return feed;
 }
 export async function updateStaticCatalog(ctx:Context,save=true):Promise<Manifest[]> {

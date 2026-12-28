@@ -14,6 +14,7 @@
     "./description-cache.json": "./description-cache.json",
     "./contracts": "./src/contracts.ts",
     "./registry.json": "./registry.json",
+    "./catalog.json": "./catalog.json",
     "./skills/*": "./skills/*",
     "./inventory": "./src/inventory.ts",
     "./notifications": "./src/notifications.ts",

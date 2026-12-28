@@ -1,0 +1,28 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { searchCatalogItems } from "../lib/v3-search";
+
+test("v3 search returns ranked matches without missing D1 tables", async () => {
+  const res = await searchCatalogItems({ q: "terraform", limit: "5" });
+  assert.equal(res.ok, true);
+  assert.ok(res.total > 0);
+  assert.ok(res.results.length <= 5);
+  assert.ok(res.results[0].id.toLowerCase().includes("terraform"));
+});
+
+test("v3 search returns empty results cleanly for unknown query", async () => {
+  const res = await searchCatalogItems({ q: "zzz-no-such-skill-998877", limit: "5" });
+  assert.equal(res.ok, true);
+  assert.equal(res.total, 0);
+  assert.deepEqual(res.results, []);
+});
+
+test("v3 search filters by kind and source accurately", async () => {
+  const res = await searchCatalogItems({ q: "terraform", kind: "skill", source: "hashicorp-agent-skills", limit: "10" });
+  assert.equal(res.ok, true);
+  assert.ok(res.total > 0);
+  for (const item of res.results) {
+    assert.equal(item.kind, "skill");
+    assert.equal(item.source, "hashicorp-agent-skills");
+  }
+});

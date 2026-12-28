@@ -1,10 +1,11 @@
 import { builtins } from "@skillbrew/registry/starter";
-import { fail, keyOf, Problem, release, z } from "@skillbrew/registry/v2";
+import { fail, keyOf, Problem, release, sha, z } from "@skillbrew/registry/v2";
 import { privateSource, type Catalog } from "./catalog";
 import { fromFiles, importGit, unzip } from "./imports";
 import { preview } from "./publishing";
 
 const headers={"Cache-Control":"private, no-store","X-Content-Type-Options":"nosniff"};
+const feedCacheControl="public, max-age=30, s-maxage=60, stale-while-revalidate=300";
 const json=(data:unknown,status=200)=>Response.json(data,{status,headers});
 function error(e:unknown){
   if(e instanceof Problem)return json({error:e.message,code:e.code,next:e.next},
@@ -13,10 +14,23 @@ function error(e:unknown){
   if(e instanceof SyntaxError)return json({error:"Malformed JSON"},400);
   return json({error:"Catalog temporarily unavailable"},503);
 }
-export async function publicRegistry(service:Catalog,digest?:string){
+export async function publicRegistry(service:Catalog,digest?:string,req?:Request){
   try {
-    if(digest)return json(await service.artifact(digest));
-    return json(await service.feed());
+    if(digest){
+      return json(await service.artifact(digest));
+    }
+    const body=JSON.stringify(await service.feed());
+    const etag=`"${sha(body).slice(0,32)}"`;
+    const publicHeaders={
+      ETag:etag,
+      "Cache-Control":feedCacheControl,
+      "X-Content-Type-Options":"nosniff",
+      "Content-Type":"application/json; charset=utf-8",
+    };
+    if(req?.headers.get("if-none-match")===etag){
+      return new Response(null,{status:304,headers:publicHeaders});
+    }
+    return new Response(body,{status:200,headers:publicHeaders});
   } catch(e){
     if(digest&&(e instanceof z.ZodError||e instanceof Problem&&e.code==="INPUT"))return json({error:"Not found"},404);
     return error(e);
