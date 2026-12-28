@@ -104,8 +104,8 @@ export function search(keywords:string[],data:SearchSkill[],kind:Kind,opts:Searc
     const stars=typeof skill.stars==="number"?skill.stars:undefined;
     if(opts.compact)return {
       id:skill.id, installRef, installRoute:route, catalogOnly:skill.catalogOnly,
-      description:skill.description.slice(0,140),
-      descriptionKo:localizedDescription(skill,"ko")?.text.slice(0,140),
+      description:skill.description.slice(0,80),
+      descriptionKo:opts.lang==="ko"?localizedDescription(skill,"ko")?.text.slice(0,80):undefined,
       stars,
     };
     return {...skill,stars,installRef,installRoute:route};
@@ -209,8 +209,8 @@ export function discover(keywords: string[], data: DiscoverSkill[], opts: Discov
         installRef,
         installRoute: route,
         catalogOnly: item.catalogOnly,
-        description: item.description.slice(0, 140),
-        descriptionKo: localizedDescription(item, "ko")?.text.slice(0, 140),
+        description: item.description.slice(0, 80),
+        descriptionKo: opts.lang === "ko" ? localizedDescription(item, "ko")?.text.slice(0, 80) : undefined,
         stars,
       };
     }

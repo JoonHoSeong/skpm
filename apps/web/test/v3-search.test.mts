@@ -41,3 +41,14 @@ test("v3 search filters by kind and source accurately", async () => {
     assert.equal(item.source, "hashicorp-agent-skills");
   }
 });
+
+test("v3 search compact mode bounds descriptions and omits heavy metadata", async () => {
+  const res = await searchCatalogItems({ q: "terraform", compact: "1", limit: "3" });
+  assert.equal(res.ok, true);
+  assert.ok(res.results.length > 0);
+  for (const item of res.results as Array<Record<string, unknown>>) {
+    assert.ok(typeof item.description === "string" && item.description.length <= 80);
+    assert.equal(item.quality, undefined);
+    assert.equal(item.targets, undefined);
+  }
+});

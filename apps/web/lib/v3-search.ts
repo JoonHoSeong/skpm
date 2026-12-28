@@ -9,6 +9,7 @@ export const SearchQuery = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(20),
   offset: z.coerce.number().int().min(0).default(0),
   lang: z.enum(["ko", "en", "ja", "zh"]).optional(),
+  compact: z.enum(["1", "true"]).optional(),
 });
 
 export interface CatalogItemLike {
@@ -213,6 +214,7 @@ export async function searchCatalogItems(
 
   scored.sort((a, b) => b.score - a.score || a.id.localeCompare(b.id));
   const slice = scored.slice(query.offset, query.offset + query.limit);
+  const isCompact = query.compact === "1" || query.compact === "true";
 
   return {
     schemaVersion: 2,
@@ -221,6 +223,16 @@ export async function searchCatalogItems(
     total: scored.length,
     limit: query.limit,
     offset: query.offset,
-    results: slice,
+    results: isCompact
+      ? slice.map(r => ({
+          id: r.id,
+          ref: r.ref,
+          kind: r.kind,
+          version: r.version,
+          source: r.source,
+          description: r.description.slice(0, 80),
+          ...(r.descriptionLocalized ? { descriptionLocalized: r.descriptionLocalized.slice(0, 80) } : {}),
+        }))
+      : slice,
   };
 }

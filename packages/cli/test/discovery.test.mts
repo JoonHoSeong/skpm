@@ -62,11 +62,15 @@ test("batch returns independent, ordered compact results",t=>{
 
 test("compact metadata preserves zero stars and bounds translated text",()=>{
   const item={id:"example",name:"example",tags:[],description:"English"} as Skill;
-  const compact=(skill:Skill)=>JSON.parse(JSON.stringify(search(["example"],[skill],"skill",{compact:true}).data.results[0]));
+  const compact=(skill:Skill,lang?:string)=>JSON.parse(JSON.stringify(search(["example"],[skill],"skill",{compact:true,lang}).data.results[0]));
   assert.deepEqual(compact(item),{id:"example",installRef:"legacy:skill:example",installRoute:"legacy",description:"English"});
-  const result=compact({...item,descriptionKo:"가".repeat(150),stars:0});
-  assert.equal(result.descriptionKo,"가".repeat(140));
-  assert.equal(result.stars,0);
+  const defaultCompact=compact({...item,description:"E".repeat(120),descriptionKo:"가".repeat(150),stars:0});
+  assert.equal(defaultCompact.description,"E".repeat(80));
+  assert.equal(defaultCompact.descriptionKo,undefined);
+  assert.equal(defaultCompact.stars,0);
+  const koCompact=compact({...item,descriptionKo:"가".repeat(150),stars:0},"ko");
+  assert.equal(koCompact.descriptionKo,"가".repeat(80));
+  assert.equal(koCompact.stars,0);
 });
 
 test("route filtering runs before compact pagination",()=>{

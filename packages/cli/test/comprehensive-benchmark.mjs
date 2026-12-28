@@ -56,11 +56,11 @@ function stats(values) {
 
 async function benchServerHardLong() {
   const times = [];
-  let ok = 0, withHits = 0, relevantTop5 = 0, totalBytes = 0, jsonOk = 0;
+  let ok = 0, withHits = 0, relevantTop5 = 0, totalBytes = 0, jsonOk = 0, returnedResults = 0;
   for (const { q, expectRe } of HARD_LONG_QUERIES) {
     const t0 = performance.now();
     try {
-      const res = await fetch(`${API_BASE}/api/v3/search?q=${encodeURIComponent(q)}&limit=5`);
+      const res = await fetch(`${API_BASE}/api/v3/search?q=${encodeURIComponent(q)}&compact=1&limit=5`);
       const text = await res.text();
       const ms = performance.now() - t0;
       totalBytes += Buffer.byteLength(text, "utf8");
@@ -69,21 +69,26 @@ async function benchServerHardLong() {
         jsonOk++;
         ok++;
         const rows = body?.results ?? [];
+        returnedResults += rows.length;
         if (rows.length > 0) withHits++;
         if (rows.slice(0, 5).some(r => expectRe.test(`${r.id} ${r.source} ${r.description ?? ""}`))) relevantTop5++;
         times.push(ms);
       }
     } catch {}
   }
+  const approxTokens = Math.round(totalBytes / 4);
   return {
-    name: "skillbrew /api/v3/search (online)",
+    name: "skillbrew /api/v3/search?compact=1 (online)",
     total: HARD_LONG_QUERIES.length,
     ok,
     withHits,
     relevantTop5,
+    returnedResults,
     ...stats(times),
     totalBytes,
-    approxTokens: Math.round(totalBytes / 4),
+    approxTokens,
+    bytesPerResult: returnedResults ? Math.round(totalBytes / returnedResults) : 0,
+    tokensPerResult: returnedResults ? Math.round(approxTokens / returnedResults) : 0,
     jsonParseableRate: `${jsonOk}/${HARD_LONG_QUERIES.length}`,
   };
 }
@@ -115,23 +120,27 @@ function benchCliHardLong() {
       }
     } catch {}
   }
+  const approxTokens = Math.round(totalBytes / 4);
   return {
     name: "skillbrew CLI --online --with-route",
     total: HARD_LONG_QUERIES.length,
     ok,
     withHits,
     relevantTop5,
+    returnedResults: totalRows,
     routableRatio: totalRows ? `${routable}/${totalRows}` : "0/0",
     ...stats(times),
     totalBytes,
-    approxTokens: Math.round(totalBytes / 4),
+    approxTokens,
+    bytesPerResult: totalRows ? Math.round(totalBytes / totalRows) : 0,
+    tokensPerResult: totalRows ? Math.round(approxTokens / totalRows) : 0,
     jsonParseableRate: `${jsonOk}/${HARD_LONG_QUERIES.length}`,
   };
 }
 
 function benchSkillsFindHardLong() {
   const times = [];
-  let ok = 0, withHits = 0, relevantTop5 = 0, totalBytes = 0, jsonOk = 0;
+  let ok = 0, withHits = 0, relevantTop5 = 0, totalBytes = 0, jsonOk = 0, returnedResults = 0;
   for (const { q, expectRe } of HARD_LONG_QUERIES) {
     const t0 = performance.now();
     try {
@@ -145,21 +154,27 @@ function benchSkillsFindHardLong() {
       ok++;
       try { JSON.parse(out); jsonOk++; } catch {}
       const trimmed = out.trim();
+      const rowCount = (trimmed.match(/https:\/\/skills\.sh\//g) ?? []).length;
+      returnedResults += rowCount;
       const hasInstallHint = /skills add|@/i.test(trimmed);
       if (trimmed.length > 40 && hasInstallHint) withHits++;
       if (expectRe.test(trimmed)) relevantTop5++;
       times.push(ms);
     } catch {}
   }
+  const approxTokens = Math.round(totalBytes / 4);
   return {
     name: "npx skills find (online)",
     total: HARD_LONG_QUERIES.length,
     ok,
     withHits,
     relevantTop5,
+    returnedResults,
     ...stats(times),
     totalBytes,
-    approxTokens: Math.round(totalBytes / 4),
+    approxTokens,
+    bytesPerResult: returnedResults ? Math.round(totalBytes / returnedResults) : 0,
+    tokensPerResult: returnedResults ? Math.round(approxTokens / returnedResults) : 0,
     jsonParseableRate: `${jsonOk}/${HARD_LONG_QUERIES.length}`,
   };
 }
