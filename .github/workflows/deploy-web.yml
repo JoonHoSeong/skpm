@@ -30,7 +30,9 @@ jobs:
       - name: Build (OpenNext Cloudflare — SSG + Workers)
         run: |
           pnpm --filter @skillbrew/registry test
+          pnpm --filter @skillbrew/registry check:parity
           pnpm --filter @skillbrew/web typecheck
+          pnpm --filter @skillbrew/web test
           pnpm --filter @skillbrew/web build:cf
 
       - name: Check Cloudflare secrets

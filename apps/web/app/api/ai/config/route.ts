@@ -1,17 +1,17 @@
 import { NextResponse } from "next/server";
 import { verifyConfig } from "@/lib/llm-check";
-import { getLlmConfig, currentUsername, deleteLlmConfig, getLlmSummary, setLlmConfig } from "@/lib/auth";
+import { getLlmConfig, getSession, deleteLlmConfig, getLlmSummary, setLlmConfig } from "@/lib/auth";
 
 /** 현재 LLM 설정 조회 (키 마스킹) */
 export async function GET() {
-  const username = await currentUsername();
+  const username = (await getSession({ identityOnly: true }))?.username ?? null;
   if (!username) return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
   return NextResponse.json({ llm: await getLlmSummary(username) });
 }
 
 /** LLM 설정 저장 (URL/모델/API 키 — 키는 암호화 저장) */
 export async function POST(req: Request) {
-  const username = await currentUsername();
+  const username = (await getSession({ identityOnly: true }))?.username ?? null;
   if (!username) return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
 
   if(req.headers.get("origin")!==new URL(req.url).origin ||
@@ -27,7 +27,7 @@ export async function POST(req: Request) {
 
 /** 등록된 LLM 설정 삭제 */
 export async function DELETE() {
-  const username = await currentUsername();
+  const username = (await getSession({ identityOnly: true }))?.username ?? null;
   if (!username) return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
   await deleteLlmConfig(username);
   return NextResponse.json({ ok: true, llm: null });

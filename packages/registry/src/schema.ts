@@ -120,6 +120,7 @@ export const SkillSchema = z.object({
   /** 파일 내용 해시 — sync 시 변경 감지 및 버전 bump 판단에 사용 */
   contentHash: z.string().optional(),
   /** 업스트림 레포 스타 수 (참고용) */
+  installs: z.number().int().nonnegative().optional(),
   stars: z.number().int().optional(),
   /** 마지막 추가/갱신 시각 (ISO 8601) */
   updatedAt: z.string().optional(),

@@ -1,0 +1,33 @@
+name: Periodic Supply-Chain Security Scan & Monitoring
+
+on:
+  schedule:
+    - cron: '0 2 * * *' # Every day at 02:00 UTC
+  workflow_dispatch:
+
+jobs:
+  security-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v3
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Run Auto Security & Zero-Day Scan
+        run: pnpm --filter @skillbrew/registry exec node --import tsx scripts/auto-scan.mts
+
+      - name: Verify All Workspace Typechecks
+        run: pnpm -r typecheck
+
+      - name: Run Test Suite
+        run: pnpm -r test

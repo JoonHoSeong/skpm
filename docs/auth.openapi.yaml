@@ -1,0 +1,252 @@
+openapi: 3.1.0
+info:
+  title: Skillbrew auth
+  version: 1.0.0
+paths:
+  /api/auth/login:
+    post:
+      operationId: login
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignedIn"
+          headers:
+            Set-Cookie:
+              description: skpm_session; HttpOnly; Secure; SameSite=Lax; Path=/;
+                Max-Age=604800
+              schema:
+                type: string
+        "401":
+          $ref: "#/components/responses/401"
+        "422":
+          $ref: "#/components/responses/422"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Credentials"
+  /api/auth/signup:
+    post:
+      operationId: signup
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignedIn"
+          headers:
+            Set-Cookie:
+              description: skpm_session; HttpOnly; Secure; SameSite=Lax; Path=/;
+                Max-Age=604800
+              schema:
+                type: string
+        "422":
+          $ref: "#/components/responses/422"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/Credentials"
+  /api/auth/logout:
+    post:
+      operationId: logout
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SignedOut"
+          headers:
+            Set-Cookie:
+              description: skpm_session; HttpOnly; Secure; SameSite=Lax; Path=/; Max-Age=0
+              schema:
+                type: string
+  /api/auth/me:
+    get:
+      operationId: me
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Me"
+      security:
+        - cookieAuth: []
+        - {}
+  /api/auth/session:
+    get:
+      operationId: session
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+        "401":
+          $ref: "#/components/responses/401"
+        "403":
+          $ref: "#/components/responses/403"
+      security:
+        - cookieAuth: []
+  /api/auth/refresh:
+    post:
+      operationId: refresh
+      responses:
+        "200":
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+          headers:
+            Set-Cookie:
+              description: skpm_session; HttpOnly; Secure; SameSite=Lax; Path=/;
+                Max-Age=604800
+              schema:
+                type: string
+        "401":
+          $ref: "#/components/responses/401"
+        "403":
+          $ref: "#/components/responses/403"
+      security:
+        - cookieAuth: []
+components:
+  securitySchemes:
+    cookieAuth:
+      type: apiKey
+      in: cookie
+      name: skpm_session
+  schemas:
+    Credentials:
+      type: object
+      required:
+        - username
+        - password
+      properties:
+        username:
+          type: string
+          minLength: 1
+        password:
+          type: string
+          minLength: 1
+          writeOnly: true
+    SignedIn:
+      type: object
+      required:
+        - ok
+        - username
+      properties:
+        ok:
+          const: true
+        username:
+          type: string
+    SignedOut:
+      type: object
+      required:
+        - ok
+      properties:
+        ok:
+          const: true
+    User:
+      type: object
+      required:
+        - username
+        - role
+        - isAdmin
+      properties:
+        username:
+          type: string
+        role:
+          enum:
+            - admin
+            - user
+        isAdmin:
+          type: boolean
+    LlmConfig:
+      oneOf:
+        - type: "null"
+        - type: object
+          required:
+            - provider
+            - url
+            - model
+            - apiKeyMasked
+          properties:
+            provider:
+              type: string
+            url:
+              type: string
+            model:
+              type: string
+            apiKeyMasked:
+              type: string
+    Session:
+      type: object
+      required:
+        - user
+        - llmConfig
+      properties:
+        user:
+          $ref: "#/components/schemas/User"
+        llmConfig:
+          $ref: "#/components/schemas/LlmConfig"
+    Me:
+      oneOf:
+        - type: object
+          required:
+            - loggedIn
+          properties:
+            loggedIn:
+              const: false
+        - allOf:
+            - $ref: "#/components/schemas/User"
+            - type: object
+              required:
+                - loggedIn
+                - llm
+              properties:
+                loggedIn:
+                  const: true
+                llm:
+                  $ref: "#/components/schemas/LlmConfig"
+    Error:
+      type: object
+      required:
+        - code
+        - error
+      properties:
+        code:
+          enum:
+            - UNAUTHORIZED
+            - FORBIDDEN
+            - VALIDATION_ERROR
+        error:
+          type: string
+  responses:
+    "401":
+      description: Invalid credentials or missing, invalid or expired session
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    "403":
+      description: Account no longer available
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+    "422":
+      description: Invalid JSON, invalid credentials format or duplicate username
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"

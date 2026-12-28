@@ -29,6 +29,7 @@ jobs:
       - name: Validate + build
         run: |
           pnpm --filter @skillbrew/registry test
+          pnpm --filter @skillbrew/registry check:parity
           pnpm --filter @skillbrew/cli typecheck
           pnpm --filter @skillbrew/cli build
 
@@ -36,6 +37,7 @@ jobs:
         run: |
           (cd packages/cli && node --import tsx --test test/*.test.mts)
           node --test packages/cli/scripts/*.test.mjs
+          node packages/cli/test/search-benchmark.mjs packages/cli/dist/index.js --compact --with-route
           node packages/cli/dist/index.js --version
           node packages/cli/dist/index.js search commit
 

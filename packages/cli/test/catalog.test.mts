@@ -118,3 +118,64 @@ test("a hosted release cannot replace a registered source or block unrelated pac
   assert.match((await materialize(ctx,chosen)).files["SKILL.md"],/Guide/);
   assert.ok(list.some(c=>c.published?.digest===other.digest));
 });
+
+test("catalog skill requires a current feed, verified files and approval",async t=>{
+  const {ctx}=setup(t);
+  const {createResolver}=await import("../src/engine/resolver.ts");
+  const {applySelection}=await import("../src/commands/upgrade.ts");
+  const ref="hashicorp-agent-skills:skill:terraform-test";
+  const op={action:"add",kind:"skill",ref,target:"codex",scope:"project"};
+  const candidate=catalog(ctx,"stable").find(x=>keyOf(x.manifest)===ref);
+  const feed={schemaVersion:2,releases:[],withdrawn:[]};
+  const files={"SKILL.md":"---\nname: terraform-test\ndescription: Test\n---\nInstructions",LICENSE:"MPL-2.0"};
+  for(const name of Object.keys(candidate.manifest.hashes)){
+    if(name.startsWith("references/"))files[name]="guide";
+  }
+  assert.equal(Object.keys(files).length,5);
+  const {Metadata}=await import("@skillbrew/registry/v2");
+  const def={...Metadata.strip().parse(candidate.manifest),files,overrides:{}};
+  const manifest=release(def);
+  const resolver=createResolver(ctx,{feed,dryRun:true});
+  const list=await resolver.list();
+  Object.assign(list.find(x=>keyOf(x.manifest)===ref),{manifest});
+  const calls:string[]=[];
+  let corrupt=true;
+  t.mock.method(globalThis,"fetch",async (input:URL)=>{
+    const url=String(input);
+    calls.push(url);
+    const path=url.split("/terraform-test/").at(-1);
+    if(url.endsWith("/LICENSE"))return new Response(files.LICENSE);
+    return new Response(corrupt && path==="references/CI_CD.md"?"changed":files[path]);
+  });
+  await assert.rejects(resolver.resolve(op),/mismatch/);
+  corrupt=false;
+  const preview=await applySelection(ctx,[op],resolver.resolve,{dryRun:true});
+  assert.ok(preview.trust.some(x=>x.includes("github.com/hashicorp/agent-skills")));
+  const revision=manifest.upstream.split("/blob/")[1].split("/")[0];
+  assert.match(revision,/^[a-f0-9]{40}$/);
+  const base="https://raw.githubusercontent.com/hashicorp/agent-skills/"+revision+"/";
+  assert.ok(calls.includes(base+"LICENSE"));
+  assert.ok(calls.includes(base+"plugins/terraform/skills/terraform-test/references/CI_CD.md"));
+  assert.equal(preview.items[0].files.length,5);
+  assert.deepEqual(fs.readdirSync(ctx.global),[]);
+  await assert.rejects(applySelection(ctx,[op],resolver.resolve,{}),/Review trust/);
+  assert.deepEqual(fs.readdirSync(ctx.project),[]);
+  const blocked=createResolver(ctx,{feed:{...feed,withdrawn:[{key:ref,version:manifest.version,channel:"stable"}]}});
+  await assert.rejects(blocked.resolve(op),/Distribution stopped/);
+  await assert.rejects(materialize(ctx,candidate,{offline:true}),/Uncached/);
+  await assert.rejects(materialize(ctx,candidate),/revalidate/);
+});
+
+test("a stale search cache cannot replace a pinned route or nominate a new GitHub source",t=>{
+  const {ctx}=setup(t);
+  const key="hashicorp-agent-skills:skill:terraform-test";
+  const original=catalog(ctx,"stable").find(x=>keyOf(x.manifest)===key);
+  const cache=join(ctx.global,".skpm/cache");
+  fs.mkdirSync(cache,{recursive:true});
+  const stale={...original.manifest,version:"1.0.0",digest:"0".repeat(64)};
+  const injected={...original.manifest,id:"unknown-skill"};
+  fs.writeFileSync(join(cache,"catalog.json"),JSON.stringify({items:[stale,injected]}));
+  const items=catalog(ctx,"stable");
+  assert.deepEqual(items.find(x=>keyOf(x.manifest)===key).githubFiles,original.githubFiles);
+  assert.equal(items.find(x=>x.manifest.id===injected.id).githubFiles,undefined);
+});

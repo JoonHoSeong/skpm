@@ -2,7 +2,8 @@ import { providerFor } from "@/lib/llm-providers";
 import { readDelta, requestChat, type ChatTurn } from "@/lib/llm-stream";
 import { promptLang } from "@/lib/llm-lang";
 import { NextResponse } from "next/server";
-import { currentUsername, getLlmConfig } from "@/lib/auth";
+import { getSession } from "@/lib/auth";
+import { isNonSearchPrompt, parseAssistantDirectives } from "@/lib/assistant-intent";
 
 /**
  * 대화형 스킬 검색 헬퍼 (사용자가 등록한 LLM 엔드포인트)
@@ -20,7 +21,9 @@ const SYSTEM_PROMPT =
   "You are the Skillbrew search assistant helping a user find AI agent skills in a registry. " +
   "Ask short clarifying questions one at a time in the user's language (what task, environment, " +
   "constraints), then narrow down. Explain your reasoning as you go — why you rule options in or out. " +
-  "Keep each reply under 120 words. When you are confident, give a final recommendation: " +
+  "Keep each reply under 120 words. " +
+  "If the user is only greeting, thanking, or asking a general question about Skillbrew/concepts (not asking to find, compare, or install skills), reply naturally without recommending or installing skills, and end with a last line exactly \"INTENT: chat\" (do not output KEYWORDS or PICKS). " +
+  "When you are confident, give a final recommendation: " +
   "summarize why the chosen skills fit, then end with a last line exactly " +
   '"KEYWORDS: kw1, kw2, kw3" (2-5 short lowercase English keywords) that the client will use to filter the registry. ' +
   "If a CANDIDATES list is provided, after the KEYWORDS line also output a final line exactly " +
@@ -48,12 +51,12 @@ function parseCandidates(raw: unknown): Candidate[] {
 }
 
 export async function POST(req: Request) {
-  const username = await currentUsername();
-  if (!username) {
+  const session = await getSession();
+  if (!session) {
     return NextResponse.json({ error: "로그인이 필요합니다." }, { status: 401 });
   }
 
-  const cfg = await getLlmConfig(username);
+  const cfg = session.llmConfig;
   if (!cfg) {
     return NextResponse.json({ error: "LLM 미설정", fallback: "none" }, { status: 501 });
   }
@@ -139,35 +142,16 @@ export async function POST(req: Request) {
           }
         }
 
-        // 스트림 종료 → 마지막 KEYWORDS: 라인 파싱 (추천 확정 신호)
-        const kwLine = [...content.split("\n")]
-          .reverse()
-          .map(l => l.trim())
-          .find(l => /^KEYWORDS:/i.test(l));
-        const keywords = kwLine
-          ? kwLine.slice(9)
-              .split(/[,,]/)
-              .map(k => k.toLowerCase().trim())
-              .filter(Boolean)
-              .slice(0, 5)
-          : [];
-        // PICKS는 후보 목록에 실제로 존재하는 ID만 남긴다 (환각 방지)
-        const pickLine = [...content.split("\n")]
-          .reverse()
-          .map(l => l.trim())
-          .find(l => /^PICKS:/i.test(l));
+        const lastUserMessage = turns[turns.length - 1]?.content ?? "";
         const validIds = new Set(candidates.map(c => c.id));
-        const picks = pickLine && candidates.length
-          ? pickLine.slice(6)
-              .split(/[,,]/)
-              .map(k => k.trim())
-              .filter(k => validIds.has(k))
-              .slice(0, 6)
-          : [];
+        const directives = parseAssistantDirectives(content, validIds, isNonSearchPrompt(lastUserMessage));
         // 본문 없이 추론만 흘렀다면 추론 내용을 답변으로 승격 (빈 말풍선 방지)
         if (!content.trim() && reasoning.trim()) content = reasoning.trim();
-        if (keywords.length > 0 || picks.length > 0) send({ type: "done", keywords, picks });
-        else send({ type: "done" });
+        if (directives.keywords.length > 0 || directives.picks.length > 0) {
+          send({ type: "done", intent: directives.intent, keywords: directives.keywords, picks: directives.picks });
+        } else {
+          send({ type: "done", intent: directives.intent });
+        }
       } catch (e) {
         send({ type: "error", message: `스트리밍 오류: ${(e as Error).message}` });
       } finally {

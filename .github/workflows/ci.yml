@@ -1,6 +1,7 @@
 name: CI
 
 on:
+  pull_request:
   push:
     branches: [main]
 
@@ -24,8 +25,14 @@ jobs:
       - name: Validate registry (schema + files)
         run: pnpm --filter @skillbrew/registry test
 
+      - name: Check web/CLI catalog parity
+        run: pnpm --filter @skillbrew/registry check:parity
+
       - name: Typecheck
         run: pnpm -r typecheck
+
+      - name: Test web
+        run: pnpm --filter @skillbrew/web test
 
       - name: Build CLI
         run: pnpm --filter @skillbrew/cli build
@@ -34,6 +41,7 @@ jobs:
         run: |
           (cd packages/cli && node --import tsx --test test/*.test.mts)
           node --test packages/cli/scripts/*.test.mjs
+          node packages/cli/test/search-benchmark.mjs packages/cli/dist/index.js --compact --with-route
           node packages/cli/dist/index.js --version
           node packages/cli/dist/index.js search pdf
           node packages/cli/dist/index.js info ecc:skill:django-patterns

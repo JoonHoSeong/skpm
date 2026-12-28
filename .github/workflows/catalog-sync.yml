@@ -1,0 +1,78 @@
+name: Automated Catalog Sync & Verified Stable Pipeline
+
+on:
+  schedule:
+    - cron: '0 3 * * *' # 매일 03:00 UTC (12:00 KST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync-and-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9.15.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Sync upstream skills and MCPs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: pnpm --filter @skillbrew/registry sync:catalog
+
+      - name: Sync web/CLI catalog outputs and verify parity
+        run: |
+          pnpm --filter @skillbrew/registry sync:parity
+          pnpm --filter @skillbrew/registry check:parity
+
+      - name: Run supply-chain security scan
+        run: pnpm --filter @skillbrew/registry exec node --import tsx scripts/auto-scan.mts
+
+      - name: Verify typecheck, unit tests, and install regressions
+        run: |
+          pnpm -r typecheck
+          pnpm --filter @skillbrew/registry test
+          pnpm --filter @skillbrew/web test
+          pnpm --filter @skillbrew/cli test
+
+      - name: Verify compact search benchmark
+        run: node packages/cli/test/search-benchmark.mjs packages/cli/dist/index.js --compact --with-route
+
+      - name: Check for catalog changes
+        id: changes
+        run: |
+          if [ -n "$(git status --porcelain packages/registry/catalog.json apps/web/public/catalog.json)" ]; then
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open PR with verified catalog updates
+        if: steps.changes.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          BRANCH="sync/catalog-$(date -u +%Y%m%d)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add packages/registry/catalog.json apps/web/public/catalog.json
+          git commit -m "chore(catalog): automated verified sync ($(date -u +%Y-%m-%d))"
+          git push --force origin "$BRANCH"
+          gh pr create \
+            --title "chore(catalog): automated verified sync ($(date -u +%Y-%m-%d))" \
+            --body "자동 수집·보안 스캔·웹/CLI 카탈로그 정합성·전체 테스트·검색 벤치마크를 통과한 최신 안정 카탈로그 업데이트입니다." \
+            --base main \
+            --head "$BRANCH" || true

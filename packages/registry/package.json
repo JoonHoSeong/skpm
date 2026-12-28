@@ -14,10 +14,16 @@
     "./description-cache.json": "./description-cache.json",
     "./contracts": "./src/contracts.ts",
     "./registry.json": "./registry.json",
-    "./skills/*": "./skills/*"
+    "./skills/*": "./skills/*",
+    "./inventory": "./src/inventory.ts",
+    "./notifications": "./src/notifications.ts",
+    "./publish-plan": "./src/publish-plan.ts",
+    "./release-pipeline": "./src/release-pipeline.ts"
   },
   "scripts": {
-    "test": "tsx src/validate.ts && node --import tsx --test scripts/descriptions.test.mts",
+    "test": "tsx src/validate.ts && node --import tsx --test scripts/descriptions.test.mts scripts/security.test.mts scripts/security-extended.test.mts scripts/notifications.test.mts scripts/inventory.test.mts scripts/upload-allowlist.test.mts scripts/catalog-parity.test.mts scripts/release-pipeline.test.mts",
+    "check:parity": "tsx scripts/sync-catalog-outputs.mts --check",
+    "sync:parity": "tsx scripts/sync-catalog-outputs.mts",
     "compare:ecc": "node --import tsx scripts/compare-ecc.mts",
     "sync:catalog": "tsx scripts/sync-catalog.mts",
     "sync": "node scripts/sync-upstream.mjs",
@@ -31,6 +37,7 @@
   "devDependencies": {
     "@types/node": "^22.10.0",
     "tsx": "^4.19.2",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "undici": "^8.14.1"
   }
 }

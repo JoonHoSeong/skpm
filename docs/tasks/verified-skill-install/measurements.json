@@ -1,0 +1,372 @@
+{
+  "revision": "5e30fa5c867ba6777c37e4206babfd08049c396f",
+  "install": {
+    "terraform-test": {
+      "search": 165,
+      "info": 106,
+      "preview": 2395,
+      "apply": 1237,
+      "verifiedFiles": 5,
+      "list": 59,
+      "skillSha256Prefix": "bba613c50727"
+    },
+    "terraform-style-guide": {
+      "search": 146,
+      "info": 99,
+      "preview": 1880,
+      "apply": 1754,
+      "verifiedFiles": 3,
+      "list": 72,
+      "skillSha256Prefix": "3a5c2e06a1da"
+    },
+    "terraform-stacks": {
+      "search": 167,
+      "info": 112,
+      "preview": 2047,
+      "apply": 1789,
+      "verifiedFiles": 8,
+      "list": 66,
+      "skillSha256Prefix": "2ccf67ec4344"
+    },
+    "django-security": {
+      "search": 195,
+      "info": 176,
+      "preview": 2354,
+      "apply": 1837,
+      "list": 67,
+      "skillSha256Prefix": "e6c06735b29c"
+    }
+  },
+  "queryFields": [
+    "query",
+    "ms",
+    "exitCode",
+    "bytes",
+    "ids",
+    "expectedIdRegex"
+  ],
+  "withRoute": [
+    [
+      "terraform",
+      195,
+      0,
+      2344,
+      [
+        "terraform-engineer",
+        "terraform-test",
+        "terraform-stacks",
+        "terraform-generator",
+        "terraform-validator"
+      ],
+      "terraform"
+    ],
+    [
+      "django",
+      186,
+      0,
+      2700,
+      [
+        "django-expert",
+        "django-patterns",
+        "django-tdd",
+        "django-celery",
+        "django-security"
+      ],
+      "django"
+    ],
+    [
+      "playwright",
+      198,
+      0,
+      2639,
+      [
+        "playwright-expert",
+        "playwright-skill",
+        "playwright-recording-processor",
+        "dev-browser",
+        "e2e-testing"
+      ],
+      "playwright"
+    ],
+    [
+      "fastapi",
+      200,
+      0,
+      2194,
+      [
+        "fastapi-expert",
+        "fastapi-patterns",
+        "flask-expert",
+        "deepstream-sop"
+      ],
+      "fastapi"
+    ],
+    [
+      "docker",
+      210,
+      0,
+      2956,
+      [
+        "docker-patterns",
+        "dockerfile-generator",
+        "dockerfile-validator",
+        "observe",
+        "ossfuzz"
+      ],
+      "docker"
+    ],
+    [
+      "vitest",
+      193,
+      0,
+      940,
+      [
+        "vitest-skill",
+        "nuxt-expert"
+      ],
+      "vitest"
+    ],
+    [
+      "terraform test",
+      182,
+      0,
+      1511,
+      [
+        "terraform-test",
+        "terraform-engineer",
+        "run-acceptance-tests",
+        "provider-test-patterns"
+      ],
+      "terraform-test"
+    ],
+    [
+      "django security",
+      176,
+      0,
+      739,
+      [
+        "django-security"
+      ],
+      "django-security"
+    ],
+    [
+      "웹 테스트",
+      197,
+      0,
+      1513,
+      [
+        "webapp-testing",
+        "webdriverio-skill",
+        "reqnroll-skill",
+        "selenium-skill",
+        "nightwatchjs-skill"
+      ],
+      "webapp-testing|playwright|web-testing|browser-testing"
+    ],
+    [
+      "코드 리뷰",
+      211,
+      0,
+      2668,
+      [
+        "code-reviewer",
+        "ce-code-review",
+        "code-reviewer-2",
+        "receiving-code-review",
+        "requesting-code-review"
+      ],
+      "code-review"
+    ],
+    [
+      "파이썬 테스트",
+      192,
+      0,
+      2130,
+      [
+        "python-testing",
+        "python-pro",
+        "gauge-skill",
+        "appium-skill",
+        "behave-skill"
+      ],
+      "python-test|pytest"
+    ],
+    [
+      "도커",
+      194,
+      0,
+      2956,
+      [
+        "docker-patterns",
+        "dockerfile-generator",
+        "dockerfile-validator",
+        "observe",
+        "ossfuzz"
+      ],
+      "docker"
+    ],
+    [
+      "리액트 테스트",
+      192,
+      0,
+      2694,
+      [
+        "react-testing",
+        "detox-skill",
+        "aiview",
+        "php-pro",
+        "angular-architect"
+      ],
+      "react-test|testing-react"
+    ],
+    [
+      "깃허브 액션",
+      198,
+      0,
+      2654,
+      [
+        "github-actions",
+        "github-actions-generator",
+        "github-actions-validator",
+        "provider-actions",
+        "agentic-actions-auditor"
+      ],
+      "github-actions"
+    ],
+    [
+      "쿠버네티스",
+      194,
+      0,
+      2690,
+      [
+        "kubernetes-specialist",
+        "k8s-debug",
+        "k8s-yaml-generator",
+        "k8s-yaml-validator",
+        "doca-dms"
+      ],
+      "kubernetes|k8s"
+    ],
+    [
+      "장고 보안",
+      207,
+      0,
+      739,
+      [
+        "django-security"
+      ],
+      "django-security"
+    ],
+    [
+      "테라폼",
+      229,
+      0,
+      2344,
+      [
+        "terraform-engineer",
+        "terraform-test",
+        "terraform-stacks",
+        "terraform-generator",
+        "terraform-validator"
+      ],
+      "terraform"
+    ],
+    [
+      "타입스크립트",
+      241,
+      0,
+      2545,
+      [
+        "typescript-pro",
+        "typescript-best-practices",
+        "typescript",
+        "ts-strict-guard",
+        "codeql"
+      ],
+      "typescript"
+    ],
+    [
+      "postgres",
+      209,
+      0,
+      2791,
+      [
+        "postgres-pro",
+        "postgres-patterns",
+        "consort",
+        "sql-pro",
+        "alloydb-basics"
+      ],
+      "postgres"
+    ],
+    [
+      "react testing",
+      210,
+      0,
+      2694,
+      [
+        "react-testing",
+        "detox-skill",
+        "aiview",
+        "php-pro",
+        "angular-architect"
+      ],
+      "react-test|testing-react"
+    ],
+    [
+      "github actions",
+      202,
+      0,
+      2654,
+      [
+        "github-actions",
+        "github-actions-generator",
+        "github-actions-validator",
+        "provider-actions",
+        "agentic-actions-auditor"
+      ],
+      "github-actions"
+    ],
+    [
+      "dockerfile",
+      238,
+      0,
+      2655,
+      [
+        "dockerfile-generator",
+        "dockerfile-validator",
+        "ossfuzz",
+        "doca-flow",
+        "devops-engineer"
+      ],
+      "dockerfile"
+    ],
+    [
+      "pytest",
+      215,
+      0,
+      1926,
+      [
+        "pytest-skill",
+        "python-pro",
+        "flask-expert",
+        "api-to-testcase-generator"
+      ],
+      "pytest|python-test"
+    ],
+    [
+      "kubernetes",
+      206,
+      0,
+      2690,
+      [
+        "kubernetes-specialist",
+        "k8s-debug",
+        "k8s-yaml-generator",
+        "k8s-yaml-validator",
+        "doca-dms"
+      ],
+      "kubernetes|k8s"
+    ]
+  ]
+}

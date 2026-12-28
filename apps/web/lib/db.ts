@@ -48,6 +48,21 @@ export async function ensureSchema(): Promise<void> {
       api_key_enc TEXT NOT NULL,
       updated_at TEXT NOT NULL
     )`),
+    db.prepare(`CREATE TABLE IF NOT EXISTS security_reports (
+      report_id TEXT PRIMARY KEY,
+      package_key TEXT NOT NULL,
+      reporter TEXT NOT NULL,
+      severity TEXT NOT NULL CHECK(severity IN ('critical', 'high', 'medium', 'low', 'info')),
+      category TEXT NOT NULL CHECK(category IN ('malware', 'exfiltration', 'jailbreak', 'unpinned', 'obfuscation', 'other')),
+      evidence TEXT NOT NULL,
+      status TEXT NOT NULL DEFAULT 'pending' CHECK(status IN ('pending', 'investigating', 'resolved_blocked', 'resolved_dismissed', 'auto_blocked')),
+      resolution_note TEXT,
+      resolved_by TEXT,
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    )`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_security_reports_pkg ON security_reports(package_key)`),
+    db.prepare(`CREATE INDEX IF NOT EXISTS idx_security_reports_status ON security_reports(status)`),
     db.prepare(`CREATE TABLE IF NOT EXISTS llm_providers (
       username TEXT PRIMARY KEY REFERENCES llm_configs(username) ON DELETE CASCADE,
       provider TEXT NOT NULL

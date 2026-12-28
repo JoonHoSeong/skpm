@@ -1,17 +1,20 @@
 import { Command, Option } from "commander";
 import { canonicalTarget, Channel, cliVersion, fail, Id, keyOf, type Kind, type Scope, type Target, TargetSchema } from "@skillbrew/registry/v2";
 import { context } from "./engine/transaction.js";
+import { installRoute } from "./engine/catalog.js";
 import { createResolver } from "./engine/resolver.js";
 import { list } from "./commands/list.js";
 import { selected } from "./commands/remove.js";
-import { asSkill, search, type SearchOptions } from "./commands/search.js";
+import { asSkill, discover, search, type DiscoverSkill, type SearchOptions } from "./commands/search.js";
 import { infoText } from "./commands/info.js";
 import { detectAgents, hostNames } from "./commands/init.js";
 import { applySelection, type ApplyOptions } from "./commands/upgrade.js";
 import type { Operation } from "./engine/planner.js";
+import { computeInventory, formatInventoryTable, printInventorySummary } from "@skillbrew/registry/inventory";
+// import { fetchV3Catalog } from "./engine/catalog.js";
 
 export type Flags=ApplyOptions&SearchOptions&{
-  root?:string;project?:boolean;global?:boolean;target?:string;dir?:string;channel?:string;pin?:string;unpin?:boolean;
+  batch?:boolean;root?:string;project?:boolean;global?:boolean;target?:string;dir?:string;channel?:string;pin?:string;unpin?:boolean;
   relocate?:boolean;json?:boolean;offline?:boolean;asSkill?:boolean;online?:boolean;yes?:boolean;
 };
 export const isJson=process.argv.slice(2).includes("--json");
@@ -63,12 +66,21 @@ export async function mutate(action:Operation["action"],kind:Kind,ids:string[],o
   print(result,notice+lines.join("\n")+"\n"+JSON.stringify({paths:result.paths,trust:result.trust,planId:result.planId,transaction:result.transaction},null,2));
 }
 export function discovery(group:Command,kind:Kind) {
-  group.command("search <keywords...>").option("-l, --limit <n>").option("-p, --page <n>").option("-a, --all").option("--lang <locale>").option("--source <name>","Filter by source (e.g. ecc, mcp-official, voltagent-subagents)")
+  group.command("search <keywords...>")
+    .option("--batch","Search each argument independently (up to 32 queries, compact output)")
+    .option("--with-route","Exclude catalog-only results without an installation route")
+    .option("--compact","Short descriptions and scoped install references").option("-l, --limit <n>").option("-p, --page <n>").option("-a, --all").option("--lang <locale>").option("--source <name>","Filter by source (e.g. ecc, mcp-official, voltagent-subagents)").option("--leaderboard","Enable leaderboard scoring (popularity+recency+official source weight)").option("--min-installs <n>","Minimum install count filter").option("--channel <name>","Filter by channel (stable/beta)").option("--verify-quality","Show source, stars, recency and targets")
     .action(async(words:string[],_,c:Command)=>{
       const o=flags(c),resolver=createResolver(context(o.root),{...io(o),dryRun:true});
-      const packages=(await resolver.list(Channel.parse(o.channel??"stable"))).filter(x=>x.manifest.kind===kind).map(x=>asSkill(x.manifest));
-      if(kind==="skill"){
-        packages.push(...await resolver.visibleLegacy(Channel.parse(o.channel??"stable")));
+      const channel=Channel.parse(o.channel??"stable");
+      const packages=(await resolver.list(channel)).filter(x=>x.manifest.kind===kind).map(asSkill);
+      if(kind==="skill")packages.push(...await resolver.visibleLegacy(channel));
+      if(o.batch){
+        if(words.length>32 || o.all || Number(o.limit??10)>50)
+          fail("INPUT","Batch search accepts up to 32 queries and 50 results per query");
+        const queries=words.map(query=>({query,...search([query],packages,kind,{...o,compact:true}).data}));
+        print({queries});
+        return;
       }
       const result=search(words,packages,kind,o);
       print(result.data,result.text);
@@ -77,10 +89,13 @@ export function discovery(group:Command,kind:Kind) {
     const o=flags(c),resolver=createResolver(context(o.root),{...io(o),dryRun:true});
     const items=(await resolver.list(Channel.parse(o.channel??"stable"))).filter(x=>x.manifest.kind===kind&&(x.manifest.id===ref||keyOf(x.manifest)===ref));
     if(items.length>1)fail("INPUT","Choose: "+items.map(i=>keyOf(i.manifest)).join(", "));
-    if(items.length)return print(items[0].manifest);
+    if(items.length){
+      const item=items[0];
+      return print({...item.manifest,installRef:keyOf(item.manifest),installRoute:installRoute(item)});
+    }
     if(kind==="skill"){
       const skill=(await resolver.visibleLegacy(Channel.parse(o.channel??"stable"))).find(s=>s.id===ref.replace(/^legacy:skill:/,""));
-      if(skill)return print(skill,infoText(skill,o.lang));
+      if(skill)return print({...skill,installRef:"legacy:skill:"+skill.id,installRoute:"legacy"},infoText(skill,o.lang));
     }
     fail("INPUT","Not found: "+ref);
   });
@@ -104,4 +119,84 @@ export function registerKind(root:Command,kind:Kind) {
     if(action==="upgrade")cmd.option("--check");
     cmd.action(async(ids:string[],_,c:Command)=>mutate(action,kind,ids,flags(c)));
   }
+}
+
+export function registerInventory(program: Command) {
+  program.command("inventory")
+    .description("Compare local catalog with remote feed and classify all items")
+    .option("--catalog <path>", "Path to local catalog.json", "packages/registry/catalog.json")
+    .option("--feed <path>", "Path to remote feed.json (optional)")
+    .option("--remote-url <url>", "Fetch feed from URL instead of file")
+    .action(async (opts, c) => {
+      const o = flags(c);
+      const { readFileSync, existsSync } = await import("node:fs");
+      const { join } = await import("node:path");
+
+      const catalogPath = opts.catalog.startsWith("/") ? opts.catalog : join(process.cwd(), opts.catalog);
+      if (!existsSync(catalogPath)) fail("INPUT", "Catalog not found: " + catalogPath);
+
+      const catalogJson = readFileSync(catalogPath, "utf8");
+      const catalog = JSON.parse(catalogJson) as { items: any[] };
+
+      let feed: any = { schemaVersion: 2, releases: [], history: [], withdrawn: [] };
+      if (opts.feed) {
+        const feedPath = opts.feed.startsWith("/") ? opts.feed : join(process.cwd(), opts.feed);
+        if (existsSync(feedPath)) {
+          feed = JSON.parse(readFileSync(feedPath, "utf8"));
+        }
+      } else if (opts.remoteUrl) {
+        const res = await fetch(opts.remoteUrl);
+        if (res.ok) feed = await res.json();
+      }
+
+      const { results, summary } = computeInventory(catalog.items, feed);
+
+      if (o.json) {
+        print({ results, summary });
+      } else {
+        console.log(formatInventoryTable(results));
+        console.log("\n" + printInventorySummary(summary));
+      }
+    });
+}
+
+const allKinds: Kind[] = ["skill", "agent", "mcp", "rule", "command", "hook"];
+
+export function registerDiscover(program: Command) {
+  program.command("discover <keywords...>")
+    .description("Search skills, agents, MCPs, rules, commands, and hooks together")
+    .option("--kinds <list>", "Comma-separated kinds (default: skill,agent,mcp,rule,command,hook)")
+    .option("--with-route", "Exclude catalog-only results without an installation route")
+    .option("--compact", "Short descriptions and scoped install references")
+    .option("-l, --limit <n>")
+    .option("-p, --page <n>")
+    .option("-a, --all")
+    .option("--lang <locale>")
+    .option("--source <name>", "Filter by source")
+    .option("--leaderboard", "Enable leaderboard scoring (popularity+recency+official source weight)")
+    .option("--min-installs <n>", "Minimum install count filter")
+    .option("--channel <name>", "Filter by channel (stable/beta)")
+    .option("--verify-quality", "Show source, stars, recency and targets")
+    .action(async (words: string[], _, c: Command) => {
+      const o = flags(c) as Flags & { kinds?: string };
+      const kinds = o.kinds
+        ? [...new Set(o.kinds.split(",").map(k => {
+            const trimmed = k.trim() as Kind;
+            if (!allKinds.includes(trimmed)) fail("INPUT", `Unknown kind: ${trimmed}`);
+            return trimmed;
+          }))]
+        : allKinds;
+      const resolver = createResolver(context(o.root), { ...io(o), dryRun: true });
+      const channel = Channel.parse(o.channel ?? "stable");
+      const items: DiscoverSkill[] = (await resolver.list(channel))
+        .filter(x => kinds.includes(x.manifest.kind))
+        .map(x => ({ ...asSkill(x), kind: x.manifest.kind }));
+      if (kinds.includes("skill")) {
+        for (const s of await resolver.visibleLegacy(channel)) {
+          items.push({ ...s, kind: "skill" });
+        }
+      }
+      const result = discover(words, items, { ...o, kinds });
+      print(result.data, result.text);
+    });
 }

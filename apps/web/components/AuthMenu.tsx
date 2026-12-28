@@ -4,6 +4,72 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 
+import type { AuthError, AuthSession } from "@/lib/auth-api";
+
+type SessionState = { session: AuthSession | null; error?: string };
+let pending: Promise<SessionState> | undefined;
+
+async function requestSession(renew: boolean): Promise<SessionState> {
+  try {
+    const response = await fetch(renew ? "/api/auth/refresh" : "/api/auth/session", {
+      method: renew ? "POST" : "GET",
+      cache: "no-store",
+    });
+    if (response.ok) return { session: await response.json() };
+    const { error, code }: AuthError = await response.json();
+    if (!renew && (response.status === 401 || response.status === 403)) return { session: null };
+    return { session: null, error: error || code };
+  } catch {
+    return { session: null, error: "Network error" };
+  }
+}
+
+function loadSession(renew = false) {
+  if (!pending || renew) {
+    const request = requestSession(renew);
+    pending = request;
+    void request.then(() => {
+      if (pending === request) pending = undefined;
+    });
+  }
+  return pending;
+}
+
+export function refreshSession() {
+  const request = loadSession(true);
+  window.dispatchEvent(new Event("skillbrew:session"));
+  return request;
+}
+
+export function clearSession() {
+  pending = undefined;
+  window.dispatchEvent(new CustomEvent("skillbrew:session", { detail: { loggedOut: true } }));
+}
+
+export function useAuthSession() {
+  const [state, setState] = useState<SessionState>();
+  useEffect(() => {
+    let version = 0;
+    function sync(event?: Event) {
+      const current = ++version;
+      if (event instanceof CustomEvent && event.detail?.loggedOut) {
+        setState({ session: null });
+        return;
+      }
+      void loadSession().then(next => {
+        if (current === version) setState(next);
+      });
+    }
+    sync();
+    window.addEventListener("skillbrew:session", sync);
+    return () => {
+      version++;
+      window.removeEventListener("skillbrew:session", sync);
+    };
+  }, []);
+  return state;
+}
+
 /**
  * 헤더 우측 상단 로그인 메뉴
  * - 로그아웃 상태: 🔑 로그인 (→ /settings)
@@ -11,34 +77,16 @@ import { useI18n } from "@/lib/i18n";
  */
 export function AuthMenu() {
   const { t: tr, locale } = useI18n();
-  const [username, setUsername] = useState<string | null>(null);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const [checked, setChecked] = useState(false);
-
-  useEffect(() => {
-    let active=true;
-    const refresh=()=>fetch("/api/auth/me",{cache:"no-store"})
-      .then((r) => r.json())
-      .then((d: { loggedIn: boolean; username?: string; isAdmin?: boolean }) => {
-        if(!active)return;
-        setUsername(d.loggedIn ? (d.username ?? "") : null);
-        setIsAdmin(d.loggedIn && d.isAdmin === true);
-        setChecked(true);
-      })
-      .catch(() => {if(active)setChecked(true)});
-    void refresh();
-    window.addEventListener("skillbrew:session",refresh);
-    return ()=>{active=false;window.removeEventListener("skillbrew:session",refresh)};
-  }, []);
+  const state = useAuthSession();
+  const { username, isAdmin } = state?.session?.user ?? {};
 
   async function logout() {
-    await fetch("/api/auth/logout", { method: "POST" });
-    setUsername(null);
-    setIsAdmin(false);
-    window.location.reload(); // 설정 페이지 등 열려 있는 화면 상태 초기화
+    const response = await fetch("/api/auth/logout", { method: "POST" });
+    if (response.ok) clearSession();
+    window.location.reload();
   }
 
-  if (!checked) {
+  if (!state) {
     return <span className="text-xs text-zinc-400">…</span>;
   }
 

@@ -10,6 +10,9 @@ export function database(t) {
   for(const name of ["joonhoseong","tester","second"])sql.prepare("INSERT INTO users VALUES (?,?,?)").run(name,"unused",name==="joonhoseong"?"2026-12-18T02:17:11.932Z":"2026");
   migrate("0002_catalog");
   migrate("0003_followup");
+  migrate("0004_catalog_pipeline");
+  migrate("0005_catalog_stats");
+  migrate("0006_security_reporting");
   const db={
     prepare(query) {
       const stmt=sql.prepare(query);

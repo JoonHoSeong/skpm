@@ -1,5 +1,5 @@
 import { metaDefinition } from "@skillbrew/registry/starter";
-import { type Skill } from "@skillbrew/registry";
+import { scanManifest, type Skill } from "@skillbrew/registry";
 import {
   eccUpstream, mappedLegacy, canonical, fail, keyOf, Problem, selectPackage, sha, skillBase,
   release, type Channel, type Feed, type Manifest, type Target,
@@ -63,13 +63,18 @@ export type ResolveOptions=ReadOptions&{feed?:Feed;online?:boolean};
 export function createResolver(ctx:Context,options:ResolveOptions={}) {
   let legacy:ReturnType<typeof activeRegistry>|undefined;
   let latest:Promise<Feed>|undefined;
+  let feedVerified=Boolean(options.feed);
   const entries=new Map<Channel,Candidate[]>();
   const registry=()=>legacy??=activeRegistry(options);
   async function getFeed() {
     if(options.feed)return options.feed;
     const cached=cachedFeed(ctx);
     if(options.offline || process.env.SKILLBREW_NO_HOSTED==="1")return cached;
-    try{return await updateChannel(ctx,!options.dryRun)}
+    try{
+      const feed=await updateChannel(ctx,!options.dryRun);
+      feedVerified=true;
+      return feed;
+    }
     catch(err){
       if(!(err instanceof Problem)||err.code!=="OFFLINE"||options.online)throw err;
       if(cached.releases.length||cached.withdrawn.length)fail("OFFLINE","Cannot revalidate hosted releases","Review local cache explicitly with --offline");
@@ -122,12 +127,20 @@ export function createResolver(ctx:Context,options:ResolveOptions={}) {
     if(!candidate)fail("INPUT","No registered "+op.kind+" "+op.ref);
     if(replacement&&legacy&&prior?.source==="legacy"&&!originalTree(ctx,op,prior,legacy))
       fail("VERIFY","Unverified legacy origin for "+name,"Review source and files before choosing an explicit replacement");
-    const def=await materialize(ctx,candidate,options);
+    const def=await materialize(ctx,candidate,{...options,feedVerified});
     const out=fromDefinition(def,op,op.kind==="skill"?baseFor(op,prior):undefined,candidate.published?.publisher);
     if(replacement&&legacy){
       out.replaces=op.ref;
       out.warnings.push("Mapped "+legacy.repoUrl+" "+legacy.sourcePath+" to "+mapped);
       if(prior?.source==="legacy"||op.ref.startsWith("legacy:"))out.trust.push("Review legacy publisher and source mapping: "+legacy.sourcePath+" -> "+mapped);
+    }
+    if(candidate.githubFiles){
+      const scan=scanManifest(def.files);
+      const rules=[...new Set(scan.findings.map(f=>f.patternId))].join(", ");
+      if(scan.verdict==="blocked")fail("VERIFY","Security scan blocked "+keyOf(def)+": "+rules,
+        "Review the source before choosing another release");
+      if(scan.verdict==="review")out.warnings.push("Review upstream instructions: "+rules);
+      out.trust.push("Verified upstream files: "+def.upstream+" "+out.digest);
     }
     if(candidate.source)out.trust.push("External instructions: "+candidate.source.name+" "+out.digest);
     if(candidate.published&&candidate.published.publisher!==prior?.publisher)

@@ -1,6 +1,15 @@
 import { fail } from "@skillbrew/registry/v2";
 export const registryOrigin="https://skillbrew.slothprogrammer.cloud";
 export const github="https://raw.githubusercontent.com";
+export const registryV3Origin="https://skillbrew.slothprogrammer.cloud/api/v3";
+
+export interface V3Page<T> {
+  snapshotId: string;
+  items: T[];
+  nextCursor: string | null;
+  total: number;
+}
+
 export async function requestBytes(url:string,limit:number) {
   const parsed=new URL(url);
   if(![registryOrigin,github].includes(parsed.origin)||parsed.username||parsed.password||parsed.search||parsed.hash)
@@ -22,4 +31,34 @@ export async function requestBytes(url:string,limit:number) {
     }
   }finally{reader.releaseLock()}
   return Buffer.concat(chunks,size);
+}
+
+export async function requestV3Page<T>(endpoint:string,params:Record<string,string>,limit:number):Promise<{items:T[];nextCursor:string|null;snapshotId:string}> {
+  const url=new URL(registryV3Origin+endpoint);
+  Object.entries(params).forEach(([k,v])=>url.searchParams.set(k,v));
+  const data=await requestBytes(url.toString(),limit);
+  const page=JSON.parse(data.toString()) as {snapshotId:string;items:T[];nextCursor:string|null;total:number};
+  return {items:page.items,nextCursor:page.nextCursor,snapshotId:page.snapshotId};
+}
+
+export async function fetchAllV3Pages<T>(endpoint:string,baseParams:Record<string,string>,limit:number,maxItems=Infinity):Promise<T[]> {
+  const allItems:T[]=[];
+  let cursor:string|null=null;
+  let snapshotId="";
+  let firstPage=true;
+  while(true){
+    const params={...baseParams};
+    if(cursor)params.cursor=cursor;
+    const {items,nextCursor,snapshotId:pageSnapshotId}=await requestV3Page<T>(endpoint,params,limit);
+    if(firstPage){
+      snapshotId=pageSnapshotId;
+      firstPage=false;
+    }else if(pageSnapshotId!==snapshotId){
+      fail("VERIFY","Catalog snapshot changed during pagination");
+    }
+    allItems.push(...items);
+    if(allItems.length>=maxItems||!nextCursor)break;
+    cursor=nextCursor;
+  }
+  return allItems.slice(0,maxItems);
 }

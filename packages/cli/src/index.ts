@@ -10,7 +10,7 @@ import { sources, syncSource, detach } from "./engine/catalog.js";
 import { migration } from "./lib/install-log.js";
 import { detect, doctor, matrix } from "./commands/doctor.js";
 import { update, formatUpdate } from "./commands/update.js";
-import { registerKind, print, flags, isJson, mutate, scoped, writeFlags, scopeOf, targetsOf, io } from "./interface.js";
+import { registerKind, print, flags, isJson, mutate, scoped, writeFlags, scopeOf, targetsOf, io, registerInventory, registerDiscover } from "./interface.js";
 
 const program=new Command().name("skillbrew").description("AI Agent Skill Package Manager").version(cliVersion)
   .option("--json","Machine readable contract v2")
@@ -59,6 +59,8 @@ scoped(program.command("migrate")).option("--adopt","Confirm ownership of review
 });
 
 registerSelections(program);
+registerInventory(program);
+registerDiscover(program);
 const project=program.command("project");
 project.command("list").action((_,c)=>print(registered(context(flags(c).root))));
 for(const action of ["register","unregister"])

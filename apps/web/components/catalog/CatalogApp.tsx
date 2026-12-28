@@ -2,7 +2,7 @@
 
 import {coverage,descriptions,seed,usable,type Dictionary} from "@skillbrew/registry/descriptions";
 import Link from "next/link";
-import { useEffect,useState,useMemo } from "react";
+import { useEffect,useState,useMemo,useCallback } from "react";
 import { Definition, accessSummary, keyOf, mappedLegacy, withPackageId, kinds, SUPPORTED_TARGETS, type Channel,type Kind,type Manifest,type Target } from "@skillbrew/registry/contracts";
 import { compatibility } from "@skillbrew/registry/hosts";
 import { api,badge,button,code,danger,input,muted,panel,primary,request,saveFile,useLabel,type Detail,type Legacy,type Result,type Selected,type Workspace } from "./ui";
@@ -13,6 +13,7 @@ import { installCli, registerMetaSkill } from "@/lib/commands";
 import type { FollowupState } from "@/lib/followup";
 import Editor,{emptyDefinition} from "./Editor";
 import Importer from "./Importer";
+import { useV3Catalog } from "./useV3Catalog";
 
 const pageSize=16;
 const names:Record<Kind,string>={skill:"Skills",agent:"Agents",rule:"Rules",command:"Commands",hook:"Hooks",mcp:"MCP",bundle:"Bundles",profile:"Profiles"};
@@ -27,7 +28,7 @@ function repoLabel(upstream?:string){
     return u.hostname;
   }catch{return ""}
 }
-function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],staticItems:Manifest[],meta?:Manifest) {
+function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],staticItems:Manifest[],meta?:Manifest, v3Items:Result[]=[]) {
   const byId=new Map<string,Result>();
   const mapped=new Map<string,string>();
   const legacyBySkillKey=new Map<string,string>();
@@ -70,6 +71,15 @@ function results(ws:Workspace|null,channel:Channel,legacy:Legacy[],staticItems:M
     for(const w of ws.feed.withdrawn)if(w.channel===ch){byId.delete(w.key);byId.delete(mapped.get(w.key)??"")}
     for(const m of ws.feed.releases)if(m.channel===ch)add(m,m.url,m.publishedAt,m.publisher);
   }
+  // Add v3 catalog items (public releases)
+  for (const v3 of v3Items) {
+    if (v3.manifest) {
+      const ref = keyOf(v3.manifest);
+      if (!byId.has(ref)) {
+        byId.set(ref, v3);
+      }
+    }
+  }
   return [...byId.values()];
 }
 
@@ -80,18 +90,26 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
   const [translations,setTranslations]=useState<Dictionary>({});
   const [meta,setMeta]=useState<Manifest>();
   const [initCopied,setInitCopied]=useState(false);
-  const [kind,setKind]=useState<Kind>(initialKind),[view,setView]=useState(initialView),[page,setPage]=useState(0);
-  const [channel,setChannel]=useState<Channel>("stable"),[search,setSearch]=useState(""),[sort,setSort]=useState("source"),[repoQuery,setRepoQuery]=useState(""),[aiKeywords,setAiKeywords]=useState<string[]>([]),[picks,setPicks]=useState<string[]>([]);
+  const [kind,setKind]=useState<Kind>(initialKind),[view,setView]=useState(initialView);
+  const [search,setSearch]=useState(""),[sort,setSort]=useState("source"),[repoQuery,setRepoQuery]=useState(""),[aiKeywords,setAiKeywords]=useState<string[]>([]),[picks,setPicks]=useState<string[]>([]);
   const [target,setTarget]=useState<Target>("codex"),[scope,setScope]=useState<"global"|"project">("project");
   const [current,setCurrent]=useState<Result|null>(null),[checked,setChecked]=useState<string[]>([]);
   const [selection,setSelection]=useState<Selected|null>(null);
   const [stopReason,setStopReason]=useState(""),[asSkill,setAsSkill]=useState(false);
-  const [error,setError]=useState(""),[loading,setLoading]=useState(true),[copied,setCopied]=useState(false);
+  const [error,setError]=useState(""),[copied,setCopied]=useState(false);
   const [raw,setRaw]=useState<Definition|null>(null);
   const [followup,setFollowup]=useState<FollowupState|null>(null);
   const [colName,setColName]=useState(""),[colVis,setColVis]=useState<"private"|"team">("private"),[colTeam,setColTeam]=useState("");
   const [teamSlug,setTeamSlug]=useState(""),[teamName,setTeamName]=useState(""),[memberInputs,setMemberInputs]=useState<Record<string,string>>({});
   const [teamPkgTeam,setTeamPkgTeam]=useState(""),[teamPkgKey,setTeamPkgKey]=useState(""),[teamPkgTitle,setTeamPkgTitle]=useState(""),[teamPkgKind,setTeamPkgKind]=useState<Kind>("skill"),[teamPkgVersion,setTeamPkgVersion]=useState("1.0.0"),[teamPkgDesc,setTeamPkgDesc]=useState("");
+
+  // v3 Catalog hook
+  const v3Catalog = useV3Catalog("stable");
+  const channel = v3Catalog.channel;
+  const setChannel = useCallback((ch: Channel) => {
+    v3Catalog.setChannel(ch);
+  }, [v3Catalog]);
+
   async function loadFollowup(){
     try{setFollowup(await request<FollowupState>("/api/followup"))}
     catch{setFollowup(null)}
@@ -112,13 +130,12 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
     }catch(e){setError(String(e));setWs(null);setFollowup(null)}
   }
   async function start(){
-    setLoading(true);
+    v3Catalog.refresh();
     await reload();
     await Promise.all([
       request<{translations:Dictionary;skills:Legacy[];meta:Manifest}>("/api/library").then(lib=>{setTranslations(lib.translations??{});setLegacy(lib.skills);setMeta(lib.meta)}).catch(e=>setError(String(e))),
       request<{items?:Manifest[]}>("/catalog.json").then(c=>setStaticItems(c.items??[])).catch(()=>{}),
     ]);
-    setLoading(false);
   }
   useEffect(()=>{
     const qp=new URLSearchParams(window.location.search);
@@ -126,7 +143,24 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
     if(sp)setRepoQuery(sp);
     void start();
   },[]);
-  const all=useMemo(()=>results(ws,channel,legacy,staticItems,meta),[ws,channel,legacy,staticItems,meta]);
+
+  // Merge v3 catalog items with existing sources (legacy, static, bundled, workspace)
+  const v3Items = useMemo(() => v3Catalog.items.map(item => {
+    const m = item.manifest;
+    return {
+      ...m,
+      description: usable(m.description) ? m.description : m.id,
+      permissions: accessSummary(m),
+      ref: keyOf(m),
+      manifest: m,
+      url: item.published.url,
+      date: item.published.publishedAt,
+      publisher: item.published.publisher,
+      files: Object.keys(m.hashes),
+    } as Result;
+  }), [v3Catalog.items]);
+
+  const all=useMemo(()=>results(ws,channel,legacy,staticItems,meta, v3Items),[ws,channel,legacy,staticItems,meta, v3Items]);
   const cache=useMemo(()=>seed(Object.assign(Object.create(null),structuredClone(translations)),legacy),[translations,legacy]);
   const localized=useMemo(()=>new Map(all.map(m=>[m.description,descriptions(m.description,cache)])),[all,cache]);
   function localizedDescription(m:Result,language:Locale){
@@ -153,8 +187,8 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
   if(sort==="name")entries.sort((a,b)=>a.id.localeCompare(b.id));
   else if(sort==="date")entries.sort((a,b)=>b.date.localeCompare(a.date));
   else entries.sort((a,b)=>Number(!!b.manifest)-Number(!!a.manifest));
-  const totalPages=Math.max(1,Math.ceil(entries.length/pageSize));
-  const index=Math.min(totalPages-1,page);
+  const totalPages = v3Catalog.totalPages;
+  const index = v3Catalog.currentPage - 1;
   const selected=active.filter(m=>checked.includes(m.ref));
   const chosen=selected.length?selected:current?[current]:[];
   const collection=kind==="profile"||kind==="bundle";
@@ -168,12 +202,13 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
     return "skillbrew "+command+verb+" "+(collection?m.ref:chosen.map(item=>item.ref).join(" "))+(verb==="add"?" --target "+target+" --"+scope:"")+(fallback&&asSkill?" --as-skill":"")+" --channel "+channel+" --dry-run --json";
   }).join("\n");
   function reset(){
-    setAsSkill(false);setStopReason("");setPage(0);setCurrent(null);setRaw(null);setChecked([]);setCopied(false);
+    setAsSkill(false);setStopReason("");setCurrent(null);setRaw(null);setChecked([]);setCopied(false);
+    v3Catalog.goToPage(1);
   }
   function navigate(next:string){
     setView(next);setSelection(null);reset();setSearch("");
   }
-  function edit(def:Definition,detail?:Detail){
+  async function edit(def:Definition,detail?:Detail){
     navigate("edit");setSelection({def,detail});
   }
   async function openDraft(key:string){
@@ -254,12 +289,12 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
     </div>
     {adminMode?<dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
       {kpiValues.map((v,i)=>
-        <div key={i} className={panel}><dt className={muted}>{headings[i]}</dt><dd className={(typeof v==="number"?"mono mt-1.5 text-2xl font-bold":"mt-2 text-sm font-medium")+(i===0&&Number(v)>0?" text-amber-600 dark:text-amber-400":"")}>{typeof v==="number"&&loading?"…":v}</dd></div>)}
+        <div key={i} className={panel}><dt className={muted}>{headings[i]}</dt><dd className={(typeof v==="number"?"mono mt-1.5 text-2xl font-bold":"mt-2 text-sm font-medium")+(i===0&&Number(v)>0?" text-amber-600 dark:text-amber-400":"")}>{typeof v==="number"&&v3Catalog.isLoading?"…":v}</dd></div>)}
     </dl>:<StatsBar items={[
-      {key:"stats.skills",value:loading?"…":all.length.toLocaleString()},
-      {key:"stats.korean",value:loading?"…":coverage(translatedCount,all.length)},
+      {key:"stats.skills",value:v3Catalog.isLoading?"…":all.length.toLocaleString()},
+      {key:"stats.korean",value:v3Catalog.isLoading?"…":coverage(translatedCount,all.length)},
       {key:"stats.categories",value:String(kinds.length)},
-      {key:"stats.sources",value:loading?"…":String(new Set(all.map(m=>m.source)).size)},
+      {key:"stats.sources",value:v3Catalog.isLoading?"…":String(new Set(all.map(m=>m.source)).size)},
       {key:"stats.targets",value:String(SUPPORTED_TARGETS.filter(tgt=>tgt!=="custom").length)},
       {key:"stats.price",value:t("stats.price.value")},
     ]}/>}
@@ -286,11 +321,11 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
     {error&&<div role="alert" className="flex flex-wrap items-center gap-3 text-sm text-red-700 dark:text-red-300">
       {error}<button className={button} onClick={start}>{l("다시 시도","Retry","再試行","重试")}</button>
     </div>}
-    {adminMode&&!loading&&!ws?.username&&<div className={panel+" space-y-3"}>
+    {adminMode&&!v3Catalog.isLoading&&!ws?.username&&<div className={panel+" space-y-3"}>
       <p className="text-sm">{l("관리자 기능을 사용하려면 먼저 관리자 계정으로 로그인하세요.","Sign in with an administrator account to access the Admin Console.","管理者アカウントでログインしてください。","请使用管理员账号登录。")}</p>
       <Link href="/settings" className={primary+" inline-block"}>{l("로그인하러 가기","Sign in","ログイン","前往登录")}</Link>
     </div>}
-    {adminMode&&!loading&&ws?.username&&ws.role!=="admin"&&<div className={panel+" space-y-3"}>
+    {adminMode&&!v3Catalog.isLoading&&ws?.username&&ws.role!=="admin"&&<div className={panel+" space-y-3"}>
       <p className="text-sm text-red-700 dark:text-red-300">{l("관리자 권한이 필요합니다.","Administrator access required.","管理者権限が必要です。","需要管理员权限。")}</p>
       <Link href="/catalog" className={button+" inline-block"}>{l("카탈로그로 돌아가기","Back to catalog","カタログへ戻る","返回目录")}</Link>
     </div>}
@@ -301,16 +336,16 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
           onClick={()=>{setKind(k);setRepoQuery("");reset();setSearch("");setPicks([])}}>{names[k]} <span className="mono text-xs">{all.filter(p=>p.kind===k).length}</span></button>)}
       </div>
       {!adminMode&&<HelpAssistant
-        onKeywords={kws=>{setAiKeywords(kws);setPicks([]);setPage(0)}}
-        onPick={ids=>{setPicks(ids);setPage(0)}}
+        onKeywords={kws=>{setAiKeywords(kws);setPicks([]);v3Catalog.goToPage(1)}}
+        onPick={ids=>{setPicks(ids);v3Catalog.goToPage(1)}}
         getCandidates={()=>aiKeywords.length?entries.slice(0,30).map(m=>({id:m.id,description:localizedDescription(m,locale).slice(0,140)})):[]}
       />}
       {picks.length>0&&<div className="flex flex-wrap items-center gap-2 rounded-md border border-emerald-300 bg-emerald-50 px-3 py-2 text-xs dark:border-emerald-900 dark:bg-emerald-950/40">
         <span className="text-emerald-800 dark:text-emerald-300">🤝 {l("도우미 추천","Assistant picks","アシスタントの推奨","助手推荐")} <b className="mono">{picks.length}</b>{l("개만 표시 중"," shown","件のみ表示"," 个")}</span>
-        <button type="button" onClick={()=>{setPicks([]);setPage(0)}} className="rounded border border-emerald-400 px-2 py-0.5 text-[11px] text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950">{l("전체 결과 보기","Show all results","すべて表示","显示全部")}</button>
+        <button type="button" onClick={()=>{setPicks([]);v3Catalog.goToPage(1)}} className="rounded border border-emerald-400 px-2 py-0.5 text-[11px] text-emerald-700 transition hover:bg-emerald-100 dark:border-emerald-800 dark:text-emerald-400 dark:hover:bg-emerald-950">{l("전체 결과 보기","Show all results","すべて表示","显示全部")}</button>
       </div>}
       <div className="flex flex-wrap gap-2">
-        <input type="search" aria-label="Search" className={input+" flex-1 basis-48"} value={search} onChange={e=>{setSearch(e.target.value);setPage(0)}} placeholder={l("이름, 설명, 출처, 호스트로 검색","Search packages, authors and hosts","名前やツールで検索","搜索名称、来源、工具")}/>
+        <input type="search" aria-label="Search" className={input+" flex-1 basis-48"} value={search} onChange={e=>{setSearch(e.target.value);v3Catalog.goToPage(1)}} placeholder={l("이름, 설명, 출처, 호스트로 검색","Search packages, authors and hosts","名前やツールで検索","搜索名称、来源、工具")}/>
         <div className="relative flex basis-56 items-center">
           <input
             type="text"
@@ -318,15 +353,15 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
             aria-label="Filter by repository or provider"
             className={input+" w-full pr-7"}
             value={repoQuery}
-            onChange={e=>{setRepoQuery(e.target.value);setPage(0)}}
+            onChange={e=>{setRepoQuery(e.target.value);v3Catalog.goToPage(1)}}
             placeholder={l("레포·공급자 필터 (예: ECC, VoltAgent)","Filter by repo/provider (e.g. ECC, VoltAgent)","リポジトリ絞り込み (ECC, VoltAgent)","按仓库/来源筛选 (如 ECC, VoltAgent)")}
           />
-          {repoQuery&&<button type="button" aria-label="Clear repository filter" onClick={()=>{setRepoQuery("");setPage(0)}} className="absolute right-2 text-xs text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200">✕</button>}
+          {repoQuery&&<button type="button" aria-label="Clear repository filter" onClick={()=>{setRepoQuery("");v3Catalog.goToPage(1)}} className="absolute right-2 text-xs text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200">✕</button>}
           <datalist id="catalog-repo-list">
             {repoOptions.map(opt=><option key={opt} value={opt}/>)}
           </datalist>
         </div>
-        <select className={input} aria-label="Sort" value={sort} onChange={e=>{setSort(e.target.value);setPage(0)}}>
+        <select className={input} aria-label="Sort" value={sort} onChange={e=>{setSort(e.target.value);v3Catalog.goToPage(1)}}>
           <option value="source">{l("등록 패키지 우선","Managed first","登録順","已注册优先")}</option>
           <option value="name">{l("이름순","Name","名前順","名称")}</option>
           <option value="date">{l("최근 변경순","Recently updated","更新順","最近更新")}</option>
@@ -378,7 +413,10 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
         </div>
         {supported&&<pre className={code}>{commands}</pre>}
       </section>}
-      <p className={muted} role="status">{loading?l("불러오는 중","Loading","読み込み中","加载中"):entries.length?entries.length+" · "+(index+1)+" / "+totalPages:l("검색 결과가 없습니다.","No matches.","該当なし","没有结果")}</p>
+      <p className={muted} role="status">{v3Catalog.isLoading?l("불러오는 중","Loading","読み込み中","加载中"):entries.length?entries.length+" · "+(v3Catalog.currentPage)+" / "+totalPages:l("검색 결과가 없습니다.","No matches.","該当なし","没有结果")}
+        {v3Catalog.error && <span className="ml-2 text-amber-600 dark:text-amber-400">({v3Catalog.error})</span>}
+        {v3Catalog.isLoadingMore && <span className="ml-2 text-blue-600 dark:text-blue-400">({l("더 로드 중...","Loading more...","読み込み中...","加载更多...")})</span>}
+      </p>
       <div className="grid gap-3 md:grid-cols-2">
         {entries.slice(index*pageSize,index*pageSize+pageSize).map(m=><article key={m.ref} className={panel+" transition hover:border-blue-300 dark:hover:border-blue-800"}>
           <div className="flex items-start gap-2.5">
@@ -400,9 +438,10 @@ export default function CatalogApp({initialKind="skill",initialView="catalog",ad
         </article>)}
       </div>
       <div className="flex items-center justify-center gap-3">
-        <button className={button} disabled={index===0} onClick={()=>setPage(index-1)}>{l("이전","Previous","前へ","上一页")}</button>
-        <span className="mono text-sm">{index+1} / {totalPages}</span>
-        <button className={button} disabled={index+1>=totalPages} onClick={()=>setPage(index+1)}>{l("다음","Next","次へ","下一页")}</button>
+        <button className={button} disabled={v3Catalog.currentPage===1||v3Catalog.isLoading} onClick={()=>v3Catalog.goToPage(v3Catalog.currentPage-1)}>{l("이전","Previous","前へ","上一页")}</button>
+        <span className="mono text-sm">{v3Catalog.currentPage} / {totalPages}</span>
+        <button className={button} disabled={v3Catalog.currentPage>=totalPages||v3Catalog.isLoading||v3Catalog.isLoadingMore} onClick={()=>v3Catalog.goToPage(v3Catalog.currentPage+1)}>{l("다음","Next","次へ","下一页")}</button>
+        <button className={button} disabled={!v3Catalog.hasMore||v3Catalog.isLoadingMore} onClick={v3Catalog.loadMore}>{l("더 보기","Load more","もっと見る","加载更多")}</button>
       </div>
     </>}
     {view==="edit"&&selection&&ws&&<Editor key={keyOf(selection.def)} selection={selection} workspace={ws} exit={()=>navigate(adminMode?"queue":"drafts")} refresh={reload} channel={channel}/>}

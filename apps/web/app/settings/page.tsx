@@ -4,11 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import {providers, providerIds, providerFor, modelLabel, liteBase, type Provider} from "@/lib/llm-providers";
 import { useI18n } from "@/lib/i18n";
 
-interface Me {
-  loggedIn: boolean;
-  username?: string;
-  llm?: { provider?: Provider; url: string; model: string; apiKeyMasked: string } | null;
-}
+import { clearSession, refreshSession, useAuthSession } from "@/components/AuthMenu";
 
 interface TelemetryState {
   enabled: boolean;
@@ -18,7 +14,8 @@ interface TelemetryState {
 
 export default function SettingsPage() {
   const { t: tr } = useI18n();
-  const [me, setMe] = useState<Me | null>(null);
+  const state = useAuthSession();
+  const me = state?.session;
   const [mode, setMode] = useState<"login" | "signup">("login");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -37,34 +34,43 @@ export default function SettingsPage() {
   // 프로바이더 모델 목록 + 등록된 모델이 목록에 없으면(목록 갱신 등) 맨 앞에 추가
   const modelOptions = useMemo(() => {
     const list: string[] = [...providers[provider].models];
-    const saved = me?.llm && (me.llm.provider ?? providerFor(me.llm.url)) === provider ? me.llm.model : null;
+    const saved = me?.llmConfig && (me.llmConfig.provider ?? providerFor(me.llmConfig.url)) === provider ? me.llmConfig.model : null;
     if (saved && !list.includes(saved)) list.unshift(saved);
     return list;
   }, [provider, me]);
 
-  async function refreshTelemetry() {
-    const r = await fetch("/api/followup");
+  async function refreshTelemetry(signal?: AbortSignal) {
+    const r = await fetch("/api/followup", { signal });
+    if (r.status === 401) clearSession();
     if (r.ok) {
       const d = await r.json();
-      setTelemetry(d.telemetry);
+      if (!signal?.aborted) setTelemetry(d.telemetry);
     } else {
       setTelemetry(null);
     }
   }
 
   useEffect(() => {
-    fetch("/api/auth/me")
-      .then((r) => r.json())
-      .then((data: Me) => {
-        setMe(data);
-        if (data.llm) {
-          setProvider((data.llm.provider??providerFor(data.llm.url)));
-          setUrl(data.llm.url);
-          setModel(data.llm.model);
-        }
-        if (data.loggedIn) void refreshTelemetry();
-      });
-  }, []);
+    const config = me?.llmConfig;
+    setProvider(config ? config.provider ?? providerFor(config.url) : "openai");
+    setUrl(config?.url ?? "https://api.openai.com/v1");
+    setModel(config?.model ?? "");
+    setApiKey("");
+    if (!me) {
+      setTelemetry(null);
+      setTelemetryMsg(null);
+      setLlmMsg(null);
+    }
+  }, [me]);
+
+  useEffect(() => {
+    if (!me?.user.username) return;
+    const controller = new AbortController();
+    void refreshTelemetry(controller.signal).catch(() => {
+      if (!controller.signal.aborted) setTelemetry(null);
+    });
+    return () => controller.abort();
+  }, [me?.user.username]);
 
   async function submitAuth(e: React.FormEvent) {
     e.preventDefault();
@@ -78,33 +84,22 @@ export default function SettingsPage() {
       });
       const data = await res.json();
       if (!res.ok) {
-        setAuthError(data.error ?? "오류가 발생했습니다.");
+        setAuthError(data.error ?? data.code ?? "오류가 발생했습니다.");
         return;
       }
-      const meRes = await fetch("/api/auth/me");
-      const nextMe: Me = await meRes.json();
-      setMe(nextMe);
-      setProvider(nextMe.llm ? (nextMe.llm.provider??providerFor(nextMe.llm.url)) : "openai");
-      setUrl(nextMe.llm?.url ?? "https://api.openai.com/v1");
-      setModel(nextMe.llm?.model ?? "");
-      setApiKey("");
-      setLlmMsg(null);
-      if (nextMe.loggedIn) void refreshTelemetry();
-      window.dispatchEvent(new Event("skillbrew:session"));
       setUsername("");
       setPassword("");
+      await refreshSession();
+    } catch {
+      setAuthError(tr("check.network"));
     } finally {
       setBusy(false);
     }
   }
 
   async function logout() {
-    await fetch("/api/auth/logout", { method: "POST" });
-    setApiKey("");
-    setLlmMsg(null);
-    setMe({ loggedIn: false });
-    setTelemetry(null);
-    window.dispatchEvent(new Event("skillbrew:session"));
+    const response = await fetch("/api/auth/logout", { method: "POST" });
+    if (response.ok) clearSession();
   }
 
   async function updateTelemetry(action: "setTelemetry" | "deleteTelemetry", enabled?: boolean) {
@@ -116,6 +111,7 @@ export default function SettingsPage() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(action === "setTelemetry" ? { action, enabled } : { action }),
       });
+      if (res.status === 401) clearSession();
       if (res.ok) {
         await refreshTelemetry();
         setTelemetryMsg(
@@ -132,7 +128,7 @@ export default function SettingsPage() {
   }
 
   function selectProvider(id: Provider) {
-    const stored = me?.llm && (me.llm.provider??providerFor(me.llm.url))===id ? me.llm : null;
+    const stored = me?.llmConfig && (me.llmConfig.provider??providerFor(me.llmConfig.url))===id ? me.llmConfig : null;
     setProvider(id);
     setUrl(stored?.url ?? (id==="litellm" ? process.env.NEXT_PUBLIC_LITELLM_URL??"" : providers[id].url));
     setModel(stored?.model ?? providers[id].models[0] ?? "");
@@ -151,12 +147,8 @@ export default function SettingsPage() {
       });
       const data = await res.json();
       setLlmMsg(tr("check." + (data.code ?? "network")));
-      if (!res.ok || testOnly) return;
-      setMe(prev => prev && {...prev,llm:data.llm});
-      setUrl(data.llm.url);
-      setModel(data.llm.model);
-      setApiKey("");
-      window.dispatchEvent(new Event("skillbrew:session"));
+      if (res.status === 401 || data.code === "FORBIDDEN") clearSession();
+      if (res.ok && !testOnly) await refreshSession();
     } catch {
       setLlmMsg(tr("check.network"));
     } finally {
@@ -171,17 +163,14 @@ export default function SettingsPage() {
       const res = await fetch("/api/ai/config", { method: "DELETE" });
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
+        if (res.status === 401 || data.code === "FORBIDDEN") clearSession();
         setLlmMsg(data.error ?? "삭제에 실패했습니다.");
         return;
       }
-      setProvider("openai");
-      setUrl("https://api.openai.com/v1");
-      setModel("");
-      setApiKey("");
       setLlmMsg(tr("settings.deletedLlm"));
-      const meRes = await fetch("/api/auth/me");
-      setMe(await meRes.json());
-      window.dispatchEvent(new Event("skillbrew:session"));
+      await refreshSession();
+    } catch {
+      setLlmMsg(tr("check.network"));
     } finally {
       setBusy(false);
     }
@@ -195,12 +184,12 @@ export default function SettingsPage() {
       </p>
 
       {/* 로그인/회원가입 */}
-      {!me ? (
+      {!state ? (
         <p className="mt-8 text-sm text-zinc-500">{tr("settings.loading")}</p>
-      ) : me.loggedIn ? (
+      ) : me ? (
         <div className="mt-6 rounded-lg border border-zinc-200 bg-white p-4 dark:border-zinc-800 dark:bg-zinc-900">
           <p className="text-sm">
-            {tr("settings.loggedIn", { name: me.username ?? "" })}
+            {tr("settings.loggedIn", { name: me.user.username ?? "" })}
             <button
               disabled={busy}
               onClick={logout}
@@ -248,7 +237,7 @@ export default function SettingsPage() {
             placeholder={tr("settings.password")}
             className="mono w-full rounded-md border border-zinc-300 px-3 py-2 text-sm outline-none focus:border-blue-500 dark:border-zinc-700 dark:bg-zinc-800"
           />
-          {authError && <p className="mt-2 text-xs text-red-600 dark:text-red-400">{authError}</p>}
+          {(authError || state.error) && <p className="mt-2 text-xs text-red-600 dark:text-red-400">{authError || state.error}</p>}
           <button
             disabled={busy}
             className="mt-3 w-full rounded-md bg-blue-600 py-2 text-sm font-medium text-white transition hover:bg-blue-700 disabled:opacity-50"
@@ -259,7 +248,7 @@ export default function SettingsPage() {
       )}
 
       {/* LLM 설정 (로그인 시에만) */}
-      {me?.loggedIn && (
+      {me && (
         <form
           onSubmit={e=>{e.preventDefault();void verifyLlm(false)}}
           onChange={()=>setLlmMsg(null)}
@@ -271,10 +260,10 @@ export default function SettingsPage() {
           <p className="mt-1 text-[11px] text-violet-700 dark:text-violet-400">
             {tr("check.hint")}
           </p>
-          {me.llm && (
+          {me.llmConfig && (
             <p className="mt-2 rounded bg-violet-100 px-2 py-1 text-[11px] text-violet-800 dark:bg-violet-900 dark:text-violet-300">
-              {tr("settings.llmSaved")} <span className="mono">{me.llm.url}</span> ·{" "}
-              <span className="mono">{me.llm.model}</span> · {me.llm.apiKeyMasked}
+              {tr("settings.llmSaved")} <span className="mono">{me.llmConfig.url}</span> ·{" "}
+              <span className="mono">{me.llmConfig.model}</span> · {me.llmConfig.apiKeyMasked}
             </p>
           )}
           <label htmlFor="llm-provider" className="mt-3 block text-xs font-medium">{tr("llm.provider")}</label>
@@ -324,7 +313,7 @@ export default function SettingsPage() {
             autoComplete="off"
             value={apiKey}
             onChange={(e) => setApiKey(e.target.value)}
-            placeholder={me.llm && url===me.llm.url ? tr("settings.llmKeyExisting", { masked: me.llm.apiKeyMasked }) : tr("settings.llmKey")}
+            placeholder={me.llmConfig && url===me.llmConfig.url ? tr("settings.llmKeyExisting", { masked: me.llmConfig.apiKeyMasked }) : tr("settings.llmKey")}
             className="mono mt-2 w-full rounded-md border border-violet-300 bg-white px-3 py-2 text-xs outline-none focus:border-violet-500 dark:border-violet-800 dark:bg-zinc-900"
           />
           {llmMsg && <p role="status" className="mt-2 text-xs text-zinc-600 dark:text-zinc-300">{llmMsg}</p>}
@@ -339,7 +328,7 @@ export default function SettingsPage() {
             >
               {tr("check.save")}
             </button>
-            {me.llm && (
+            {me.llmConfig && (
               <button
                 type="button"
                 disabled={busy}
@@ -353,7 +342,7 @@ export default function SettingsPage() {
         </form>
       )}
 
-      {me?.loggedIn && telemetry && (
+      {me && telemetry && (
         <section className="mt-6 rounded-xl border border-zinc-200 bg-white p-5 dark:border-zinc-800 dark:bg-zinc-900">
           <div className="flex items-center justify-between gap-2">
             <h2 className="text-sm font-bold">📊 선택적 사용 통계 (기본 비활성화)</h2>

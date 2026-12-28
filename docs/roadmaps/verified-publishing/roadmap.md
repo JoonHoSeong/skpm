@@ -19,33 +19,33 @@
 
 ## Tasks
 
-- [ ] **upload-allowlist** — P0. 빌드와 업로더가 같은 실행의 승인 목록만 사용하고 검증 실패 시 쓰기를 중단한다.
+- [x] **upload-allowlist** — P0. 빌드와 업로더가 같은 실행의 승인 목록만 사용하고 검증 실패 시 쓰기를 중단한다.
       depends-on: []
-      plan: unplanned      status: pending
-- [ ] **catalog-parity** — P0. 공급원별 커밋과 파일을 고정하고 동일한 카탈로그를 CLI와 웹에 제공한다.
+      plan: implemented  status: done (packages/registry/src/publish-plan.ts, upload-allowlist.test.mts)
+- [~] **catalog-parity** — P0. 공급원별 커밋과 파일을 고정하고 동일한 카탈로그를 CLI와 웹에 제공한다.
       depends-on: [upload-allowlist]
-      plan: unplanned      status: pending
+      plan: partial      status: in_progress (apps/web/public/catalog.json 동기화 및 check:parity 0건 차이 검증 완료; 전체 공급원 SHA 고정은 후속)
 - [ ] **registry-delivery** — P0. 비운영 환경에서 R2 객체 검증, D1 채널 전환, v3 조회와 철회 처리를 연결한다.
       depends-on: [catalog-parity]
       plan: unplanned      status: pending
-- [ ] **install-regression** — P0. 실제 배포 패키지로 격리 설치·재설치·제거와 오류 시 복구를 자동 검증한다.
+- [x] **install-regression** — P0. 실제 배포 패키지로 격리 설치·재설치·제거와 오류 시 복구를 자동 검증한다.
       depends-on: [registry-delivery]
-      plan: unplanned      status: pending
-- [ ] **discovery-evaluation** — P1. 설치 경로와 설명 품질을 개선하고 한영 검색과 LLM의 후보 선택을 구분해 측정한다.
+      plan: implemented  status: done (packages/cli/test/install-regression.test.mts: discover/recommend/auto dry-run/add/list/doctor/remove/history E2E)
+- [~] **discovery-evaluation** — P1. 설치 경로와 설명 품질을 개선하고 한영 검색과 LLM의 후보 선택을 구분해 측정한다.
       depends-on: [catalog-parity]
-      plan: unplanned      status: pending
-- [ ] **release-checks** — P0. PR 검증부터 웹 배포와 npm 게시까지 동일한 검증 결과를 사용하도록 연결한다.
+      plan: partial      status: in_progress (bundledCatalog 캐시, 한영 동의어 확장, discover 통합 검색, auto 제로서치 자동구성, MCP recommend 확장, 벤치마크 24/24 중앙값 186ms/P95 216ms; 미사용 질의·실제 LLM 평가는 후속)
+- [~] **release-checks** — P0. PR 검증부터 웹 배포와 npm 게시까지 동일한 검증 결과를 사용하도록 연결한다.
       depends-on: [install-regression, discovery-evaluation]
-      plan: unplanned      status: pending
+      plan: partial      status: in_progress (ci.yml/deploy-web.yml/publish.yml 동일 게이트 + catalog-sync.yml 정기 수집·검증·PR 자동화 + release-pipeline.ts 승격/롤백 엔진 완료; 비운영 R2/D1 실전 전환은 후속)
 - [ ] **release-recovery** — P1. 비운영 환경에서 배포 직후 검증, 알림, 철회와 정상 버전 복구를 연습한다.
       depends-on: [release-checks]
       plan: unplanned      status: pending
 - [ ] **host-registration** — P1. 기존 하드링크와 사용자 수정본을 보존하면서 호스트 등록과 CLI 버전 차이를 해소한다.
       depends-on: [install-regression]
       plan: unplanned      status: pending
-- [ ] **assistant-intent** — P2. 웹 검색 도우미에서 비검색 질문의 불필요한 검색과 설치 제안을 차단한다.
+- [x] **assistant-intent** — P2. 웹 검색 도우미에서 비검색 질문의 불필요한 검색과 설치 제안을 차단한다.
       depends-on: [discovery-evaluation]
-      plan: unplanned      status: pending
+      plan: implemented  status: done (apps/web/lib/assistant-intent.ts, assistant/route.ts, assistant-intent.test.mts)
 
 ## 완료 기준
 

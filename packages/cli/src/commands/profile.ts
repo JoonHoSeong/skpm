@@ -1,14 +1,52 @@
 import type { Command } from "commander";
-import { Channel, keyOf, parseSelection, Scope } from "@skillbrew/registry/v2";
+import { Channel, fail, keyOf, parseSelection, Scope, type Kind } from "@skillbrew/registry/v2";
 import { profileByRef, readProfile, saveProfile, savedProfiles, transfer } from "../engine/profiles.js";
 import { context } from "../engine/transaction.js";
 import { createResolver } from "../engine/resolver.js";
-import { flags, io, print, targetsOf, writeFlags, discovery } from "../interface.js";
+import { flags, io, print, scoped, targetsOf, writeFlags, discovery } from "../interface.js";
 import { applySelection } from "./upgrade.js";
 import { recommend } from "./recommend.js";
+import { autoSetup, formatAutoSummary } from "./auto.js";
+
+const validAutoKinds: Kind[] = ["skill", "agent", "mcp", "rule", "command", "hook"];
 
 export function registerSelections(root:Command){
-  root.command("recommend").action(async(_,c)=>print(await recommend(context(flags(c).root))));
+  root.command("recommend").option("--project","Use project root (default)").option("--global","Use global root").action(async(_,c)=>{
+    const o=flags(c);
+    print(await recommend(context(o.root), { project: o.project, global: o.global }));
+  });
+  writeFlags(scoped(root.command("auto")))
+    .description("Detect project stack, preview or apply verified skills/MCPs, and check stable upgrades without searching")
+    .option("--apply", "Apply the verified plan (default is preview only)")
+    .option("--kinds <list>", "Comma-separated kinds (default: skill,agent,mcp)")
+    .option("-l, --limit <n>", "Maximum recommended items", "10")
+    .option("--no-upgrade", "Skip checking installed packages for stable upgrades")
+    .option("--no-recommend", "Skip recommending new packages for the project")
+    .action(async (_, c) => {
+      const o = flags(c) as ReturnType<typeof flags> & {
+        apply?: boolean;
+        kinds?: string;
+        limit?: string;
+        upgrade?: boolean;
+        recommend?: boolean;
+      };
+      const kinds = o.kinds
+        ? [...new Set(o.kinds.split(",").map(k => {
+            const trimmed = k.trim() as Kind;
+            if (!validAutoKinds.includes(trimmed)) fail("INPUT", `Unknown kind: ${trimmed}`);
+            return trimmed;
+          }))]
+        : undefined;
+      const limit = o.limit ? Number.parseInt(o.limit, 10) : 10;
+      const res = await autoSetup(context(o.root), {
+        ...o,
+        ...io(o),
+        targets: targetsOf(o),
+        kinds,
+        limit,
+      });
+      print(res, formatAutoSummary(res));
+    });
   for(const kind of ["bundle","profile"] as const){
     const group=root.command(kind);
     discovery(group,kind);

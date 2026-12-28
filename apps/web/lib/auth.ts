@@ -7,7 +7,7 @@ import {providerFor, type Provider} from "./llm-providers";
  * - 사용자/LLM 설정: Cloudflare D1 (로컬은 에뮬레이터, 프로덕션은 원격 D1)
  * - API 키: AES-256-GCM 암호화 저장 (AUTH_SECRET 파생 키)
  */
-import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
+import { createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { ensureSchema, getDb } from "./db";
 import { decrypt, encrypt } from "./secret";
@@ -145,6 +145,27 @@ export async function currentUsername(): Promise<string | null> {
 
 export const SESSION_COOKIE = COOKIE;
 export const SESSION_MAX_AGE = SESSION_DAYS * 86400;
+export const SESSION_COOKIE_OPTIONS = {
+  httpOnly: true, secure: true, sameSite: "lax", path: "/", maxAge: SESSION_MAX_AGE,
+} as const;
+
+export function refreshSessionToken(token: string | undefined): string | null {
+  const username = verifySessionToken(token);
+  return username ? createSessionToken(username) : null;
+}
+
+type Identity = { username: string };
+type Session = Identity & { llmConfig: LlmConfig | null };
+
+// Identity-only routes must avoid fetching and decrypting the user's API key.
+export function getSession(): Promise<Session | null>;
+export function getSession(options: { identityOnly: true }): Promise<Identity | null>;
+export async function getSession(options?: { identityOnly: true }): Promise<Identity | Session | null> {
+  const username = await currentUsername();
+  if (!username) return null;
+  if (options?.identityOnly) return { username };
+  return { username, llmConfig: await getLlmConfig(username) };
+}
 
 // ---------------------------------------------------------------
 // 사용자별 LLM 설정 (API 키는 암호화 저장, 응답으로 노출 안 함)

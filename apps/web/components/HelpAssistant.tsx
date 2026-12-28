@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { clearSession, useAuthSession } from "./AuthMenu";
+import { useRef, useState } from "react";
 import { useI18n } from "@/lib/i18n";
 
 interface Msg {
@@ -28,16 +29,8 @@ export function HelpAssistant({ onKeywords, onPick, getCandidates }: {
   const [rec, setRec] = useState<{ keywords: string[]; picks: string[] } | null>(null); // 적용 대기 중인 추천
   const [pickSel, setPickSel] = useState<string[]>([]); // 추천 스킬 체크 상태
   const [applied, setApplied] = useState<string[] | null>(null); // 적용 완료한 추천
-  const [llmReady, setLlmReady] = useState<boolean | null>(null);
+  const llmReady = Boolean(useAuthSession()?.session?.llmConfig);
   const scrollRef = useRef<HTMLDivElement>(null);
-
-  // LLM 등록 여부만 가볍게 확인 (미설정 시 입력 비활성화)
-  useEffect(() => {
-    fetch("/api/auth/me")
-      .then(r => r.json())
-      .then((d: { loggedIn?: boolean; llm?: unknown }) => setLlmReady(Boolean(d.loggedIn && d.llm)))
-      .catch(() => setLlmReady(false));
-  }, []);
 
   function scrollToBottom() {
     requestAnimationFrame(() => {
@@ -64,6 +57,7 @@ export function HelpAssistant({ onKeywords, onPick, getCandidates }: {
 
       if (!res.ok || !res.body) {
         const data = (await res.json().catch(() => ({}))) as { error?: string };
+        if (res.status === 401) clearSession();
         setError(res.status === 401 ? tr("ai.needLogin")
           : res.status === 501 ? tr("ai.needSetup")
           : data.error ?? tr("ai.errorParse"));
