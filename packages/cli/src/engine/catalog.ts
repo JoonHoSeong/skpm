@@ -1,7 +1,7 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import {
-  type Channel, type Definition, Feed, compareVersion, Version, Metadata, maxFile, maxFiles, maxTotal, type Manifest, type Published, keyOf, release, fail, verifyArtifact, sha, canonical,
+  type Channel, type Definition, Feed, compareVersion, Version, Metadata, maxFile, maxFiles, maxTotal, type Manifest, type Published, keyOf, release, fail, verifyArtifact, sha, canonical, normalizeId, Trust,
 } from "@skillbrew/registry/v2";
 import { isPinnedRevision } from "@skillbrew/registry";
 import { builtins } from "@skillbrew/registry/starter";
@@ -117,6 +117,18 @@ function bundledCatalog():Manifest[] {
   return [];
 }
 function githubFiles(m:Manifest & {licensePath?:string}):Candidate["githubFiles"] {
+  if(m.kind==="mcp"){
+    if(Object.keys(m.variants).length || !m.hashes["mcp.json"] || !m.hashes.LICENSE)return;
+    const match=/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/blob\/([\w.-]+)\/((?:[\w.-]+\/)*\.?mcp\.json)$/.exec(m.upstream??"");
+    if(!match || match[0].split("/").some(part=>part==="."||part===".."))return;
+    const [,repo,ref,path]=match;
+    if(!isPinnedRevision(ref))return;
+    const root=github+"/"+repo+"/"+ref+"/";
+    const prefix=path.includes("/")?path.slice(0,path.lastIndexOf("/")+1):"";
+    const license=m.licensePath??"LICENSE";
+    if(license!=="LICENSE" && (!license.startsWith(prefix) || !/^LICENSE(?:\.md|\.txt)?$/i.test(license.slice(prefix.length))))return;
+    return {"mcp.json":root+path,LICENSE:root+license};
+  }
   if(m.kind!=="skill" || Object.keys(m.variants).length || !m.hashes["SKILL.md"] || !m.hashes.LICENSE)return;
   const match=/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/blob\/([\w.-]+)\/((?:[\w.-]+\/)*SKILL\.md)$/.exec(m.upstream??"");
   if(!match || match[0].split("/").some(part=>part==="."||part===".."))return;
@@ -174,6 +186,30 @@ export function catalog(ctx:Context,channel:Channel,feed=cachedFeed(ctx)) {
   }
   return [...items.values()];
 }
+function normalizeGithubMcpSpec(rawText: string, expectedId: string): string {
+  const parsed = JSON.parse(rawText) as Record<string, unknown>;
+  const servers = (parsed.mcpServers && typeof parsed.mcpServers === "object" && !Array.isArray(parsed.mcpServers)
+    ? parsed.mcpServers
+    : parsed) as Record<string, unknown>;
+  const matchEntry = Object.entries(servers).find(([k]) => normalizeId(k) === expectedId);
+  if (!matchEntry || !matchEntry[1] || typeof matchEntry[1] !== "object") {
+    fail("VERIFY", "MCP entry not found in upstream file: " + expectedId);
+  }
+  const config = matchEntry[1] as { command?: string; args?: string[]; url?: string; type?: string; env?: Record<string, string> | string[] };
+  const envKeys = Array.isArray(config.env) ? config.env : Object.keys(config.env ?? {});
+  const spec = config.command
+    ? Trust.parse({ command: config.command, args: config.args ?? [], env: envKeys, transport: "stdio" })
+    : config.url?.startsWith("https://")
+      ? Trust.parse({
+          url: config.url,
+          transport: config.type === "sse" ? "sse" : "http",
+          env: envKeys,
+        })
+      : null;
+  if (!spec) fail("VERIFY", "Unsupported MCP transport in upstream file: " + expectedId);
+  return canonical(spec);
+}
+
 export async function materialize(ctx:Context,candidate:Candidate,opts:{offline?:boolean;dryRun?:boolean;feedVerified?:boolean}={}):Promise<Definition>{
   const {manifest:m,builtin,source,local,published}=candidate;
   if(builtin)return verifyArtifact(m,builtin);
@@ -192,9 +228,13 @@ export async function materialize(ctx:Context,candidate:Candidate,opts:{offline?
         const bytes=await requestBytes(url,maxFile);
         size+=bytes.length;
         if(size>maxTotal)fail("VERIFY","Skill exceeds package size limit");
-        if(sha(bytes)!==m.hashes[path])fail("VERIFY","Upstream hash mismatch: "+path,
+        const content=m.kind==="mcp" && path==="mcp.json"
+          ? normalizeGithubMcpSpec(bytes.toString(),m.id)
+          : bytes.toString();
+        const actual=m.kind==="mcp" && path==="mcp.json" ? sha(content) : sha(bytes);
+        if(actual!==m.hashes[path])fail("VERIFY","Upstream hash mismatch: "+path,
           "Refresh the catalog or choose a published version. No files installed.");
-        return [path,bytes.toString()] as const;
+        return [path,content] as const;
       }));
       for(const [path,content] of batch)files[path]=content;
     }

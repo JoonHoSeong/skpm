@@ -109,16 +109,39 @@ export async function searchCatalogItems(
     const sourceLower = row.source.toLowerCase();
     const haystack = `${idLower} ${descLower} ${authorLower} ${sourceLower} ${(row.descriptionKo ?? "").toLowerCase()}`;
 
-    if (!terms.every(t => haystack.includes(t))) continue;
-
     let score = 0;
-    if (idLower === phrase || idLower === query.q.toLowerCase()) score += 1000;
+    let matched = 0;
+    let idHits = 0;
+    const idTokens = idLower.split(/[-_./]/);
     for (const t of terms) {
-      if (idLower.split(/[-_./]/).includes(t)) score += 150;
-      else if (idLower.includes(t)) score += 90;
-      else if (descLower.includes(t)) score += 30;
-      else score += 10;
+      if (idTokens.includes(t)) {
+        score += 150;
+        matched++;
+        idHits++;
+      } else if (idLower.includes(t)) {
+        score += 90;
+        matched++;
+        idHits++;
+      } else if (descLower.includes(t)) {
+        score += 30;
+        matched++;
+      } else if (haystack.includes(t)) {
+        score += 10;
+        matched++;
+      }
     }
+
+    if (matched === 0) continue;
+    if (terms.length > 1) {
+      if (matched === terms.length) {
+        score += 400;
+      } else if (idHits >= 1 || matched >= Math.ceil(terms.length / 2)) {
+        score = Math.round(score * (matched / terms.length));
+      } else {
+        continue;
+      }
+    }
+    if (idLower === phrase || idLower === query.q.toLowerCase()) score += 1000;
 
     const installs = typeof row.installs === "number" ? row.installs : 0;
     score += Math.log10(installs + 1) * 30;

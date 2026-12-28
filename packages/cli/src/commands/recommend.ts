@@ -292,6 +292,6 @@ export async function recommend(ctx:Context, opts:RecommendOptions={}) {
   }
 
   const weight=(item:{reasons:string[]})=>item.reasons.reduce((sum,reason)=>
-    sum+(/^(Dynamic: |Node.js|Python |Tests |Documentation |GitHub )/.test(reason)?1:3),0);
+    sum+(/^(Node.js|Python |Tests |Documentation |GitHub )/.test(reason)?1:/^Dynamic: /.test(reason)?2:3),0);
   return result.sort((a,b)=>weight(b)-weight(a)||a.ref.localeCompare(b.ref));
 }

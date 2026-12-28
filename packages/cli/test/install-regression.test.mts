@@ -20,6 +20,12 @@ function createIsolatedEnv(t: any) {
     join(project, "package.json"),
     JSON.stringify({
       name: "e2e-fixture",
+      dependencies: {
+        next: "^15.5.0",
+        react: "^19.0.0",
+        stripe: "^17.0.0",
+        "@supabase/supabase-js": "^2.45.0",
+      },
       devDependencies: {
         vitest: "^2.0.0",
         playwright: "^1.48.0",
@@ -76,6 +82,7 @@ test("auto dry-run previews verified installs without writing project files", (t
   assert.equal(res.result.scope, "project");
   assert.deepEqual(res.result.targets, ["codex"]);
   assert.equal(res.result.channel, "stable");
+  assert.ok(res.result.recommended.some((r: any) => r.kind === "mcp"), "expected MCP item in auto recommendations");
   assert.equal(existsSync(join(project, ".codex", "skills")), false);
 });
 

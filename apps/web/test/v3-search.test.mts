@@ -17,6 +17,14 @@ test("v3 search returns empty results cleanly for unknown query", async () => {
   assert.deepEqual(res.results, []);
 });
 
+test("v3 search supports partial matching for multi-word English holdout queries", async () => {
+  for (const q of ["stripe payment webhook", "cloudflare workers kv", "supabase row level security"]) {
+    const res = await searchCatalogItems({ q, limit: "5" });
+    assert.equal(res.ok, true);
+    assert.ok(res.total > 0, `expected results for "${q}"`);
+  }
+});
+
 test("v3 search filters by kind and source accurately", async () => {
   const res = await searchCatalogItems({ q: "terraform", kind: "skill", source: "hashicorp-agent-skills", limit: "10" });
   assert.equal(res.ok, true);

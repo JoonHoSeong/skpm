@@ -74,11 +74,26 @@ export async function autoSetup(ctx: Context, opts: AutoOptions = {}): Promise<A
     online: opts.online,
   });
 
-  const recommended = includeRecommend
+  const rawRecommended = includeRecommend
     ? (await recommend(ctx, { project: scope === "project", global: scope === "global" }))
         .filter(item => kindSet.has(item.kind) && item.installRoute !== "catalog")
-        .slice(0, limit)
     : [];
+
+  // Ensure MCP recommendations are not crowded out by skills when limit is tight.
+  let recommended: Recommendation[] = [];
+  if (kindSet.has("mcp") && rawRecommended.some(item => item.kind === "mcp") && rawRecommended.length > limit) {
+    const mcpQuota = Math.min(3, Math.max(1, Math.floor(limit / 3)));
+    const picked = new Set<string>();
+    const mcpPicks = rawRecommended.filter(item => item.kind === "mcp").slice(0, mcpQuota);
+    for (const item of mcpPicks) picked.add(item.installRef);
+    const otherPicks = rawRecommended
+      .filter(item => !picked.has(item.installRef))
+      .slice(0, Math.max(0, limit - mcpPicks.length));
+    for (const item of otherPicks) picked.add(item.installRef);
+    recommended = rawRecommended.filter(item => picked.has(item.installRef));
+  } else {
+    recommended = rawRecommended.slice(0, limit);
+  }
 
   const installs = recommended.filter(item => !item.installed);
 

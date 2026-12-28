@@ -4,7 +4,7 @@ import fs from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { context } from "../src/engine/transaction.ts";
-import { sources, syncSource, detach, catalog, materialize, updateChannel, registryOrigin, builtins } from "../src/engine/catalog.ts";
+import { sources, syncSource, detach, catalog, materialize, installRoute, updateChannel, registryOrigin, builtins } from "../src/engine/catalog.ts";
 import { release, sha, keyOf } from "@skillbrew/registry/v2";
 import { requestBytes } from "../src/engine/network.ts";
 
@@ -178,4 +178,12 @@ test("a stale search cache cannot replace a pinned route or nominate a new GitHu
   const items=catalog(ctx,"stable");
   assert.deepEqual(items.find(x=>keyOf(x.manifest)===key).githubFiles,original.githubFiles);
   assert.equal(items.find(x=>x.manifest.id===injected.id).githubFiles,undefined);
+});
+
+test("pinned MCP candidates expose github route and verify normalized mcp.json hash",async t=>{
+  const {ctx}=setup(t);
+  const candidate=catalog(ctx,"stable").find(x=>x.manifest.kind==="mcp" && x.manifest.id==="cloudflare" && x.githubFiles);
+  assert.ok(candidate,"expected pinned cloudflare MCP candidate with github route");
+  assert.equal(installRoute(candidate),"github");
+  await assert.rejects(()=>materialize(ctx,candidate,{feedVerified:false}),/Cannot revalidate/);
 });

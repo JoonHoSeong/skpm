@@ -97,6 +97,14 @@ test("non-compact text output includes installRef, route tag, and distinguishes 
   assert.match(zeroStarsOut.text,/0 stars/);
 });
 
+test("discover and search return partial matches for multi-word English holdout queries",t=>{
+  const {run}=fixture(t);
+  for(const query of ["stripe payment webhook","cloudflare workers kv","supabase row level security"]){
+    const res=run("search",query,"--compact","--limit","3");
+    assert.ok(res.total>0,`expected results for "${query}"`);
+  }
+});
+
 test("recommend discovers installable skills dynamically for dependencies outside static rules",t=>{
   const {cwd,run}=fixture(t);
   writeFileSync(join(cwd,"package.json"),JSON.stringify({

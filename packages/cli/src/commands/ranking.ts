@@ -33,6 +33,7 @@ export function ranker(words: string[]) {
   const terms = [...new Set(useful.length ? useful : raw)];
   const groups = terms.map(t => aliases.get(t) ?? [t]);
   const phrase = terms.join("-");
+  const minPartialMatches = Math.ceil(groups.length / 2);
 
   function score(s: Skill) {
     const id = s.id.toLowerCase();
@@ -43,18 +44,48 @@ export function ranker(words: string[]) {
 
     let points = id === phrase || name === phrase ? 1000 : 0;
     let details: string | undefined;
+    let matched = 0;
+    let idHits = 0;
+
     for (const group of groups) {
-      if (group.some(hasToken)) points += 150;
-      else if (group.some(t => id.includes(t) || name.includes(t))) points += 85;
-      else if (group.some(t => s.tags.includes(t))) points += 55;
-      else {
+      if (group.some(hasToken)) {
+        points += 150;
+        matched++;
+        idHits++;
+      } else if (group.some(t => id.includes(t) || name.includes(t))) {
+        points += 85;
+        matched++;
+        idHits++;
+      } else if (group.some(t => s.tags.includes(t))) {
+        points += 55;
+        matched++;
+      } else {
         details ??= [s.description, s.descriptionKo, s.descriptionJa, s.descriptionZh, s.source, s.repoUrl].join(" ").toLowerCase();
-        if (!group.some(t => details!.includes(t))) return 0;
-        points += 10;
+        if (group.some(t => details!.includes(t))) {
+          points += 10;
+          matched++;
+        }
       }
     }
-    if (groups.every(g => g.some(t => id.includes(t)))) points += 100;
-    if (terms.length === 1 && groups[0].some(t => id.startsWith(t + "-")) && roleSuffix.test(id)) points += 45;
+
+    if (matched === 0) return 0;
+    if (groups.length === 1) {
+      if (groups[0].some(t => id.includes(t))) points += 100;
+      if (groups[0].some(t => id.startsWith(t + "-")) && roleSuffix.test(id)) points += 45;
+      return points + Math.max(0, 30 - id.length);
+    }
+
+    if (matched === groups.length) {
+      // Full match always ranks cleanly above partial matches.
+      points += 400;
+      if (groups.every(g => g.some(t => id.includes(t)))) points += 100;
+    } else if (idHits >= 1 || matched >= minPartialMatches) {
+      // Partial fallback keeps multi-word English queries useful without burying exact matches.
+      points = Math.round(points * (matched / groups.length));
+    } else {
+      return 0;
+    }
+
     return points + Math.max(0, 30 - id.length);
   }
 
