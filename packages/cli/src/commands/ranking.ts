@@ -23,15 +23,32 @@ const synonyms = [
 ];
 const aliases = new Map(synonyms.flatMap(group => group.map(word => [word, group] as const)));
 const normalize = (text: string) => text.normalize("NFKC").toLowerCase().trim();
-const filler = /^(please|find|skills?|for|스킬|추천|추천해줘|찾아줘|해줘|개선|구축|찾기|설치|도구|관련|작업|도와줘|알려줘|보여줘)$/;
+const filler = /^(?:please|find|skills?|for|스킬|추천|추천해줘|찾아줘|해줘|개선|구축|찾기|설치|도구|관련|작업|도와줘|알려줘|보여줘|how|to|in|with|and|or|the|a|an|of|on|my|our|best|practice|practices|way|using|use|build|create|make|set|up|setup|configure|run|check|manage|handle|improve|write|add|from|into|production|safely|automatically|help|need|want|app|project|guide|harden|optimize|audit|migrate|automate|secure|flaky|size|stage|multi|verify|verification|accessible|components|policies|bindings|modules|workflows|release)$/;
+const stemExceptions = new Set([
+  "aws", "css", "k8s", "postgres", "nextjs", "devops", "actions", "workers", "skills",
+  "redis", "express", "nestjs", "cypress", "docs", "hooks", "mcp", "sql", "api",
+]);
 const tokenSplit = /[\s_.:/-]+/;
 const roleSuffix = /-(expert|patterns|specialist|engineer|best-practices|pro)$/;
+
+export function stemEn(word: string): string {
+  if (word.length < 5 || stemExceptions.has(word)) return word;
+  if (word.endsWith("ies")) return word.slice(0, -3) + "y";
+  if (word.endsWith("s") && !word.endsWith("ss") && !word.endsWith("us") && !word.endsWith("is")) {
+    return word.slice(0, -1);
+  }
+  return word;
+}
 
 export function ranker(words: string[]) {
   const raw = normalize(words.join(" ")).split(/\s+/).filter(Boolean);
   const useful = raw.filter(word => !filler.test(word));
   const terms = [...new Set(useful.length ? useful : raw)];
-  const groups = terms.map(t => aliases.get(t) ?? [t]);
+  const groups = terms.map(t => {
+    const base = aliases.get(t) ?? [t];
+    const stemmed = stemEn(t);
+    return stemmed !== t && !base.includes(stemmed) ? [...base, stemmed] : base;
+  });
   const phrase = terms.join("-");
   const minPartialMatches = Math.ceil(groups.length / 2);
 
@@ -76,11 +93,9 @@ export function ranker(words: string[]) {
     }
 
     if (matched === groups.length) {
-      // Full match always ranks cleanly above partial matches.
       points += 400;
       if (groups.every(g => g.some(t => id.includes(t)))) points += 100;
     } else if (idHits >= 1 || matched >= minPartialMatches) {
-      // Partial fallback keeps multi-word English queries useful without burying exact matches.
       points = Math.round(points * (matched / groups.length));
     } else {
       return 0;

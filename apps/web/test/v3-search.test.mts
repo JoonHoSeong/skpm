@@ -18,7 +18,14 @@ test("v3 search returns empty results cleanly for unknown query", async () => {
 });
 
 test("v3 search supports partial matching for multi-word English holdout queries", async () => {
-  for (const q of ["stripe payment webhook", "cloudflare workers kv", "supabase row level security"]) {
+  for (const q of [
+    "stripe payment webhook",
+    "cloudflare workers kv",
+    "supabase row level security",
+    "how to harden postgres row level security policies in production",
+    "debug flaky playwright e2e browser tests in ci",
+    "optimize multi stage dockerfile image size for node",
+  ]) {
     const res = await searchCatalogItems({ q, limit: "5" });
     assert.equal(res.ok, true);
     assert.ok(res.total > 0, `expected results for "${q}"`);

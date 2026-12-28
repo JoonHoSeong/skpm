@@ -99,8 +99,15 @@ test("non-compact text output includes installRef, route tag, and distinguishes 
 
 test("discover and search return partial matches for multi-word English holdout queries",t=>{
   const {run}=fixture(t);
-  for(const query of ["stripe payment webhook","cloudflare workers kv","supabase row level security"]){
-    const res=run("search",query,"--compact","--limit","3");
+  for(const query of [
+    "stripe payment webhook",
+    "cloudflare workers kv",
+    "supabase row level security",
+    "how to harden postgres row level security policies in production",
+    "debug flaky playwright e2e browser tests in ci",
+    "optimize multi stage dockerfile image size for node",
+  ]){
+    const res=run("search",query,"--compact","--limit","5");
     assert.ok(res.total>0,`expected results for "${query}"`);
   }
 });

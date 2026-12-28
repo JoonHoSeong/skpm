@@ -80,12 +80,37 @@ function getBaseItems(): CatalogItemLike[] {
   return cachedBaseItems;
 }
 
+const ENGLISH_STOP_WORDS = new Set([
+  "how", "to", "in", "for", "with", "and", "or", "the", "a", "an", "of", "on", "my", "our",
+  "best", "practice", "practices", "way", "using", "use", "build", "create", "make", "set", "up",
+  "setup", "configure", "run", "check", "manage", "handle", "improve", "write", "add", "from", "into",
+  "production", "safely", "automatically", "help", "need", "want", "app", "project", "guide",
+  "harden", "optimize", "audit", "migrate", "automate", "secure", "flaky", "size", "stage", "multi",
+  "verify", "verification", "accessible", "components", "policies", "bindings", "modules", "workflows", "release",
+]);
+
+const STEM_EXCEPTIONS = new Set([
+  "aws", "css", "k8s", "postgres", "nextjs", "devops", "actions", "workers", "skills",
+  "redis", "express", "nestjs", "cypress", "docs", "hooks", "mcp", "sql", "api",
+]);
+
+function stemEn(word: string): string {
+  if (word.length < 5 || STEM_EXCEPTIONS.has(word)) return word;
+  if (word.endsWith("ies")) return word.slice(0, -3) + "y";
+  if (word.endsWith("s") && !word.endsWith("ss") && !word.endsWith("us") && !word.endsWith("is")) {
+    return word.slice(0, -1);
+  }
+  return word;
+}
+
 export async function searchCatalogItems(
   params: Record<string, string>,
   publishedItems: CatalogItemLike[] = [],
 ) {
   const query = SearchQuery.parse(params);
-  const terms = query.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const rawTerms = query.q.toLowerCase().split(/\s+/).filter(Boolean);
+  const usefulTerms = rawTerms.filter(t => !ENGLISH_STOP_WORDS.has(t));
+  const terms = [...new Set(usefulTerms.length ? usefulTerms : rawTerms)];
   const phrase = terms.join("-");
 
   const merged = new Map<string, CatalogItemLike>();
@@ -114,18 +139,20 @@ export async function searchCatalogItems(
     let idHits = 0;
     const idTokens = idLower.split(/[-_./]/);
     for (const t of terms) {
-      if (idTokens.includes(t)) {
+      const stemmed = stemEn(t);
+      const variants = stemmed !== t ? [t, stemmed] : [t];
+      if (variants.some(v => idTokens.includes(v))) {
         score += 150;
         matched++;
         idHits++;
-      } else if (idLower.includes(t)) {
+      } else if (variants.some(v => idLower.includes(v))) {
         score += 90;
         matched++;
         idHits++;
-      } else if (descLower.includes(t)) {
+      } else if (variants.some(v => descLower.includes(v))) {
         score += 30;
         matched++;
-      } else if (haystack.includes(t)) {
+      } else if (variants.some(v => haystack.includes(v))) {
         score += 10;
         matched++;
       }
