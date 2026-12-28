@@ -38,7 +38,20 @@ All search comparisons were executed **online vs online** with **no offline cach
 
 ---
 
-## 3. Real-World UX Comparison
+## 3. Supply-Chain & Runtime Security Comparison
+
+| Security Layer | `find-skills` (`skills`) | Skillbrew `v0.3.12` |
+| --- | --- | --- |
+| **Upstream version pinning** | Mutable branch (`main`) | **40/64-hex Commit SHA pinning** (**1,436 items / 23 sources**: 924 skills, 90 MCPs) |
+| **Integrity verification** | None | **Per-file SHA-256** + package digest + normalized MCP hash + `Mutable release` rejection |
+| **Malicious / prompt-injection scan** | None | [`security.ts`](../packages/registry/src/security.ts) + [`security-extended.ts`](../packages/registry/src/security-extended.ts): credential exfil, reverse shell, `curl\|sh`, hidden Unicode/HTML instructions, jailbreak prompts, obfuscation entropy (30+ unit tests passing) |
+| **Permission & trust gating** | Installs immediately | `--dry-run` preview → **`--expected <planId>` + `--trust <planId>`** bound to exact digest |
+| **Publishing pipeline safeguards** | None | [`publish-plan.ts`](../packages/registry/src/publish-plan.ts) allowlist-only upload + [`release-pipeline.ts`](../packages/registry/src/release-pipeline.ts) promotion gates & `lastKnownGoodStable` rollback + `/api/v3/report` + daily [`security-scan.yml`](../.github/workflows/security-scan.yml) |
+| **Local rollback & recovery** | None | Atomic transaction journal + **`skillbrew rollback <tx-id>`** |
+
+---
+
+## 4. Real-World UX Comparison
 
 ### `find-skills` workflow
 1. Manually read project files (`package.json`, `wrangler.jsonc`, `Dockerfile`, ...).
@@ -84,7 +97,7 @@ cloudflare 통합 검색 결과 27개 (1~5번 표시)
 
 ---
 
-## 4. Reproduce
+## 5. Reproduce
 
 ```sh
 pnpm --filter @skillbrew/cli build

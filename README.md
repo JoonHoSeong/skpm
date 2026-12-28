@@ -120,6 +120,17 @@ Measured online-to-online on **15 hard long-form English natural-language querie
 - **Isolated 6-step lifecycle** (`dry-run → add → list → doctor → remove → history`): **570 ms** end-to-end.
 - **Reproduce**: `node packages/cli/test/comprehensive-benchmark.mjs packages/cli/dist/index.js`
 
+### Security & Supply-Chain Protection
+
+| Security Layer | `find-skills` | Skillbrew `v0.3.12` |
+| --- | --- | --- |
+| **Source pinning** | Mutable branch | **40/64-hex commit SHA pinning** (1,436 items / 23 sources) |
+| **Integrity check** | None | Per-file **SHA-256**, package digest, normalized MCP hash, `Mutable release` block |
+| **Static & zero-day scan** | None | Credential exfil, reverse shell, `curl\|sh`, hidden Unicode/HTML prompt injection, entropy obfuscation (`security.ts`, `security-extended.ts`) |
+| **Execution & trust approval** | Immediate install | `--dry-run` → digest-bound **`--expected <planId>` + `--trust <planId>`** |
+| **Release & rollback safety** | None | Allowlist-only uploads (`publish-plan.ts`), promotion gates & `lastKnownGoodStable` rollback (`release-pipeline.ts`), `/api/v3/report`, daily [`security-scan.yml`](.github/workflows/security-scan.yml) |
+| **Local recovery** | None | Atomic transaction journal + **`skillbrew rollback <tx-id>`** |
+
 ### Development & Verification
 
 ```sh
@@ -255,6 +266,17 @@ skillbrew init --force                # 기존 메타 스킬을 최신 버전으
 - **검색 없는 프로젝트 자동 구성 (`skillbrew auto --project --target codex --dry-run`)**: **2,539 ms**, 1회 명령으로 검증된 후보 10개(**스킬 7 + MCP 3**)와 `planId` 생성.
 - **격리 6단계 라이프사이클** (`dry-run → add → list → doctor → remove → history`): **570 ms**.
 - **재현 명령**: `node packages/cli/test/comprehensive-benchmark.mjs packages/cli/dist/index.js`
+
+### 보안 및 공급망 보호
+
+| 보안 계층 | `find-skills` | Skillbrew `v0.3.12` |
+| --- | --- | --- |
+| **원본 버전 고정** | 가변 브랜치(`main`) | **40/64자 커밋 SHA 고정** (1,436개 / 23개 소스: 스킬 924, MCP 90) |
+| **무결성 검증** | 없음 | 파일별 **SHA-256**, 패키지 digest, MCP 정규화 해시, `Mutable release` 차단 |
+| **악성·프롬프트 인젝션 스캔** | 없음 | 자격증명 탈취, 리버스 셸, `curl\|sh`, 비가시 유니코드/HTML 숨김 지시, 난독화 엔트로피 탐지 (`security.ts`, `security-extended.ts`) |
+| **권한·신뢰 승인** | 즉시 설치 | `--dry-run` 미리보기 → digest에 바인딩된 **`--expected <planId>` + `--trust <planId>`** |
+| **게시·롤백 안전장치** | 없음 | 승인 목록 전용 업로드(`publish-plan.ts`), 승격 게이트 및 `lastKnownGoodStable` 자동 롤백(`release-pipeline.ts`), `/api/v3/report`, 일일 [`security-scan.yml`](.github/workflows/security-scan.yml) |
+| **로컬 복구** | 없음 | 원자적 트랜잭션 저널 + **`skillbrew rollback <tx-id>`** |
 
 ### 개발 및 검증
 
