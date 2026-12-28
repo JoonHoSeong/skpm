@@ -10,10 +10,10 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { join, resolve } from "node:path";
 import { performance } from "node:perf_hooks";
 
-const CLI = process.argv[2] ?? "packages/cli/dist/index.js";
+const CLI = resolve(process.argv[2] ?? "packages/cli/dist/index.js");
 const API_BASE = process.env.SKILLBREW_API ?? "https://skillbrew.slothprogrammer.cloud";
 
 const HARD_LONG_QUERIES = [

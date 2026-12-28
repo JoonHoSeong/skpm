@@ -41,6 +41,8 @@ node packages/cli/dist/index.js info terraform-engineer
 
 | Command | Description |
 | --- | --- |
+| `auto [--project\|--global] [--target <targets>] [--dry-run\|--apply]` | Detect project stack & host, preview or apply verified skills + MCPs and stable upgrades without searching |
+| `discover <keywords...> [--kinds <list>] [--with-route] [--compact] [--limit N]` | Unified search across `skill`, `agent`, `mcp`, `rule`, `command`, and `hook` with install route filtering |
 | `search <keywords...> [--page N] [--limit N] [--all] [--lang en\|ko\|ja\|zh]` | Relevance-ranked search (10 per page by default), multi-word queries, bilingual output (`user language + EN`) |
 | `info <id> [--lang en\|ko\|ja\|zh]` | Preview source repo, supported/portable targets, and target install paths |
 | `add <id...> [--target <targets>] [--global] [--dir <path>] [--force]` | Install one or more skills. Auto-detects project/global agents when `--target` is omitted (fallback: `claude`), supports comma-separated targets (`claude,antigravity`) |
@@ -98,6 +100,24 @@ skillbrew init --force                # overwrite existing meta-skill with lates
 
 Any target with `SKILL.md` at the skill root (`antigravity`, `gemini`, `copilot`, `opencode`, `cline`, `roo`, `kiro`, `pi`, `hermes`) can install portable skills without `--force`.
 
+### Benchmarks & Real-World UX (v0.3.11)
+
+Measured online-to-online on **15 hard long-form English natural-language queries** (no offline cache, no Korean advantage, no synonym overlap). Full details and real CLI outputs are in [docs/BENCHMARK-AND-UX-REPORT.md](docs/BENCHMARK-AND-UX-REPORT.md).
+
+| Metric (15 Hard Long-Form English Queries, Online) | `skillbrew /api/v3/search` | `skillbrew CLI --online --with-route` | `npx -y skills find` |
+| --- | ---: | ---: | ---: |
+| Success (`ok`) | **15/15** | **15/15** | 15/15 |
+| Installable hits (`withHits`) | **15/15 (100%)** | **15/15 (100%)** | 10/15 (67%) |
+| Domain-relevant hit in Top 5 (`relevantTop5`) | 14/15 (93%) | **15/15 (100%)** | 12/15 (80%) |
+| Installable route ratio | — | **75/75 (100%)** | — |
+| Median latency | **716 ms** | **1,303 ms** | 1,605 ms |
+| P95 latency | **1,450 ms** | 2,229 ms | 1,896 ms |
+| JSON parseable rate | **15/15 (100%)** | **15/15 (100%)** | 0/15 (0%) |
+
+- **Zero-search project setup (`skillbrew auto --project --target codex --dry-run`)**: **2,539 ms**, 10 verified recommendations (**7 skills + 3 MCPs**) and a verified `planId` in one command.
+- **Isolated 6-step lifecycle** (`dry-run → add → list → doctor → remove → history`): **570 ms** end-to-end.
+- **Reproduce**: `node packages/cli/test/comprehensive-benchmark.mjs packages/cli/dist/index.js`
+
 ### Development & Verification
 
 ```sh
@@ -139,6 +159,8 @@ node packages/cli/dist/index.js list
 
 | 명령 | 용도 |
 | --- | --- |
+| `auto [--project\|--global] [--target <target>] [--dry-run\|--apply]` | 검색 없이 프로젝트 스택·호스트를 감지해 검증된 스킬·MCP 설치 및 안정 업그레이드 미리보기/적용 |
+| `discover <keywords...> [--kinds <list>] [--with-route] [--compact] [--limit N]` | `skill`, `agent`, `mcp`, `rule`, `command`, `hook` 통합 검색 및 설치 경로 필터링 |
 | `search <keywords...> [--page N] [--limit N] [--all] [--lang en\|ko\|ja\|zh]` | 관련성 순 검색 (기본 10개, 다중 키워드, 사용자 언어 + `EN` 병기) |
 | `info <id> [--lang en\|ko\|ja\|zh]` | 스킬 출처, 포터블 호환 대상, 설치 파일 미리보기 |
 | `add <id...> [--target <target>] [--global] [--dir <path>] [--force]` | 한 개 이상의 스킬 설치. `--target` 생략 시 에이전트 자동 감지 (없으면 `claude`), 쉼표로 다중 타깃 지원 |
@@ -211,6 +233,24 @@ skillbrew init --force                # 기존 메타 스킬을 최신 버전으
 등록은 오프라인에서 실행되며 기존 파일을 덮어쓰지 않습니다(`--force` 제외). 새 에이전트 세션에서 “Skillbrew로 Terraform 관련 스킬을 찾아서 추천해 줘”라고 요청하세요. 에이전트가 셸에서 CLI를 실행할 수 있어야 합니다.
 
 `skillbrew list`로 확인하고 `skillbrew remove skillbrew`로 프로젝트에 등록한 모든 대상의 메타 스킬을 제거합니다. 전역 등록을 제거할 때는 `--global`을 추가하세요.
+
+### 벤치마크 및 실전 편의성 (v0.3.11)
+
+**영어 문장형 장문 15개 질의(순수 온라인 대 온라인, 오프라인 캐시 미사용)** 기준 실측 결과입니다. 상세 리포트와 실제 CLI 출력은 [docs/BENCHMARK-AND-UX-REPORT.md](docs/BENCHMARK-AND-UX-REPORT.md)에서 확인할 수 있습니다.
+
+| 지표 (영어 장문 15개, 온라인) | `skillbrew /api/v3/search` | `skillbrew CLI --online --with-route` | `npx -y skills find` |
+| --- | ---: | ---: | ---: |
+| 호출 성공 (`ok`) | **15/15** | **15/15** | 15/15 |
+| 설치 가능 결과 반환 (`withHits`) | **15/15 (100%)** | **15/15 (100%)** | 10/15 (67%) |
+| 상위 5개 내 도메인 적중 (`relevantTop5`) | 14/15 (93%) | **15/15 (100%)** | 12/15 (80%) |
+| 즉시 설치 가능 비율 | — | **75/75 (100%)** | — |
+| 중앙값 지연 | **716 ms** | **1,303 ms** | 1,605 ms |
+| P95 지연 | **1,450 ms** | 2,229 ms | 1,896 ms |
+| JSON 파싱 가능률 | **15/15 (100%)** | **15/15 (100%)** | 0/15 (0%) |
+
+- **검색 없는 프로젝트 자동 구성 (`skillbrew auto --project --target codex --dry-run`)**: **2,539 ms**, 1회 명령으로 검증된 후보 10개(**스킬 7 + MCP 3**)와 `planId` 생성.
+- **격리 6단계 라이프사이클** (`dry-run → add → list → doctor → remove → history`): **570 ms**.
+- **재현 명령**: `node packages/cli/test/comprehensive-benchmark.mjs packages/cli/dist/index.js`
 
 ### 개발 및 검증
 
