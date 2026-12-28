@@ -160,6 +160,17 @@ test("catalog skill requires a current feed, verified files and approval",async 
   assert.deepEqual(fs.readdirSync(ctx.global),[]);
   await assert.rejects(applySelection(ctx,[op],resolver.resolve,{}),/Review trust/);
   assert.deepEqual(fs.readdirSync(ctx.project),[]);
+  // Warnings or executable trust entries must still require explicit --trust even with --yes.
+  const riskyResolve=async(o:any)=>{
+    const mat=await resolver.resolve(o);
+    return {...mat,warnings:["Review upstream instructions: EVAL_USAGE"]};
+  };
+  await assert.rejects(applySelection(ctx,[op],riskyResolve,{yes:true}),/Review trust/);
+  assert.deepEqual(fs.readdirSync(ctx.project),[]);
+  // Safe pinned doc-only skill allows explicit --yes one-line install.
+  const oneLine=await applySelection(ctx,[op],resolver.resolve,{yes:true});
+  assert.ok(oneLine.transaction);
+  assert.equal(oneLine.items[0].status,"planned");
   const blocked=createResolver(ctx,{feed:{...feed,withdrawn:[{key:ref,version:manifest.version,channel:"stable"}]}});
   await assert.rejects(blocked.resolve(op),/Distribution stopped/);
   await assert.rejects(materialize(ctx,candidate,{offline:true}),/Uncached/);

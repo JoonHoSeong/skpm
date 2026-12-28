@@ -1,5 +1,6 @@
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 import {
   type Channel, type Definition, Feed, compareVersion, Version, Metadata, maxFile, maxFiles, maxTotal, type Manifest, type Published, keyOf, release, fail, verifyArtifact, sha, canonical, normalizeId, Trust,
 } from "@skillbrew/registry/v2";
@@ -99,7 +100,13 @@ export async function updateStaticCatalog(ctx:Context,save=true):Promise<Manifes
 }
 let bundledCache: { path: string; mtimeMs: number; size: number; items: Manifest[] } | undefined;
 function bundledCatalog():Manifest[] {
-  for(const u of [new URL("./catalog.json",import.meta.url),new URL("../catalog.json",import.meta.url),new URL("../../../registry/catalog.json",import.meta.url)]){
+  for(const u of [
+    new URL("./catalog.json.gz",import.meta.url),
+    new URL("../catalog.json.gz",import.meta.url),
+    new URL("./catalog.json",import.meta.url),
+    new URL("../catalog.json",import.meta.url),
+    new URL("../../../registry/catalog.json",import.meta.url),
+  ]){
     const p=fileURLToPath(u);
     if(!existsSync(p))continue;
     try{
@@ -107,7 +114,8 @@ function bundledCatalog():Manifest[] {
       if(bundledCache && bundledCache.path===p && bundledCache.mtimeMs===st.mtimeMs && bundledCache.size===st.size){
         return bundledCache.items;
       }
-      const data=JSON.parse(readFileSync(p,"utf8")) as {items?:Manifest[]};
+      const raw=p.endsWith(".gz")?gunzipSync(readFileSync(p)).toString("utf8"):readFileSync(p,"utf8");
+      const data=JSON.parse(raw) as {items?:Manifest[]};
       if(Array.isArray(data.items)){
         bundledCache={path:p,mtimeMs:st.mtimeMs,size:st.size,items:data.items};
         return data.items;

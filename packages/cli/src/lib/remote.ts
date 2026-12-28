@@ -1,5 +1,6 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
+import { gunzipSync } from "node:zlib";
 import { RegistrySchema, type Skill } from "@skillbrew/registry";
 import { checkPaths, fail, sha, z } from "@skillbrew/registry/v2";
 import { requestBytes } from "../engine/network.js";
@@ -36,8 +37,16 @@ export function cachedRegistryInfo(){
 }
 let snapshot:ReturnType<typeof RegistrySchema.parse>|undefined;
 export function shippedRegistry(){
-  const url=new URL(import.meta.url.endsWith(".ts")?"../../../registry/registry.json":"./registry.json",import.meta.url);
-  return snapshot??=RegistrySchema.parse(JSON.parse(readFileSync(url,"utf8")));
+  if(snapshot)return snapshot;
+  const candidates = import.meta.url.endsWith(".ts")
+    ? [new URL("../../../registry/registry.json",import.meta.url)]
+    : [new URL("./registry.json.gz",import.meta.url), new URL("./registry.json",import.meta.url)];
+  for(const url of candidates){
+    if(!existsSync(url))continue;
+    const raw=url.pathname.endsWith(".gz")?gunzipSync(readFileSync(url)).toString("utf8"):readFileSync(url,"utf8");
+    return snapshot=RegistrySchema.parse(JSON.parse(raw));
+  }
+  throw new Error("Bundled registry.json not found");
 }
 export async function activeRegistry(opts:ReadOptions={}) {
   const url=readConfig().registryUrl??DEFAULT_URL;

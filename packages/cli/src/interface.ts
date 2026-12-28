@@ -66,7 +66,7 @@ export async function mutate(action:Operation["action"],kind:Kind,ids:string[],o
   print(result,notice+lines.join("\n")+"\n"+JSON.stringify({paths:result.paths,trust:result.trust,planId:result.planId,transaction:result.transaction},null,2));
 }
 export function discovery(group:Command,kind:Kind) {
-  group.command("search <keywords...>")
+  group.command("search <keywords...>").alias("find")
     .option("--batch","Search each argument independently (up to 32 queries, compact output)")
     .option("--with-route","Exclude catalog-only results without an installation route")
     .option("--compact","Short descriptions and scoped install references").option("-l, --limit <n>").option("-p, --page <n>").option("-a, --all").option("--lang <locale>").option("--source <name>","Filter by source (e.g. ecc, mcp-official, voltagent-subagents)").option("--leaderboard","Enable leaderboard scoring (popularity+recency+official source weight)").option("--min-installs <n>","Minimum install count filter").option("--channel <name>","Filter by channel (stable/beta)").option("--verify-quality","Show source, stars, recency and targets")
@@ -104,12 +104,15 @@ export function discovery(group:Command,kind:Kind) {
 export function registerKind(root:Command,kind:Kind) {
   const group=kind==="skill"?root:root.command(kind).description(kind+" packages");
   discovery(group,kind);
-  scoped(group.command("list")).action((_,c:Command)=>{
+  scoped(group.command("list").alias("ls")).action((_,c:Command)=>{
     const o=flags(c);
     print(list(context(o.root),kind==="skill"?undefined:kind,scopeOf(o),targetsOf(o)));
   });
   for(const action of ["add","upgrade","remove","disable","enable"] as const){
     const cmd=scoped(group.command(action+(action==="upgrade"?" [ids...]":" <ids...>")));
+    if(action==="add")cmd.aliases(["install","i"]);
+    if(action==="remove")cmd.aliases(["uninstall","rm"]);
+    if(action==="upgrade")cmd.alias("up");
     if(action==="add"||action==="upgrade"){
       writeFlags(cmd).option("--pin <version>").option("--unpin").option("--relocate","Move to the current host path");
       if(kind==="skill")cmd.option("--dir <path>");

@@ -126,3 +126,16 @@ test("recommend discovers installable skills dynamically for dependencies outsid
     "expected at least one dynamic stack recommendation");
   assert.ok(items.every((i:any)=>i.installRoute && i.installRoute!=="catalog"));
 });
+
+test("intuitive command aliases work for find, install, ls, and rm",t=>{
+  const {run}=fixture(t);
+  const found=run("find","terraform","--compact","--limit","1");
+  assert.ok(found.total>0);
+  const preview=run("install","skillbrew:skill:skillbrew","--project","--target","codex","--dry-run");
+  assert.ok(preview.planId);
+  const added=run("i","skillbrew:skill:skillbrew","--project","--target","codex","--expected",preview.planId,"--yes");
+  assert.ok(added.transaction);
+  assert.equal(run("ls","--project","--target","codex").length,1);
+  run("rm","skillbrew:skill:skillbrew","--project","--target","codex");
+  assert.equal(run("ls","--project","--target","codex").length,0);
+});

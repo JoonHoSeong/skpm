@@ -1,7 +1,8 @@
 import { build } from "esbuild";
-import { copyFileSync, existsSync, mkdirSync, rmSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 
 const pkgRoot = dirname(dirname(fileURLToPath(import.meta.url)));
 const dist = join(pkgRoot, "dist");
@@ -12,6 +13,7 @@ mkdirSync(dist, { recursive: true });
 await build({
   entryPoints: [join(pkgRoot, "src/index.ts")],
   bundle: true,
+  minify: true,
   platform: "node",
   target: "node20",
   format: "esm",
@@ -29,6 +31,14 @@ await build({
 
 copyFileSync(join(pkgRoot, "ui/index.html"), join(dist, "ui.html"));
 copyFileSync(join(pkgRoot, "../meta-skill/SKILL.md"), join(dist, "SKILL.md"));
-copyFileSync(join(pkgRoot, "../registry/registry.json"), join(dist, "registry.json"));
+writeFileSync(
+  join(dist, "registry.json.gz"),
+  gzipSync(readFileSync(join(pkgRoot, "../registry/registry.json")), { level: 9 }),
+);
 const catalogSrc = join(pkgRoot, "../registry/catalog.json");
-if (existsSync(catalogSrc)) copyFileSync(catalogSrc, join(dist, "catalog.json"));
+if (existsSync(catalogSrc)) {
+  writeFileSync(
+    join(dist, "catalog.json.gz"),
+    gzipSync(readFileSync(catalogSrc), { level: 9 }),
+  );
+}
