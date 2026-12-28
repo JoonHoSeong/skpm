@@ -15,10 +15,35 @@ node_modules/
 # 환경변수 (시크릿)
 .env
 .env*.local
+/apps/web/.dev.vars
+/apps/web/.dev.vars.*
+!/apps/web/.dev.vars.example
+!/apps/web/.dev.vars.template
 
 # 로컬 작업 기록 설정 (Notion 데이터베이스 ID 등 개인 설정)
 .tasklog.json
+/.tasklog/
 apps/web/data/
+
+# 레지스트리 빌드 결과와 실행 기록
+/packages/registry/artifacts/
+/packages/registry/runs/
+/packages/registry/catalog.enhanced.json
+
+# 로컬 설치 상태와 호스트별 스킬 복사본
+/.skpm/
+/.skpm.json
+/.agents/skills/
+/.pi/skills/
+/packages/cli/.skpm/
+/packages/cli/.skpm.json
+/packages/cli/.agents/skills/
+/packages/cli/.claude/skills/
+/packages/cli/.cursor/skills/
+/packages/cli/.kiro/skills/
+/packages/cli/.pi/skills/
 
 # 로컬 전용 문서 (커밋 금지)
 LOCAL-*.md
+# 배포 스킬의 원본 문서에는 같은 이름이 쓰일 수 있음
+!/packages/registry/skills/**/LOCAL-*.md
