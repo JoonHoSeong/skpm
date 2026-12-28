@@ -1,7 +1,7 @@
-# Skillbrew v0.3.11 — 6-Axis Online Benchmark & Real-World UX Report
+# Skillbrew v0.3.12 — 6-Axis Online Benchmark & Real-World UX Report
 
 **Measured on**: 2026-12-28  
-**Version**: `@skillbrew/cli@0.3.11` / `https://skillbrew.slothprogrammer.cloud`  
+**Version**: `@skillbrew/cli@0.3.12` / `https://skillbrew.slothprogrammer.cloud`  
 **Comparison**: `npx -y skills find` (`find-skills`)  
 **Script**: [`packages/cli/test/comprehensive-benchmark.mjs`](../packages/cli/test/comprehensive-benchmark.mjs)
 
@@ -11,18 +11,20 @@ All search comparisons were executed **online vs online** with **no offline cach
 
 ## 1. Hard Long-Form English Queries (15 Natural-Language Sentences, Online)
 
-| Metric | `skillbrew /api/v3/search` | `skillbrew CLI --online --with-route` | `npx -y skills find` |
+| Metric | `skillbrew /api/v3/search?compact=1` | `skillbrew CLI --online --with-route` | `npx -y skills find` |
 | --- | ---: | ---: | ---: |
 | HTTP / CLI success (`ok`) | **15/15** | **15/15** | 15/15 |
 | Returned installable hits (`withHits`) | **15/15 (100%)** | **15/15 (100%)** | 10/15 (67%) |
 | Domain-relevant hit in Top 5 (`relevantTop5`) | 14/15 (93%) | **15/15 (100%)** | 12/15 (80%) |
+| Total returned results (`returnedResults`) | 75 | 75 | 20 |
 | Installable route ratio (`routableRatio`) | — | **75/75 (100%)** | — |
-| Median latency | **716 ms** | **1,303 ms** | 1,605 ms |
-| P95 latency | **1,450 ms** | 2,229 ms | 1,896 ms |
-| Output size / approx. tokens | 61,739 B (~15,435 tok) | 33,349 B (~8,337 tok) | 3,023 B (~756 tok)* |
+| Median latency | **660 ms** | **1,862 ms** | 2,628 ms |
+| P95 latency | **1,942 ms** | **3,493 ms** | 9,786 ms |
+| Total output / approx. tokens | 20,739 B (~5,185 tok) | 16,505 B (~4,126 tok) | 3,023 B (~756 tok)* |
+| **Per-result output (`bytesPerResult` / `tokensPerResult`)** | 277 B (~69 tok) | **220 B (~55 tok)** | **151 B (~38 tok)** *(no description)* |
 | Machine-readable JSON (`jsonParseableRate`) | **15/15 (100%)** | **15/15 (100%)** | 0/15 (0%) |
 
-*\*`find-skills` returned fewer bytes because 5 of 15 long-form queries produced no installable result.*
+*\*`find-skills` returned 20 results total (5 of 15 queries had no installable hit) and omits descriptions. Skillbrew `0.3.12` cut compact payload size by **66.4%** on the server (`61,739 B → 20,739 B`) and **50.5%** on the CLI (`33,349 B → 16,505 B`), bringing structured JSON + description + install route down to **~55 tokens per result**.*
 
 ---
 

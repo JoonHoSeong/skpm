@@ -100,18 +100,20 @@ skillbrew init --force                # overwrite existing meta-skill with lates
 
 Any target with `SKILL.md` at the skill root (`antigravity`, `gemini`, `copilot`, `opencode`, `cline`, `roo`, `kiro`, `pi`, `hermes`) can install portable skills without `--force`.
 
-### Benchmarks & Real-World UX (v0.3.11)
+### Benchmarks & Real-World UX (v0.3.12)
 
 Measured online-to-online on **15 hard long-form English natural-language queries** (no offline cache, no Korean advantage, no synonym overlap). Full details and real CLI outputs are in [docs/BENCHMARK-AND-UX-REPORT.md](docs/BENCHMARK-AND-UX-REPORT.md).
 
-| Metric (15 Hard Long-Form English Queries, Online) | `skillbrew /api/v3/search` | `skillbrew CLI --online --with-route` | `npx -y skills find` |
+| Metric (15 Hard Long-Form English Queries, Online) | `skillbrew /api/v3/search?compact=1` | `skillbrew CLI --online --with-route` | `npx -y skills find` |
 | --- | ---: | ---: | ---: |
 | Success (`ok`) | **15/15** | **15/15** | 15/15 |
 | Installable hits (`withHits`) | **15/15 (100%)** | **15/15 (100%)** | 10/15 (67%) |
 | Domain-relevant hit in Top 5 (`relevantTop5`) | 14/15 (93%) | **15/15 (100%)** | 12/15 (80%) |
+| Returned results (`returnedResults`) | 75 | 75 | 20 |
 | Installable route ratio | — | **75/75 (100%)** | — |
-| Median latency | **716 ms** | **1,303 ms** | 1,605 ms |
-| P95 latency | **1,450 ms** | 2,229 ms | 1,896 ms |
+| Median latency | **660 ms** | **1,862 ms** | 2,628 ms |
+| P95 latency | **1,942 ms** | **3,493 ms** | 9,786 ms |
+| Per-result size (`bytes` / `tokens`) | 277 B (~69 tok) | **220 B (~55 tok)** | 151 B (~38 tok, no description) |
 | JSON parseable rate | **15/15 (100%)** | **15/15 (100%)** | 0/15 (0%) |
 
 - **Zero-search project setup (`skillbrew auto --project --target codex --dry-run`)**: **2,539 ms**, 10 verified recommendations (**7 skills + 3 MCPs**) and a verified `planId` in one command.
@@ -234,18 +236,20 @@ skillbrew init --force                # 기존 메타 스킬을 최신 버전으
 
 `skillbrew list`로 확인하고 `skillbrew remove skillbrew`로 프로젝트에 등록한 모든 대상의 메타 스킬을 제거합니다. 전역 등록을 제거할 때는 `--global`을 추가하세요.
 
-### 벤치마크 및 실전 편의성 (v0.3.11)
+### 벤치마크 및 실전 편의성 (v0.3.12)
 
 **영어 문장형 장문 15개 질의(순수 온라인 대 온라인, 오프라인 캐시 미사용)** 기준 실측 결과입니다. 상세 리포트와 실제 CLI 출력은 [docs/BENCHMARK-AND-UX-REPORT.md](docs/BENCHMARK-AND-UX-REPORT.md)에서 확인할 수 있습니다.
 
-| 지표 (영어 장문 15개, 온라인) | `skillbrew /api/v3/search` | `skillbrew CLI --online --with-route` | `npx -y skills find` |
+| 지표 (영어 장문 15개, 온라인) | `skillbrew /api/v3/search?compact=1` | `skillbrew CLI --online --with-route` | `npx -y skills find` |
 | --- | ---: | ---: | ---: |
 | 호출 성공 (`ok`) | **15/15** | **15/15** | 15/15 |
 | 설치 가능 결과 반환 (`withHits`) | **15/15 (100%)** | **15/15 (100%)** | 10/15 (67%) |
 | 상위 5개 내 도메인 적중 (`relevantTop5`) | 14/15 (93%) | **15/15 (100%)** | 12/15 (80%) |
+| 반환 결과 수 (`returnedResults`) | 75 | 75 | 20 |
 | 즉시 설치 가능 비율 | — | **75/75 (100%)** | — |
-| 중앙값 지연 | **716 ms** | **1,303 ms** | 1,605 ms |
-| P95 지연 | **1,450 ms** | 2,229 ms | 1,896 ms |
+| 중앙값 지연 | **660 ms** | **1,862 ms** | 2,628 ms |
+| P95 지연 | **1,942 ms** | **3,493 ms** | 9,786 ms |
+| 결과 1건당 크기 (`bytes` / `tokens`) | 277 B (~69 tok) | **220 B (~55 tok)** | 151 B (~38 tok, 설명 없음) |
 | JSON 파싱 가능률 | **15/15 (100%)** | **15/15 (100%)** | 0/15 (0%) |
 
 - **검색 없는 프로젝트 자동 구성 (`skillbrew auto --project --target codex --dry-run`)**: **2,539 ms**, 1회 명령으로 검증된 후보 10개(**스킬 7 + MCP 3**)와 `planId` 생성.
