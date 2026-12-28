@@ -38,7 +38,20 @@ All search comparisons were executed **online vs online** with **no offline cach
 
 ---
 
-## 3. Supply-Chain & Runtime Security Comparison
+## 3. Installability & Bundle Size (`v0.3.13` vs `find-skills`)
+
+| Usability / Installability Metric | `find-skills` (`skills@1.12.2`) | Skillbrew `v0.3.12` | **Skillbrew `v0.3.13`** |
+| --- | ---: | ---: | ---: |
+| **npm unpacked size** | 1.13 MB *(online-only)* | 14.77 MB | **3.6 MB (-75.6%, offline catalog included)** |
+| **Tarball package size** | — | — | **3.3 MB** |
+| **Intuitive command aliases** | `find`, `add` | `search`, `add`, `list`, `remove` | **`find`, `install`/`i`, `ls`, `rm`/`uninstall`, `up`** |
+| **One-line safe doc-only skill install** | Yes (`-y`, no hash/scan) | No (always 2-step) | **Yes (`--yes`, pinned SHA + hash + scan clean only)** |
+| **Risky / executable / MCP gating** | None | `--dry-run` → `--trust <planId>` | **`--dry-run` → `--trust <planId>` (unchanged)** |
+| **Zero-search project auto setup** | No | `skillbrew auto --dry-run` | **`skillbrew auto --dry-run`** |
+
+---
+
+## 4. Supply-Chain & Runtime Security Comparison
 
 | Security Layer | `find-skills` (`skills`) | Skillbrew `v0.3.12` |
 | --- | --- | --- |

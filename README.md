@@ -13,10 +13,10 @@ Skillbrew is a package manager for AI coding agent skills. Search across 2,300+ 
 Node.js 20+ is required.
 
 ```sh
-npx @skillbrew/cli search terraform
-npx @skillbrew/cli info terraform-engineer
-npx @skillbrew/cli add terraform-engineer
-npx @skillbrew/cli list
+npx @skillbrew/cli auto --dry-run
+npx @skillbrew/cli find terraform
+npx @skillbrew/cli install hashicorp-agent-skills:skill:terraform-test --project --target codex -y
+npx @skillbrew/cli ls
 ```
 
 To install the CLI globally:
@@ -43,13 +43,13 @@ node packages/cli/dist/index.js info terraform-engineer
 | --- | --- |
 | `auto [--project\|--global] [--target <targets>] [--dry-run\|--apply]` | Detect project stack & host, preview or apply verified skills + MCPs and stable upgrades without searching |
 | `discover <keywords...> [--kinds <list>] [--with-route] [--compact] [--limit N]` | Unified search across `skill`, `agent`, `mcp`, `rule`, `command`, and `hook` with install route filtering |
-| `search <keywords...> [--page N] [--limit N] [--all] [--lang en\|ko\|ja\|zh]` | Relevance-ranked search (10 per page by default), multi-word queries, bilingual output (`user language + EN`) |
+| `search` / `find <keywords...> [--page N] [--limit N] [--all] [--lang en\|ko\|ja\|zh]` | Relevance-ranked search (10 per page by default), multi-word queries, bilingual output (`user language + EN`) |
 | `info <id> [--lang en\|ko\|ja\|zh]` | Preview source repo, supported/portable targets, and target install paths |
-| `add <id...> [--target <targets>] [--global] [--dir <path>] [--force]` | Install one or more skills. Auto-detects project/global agents when `--target` is omitted (fallback: `claude`), supports comma-separated targets (`claude,antigravity`) |
-| `list` | List skills installed in the current project and home directory |
-| `remove <id...> [--global]` | Remove installed skills from the selected scope |
+| `add` / `install` / `i <id...> [--target <targets>] [--global] [--dir <path>] [--yes] [--force]` | Install one or more skills. Safe pinned doc-only skills support 1-line `--yes` install; risky/MCP/Hook items require `--dry-run` → `--trust <planId>` |
+| `list` / `ls` | List skills installed in the current project and home directory |
+| `remove` / `uninstall` / `rm <id...> [--global]` | Remove installed skills from the selected scope |
 | `update [--url <registry.json URL>]` | Refresh cached remote registry metadata (existing installed files are untouched) |
-| `upgrade [id...] [--check] [--global]` | Check or update installed skills to the latest registry version |
+| `upgrade` / `up [id...] [--check] [--global]` | Check or update installed skills to the latest registry version |
 | `doctor` | Diagnose detected agents, meta-skill status, installed counts, and registry cache |
 
 Add `--global` to `add`, `remove`, or `upgrade` to manage home-directory installations.
@@ -120,6 +120,8 @@ Measured online-to-online on **15 hard long-form English natural-language querie
 - **Isolated 6-step lifecycle** (`dry-run → add → list → doctor → remove → history`): **570 ms** end-to-end.
 - **Reproduce**: `node packages/cli/test/comprehensive-benchmark.mjs packages/cli/dist/index.js`
 
+- **Bundle size & installability (`v0.3.13`)**: gzip + minify cut unpacked npm size by **75.6%** (`14.77 MB → 3.6 MB`, **3.3 MB** packed tarball, full offline catalog included), added `find`/`install`/`i`/`ls`/`rm`/`up` aliases, and enabled 1-line `--yes` install for clean pinned doc-only skills (risky/MCP/Hook items still enforce `--dry-run` → `--trust <planId>`).
+
 ### Security & Supply-Chain Protection
 
 | Security Layer | `find-skills` | Skillbrew `v0.3.12` |
@@ -174,13 +176,13 @@ node packages/cli/dist/index.js list
 | --- | --- |
 | `auto [--project\|--global] [--target <target>] [--dry-run\|--apply]` | 검색 없이 프로젝트 스택·호스트를 감지해 검증된 스킬·MCP 설치 및 안정 업그레이드 미리보기/적용 |
 | `discover <keywords...> [--kinds <list>] [--with-route] [--compact] [--limit N]` | `skill`, `agent`, `mcp`, `rule`, `command`, `hook` 통합 검색 및 설치 경로 필터링 |
-| `search <keywords...> [--page N] [--limit N] [--all] [--lang en\|ko\|ja\|zh]` | 관련성 순 검색 (기본 10개, 다중 키워드, 사용자 언어 + `EN` 병기) |
+| `search` / `find <keywords...> [--page N] [--limit N] [--all] [--lang en\|ko\|ja\|zh]` | 관련성 순 검색 (기본 10개, 다중 키워드, 사용자 언어 + `EN` 병기) |
 | `info <id> [--lang en\|ko\|ja\|zh]` | 스킬 출처, 포터블 호환 대상, 설치 파일 미리보기 |
-| `add <id...> [--target <target>] [--global] [--dir <path>] [--force]` | 한 개 이상의 스킬 설치. `--target` 생략 시 에이전트 자동 감지 (없으면 `claude`), 쉼표로 다중 타깃 지원 |
-| `list` | 현재 프로젝트 및 전역의 설치 목록 확인 |
-| `remove <id...> [--global]` | 설치한 스킬 제거 |
+| `add` / `install` / `i <id...> [--target <target>] [--global] [--dir <path>] [--yes] [--force]` | 한 개 이상의 스킬 설치. 경고가 없는 고정 SHA 문서형 스킬은 `--yes` 1줄 설치 지원, 실행 코드·권한·MCP/Hook은 `--dry-run` → `--trust <planId>` 승인 |
+| `list` / `ls` | 현재 프로젝트 및 전역의 설치 목록 확인 |
+| `remove` / `uninstall` / `rm <id...> [--global]` | 설치한 스킬 제거 |
 | `update [--url <registry.json URL>]` | 원격 레지스트리 주소 저장 및 메타데이터 갱신 |
-| `upgrade [id...] [--check] [--global]` | 설치된 스킬을 레지스트리 최신 버전으로 업데이트 |
+| `upgrade` / `up [id...] [--check] [--global]` | 설치된 스킬을 레지스트리 최신 버전으로 업데이트 |
 | `doctor` | 에이전트 감지, 메타 스킬, 레지스트리 캐시 상태 진단 |
 
 `add`, `remove`, `upgrade`에 `--global`을 붙이면 사용자 홈의 설치본을 관리합니다. 설치 대상은 `claude`, `cursor`, `windsurf`, `codex`, `antigravity` (`agy`), `gemini` (`gemini-cli`), `copilot`, `opencode`, `cline`, `roo`, `kiro` (`kiro-cli`), `pi`, `hermes`, `harness`, `custom`입니다. `custom`은 `--dir <path>`로 설치 경로를 지정합니다.
@@ -266,6 +268,8 @@ skillbrew init --force                # 기존 메타 스킬을 최신 버전으
 - **검색 없는 프로젝트 자동 구성 (`skillbrew auto --project --target codex --dry-run`)**: **2,539 ms**, 1회 명령으로 검증된 후보 10개(**스킬 7 + MCP 3**)와 `planId` 생성.
 - **격리 6단계 라이프사이클** (`dry-run → add → list → doctor → remove → history`): **570 ms**.
 - **재현 명령**: `node packages/cli/test/comprehensive-benchmark.mjs packages/cli/dist/index.js`
+
+- **패키지 경량화 및 설치 난이도 개선 (`v0.3.13`)**: gzip + minify로 npm unpacked 크기를 **75.6% 축소**(`14.77 MB → 3.6 MB`, 압축 tarball **3.3 MB**, 오프라인 카탈로그 포함), `find`/`install`/`i`/`ls`/`rm`/`up` 별칭 지원, 안전한 문서형 고정 SHA 스킬은 `--yes` 1줄 설치 허용(위험·실행코드·MCP/Hook은 기존 `--trust` 강제).
 
 ### 보안 및 공급망 보호
 
